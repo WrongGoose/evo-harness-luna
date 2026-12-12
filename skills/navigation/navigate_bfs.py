@@ -1,74 +1,130 @@
 """BFS navigation
 
-BFS navigation successfully reached multiple reachable lab tiles and the lab exit. A no-route result can be correct for blocked or occupied destinations; target a reachable adjacent tile when the desired tile is occupied, and do not retry an unchanged failed route without new map evidence.
+Navigate to a walkable coordinate with BFS, avoiding warp tiles by default. Verify each movement against live state and stop immediately if movement fails or a map transition occurs. Set allow_warp=true only when intentionally crossing a warp.
 
-effectiveness: high
+effectiveness: medium
 """
-m = tools['get_map_data']()
-s = tools['get_game_state']()
-grid = m.get('grid') or []
-p = m.get('player')
-if p is None:
-    p = s.get('player_position')
-if isinstance(p, dict):
-    sx, sy = p.get('x'), p.get('y')
+map_data = tools['get_map_data']()
+state = tools['get_game_state']()
+
+grid = map_data.get('grid', [])
+if not grid:
+    result = {'success': False, 'reason': 'Map grid unavailable'}
 else:
-    sx, sy = p[0], p[1]
-tx, ty = int(args['x']), int(args['y'])
-if not grid or sx is None or sy is None:
-    result = {'success': False, 'reason': 'Missing grid or player coordinates'}
-elif not (0 <= ty < len(grid) and 0 <= tx < len(grid[ty])):
-    result = {'success': False, 'reason': 'Target is outside the map grid'}
-else:
-    blocked = set('#X~^TtWw|I')
-    objects = m.get('objects') or []
-    object_tiles = set()
-    for obj in objects:
-        if isinstance(obj, dict):
-            pos = obj.get('position') or obj.get('coordinates')
-            if pos is None and 'x' in obj and 'y' in obj:
-                pos = [obj['x'], obj['y']]
-            if isinstance(pos, dict):
-                ox, oy = pos.get('x'), pos.get('y')
-                if ox is not None and oy is not None:
-                    object_tiles.add((int(ox), int(oy)))
-            elif isinstance(pos, (list, tuple)) and len(pos) >= 2:
-                object_tiles.add((int(pos[0]), int(pos[1])))
-    def_walkable = None
-    start = (int(sx), int(sy))
-    target = (tx, ty)
-    queue = collections.deque([start])
-    parent = {start: None}
-    while queue and target not in parent:
-        x, y = queue.popleft()
-        for nx, ny, button in [(x,y-1,'UP'),(x+1,y,'RIGHT'),(x,y+1,'DOWN'),(x-1,y,'LEFT')]:
-            if (nx,ny) in parent or ny < 0 or ny >= len(grid) or nx < 0 or nx >= len(grid[ny]):
-                continue
-            cell = grid[ny][nx]
-            if cell in blocked or (nx,ny) in object_tiles:
-                continue
-            parent[(nx,ny)] = ((x,y), button)
-            queue.append((nx,ny))
-    if target not in parent:
-        result = {'success': False, 'reason': 'No route found', 'position': [sx,sy]}
+    if isinstance(grid[0], str):
+        height = len(grid)
+        width = max((len(row) for row in grid), default=0)
+        cell_at = lambda x, y: grid[y][x] if 0 <= y < height and 0 <= x < len(grid[y]) else '#'
     else:
-        steps = []
-        cur = target
-        while cur != start:
-            prev, button = parent[cur]
-            steps.append((cur, button))
-            cur = prev
-        steps.reverse()
-        failed = None
-        for (nx,ny), button in steps:
-            tools['press_buttons'](buttons=[button], reasoning='Follow the computed route one tile at a time and verify movement.')
-            s = tools['get_game_state']()
-            p = s.get('player_position')
-            if isinstance(p, dict):
-                cx, cy = p.get('x'), p.get('y')
+        height = len(grid)
+        width = max((len(row) for row in grid), default=0)
+        cell_at = lambda x, y: grid[y][x] if 0 <= y < height and 0 <= x < len(grid[y]) else '#'
+
+    start = state.get('player_position', map_data.get('player'))
+    if isinstance(start, dict):
+        start = [start.get('x'), start.get('y')]
+    target = args.get('target')
+    if target is None and 'x' in args and 'y' in args:
+        target = [args['x'], args['y']]
+    if isinstance(target, dict):
+        target = [target.get('x'), target.get('y')]
+
+    if not (isinstance(start, (list, tuple)) and len(start) >= 2 and isinstance(target, (list, tuple)) and len(target) >= 2):
+        result = {'success': False, 'reason': 'Missing or invalid start/target coordinates'}
+    else:
+        start = (int(start[0]), int(start[1]))
+        target = (int(target[0]), int(target[1]))
+        warp_tiles = set()
+        warps = map_data.get('warps', [])
+        if isinstance(warps, dict):
+            warps = list(warps.values())
+        for warp in warps if isinstance(warps, list) else []:
+            if isinstance(warp, dict):
+                pos = warp.get('position', warp.get('coords', warp.get('tile')))
+                if pos is None and 'x' in warp and 'y' in warp:
+                    pos = [warp['x'], warp['y']]
+                if isinstance(pos, dict):
+                    pos = [pos.get('x'), pos.get('y')]
+                if isinstance(pos, (list, tuple)) and len(pos) >= 2 and pos[0] is not None and pos[1] is not None:
+                    warp_tiles.add((int(pos[0]), int(pos[1])))
+            elif isinstance(warp, (list, tuple)) and len(warp) >= 2:
+                warp_tiles.add((int(warp[0]), int(warp[1])))
+
+        allow_warp = bool(args.get('allow_warp', False))
+        blocked_chars = {'#', '█', '▓', '~'}
+        def walkable(pos):
+            x, y = pos
+            if not (0 <= x < width and 0 <= y < height):
+                return False
+            cell = cell_at(x, y)
+            if isinstance(cell, str) and cell in blocked_chars:
+                return False
+            if not allow_warp and pos in warp_tiles:
+                return False
+            return True
+
+        goals = [target]
+        avoided_warp_target = not allow_warp and target in warp_tiles
+        if avoided_warp_target:
+            goals = [(target[0] + dx, target[1] + dy) for dx, dy in [(0, -1), (1, 0), (0, 1), (-1, 0)]]
+            goals = [p for p in goals if walkable(p)]
+
+        queue = [start]
+        parent = {start: None}
+        found = start if start in goals else None
+        index = 0
+        while index < len(queue) and found is None:
+            current = queue[index]
+            index += 1
+            for dx, dy in [(0, -1), (1, 0), (0, 1), (-1, 0)]:
+                nxt = (current[0] + dx, current[1] + dy)
+                if nxt not in parent and walkable(nxt):
+                    parent[nxt] = current
+                    if nxt in goals:
+                        found = nxt
+                        break
+                    queue.append(nxt)
+
+        if found is None:
+            result = {'success': False, 'reason': 'No safe route found', 'position': list(start)}
+        else:
+            path = []
+            cur = found
+            while parent[cur] is not None:
+                path.append(cur)
+                cur = parent[cur]
+            path.reverse()
+            buttons = {(0, -1): 'UP', (1, 0): 'RIGHT', (0, 1): 'DOWN', (-1, 0): 'LEFT'}
+            expected = start
+            move_error = None
+            for step in path:
+                dx = step[0] - expected[0]
+                dy = step[1] - expected[1]
+                tools['press_buttons'](buttons=[buttons[(dx, dy)]], reasoning='Follow one verified BFS step; stop if the live position or map differs from the planned route.')
+                live = tools['get_game_state']()
+                live_pos = live.get('player_position')
+                if isinstance(live_pos, dict):
+                    live_pos = [live_pos.get('x'), live_pos.get('y')]
+                if live.get('location') != state.get('location'):
+                    move_error = 'Map transition occurred; stopping to avoid continuing on a stale route'
+                    state = live
+                    break
+                if not (isinstance(live_pos, (list, tuple)) and len(live_pos) >= 2):
+                    move_error = 'Could not verify live player position'
+                    state = live
+                    break
+                actual = (int(live_pos[0]), int(live_pos[1]))
+                if actual != step:
+                    move_error = 'Movement did not reach the expected tile'
+                    state = live
+                    break
+                expected = actual
+                state = live
+            final_pos = state.get('player_position', start)
+            if isinstance(final_pos, dict):
+                final_pos = [final_pos.get('x'), final_pos.get('y')]
+            success = move_error is None and (tuple(final_pos[:2]) == found if isinstance(final_pos, (list, tuple)) else False)
+            if success:
+                result = {'success': True, 'position': list(found), 'target': list(target), 'reason': 'Reached target-adjacent tile; warp avoided' if avoided_warp_target else 'Reached target'}
             else:
-                cx, cy = p[0], p[1]
-            if (int(cx),int(cy)) != (nx,ny):
-                failed = 'Movement did not reach the expected tile'
-                break
-        result = {'success': failed is None, 'position': [int(cx),int(cy)] if steps else [sx,sy], 'reason': failed or 'Reached target', 'target': [tx,ty]}
+                result = {'success': False, 'position': final_pos, 'target': list(target), 'reason': move_error or 'Did not reach planned destination'}

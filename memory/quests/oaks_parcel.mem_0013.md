@@ -1,0 +1,3 @@
+# Oak’s Parcel handoff remains unresolved
+
+In Oak’s Lab, repeated correctly positioned interactions with Oak produced only generic dialogue (ending “world wait for you, RED!”), not handoff confirmation. The visible Bag list showed only POTION ×1; this does not prove whether the Parcel was delivered or how key items are represented. Other checked lab dialogue was unrelated. Latest Pallet Town map lists SPRITE_OAK at (8,5), and navigation reached (8,6); this outdoor Oak has not yet been tested. Verify the live sprite and facing, then try one interaction. Do not repeat the generic lab dialogue or claim completion without direct evidence.

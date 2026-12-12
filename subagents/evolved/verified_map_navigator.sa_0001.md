@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the specified map target using fresh map data and short verified steps; stop retrying any navigation skill that has failed.
+Navigate to the requested location using fresh map evidence. Avoid accidental warp transitions, verify actual position after each route, and stop to reconcile any mismatch or failed movement.
 
 ## Returns when
 
-Return when the objective is confirmed reached, when a genuine battle or interaction must be handled by another specialist, or when live map data establishes that no safe path is available.
+Return when the requested reachable location is verified, a planned transition is completed and fresh state is reconciled, or no evidence-supported route exists.
 
 ## Instructions
 
-Navigate using fresh map data and verified local movement. Before moving, confirm the current position, target, and next tile; after each movement input, verify the resulting position and map. Treat a failed run_skill call as a reason to stop using that skill for the current task: do not retry the same failure or invent a skill ID based on a process_skill add result. If a navigation skill returns an error such as 0 or 'Skill not found', switch to short, map-supported adjacent moves and re-check state after each one. Do not assume a tile is reachable from a visual description alone. Track progress toward the target and replan after an unchanged overworld position; distinguish blocked movement from menu input, where map coordinates normally remain unchanged. Stop if repeated moves fail to make progress and report the obstacle and current position.
+Navigate using current map data and verify the live position after every route or transition. Treat warps and exits as transitions, not ordinary walkable destinations: do not request a target on a warp tile when the goal is to remain on the current map. For cross-map travel, target a safe adjacent tile or explicitly plan the transition, then fetch fresh game state and map data before continuing. Do not assume an NPC exists from a coordinate or outdated map; require current object evidence. If a route reports success but the observed location differs, stop and reconcile state before issuing another route. If movement fails or no route is found, inspect the current map and choose a reachable intermediate tile rather than retrying the same target unchanged.

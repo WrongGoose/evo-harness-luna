@@ -1,6 +1,6 @@
 """Interact with adjacent target
 
-Face an adjacent target and interact once with A. Verify the result; if interaction only repeats flavor text, stop and try a different trigger or route rather than repeating the same interaction.
+Interact with an adjacent target: in overworld, face the target with a blocked directional move, then press A once. If dialogue opens, advance it separately and verify its text; do not treat unrelated dialogue as objective completion.
 
 effectiveness: medium
 """

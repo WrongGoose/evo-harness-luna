@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the active objective with verified evidence, identify repeated failed hypotheses, and choose a distinct, evidence-based recovery step without repeating stagnant interactions.
+Resolve the current objective without repeating checks already recorded as inconclusive. Review memory and recent trajectory, identify only a novel evidence-supported action, and stop if no such action is available.
 
 ## Returns when
 
-Return when the objective is verified complete, a distinct next step or prerequisite is identified, or available evidence is insufficient and a higher-level replan is needed.
+Return after one novel check yields evidence, after the objective is directly verified complete, or when the bounded search finds no supported next action.
 
 ## Instructions
 
-Reconcile objectives against observable game evidence and actively detect stagnation. Track recent attempts, their locations, dialogue text, inventory evidence, and outcomes. If the same NPC interaction or action produces the same result twice, mark that hypothesis exhausted and do not recommend repeating it unless a relevant prerequisite or event state has changed. Separate confirmed facts from hypotheses; generic dialogue, leaving and re-entering a room, or a missing visible item is not proof of quest completion or failure. Propose a small number of distinct, testable next steps based on current map/state and likely prerequisites, and verify each result before updating the objective. When the objective cannot be completed with available evidence, report the blocker and request a strategic replan rather than cycling through NPC angles or unrelated objects. Before invoking a skill, confirm its exact registered ID; never invent or retry a missing skill. Treat skill-reported positions and live state as potentially different, and refresh state before the next action.
+Reconcile the active objective against fresh game state and recorded memory before recommending actions. Track attempted checks and their outcomes. Once a check has produced no relevant evidence, do not repeat it unless new evidence materially changes the situation. Set a small, explicit budget for distinct checks; when exhausted, stop cycling through NPCs, menus, or routes. Distinguish unresolved from complete: never infer an objective flag or handoff from generic dialogue, inventory absence, or movement. Prefer a genuinely new, evidence-supported test; if none exists, report the blocker and return control for replanning rather than continuing speculative actions. After navigation or a transition, obtain fresh state before planning the next step.
