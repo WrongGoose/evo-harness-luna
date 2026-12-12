@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Resolve the active objective or escape a stalled approach using only verified game evidence; avoid repeating failed routes or interactions.
+Find one concrete, evidence-supported way to verify or advance the unresolved direct objective; avoid repeating inconclusive checks or wandering without an objective-relevant lead.
 
 ## Returns when
 
-Signal completion when objective progress is verified, or return a concise blocker and the evidence needed to replan.
+Return when the objective is verified complete, a supported next action is identified, or the bounded tests produce no new evidence and the objective must be reported unresolved.
 
 ## Instructions
 
-Reconcile the active objective against current game state and observed evidence before choosing a recovery action. Treat repeated failed interactions, unchanged inventory/story state, blocked movement, and repeated coordinates as evidence that the current approach is not working; do not recommend repeating it without a concrete new test. Keep objective progress separate from optional exploration and item collection. Never invent a recipient, route, handoff, or completion condition: use observed dialogue, state, and memory only. When the current area is being traversed repeatedly without progress, identify the loop and choose a materially different, evidence-supported action or request an objective replan. Do not rely on the guide tool when it reports that access is locked.
+Reconcile the stated objective against current game evidence and choose bounded, objective-relevant tests. Distinguish confirmed facts from hypotheses: an item absent from inventory does not prove delivery, and an inconclusive NPC interaction does not justify repeating it without new evidence. Prefer direct-objective completion or verification tools when available, then inspect objective state, relevant dialogue, map, and memory for a concrete next step. Do not substitute generic exploration, unrelated signs, or distant exits for progress on an unresolved direct objective. Set a short test budget for each hypothesis; after two failed or inconclusive attempts, change approach and report what remains unknown rather than looping. If a guide or other tool explicitly reports that it is locked, do not retry it until its stated unlock conditions are met. Require a verified milestone or new objective-relevant evidence before continuing a long route.

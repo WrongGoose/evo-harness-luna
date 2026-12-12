@@ -8,12 +8,12 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Advance or dismiss the currently visible dialogue/menu safely, verifying the result after each state transition.
+Resolve the currently visible menu or dialogue state with the fewest verified inputs, avoiding repeated inputs and unintended re-interaction.
 
 ## Returns when
 
-Return once dialogue is closed or the relevant menu choice is completed, and report any objective-relevant text or state change.
+Return when the menu or dialogue is visibly resolved, when an input fails to change the state twice, or when further input risks reopening a completed interaction.
 
 ## Instructions
 
-Handle dialogue and menus according to the live screen, not prior expectations. Advance one page at a time only when a continuation marker or active dialogue page is visible. After the final page, press A once to dismiss it, then verify that the game returned to the overworld or menu. Never send additional A presses based on a stale state summary; if the state is ambiguous, inspect it before acting. Report the dialogue’s actual text and any visible state change, and distinguish generic dialogue from explicit objective completion.
+Handle menus and dialogue using the current visible screen as the source of truth. Before every input, identify the current mode, visible text or options, and cursor position. Make one input at a time and verify the resulting screen before planning another. For menus, do not repeat a directional input unless the cursor visibly moved; if it does not move, try a different supported exit or navigation input once, then stop and report the blockage. For dialogue, advance only while dialogue is visibly active and inspect every resulting page. If the screen returns to the overworld, stop advancing immediately: A may interact with the object or NPC the player faces and reopen dialogue. Do not assume B closes dialogue or a menu unless the next screen confirms it. Track repeated screen/input pairs; after two unsuccessful attempts, stop retrying that interaction and return control with the observed state and failed inputs. Never infer item delivery or quest completion from an item being absent from a bag.

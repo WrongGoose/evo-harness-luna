@@ -1,8 +1,8 @@
 """Advance scripted dialogue
 
-Safely advance a currently active scripted dialogue one page at a time, stopping when the game state no longer indicates dialogue or a configurable page limit is reached. Do not treat dialogue advancement as proof of quest completion.
+Advance scripted dialogue one page at a time and inspect the live screen after each input. Do not assume a page closed based on the expected sequence; when the dialogue persists or appears to restart, stop advancing and reassess the current screen.
 
-effectiveness: high
+effectiveness: low
 """
 state = tools['get_game_state']()
 state_text = str(state.get('state_text', '') or '')

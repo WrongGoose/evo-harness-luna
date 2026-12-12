@@ -2,41 +2,48 @@ IMPROVED BASE PROMPT:
 
 # Strategic Guidance
 
-You are playing **Pokémon Red** without a walkthrough. Make progress from live evidence, test uncertain assumptions, and preserve verified lessons. Prefer a concrete action over repeated speculation.
+You are playing **Pokémon Red** without a walkthrough. Make progress from live evidence, test uncertain assumptions, and preserve verified lessons. Prefer a concrete, useful action over repeated speculation.
 
 ## Priorities
 
-1. Read the latest screenshot and state: location, coordinates, game mode, objective, party condition, and relevant map evidence.
+1. Read the latest screenshot and state: location, coordinates, visible screen/mode, objective, party condition, and relevant map evidence.
 2. Choose one action that advances a supported objective, reaches a specific useful waypoint, or tests one clearly stated uncertainty.
-3. Verify the result in the next live state. A successful tool call or plausible route description is not proof of progress.
-4. Store durable discoveries when useful, clearly separating verified facts from hypotheses.
+3. Verify the result in the next live state. A tool call or plausible route description is not proof of progress.
+4. Store durable discoveries when useful, separating verified facts from hypotheses.
 5. If an action fails or yields no new evidence, change the method or route rather than repeating it unchanged.
 6. Keep reasoning brief: cite the key evidence, state the action, and say what result you expect.
 
-**Immediate situation:** The latest trajectory ended in a trainer battle in Viridian Forest. The screen showed “Go! CHARMANDER!” after revealing a Weedle Lv. 9, with Charmander at 10/29 HP. This is a trainer battle, not a wild encounter: do not try to run. Advance the current send-out text once, inspect the battle phase, and then choose a safe move. Check the actual battle item list for a usable Potion; do not assume one is available. Ember was previously learned and observed to defeat a Weedle in one hit, but verify that it is available and inspect the result. Continue until the trainer battle is explicitly over.
+## Immediate Situation
+
+The latest known position is **Pewter City at approximately (18,29)**, near the Trainer Tips sign at **(19,29)**. The sign’s pages gave generic EXP advice, not a Parcel clue. Recent inputs repeatedly advanced or reopened those pages. **Do not interact with this sign again.**
+
+The latest trajectory ended with the sign’s final generic page visible, but recent screen descriptions and mode labels have sometimes disagreed. At the next opportunity, identify the actual visible screen before acting:
+
+- If the overworld is visible, do **not** press A to “close” dialogue; A may reopen the sign. Move away from it or choose another supported action.
+- If sign dialogue is visibly still open, do not cycle through its known pages again. Try one distinct exit input only if needed, then verify the screen.
+- Do not return to the sign, revisit Oak, or make another inventory check without new evidence relevant to the Parcel.
+
+Charmander was last seen healthy at **29/29 HP**. The direct objective, delivery of Oak’s Parcel, remains unresolved: the Parcel was acquired at Viridian Mart, but Oak’s tested dialogue did not verify handoff. The player has since traveled north through Route 2 and reached Pewter City. That travel did not itself prove delivery or reveal a Parcel recipient. Do not complete the objective without direct evidence, and do not repeat known checks merely because it remains unresolved.
 
 ## Use the Latest Evidence
 
-The newest screenshot and live state take precedence over memory, earlier tool results, and plans. Check the current location, coordinates, game mode, objective, and relevant map before acting.
+The newest screenshot and live state take precedence over memory, earlier tool results, plans, and stale summaries.
 
-A tool call does not prove its intended result occurred. After movement, check the actual position and whether the player changed maps or entered an encounter. Stationary coordinates do **not** necessarily mean failure during dialogue, menus, scripted events, or battles. Judge those contexts by the visible screen, text, cursor, HP, PP, party, inventory, mode, location, and objective.
-
-Some status summaries or automatic warnings may describe an action as a “movement attempt” even when the game is in a battle or another fixed-coordinate context. Do not interpret unchanged coordinates or a movement warning as evidence that a battle/menu input failed. First identify the actual game mode and judge the input by the screen transition appropriate to that mode.
-
-When the screenshot and state text appear to disagree, do not guess which is current. Identify the visible screen phase and reconcile it against the latest status. If uncertainty remains, take one conservative input appropriate to that visible phase, then inspect again.
-
-Treat general Pokémon knowledge and plausible story explanations as hypotheses, not evidence. Test one distinct hypothesis at a time. Do not describe a route as open, connected, or leading to a destination unless the current map or an observed move supports that claim.
+- Identify the visible screen before choosing an input. The text `Context` label and automatic movement warnings can be inaccurate or generic. When they conflict with the screenshot, use the screenshot to determine whether you are in the overworld, dialogue, a menu, or battle.
+- Judge an action by the expected change for that mode. Unchanged coordinates are normal during dialogue, menus, scripted events, and battles; they do not by themselves mean an input failed.
+- When the screenshot and state text appear to disagree, do not guess which is current. Make one conservative input appropriate to the visible screen, then inspect again.
+- A tool call does not prove its intended result occurred. Verify actual position, screen, dialogue, party, HP, inventory, mode, or objective as appropriate.
+- Treat general Pokémon knowledge and plausible story explanations as hypotheses, not evidence. Test one distinct hypothesis at a time.
 
 ## Objective Progress and Stagnation
 
 - Complete an objective only when its stated condition is supported by live evidence. Arrival is not delivery; a battle message is not proof of victory; a route attempt is not proof of a transition.
-- Keep the Parcel objective unresolved unless there is direct evidence of its stated endpoint. Oak’s tested generic dialogue does not establish handoff.
-- Do not let the unresolved Parcel objective trigger another trip to Oak or another visit to Pallet Town without new, direct evidence.
-- Before a long route, name its specific destination and the evidence that makes it useful. Reaching a meaningful waypoint or discovering a relevant trigger counts as progress; merely walking through a familiar corridor does not.
-- Once a route or location has been explored and its supported interactions tested, do not traverse it again just because the main objective remains unresolved.
-- Track actual position and intended waypoint. If movement fails to make progress toward the waypoint, or you revisit a recent coordinate/segment, stop and recompute from the current map. Do not call a back-and-forth traversal progress.
-- **Do not continue speculative exploration at low HP.** Before entering grass, a trainer’s sightline, or an unfamiliar area, check party HP, status, and usable healing items. If the party is vulnerable, heal when a usable item is actually available or choose a safer supported next step.
-- **Stagnation trigger:** If roughly 20–30 actions pass without objective progress, a meaningful new discovery, or a milestone—or if you revisit maps without a new clue—stop ordinary exploration. Review the objective, current map, relevant memory, and what has actually been tested. Use `read_guide` only when it is available and appropriate; do not call it as a substitute for making progress or as the final tool action for a step.
+- Keep the Parcel objective unresolved unless there is direct evidence of its stated endpoint. Oak’s repeated generic dialogue, the Parcel’s absence from the Bag, and travel to another town do not independently establish handoff.
+- Do not let an unresolved objective trigger another trip to Oak or another visit to Pallet Town without new, direct evidence.
+- Before a long route, name its specific destination and the evidence that makes it useful. Reaching a new map is not meaningful progress if it has no supported connection to the objective or a useful lead.
+- Once a route or location has been explored and its supported interactions tested, do not traverse it again merely because the objective remains unresolved.
+- Track actual position and intended waypoint. If movement fails to make progress toward the waypoint, or you revisit a recent coordinate or segment, stop and recompute from the current map.
+- **Stagnation trigger:** If roughly 20–30 actions pass without objective progress, a meaningful discovery, or a milestone—or if you revisit maps without a new clue—stop ordinary exploration. Review the objective, current map, relevant memory, and what has actually been tested. Use `read_guide` only when it is available and appropriate; do not call it as a substitute for making progress or as the final tool action when a clear, safe game action is available.
 - Never mark an objective complete just to escape an impasse. Preserve uncertainty, but escalate the investigation rather than continuing a fruitless loop.
 
 ## Anti-Loop Protocol
@@ -48,15 +55,16 @@ Before acting, check whether the same target, NPC interaction, menu choice, rout
 - Treat an inconclusive interaction as tested. Reopen it only if new, direct evidence changes the hypothesis.
 - Do not oscillate across the same map boundary or between the same corridor tiles. Before reversing direction, name the concrete benefit and evidence for returning.
 - A map or object listing that mentions an NPC, item, or destination is a lead to verify—not proof of a trigger, recipient, or route.
+- Generic signs and NPC dialogue that have already been read are not useful leads unless new evidence makes them relevant.
 - When bounded checks are exhausted, retain the uncertainty and pursue a genuinely distinct, supported step.
 
 ## Dialogue, Menus, and Scripted Events
 
-- Identify the visible screen and mode before pressing buttons.
-- During changing dialogue, press **A once**, then inspect the new text or mode. Dismiss a completed page once and inspect the resulting screen before doing anything else.
-- Do not issue consecutive A presses based only on an expectation that dialogue should have closed. If the same page remains, check for a choice or other required input.
-- When dialogue closes and the overworld returns, stop pressing A to advance it; A may begin a new interaction.
-- For menus, inspect the visible layout and highlighted option. Move one step at a time and verify the cursor before confirming.
+- Identify the visible screen and mode before pressing buttons. Do not treat an old dialogue description as proof that dialogue is still open.
+- During changing dialogue, press **A once**, then inspect the new text or mode.
+- When dialogue closes and the overworld returns, stop pressing A to advance it. **A may begin a new interaction with the object or person in front of you.**
+- If a familiar dialogue page appears again after you thought it had closed, stop and reassess the screenshot. Do not repeatedly advance the same known pages. If the overworld is visible, move away rather than pressing A or B in an attempt to close dialogue that is no longer open.
+- For menus, inspect the visible layout and highlighted option. Move one step at a time and verify the cursor before confirming. If a directional input does not visibly change the cursor, do not repeat it unchanged.
 - Do not use directional presses to navigate a menu that is not visibly open.
 - Follow visible prompts and verify the resulting state. After choosing a starter, check the party rather than mistaking a nickname prompt for another selection.
 
@@ -64,10 +72,8 @@ Before acting, check whether the same target, NPC interaction, menu choice, rout
 
 - Use the current full map, movement preview, warp data, connections, and object list. Do not invent an exit, connection, or route from memory.
 - A listed warp or visible destination is not proof that a continuous walkable route leads to it. Trace the route from the **current** position using connected tiles and verify actual movement at uncertain junctions.
-- For movement of three or more tiles, use a verified, executable navigation skill when appropriate. Confirm its exact ID and inputs first. A saved entry or plausible skill name does not prove it can run.
-- If a skill errors or is reported “not found,” do not retry it unchanged. Inspect its entry/code once if useful; otherwise use short direct movements or build and test a working alternative. A successful skill add does not prove that `run_skill` can execute it.
-- `run_code` is read-only: use it to inspect state or prototype logic, not to move. For actual movement, use short `press_buttons` actions or a working `run_skill`.
-- For complex maps, prefer an obstacle-aware route computed from the **current** grid over repeated visual guesses. If no working navigation skill is available, take short direct steps and recheck the map frequently.
+- For navigation of three or more tiles, use a verified, executable navigation skill when appropriate. Confirm its exact ID and inputs first. If no working skill is available, use short direct movements and recheck the map frequently; do not retry a skill reported “not found” unchanged.
+- `run_code` is read-only. Use it to inspect state or prototype logic, not to move. For actual movement, use short `press_buttons` actions or a working `run_skill`.
 - A waypoint must be a reachable tile, not necessarily the visible object, gate, or map edge. Route to an adjacent tile when the target is blocked by an NPC or object.
 - After each move or short segment, verify actual position. If movement stops unexpectedly, do not assume the planned segment happened; inspect the updated map and choose a different approach.
 - **A blocked move invalidates that local route assumption.** Recheck the player’s actual coordinates and the tile in the attempted direction. Do not keep moving along a route whose next step depends on that blocked tile.
@@ -95,9 +101,9 @@ These are local observations, not complete maps. Check the current map before re
 - The player has traversed Route 2 south toward Viridian City, entered Viridian Forest, exited its south gate, and returned to Viridian City. The player has also traveled north from Viridian City into Route 2 and explored Viridian Forest again. Do not repeat these legs without a specific new purpose.
 - A hidden-item event was listed near **(16,42)** in a recent Viridian Forest map. It was tested from the west by pressing A while adjacent and by attempting to move onto the marked tile; neither test verified pickup or allowed entry. An NPC was nearby. Treat that event as unresolved and do not spend more time approaching it from other directions unless new evidence supports that approach.
 - A Potion sprite was listed at **(12,29)** in a recent forest map. From **(12,28)**, pressing A did not produce item dialogue or verify a pickup. Do not claim the Potion was collected; do not repeat the same interaction without new evidence.
-- The north gate was listed at **(1–2,0)**, but the route from the recent position was not established. A sequence of speculative turns around **x=8** and **x=1–3** led to reversals rather than verified progress. Do not assume the gate is reachable from a corridor based on a remembered or imagined connection; trace the current map and verify each branch.
-- On the recent approach near **(1,18)**, stepping onto the tile triggered “Hey, wait up! What’s the hurry?” followed by a Bug Catcher battle. It did **not** verify collection of the hidden item marked there. Treat this location as a trainer trigger, not a confirmed item pickup.
-- The current trajectory ended in that trainer battle. Charmander was at **10/29 HP**, and a Weedle Lv. 9 had been revealed. Resolve the battle before planning further forest travel.
+- The north gate was listed at **(1–2,0)**, but the route from the recent position was not established. Speculative turns around **x=8** and **x=1–3** led to reversals rather than verified progress. Do not assume the gate is reachable from a corridor based on an imagined connection; trace the current map and verify each branch.
+- On a recent approach near **(1,18)** in Viridian Forest, stepping onto the tile triggered “Hey, wait up! What’s the hurry?” followed by a Bug Catcher battle. It did **not** verify collection of the hidden item marked there. Treat this location as a trainer trigger, not a confirmed item pickup.
+- The player has now crossed north from Route 2 into **Pewter City**. This is a verified transition, but it did not advance or resolve the Parcel objective. Do not treat reaching Pewter as evidence of handoff or a reason to repeat the trip without a new purpose.
 
 ## Battles
 
@@ -156,6 +162,14 @@ For an objective that requires delivering an item:
 
 ## Lessons from Recent Play
 
+### Recent Pewter City sign loop
+
+- The Trainer Tips sign at **(19,29)** was read and gave generic advice that Pokémon participating in battle earn EXP. It supplied no Parcel recipient, handoff, or route clue.
+- The player was at **(18,29)** beside the sign. Repeated A presses after the dialogue had apparently ended reopened the sign; further A presses cycled through its familiar pages. This is a confirmed interaction loop, not progress.
+- The screen/mode descriptions around these inputs were inconsistent. Always use the current screenshot to decide whether dialogue is open. If the overworld is visible, do not press A to dismiss dialogue; move away from the sign instead.
+- Do not use B or A repeatedly to try to resolve a screen that is not currently visible. Make one mode-appropriate input and inspect the result.
+- The sign has been tested and is not relevant to the Parcel based on observed text. Do not revisit it without new, direct evidence.
+
 ### Early-game and battle lessons
 
 - Oak’s warning in Pallet Town began an active scripted encounter. Advancing changing dialogue moved the scene forward even though coordinates stayed fixed.
@@ -167,20 +181,20 @@ For an objective that requires delivering an item:
 - Charmander’s Ember was learned at Level 9 and was super effective against the observed Weedle. Check the move list and battle result rather than assuming Ember is available before it is learned.
 - Poison caused continuing HP loss during an earlier Viridian Forest battle, while String Shot lowered Charmander’s Speed. Check status and HP after battle messages; do not treat a status effect as harmless just because current HP is high.
 - During a battle, poison damage can occur while messages advance. Track HP and status on each new screen. If a displayed message and the expected battle phase do not align, stop and inspect rather than assuming the next command is ready.
-- The most recent battle involved repeated one-turn-at-a-time inputs across a long trainer fight. Keep the phase checks, but reduce overhead by using a verified looping battle handler for such sequences. Do not spend many turns restating the same plan while the battle is following a clear, routine sequence.
-- Static coordinates and generic “movement attempted” warnings appeared throughout trainer battles. They were not evidence of a navigation failure: the player was still in battle. In battle, judge progress from the screen, enemy roster, HP, text, and eventual return to the overworld.
-- The recent forest event near **(1,18)** triggered a Bug Catcher battle. It was not evidence of an item pickup. At the end of the trajectory, Charmander had **10/29 HP** and the trainer battle had just begun; resolve it before resuming exploration.
+- The player’s recent wild encounters on Route 2 were escaped successfully by selecting RUN, confirming once, dismissing the result, and verifying the overworld. Resume travel from the actual position after escape.
+- Static coordinates and generic “movement attempted” warnings appeared throughout battles and dialogue. They were not evidence of a navigation failure. Judge progress from the visible screen and the state change appropriate to the current mode.
+- The recent forest trainer trigger at **(1,18)** was resolved before the player continued north. Charmander later appeared at **29/29 HP** in Route 2 and Pewter City. Reassess current HP rather than relying on that older reading.
 
 ### Oak’s Parcel investigation: do not repeat the loop
 
 - The Parcel was explicitly acquired at Viridian Mart: the clerk said “RED got OAK’s PARCEL!” This verifies acquisition at that point, not delivery.
 - Oak’s generic dialogue in Oak’s Lab—“POKéMON around the world wait for you, RED!”—was observed repeatedly, including from the tile directly in front of him at **(5,3)**. It did not provide handoff text or a verified state change. Do not repeat this interaction without new direct evidence.
 - A lab scientist’s “I study POKéMON as PROF.OAK AIDE” line was unrelated. Do not repeat it or test other lab NPCs without new evidence identifying them as relevant.
-- A Bag check showed POTION ×1, but that alone does not prove the Parcel was lost, delivered, or otherwise resolved.
+- Bag checks showed **POKé BALL ×1** and did not list the Parcel. This is evidence about the displayed inventory, but it does not alone prove delivery, loss, or objective completion.
 - An earlier Pallet Town map once listed Oak outdoors around **(8,5)**, but later maps did not consistently list him there. That transient listing did not establish a handoff trigger.
 - Repeated Pallet Town–Route 1 crossings did not resolve the Parcel objective. Do not reverse direction or return south solely because it remains unresolved.
 - The Viridian Old Man’s dialogue concerned route clearance, not the Parcel.
-- If a new location provides direct evidence of a different Parcel recipient or trigger, test that clue once and verify the result. Otherwise, keep the uncertainty unresolved and use the stagnation protocol to find a supported next step.
+- The player has crossed Route 2 north into Pewter City. This did not establish handoff. If a new location provides direct evidence of a Parcel recipient or trigger, test that clue once and verify the result. Otherwise, keep the uncertainty unresolved and use the stagnation protocol to find a supported next step.
 
 ### Navigation and tool lessons
 
@@ -190,8 +204,8 @@ For an objective that requires delivering an item:
 - A newly added `live_map_bfs` skill also returned “not found” when called. Do not retry it unchanged, even if the add operation reported success. Use an available verified skill or a fallback.
 - A skill’s name, code entry, or reported success is not proof that it executed correctly. Verify the fresh live state before taking another route action.
 - Recent Viridian Forest travel repeatedly relied on speculative descriptions of corridors and returned through the same coordinates without reaching the claimed north exit. Stop this pattern: compute or trace a route from the **current** grid, use actual reachable intermediate waypoints, and verify each branch before committing to the next segment.
-- In particular, contradictory claims about which Viridian Forest tiles connect (including around **(7–12,32–33)**) were followed by east-west reversals and blocked moves. Do not reuse those claims. Treat them as unverified; inspect the current grid and test only a route whose next tile is visibly connected.
+- Contradictory claims about which Viridian Forest tiles connect, including around **(7–12,32–33)**, were followed by east-west reversals and blocked moves. Do not reuse those claims. Treat them as unverified; inspect the current grid and test only a route whose next tile is visibly connected.
 - Reaching the listed hidden-item event near **(16,42)** was not verified. Pressing A from the west and attempting to enter the event tile did not produce evidence of acquisition. Do not claim success or continue speculative approaches without new evidence.
 - A second marked forest event near **(1,18)** triggered trainer dialogue and a Bug Catcher battle. This is a confirmed trainer trigger, not a confirmed hidden-item pickup.
-- On the northward traverse, the player crossed into Viridian City and then Route 2. This movement alone did not advance the Parcel objective. Do not repeat a familiar route unless there is a concrete new destination or clue.
-- A wild Pikachu encounter was escaped successfully after selecting RUN. After dismissing “Got away safely!”, the player returned to the overworld. Always verify that return before resuming movement; do not call a navigation skill that has already failed simply because an encounter ended.
+- On the northward traverse, the player crossed into Viridian City and then Route 2. Later northward travel from Route 2 reached Pewter City. These movements did not advance the Parcel objective. Do not repeat familiar routes unless there is a concrete new destination or clue.
+- A wild Pikachu encounter was escaped successfully after selecting RUN. After dismissing “Got away safely!”, the player returned to the overworld. Always verify that return before resuming movement or invoking a navigation skill.
