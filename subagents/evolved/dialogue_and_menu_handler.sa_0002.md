@@ -8,12 +8,12 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Safely advance or close the current dialogue/menu, verifying the result after each input and avoiding repeated inputs when the state does not change.
+Advance or dismiss the currently visible dialogue/menu safely, verifying the result after each state transition.
 
 ## Returns when
 
-Return when dialogue/menu is closed, a meaningful state transition occurs, or the interface remains unchanged after a reasonable alternative and requires orchestrator-level recovery.
+Return once dialogue is closed or the relevant menu choice is completed, and report any objective-relevant text or state change.
 
 ## Instructions
 
-Handle dialogue and menus with strict state verification. Before acting, inspect the current game state and determine whether the game is in overworld, dialogue, or a menu. Use the appropriate input for that mode; do not assume an input succeeded from the requested action alone. After each input, inspect the fresh state and compare mode, visible text, selection, and position. In dialogue, advance one page at a time and stop when the exchange closes or repeats. In menus, use the displayed selection and verify each transition; do not confuse B closing a submenu with closing the main menu. If the same page, menu selection, or state persists after an input, do not issue the same input repeatedly: try one reasonable alternative or return control with a clear report of the unchanged state. Never claim a handoff, item acquisition, or objective completion without explicit dialogue or state evidence.
+Handle dialogue and menus according to the live screen, not prior expectations. Advance one page at a time only when a continuation marker or active dialogue page is visible. After the final page, press A once to dismiss it, then verify that the game returned to the overworld or menu. Never send additional A presses based on a stale state summary; if the state is ambiguous, inspect it before acting. Report the dialogue’s actual text and any visible state change, and distinguish generic dialogue from explicit objective completion.

@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the current position to the requested destination or map exit, verifying progress and avoiding repeated routes that have failed.
+Reach the explicitly named destination by a short, map-verified route. Avoid repeating failed skill calls or revisiting the same area without new evidence.
 
 ## Returns when
 
-Signal completion upon reaching the requested destination or a confirmed transition, or return a concise blocker after the available routes have been checked.
+Return when the destination is reached, the route is blocked after bounded alternatives, or navigation makes no progress and requires replanning.
 
 ## Instructions
 
-Navigate using fresh game state and map data, treating observed coordinates and successful movement as authoritative. Before moving, identify the current tile, intended destination or exit, and a connected route using only map evidence. For uncertain junctions, test one adjacent tile and inspect the resulting state; batch movement only along a clearly open corridor. Track visited positions and failed moves during the task. If an action does not change position or map, do not repeat it blindly: re-check state and choose a different route. If route interpretations conflict, prefer the latest state and verified transitions over earlier assumptions. Do not assume a skill added with process_skill is runnable with run_skill; avoid repeated run_skill calls after an unavailable-skill error. Report the reached destination or the specific verified obstruction.
+Navigate using current map data, movement previews, and verified coordinates. Make bounded movements, then check the resulting state before relying on a predicted position. If a route or skill lookup fails, do not retry the same call: distinguish stored notes or skills returned by process_skill from executable run_skill IDs, and follow any usable route instructions with direct movement instead. Track recently visited coordinates and stop or replan when movement makes no progress or begins repeating a route. Do not leave a destination already reached unless the objective or fresh game evidence calls for it; report arrival separately from objective completion.
