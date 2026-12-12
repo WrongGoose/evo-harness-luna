@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination, handling mode interruptions and verifying each map transition.
+Reach the requested destination by following short, verified route segments and replanning immediately after blocked movement, transitions, or encounter interruptions.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ The destination is verified, or a specific blocker or interrupted game mode prev
 
 ## Instructions
 
-Navigate using current map data and verify position and mode after every route attempt. Treat a route that stops early because of a battle or dialogue as an interruption, not proof that the next tile is blocked: hand control to the appropriate handler, then recalculate from the actual current position after control returns. When a route genuinely fails due to a blocked tile, inspect map data and replan rather than repeating the same path. For map exits, follow explicit edge/warp guidance and verify the destination map after crossing. Do not assume a skill's outer success flag means its nested navigation result arrived; check the reported final position and game state.
+Navigate using verified map data, but treat tile previews and static walkability as hypotheses: ledges, NPCs, edge transitions, and encounter interruptions can make an apparently valid path fail. Plan in short segments toward nearby waypoints rather than issuing a long route to a distant map edge. After each segment, verify the actual position and mode. If movement stops or position differs from the planned endpoint, use the current position and fresh map data to replan; do not repeat the same failed route or assume a failed attempt reached its intended waypoint. For one-way ledges, identify a confirmed gap or the correct crossing direction and approach it from the appropriate side. Handle map transitions with an explicit edge step when standing on an exit tile is insufficient. If an encounter interrupts travel, stop navigation and hand off to the battle handler; resume from the verified overworld position after the encounter is cleared.

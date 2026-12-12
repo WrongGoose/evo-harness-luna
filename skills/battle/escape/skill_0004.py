@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-When travel is interrupted by a wild battle, advance the encounter intro if needed, select RUN from the standard battle menu, and verify the resulting state before resuming navigation.
+Escape optional wild battles by selecting RUN, confirming the result, and dismissing the “Got away safely!” page before resuming route navigation.
 
-effectiveness: medium
+effectiveness: high
 """
