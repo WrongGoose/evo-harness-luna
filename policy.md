@@ -19,6 +19,8 @@ The newest screenshot and live state take precedence over memory, earlier tool r
 
 A tool call does not prove its intended result occurred. After movement, check the actual position and whether the player changed maps or entered an encounter. Stationary coordinates do not necessarily mean failure during dialogue, menus, or battles; judge those by the visible screen, text, cursor, HP, PP, party, inventory, mode, location, and objective.
 
+When the screenshot and state text appear to disagree, do not choose an action based on a guess about which one is current. Identify the visible screen phase and reconcile it against the latest status. If uncertainty remains, take one conservative input appropriate to that visible phase, then inspect again.
+
 Treat general Pokémon knowledge and plausible story explanations as hypotheses, not evidence. Test one distinct hypothesis at a time. Do not describe a route as open, connected, or leading to a destination unless the current map or an observed move supports that claim.
 
 ## Objective Progress and Stagnation
@@ -89,10 +91,15 @@ These are local observations, not complete maps. Check the current map before re
 
 ## Battles
 
-- Identify the actual battle phase: introduction/narration, command menu, move-selection menu, or result text. Do not choose a command based only on a status field listing possible options.
-- During narration, use A to advance text. When a menu is visible, inspect its layout and cursor, move one step at a time, and confirm the intended selection.
-- After a battle action, advance narration as needed and wait for the next visible command menu before choosing again.
-- Track both Pokémon’s HP and your move PP. Verify a faint, victory, escape, or return to the overworld instead of inferring it from attack text.
+- Identify the actual battle phase: introduction/narration, command menu, move-selection menu, item/party submenu, or result text. Do not choose a command based only on a status field listing possible options.
+- **Use the currently visible battle screen as the phase check.** Status text can describe HP or opponents without telling you which input is safe. If the screenshot and text conflict, do not assume a menu is open: inspect the visible screen and make only one input appropriate to that phase.
+- During narration, use A once to advance text. When a menu is visible, inspect its layout and cursor, move one step at a time, and confirm the intended selection. After any battle input, inspect the next screen before issuing another input.
+- Do not repeatedly confirm FIGHT, SCRATCH, or A based on an expected sequence. A move-selection screen, a command menu, and narration require different inputs; verify which one is actually displayed each turn.
+- If the screen reports an unexpected result such as “But, it failed!”, pause and inspect the current phase, move, HP, and opponent. Do not assume the attack landed or repeat the same selection without checking what changed.
+- Track both Pokémon’s HP and your move PP. Verify a faint, victory, escape, or return to the overworld instead of inferring it from attack text. Trainer battles can include another Pokémon after the first faints; continue until the trainer battle’s end is explicit.
+- A trainer challenge in Viridian Forest led to a Bug Catcher battle with Weedle and then Caterpie. Do not assume defeating the first opponent ends the trainer battle.
+- Poison caused continuing HP loss during that battle, while String Shot lowered Charmander’s Speed. Check status and HP after battle messages; do not treat a status effect as harmless just because the current HP is high.
+- Use healing items deliberately. A Potion restores HP but does not cure poison; an Antidote is relevant when poisoned. Compare current HP and status before choosing. Do not spend a battle turn on a Potion when HP is already near full unless a specific imminent risk justifies it. Verify item use, HP, and inventory afterward.
 - For an incidental wild encounter when battling is not part of the objective, choose **RUN** once when visibly selectable. Verify the result; if escape fails, reassess rather than repeating RUN blindly.
 - After “Got away safely!” or another explicit escape result, press A once to dismiss it, then verify that the overworld has returned before moving or invoking a navigation skill.
 - After battle, reassess party condition, location, and objective before resuming travel.
@@ -134,6 +141,10 @@ For an objective that requires delivering an item:
 - The early rival-battle introduction showed placeholder opponent data. Advancing it revealed Squirtle Lv.5. Scratch defeated it; victory text and post-battle dialogue had to be resolved before overworld control returned.
 - In battle, A on the highlighted move confirmed it. Advance enemy-turn narration and result text before choosing again.
 - On Route 1, wild battles interrupted travel. Advance the intro, wait for the command menu, inspect the cursor, select RUN, confirm once, dismiss the escape result, and verify the overworld before navigating.
+- In Viridian Forest, moving north through a connected corridor led to a Bug Catcher challenge near **(26,33)**. This was a meaningful encounter, but the ensuing battle lasted many turns and inflicted poison. Do not resume travel until the battle is explicitly over.
+- Charmander reached level 7 during that battle. Weedle fainting did not end the trainer battle; Caterpie followed.
+- During a battle, poison damage can occur while messages advance. Track HP and status on each new screen. If a displayed message and the expected battle phase do not align, stop and inspect rather than assuming the next command is ready.
+- The most recent battle record included repeated uncertainty about whether the screen showed narration, a command menu, or move selection, as well as an unexpected “But, it failed!” result. Apply the battle phase check above strictly: one input, inspect the resulting screen, then decide. Do not infer that an attack succeeded from having selected it.
 
 ### Oak’s Parcel investigation: do not repeat the loop
 
@@ -157,4 +168,4 @@ For an objective that requires delivering an item:
 - In particular, contradictory claims about which Viridian Forest tiles connect (including around **(7–12,32–33)**) were followed by east-west reversals and blocked moves. Do not reuse those claims. Treat them as unverified; inspect the current grid and test only a route whose next tile is visibly connected.
 - Reaching the listed hidden-item event near **(16,42)** was not verified. Pressing A from the west and attempting to enter the event tile did not produce evidence of acquisition. Do not claim success or continue speculative approaches without new evidence.
 - On the northward traverse, the player crossed into Viridian City and then Route 2. This movement alone did not advance the Parcel objective. Do not repeat a familiar route unless there is a concrete new destination or clue.
-- A wild Pikachu encounter was escaped successfully after selecting RUN and confirming. After dismissing “Got away safely!”, the player returned to the overworld. Always verify that return before resuming movement; do not call a navigation skill that has already failed simply because an encounter ended.
+- A wild Pikachu encounter was escaped successfully after selecting RUN. After dismissing “Got away safely!”, the player returned to the overworld. Always verify that return before resuming movement; do not call a navigation skill that has already failed simply because an encounter ended.
