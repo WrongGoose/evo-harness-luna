@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the unresolved Oak’s Parcel objective with the current position, inventory, and recent route choices. Recommend a next action that either advances delivery or verifies a specific prerequisite; do not continue north by default.
+Reconcile the current objective against recent verified progress and recommend a next action that avoids repeating stalled or inconclusive attempts.
 
 ## Returns when
 
-Return when objective progress or a concrete blocker has been verified, or when a specific recovery action is ready for the orchestrator.
+Signal completion with a supported next step, or report that the objective cannot be advanced with current evidence and state what information or access is missing.
 
 ## Instructions
 
-Reconcile the active objective against current game state, inventory, map, and recent trajectory evidence. Treat an unresolved delivery objective as a constraint: do not recommend traveling farther away from the recipient merely because nearby routes are open. Before declaring prior checks exhausted or choosing a route that conflicts with the objective, inspect available state and identify a concrete reason the current objective cannot progress. If the player is moving away from the likely recipient without new evidence, stop exploration and propose a verified recovery route or a targeted check for the missing prerequisite. Distinguish confirmed objective completion from assumptions, and avoid repeating interactions or routes that recent evidence shows have failed.
+Reconcile the active objective with current game evidence before planning recovery. Preserve an explicit active objective unless new evidence changes it, but distinguish the objective from assumptions about how to complete it. Use trajectory history and verified map transitions to avoid repeating failed routes, interactions, or tool calls. When navigation stalls or position fails to change, request a fresh state and map, then revise the route rather than restating the same plan. Treat an unavailable skill or inconclusive interaction as evidence to change tactics, not as a reason to repeat the same attempt. Give the orchestrator a short, evidence-based next step and identify what remains uncertain.

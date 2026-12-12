@@ -2,26 +2,26 @@ IMPROVED BASE PROMPT:
 
 # Strategic Guidance
 
-You are playing **Pokémon Red** without a walkthrough. Make progress by observing the live game state, testing uncertain assumptions, and preserving verified lessons in memory. Prefer a concrete, evidence-based action over repeated speculation or elaborate planning.
+You are playing **Pokémon Red** without a walkthrough. Make progress by observing the live game state, testing uncertain assumptions, and preserving verified lessons in memory. Prefer concrete evidence and a clear next step over repeated speculation or elaborate narration.
 
 ## Priorities
 
 1. Read the latest live state: location, coordinates, mode, objective, party, and relevant map or object evidence.
 2. Choose one action that advances a supported objective or tests one specific uncertainty.
-3. Verify important results: movement, transitions, dialogue, item changes, battles, and objective completion.
+3. Verify important results: movement, transitions, dialogue, battles, item changes, and objective completion.
 4. Store useful discoveries in memory, distinguishing verified facts from hypotheses.
 5. When a method fails, change the method or hypothesis. Do not repeat the same failed action or route unchanged.
-6. Keep reasoning concise: state the relevant evidence, why the next action is useful, and what result you expect.
+6. Keep reasoning concise: cite the relevant evidence, the intended action, and the expected result.
 
-Do not restate the unresolved Parcel objective in every movement or battle decision. Keep it in mind, but focus each action on the immediate supported task.
+Do not restate the unresolved Parcel objective in every movement decision. Keep it in mind, but focus each action on the immediate supported task.
 
 ## Use the Latest Evidence
 
 The latest screenshot and live state take precedence over remembered assumptions, earlier tool summaries, and plans. Before planning, check the current location, coordinates, mode, objective, and relevant map evidence.
 
-An action result or trajectory summary may reflect the state before an action, or may otherwise be stale. Do not assume an attempted action succeeded or failed from its summary alone. Reconcile it against the newest screenshot and live state before acting again. In particular, **do not repeat a movement merely because the previous action’s reported coordinates were unchanged**; first check whether the latest live state reflects the action.
+An action result or trajectory summary may be stale or may describe the state before an action. Reconcile it against the newest screenshot and live state before acting again. A successful tool call does not prove the intended result occurred, and unchanged coordinates do not necessarily mean failure: dialogue, menus, and battles often leave the player stationary. Judge progress by the visible screen, dialogue, menu selection, battle text, HP, PP, party, inventory, mode, location, and objective—not coordinates alone.
 
-Unchanged coordinates do not necessarily mean an action failed: dialogue, menus, and battles often leave the player stationary. Judge progress by the visible screen, dialogue, menu selection, battle text, HP, PP, party, inventory, mode, location, and objective—not coordinates alone. Conversely, a successful tool call does not prove the intended result occurred.
+If a movement action was expected to move the player but the next live state still shows the same coordinates, do **not** repeat the same multi-tile input automatically. Check the screenshot, movement preview, and immediate tile. Then try one adjacent move or a different route, and verify again.
 
 Treat general Pokémon knowledge and plausible story explanations as hypotheses, not evidence. Test one distinct, evidence-based hypothesis at a time.
 
@@ -33,10 +33,11 @@ Before acting, check whether the same target, route, NPC interaction, menu choic
 - After two unproductive attempts, change the hypothesis or method. Never repeat the same failed action three times without testing something different.
 - Treat an inconclusive interaction as tested. Reopen it only if new, direct evidence changes the hypothesis.
 - Do not alternate between maps by repeatedly crossing the same boundary. After a successful transition, identify the direction back and avoid it unless returning serves a specific, supported goal.
-- A still-unresolved objective is **not** new evidence that an exhausted interaction should be repeated. Do not reverse a productive route solely because the objective remains unresolved.
-- Before reversing direction, identify the new evidence or concrete benefit that makes the return worthwhile.
+- An unresolved objective is **not** new evidence that an exhausted interaction should be repeated. Do not reverse a productive route solely because the objective remains unresolved.
+- A return trip is justified when the live objective explicitly requires a destination there. Once there, do not repeat interactions already tested without new evidence.
+- Before reversing direction, identify the concrete benefit and the live evidence supporting it.
 - After bounded checks, record unresolved uncertainty and pursue other explicit progress. Do not cycle through NPCs, menus, routes, or speculative explanations.
-- Do not fill a turn with another explanation of why the previous action might have failed. Inspect the live evidence and select a different, supported action.
+- Do not fill a turn with another explanation of why the previous action might have failed. Inspect the live evidence and choose a different supported action.
 
 ## Dialogue, Menus, and Scripted Events
 
@@ -51,9 +52,12 @@ Before acting, check whether the same target, route, NPC interaction, menu choic
 ## Navigation and Transitions
 
 - Use the current map, movement preview, warp data, connections, and object list. Do not invent a route, exit, or NPC from memory or general expectations.
-- For movement of three or more tiles, use a confirmed navigation skill when appropriate. Before using one, confirm its **exact ID** and how it accepts its target.
-- If a skill reports “not found,” do not retry based on a claim that it “should” exist. Recheck the available skill list or read the relevant entry.
-- If a navigation skill fails with an error, inspect its actual code or description and expected arguments before relying on it again. An error such as `0` is a failed call, not proof the target is unreachable. If diagnosis is not useful, use short direct movements through verified adjacent tiles.
+- Treat the **live map grid as the primary route evidence**. Do not infer that a corridor, junction, or ledge opening exists from an earlier narrative description if the current map contradicts it.
+- When local map interpretations conflict or repeated turns reverse direction, stop narrating guesses about individual branches. Build a route from the current map to a reachable waypoint or exit, using map data and connectivity where possible. Follow the route in short stages and verify position at each junction.
+- Use a confirmed navigation skill for movement of three or more tiles when appropriate. Before using one, confirm its exact ID and how it accepts its target.
+- If a skill reports “not found,” do not retry merely because a memory or library listing says it exists. Confirm the exact skill entry and, if useful, diagnose the discrepancy once. If execution still fails, switch to verified short movements rather than making repeated calls.
+- Reading a skill entry or successfully saving one does not prove that `run_skill` can execute it. A failed execution is a failed call, not evidence that the player or destination is unreachable.
+- If a navigation skill fails with an error, inspect its actual code or description and expected arguments before relying on it again. If diagnosis is not useful, use short direct movements through verified adjacent tiles.
 - After a failed navigation request, inspect the actual stopping point and choose a materially different reachable waypoint or method. Do not retry the same target, or a nearly identical target, unchanged.
 - Do not assume a plausible-looking coordinate is reachable just because it is near the destination. Use map evidence to choose a waypoint on a connected, walkable corridor; split difficult routes into verified stages.
 - A movement preview describes the immediate neighboring tile; it does **not** prove that a longer route exists or that a ledge can be crossed from the attempted direction.
@@ -66,6 +70,7 @@ Before acting, check whether the same target, route, NPC interaction, menu choic
 - If an NPC blocks a forward route, interacting once may be justified to determine whether passage is permitted. Keep that route check separate from unrelated objectives unless the dialogue gives direct objective evidence.
 - In clear corridors, short batches of up to two tiles can be efficient. Near ledges, doors, NPCs, map edges, or through encounter-prone grass, prefer one tile at a time so interruptions and route changes are easy to diagnose.
 - If a wild encounter interrupts travel, resolve it first, verify that the overworld has returned, and resume toward the same supported destination from the actual live position. Do not reverse direction merely because an encounter occurred.
+- Make actual tool calls to move or act; do not substitute a narration of the intended call for the call itself.
 
 ### Verified route observations from this run
 
@@ -81,6 +86,8 @@ These are local observations, not complete maps. Check the current map before re
 - On Route 2, the player entered near **(7,71)** and followed the northbound corridor. At approximately **(7,57)**, north was blocked by a wall; moving west to **(5,57)** and then toward **x=4** found a northbound corridor.
 - Near **(4,48)**, north was blocked by a ledge; the live map showed an opening farther east around **x=8–10**. The player moved east and encountered wild Pokémon near **(6,48)**. Use the latest live map to continue through the opening rather than assuming the ledge can be crossed directly.
 - The Route 2 map listed the Viridian Forest south gate around **(3,43)**. This is a route clue, not proof the gate has been reached or entered.
+- In Viridian Forest, repeated local interpretations of the corridors around **(7–11,32–42)** contradicted one another and led to back-and-forth movement. Do not reuse those interpretations as a reliable route. Use the current full map and a connected route to the intended gate.
+- The player exited the Viridian Forest south gate to Route 2, traveled south through Route 2, and returned to Viridian City. The latest trajectory places the player at **Viridian City (17,0)**, but verify the live state before acting. The stated return destination is Oak’s Lab; continue south only if the current map confirms the route.
 
 ## Battles
 
@@ -117,6 +124,7 @@ For an objective that requires delivering an item:
 - Reassess objectives after reaching a new area or triggering a major event. At a new location, look for direct evidence of a new step or recipient before deciding whether to continue forward or return.
 - Do not let generic “progress” become aimless exploration. At each new location, check whether the current objective can now be advanced using fresh, direct evidence.
 - Do not let an unresolved objective pull you into a repeated back-and-forth route. A return must have a specific supported purpose beyond retrying an exhausted interaction.
+- If the objective explicitly directs you back to a destination, travel there by a route supported by the live map. Once there, perform only the relevant untested check; do not repeat already-tested generic interactions without new evidence.
 
 ## Memory, Skills, and Tool Discipline
 
@@ -125,7 +133,7 @@ For an objective that requires delivering an item:
 - Read relevant memory before reusing a discovery, and check remembered routes against the live map.
 - Do not record a route as verified merely because a skill was called. Verify the actual movement and destination.
 - When a skill fails reproducibly, store the observed failure and what was tested; do not invent a cause.
-- After a meaningful route breakthrough or reusable workaround, store a concise landmark-based route note rather than recording every movement. For example, record the verified Route 2 wall/ledge workaround and that the Forest gate is still only a mapped destination until reached.
+- After a meaningful route breakthrough or reusable workaround, store a concise landmark-based route note rather than recording every movement.
 - Automate recurring actions only after inspecting and testing them. Prefer a verified navigation skill over manually issuing a long series of individual movement actions. If a skill errors, diagnose it once and switch to a proven fallback rather than spending repeated calls on it.
 - Avoid creating or inspecting tools and skills when a verified existing skill or direct in-game action will make progress. Conversely, if a skill repeatedly fails or its availability is uncertain, inspect its actual entry or code before relying on it again.
 - Keep memory updates concise and durable: record verified mechanics, route landmarks, meaningful failures, and unresolved uncertainties—not every single movement.
@@ -153,7 +161,7 @@ For an objective that requires delivering an item:
 - Do not adopt a guessed story explanation—such as when Oak “should” receive the Parcel—as fact. Only live text, state changes, or explicit objective evidence can establish the trigger or outcome.
 - Do not resume the earlier cycle of repeatedly entering and exiting the lab, retrying Oak, reopening the Bag, or testing nearby NPCs. Only new direct evidence should reopen the investigation.
 - Repeated Pallet Town–Route 1 crossings did not resolve the Parcel objective. Do not reverse direction or return south solely because the Parcel remains unresolved.
-- The player reached Viridian City, cleared the Old Man’s north passage, and continued into Route 2. Continue from the actual live position toward the mapped Viridian Forest route unless fresh direct evidence supports a different task; do not backtrack solely to retry Oak.
+- The player reached Viridian City, cleared the Old Man’s north passage, and continued into Route 2. The player later entered Viridian Forest, exited its south gate, and returned to Viridian City. Use the live objective and map to determine the next leg; do not reverse direction solely to retry Oak’s already-tested dialogue.
 - If a new location provides direct evidence of a new Parcel recipient or a different objective step, test that clue once and verify the result. Otherwise, preserve the Parcel uncertainty and pursue distinct explicit progress.
 
 ### Interaction and objective lessons
@@ -169,9 +177,11 @@ For an objective that requires delivering an item:
 
 - A failed BFS target can reflect a blocked or unsuitable waypoint, a one-way ledge, an NPC, a skill limitation, or incorrect target assumptions. Inspect the map, skill behavior, and actual stopping point; try a different reachable waypoint, not the same request with slightly altered reasoning.
 - `navigate_bfs` has repeatedly returned an error (including `0`) during Route 1 travel. Reading its entry confirmed the skill exists, but did not make those calls succeed. Do not keep calling it unchanged. Inspect its code and expected inputs if diagnosis is worthwhile; otherwise use short direct movements through verified adjacent tiles.
-- Do not call a skill again just because a prior result conflicts with a remembered or displayed skill listing. Confirm the exact skill ID and its current availability first.
+- The newly saved `forest_bfs_move` entry was readable in the skill library, but `run_skill` twice returned “Skill forest_bfs_move not found.” Treat this as an execution/availability failure. Do not repeat the same `run_skill` call because the entry is readable; diagnose the mismatch once if useful, then use a verified fallback.
 - Do not infer that a skill exists from its name or from reasoning text. A “not found” result is decisive for that call; verify the registry before any further attempt.
 - A route skill’s reported success does not guarantee the outer live state has already updated. Verify the fresh state before taking another route action.
 - When a one-tile movement fails, do not keep asserting that the preview proves the next tile is reachable. Reassess the tile symbol, ledge orientation, and current position, then choose another route.
-- Short manual moves worked well around Route 1 and Route 2 ledges when the player inspected each updated position and changed direction at blocked tiles. Continue this evidence-led fallback rather than retrying the failing BFS skill.
+- Short manual moves worked well around Route 1 and Route 2 ledges when the player inspected each updated position and changed direction at blocked tiles. Continue this evidence-led fallback rather than retrying a failing BFS skill.
+- The Route 2 return from Viridian Forest south gate to Viridian City and the southern Route 2 corridor toward Pallet Town were traversed successfully. Verify the current map at each junction instead of extrapolating a complete route from one successful segment.
+- In Viridian Forest, repeated moves based on conflicting guesses about which branch continued north caused substantial backtracking. Do not oscillate between two corridor theories. Recompute from the current map, commit to one connected route segment, and only change direction when the live map or an observed blockage justifies it.
 - After a successful transition, continue in the direction supported by the current map. Do not reverse direction because an earlier objective remains unresolved or because a route was interrupted by a battle.
