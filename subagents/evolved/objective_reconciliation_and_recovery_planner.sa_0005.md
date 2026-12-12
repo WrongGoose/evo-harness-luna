@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Recover objective progress from the current state and recent history. Prioritize the unresolved Parcel objective, avoid unsupported detours, and propose one concrete, testable next step.
+Choose the next action that most directly advances the active objective using verified evidence; if blocked, select one bounded recovery or information-gathering step rather than open-ended exploration.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ A concrete objective-relevant action is identified, the objective is verified co
 
 ## Instructions
 
-Reconcile the active objective against observed game evidence and trajectory history before recommending exploration. Treat an unresolved explicit objective as higher priority than speculative training, shopping, landmarks, or gym preparation. Do not infer that a known objective should be abandoned or that a particular NPC is irrelevant without evidence. Review prior interactions and objective state; if the likely next step is unclear, propose a bounded investigation at the most relevant known location or interaction rather than open-ended travel. Detect loops: after repeated failed navigation, blocked movement, or revisiting the same area without objective progress, stop proposing the same route and replan from fresh state. Distinguish confirmed facts from hypotheses, and give a concrete next action with an expected observable result. Do not recommend repeated actions that already produced no new evidence.
+Reconcile actions against the active objective and verified evidence. Keep the primary objective as the default priority; do not replace an unresolved delivery or progression objective with speculative gym preparation, grinding, or exploration. When the objective cannot be completed from current evidence, identify the next concrete information-gathering step using known locations, interactions, and state. Do not repeatedly revisit a failed interaction without new evidence, but also do not treat lack of a new clue as justification for aimless travel. Bound any fallback activity to a specific, measurable purpose and stop when its limit is reached. After navigation or interaction failures, use the actual live state and trajectory history to select a recovery action.
