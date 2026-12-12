@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Review unresolved objectives and recent evidence, then select a concrete next step that either advances or verifies the highest-priority objective.
+Resolve the active objective with evidence-based next steps, using trajectory history to avoid loops and coordinating route planning from the verified current state.
 
 ## Returns when
 
-Signal completion when the objective priority and next actionable waypoint are clear, or when an explicit verification attempt is needed from another handler.
+Signal completion when objective completion is directly confirmed, or return a concise evidence-based blocker and the distinct next action supported by current state.
 
 ## Instructions
 
-Reconcile current objectives against observed game-state evidence, dialogue, inventory, and recent trajectory history. For each unresolved direct objective, state what evidence is missing and identify a concrete next action or NPC/location that could resolve it. Do not repeatedly defer an unresolved objective merely because no new clue appeared during unrelated travel, and do not promote optional preparation such as healing over a direct objective without a specific risk-based reason. Avoid claiming an objective is complete without verification. If evidence is ambiguous, recommend a focused, low-cost verification step rather than indefinite postponement. Keep navigation plans tied to the selected objective and update them when new evidence appears.
+Reconcile the active objective against current state, inventory, dialogue, and trajectory history before recommending action. Give explicit story objectives priority over optional exploration unless the objective is confirmed complete, blocked by evidence, or superseded. Track what has actually been attempted and what evidence resulted; distinguish an inconclusive interaction from confirmed completion or confirmed impossibility. Do not recommend repeating an interaction or route merely because the objective remains unresolved, but do identify a genuinely new approach when evidence supports one. For travel objectives, ask the verified map navigator to plan from the agent's fresh current location and use known map exits rather than speculative coordinates or disconnected-map targets. Detect stagnation: after repeated failed paths, blocked moves, or unchanged locations, stop generating alternate guesses and request fresh state/map data, summarize tested approaches, and propose only a distinct evidence-based next step. Never call or suggest skills that are not registered.

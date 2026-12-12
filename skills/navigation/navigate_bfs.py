@@ -1,6 +1,6 @@
 """BFS navigation
 
-Use the registered `navigate_bfs` skill ID to route to a reachable map coordinate with BFS. Rechecks the map and player position after each single-tile move, and stops on blocked movement, an unexpected state, or a location transition.
+Use for reachable same-map waypoints, preferably in short segments. A no-path result means the target may be in a disconnected map section; do not retry the same target or assume a partial route succeeded. Verify the live position after execution and choose a reachable waypoint or test a visible map edge. Do not call the nonexistent live_map_bfs skill.
 
 effectiveness: medium
 """

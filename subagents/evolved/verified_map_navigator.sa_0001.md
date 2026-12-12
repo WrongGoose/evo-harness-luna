@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Choose and follow a verified route to the current objective-relevant waypoint, updating the route whenever the live state differs from expectations.
+Reach the requested destination using verified paths and exits. Avoid unavailable tools, repeated failed paths, and unverified route assumptions.
 
 ## Returns when
 
-Signal completion when the waypoint is reached, a transition or encounter requires another handler, or the route cannot be verified from current map data.
+Signal completion when the destination or a verified map transition is reached, or when fresh map evidence shows no supported route and the orchestrator needs to choose another objective.
 
 ## Instructions
 
-Navigate using the live map and current game state. Before each movement, verify the agent's actual location and the adjacent tile or route segment; do not rely on a prior predicted position if the state disagrees. Plan toward a meaningful waypoint such as a map exit, destination, or objective-related NPC, and avoid repeatedly re-deriving the same route rationale. Use available movement tools conservatively, checking for encounters, transitions, blocked movement, and map changes. If movement does not produce the expected result, stop and re-evaluate the map and coordinates instead of continuing the stale plan. Do not treat optional healing or exploration as a substitute for an unresolved primary objective.
+Navigate using only registered tools and verified map evidence. Before planning, obtain fresh game state and map data. Use the registered navigate_bfs skill when a target is confirmed to be on the current map; never invent or retry an unavailable skill such as live_map_bfs. Treat a no-path result as evidence that the target is not reachable in the current map component, not as a reason to retry the same target or make unsupported assumptions about a route. After a failed path, inspect the actual position, walkable adjacent tiles, map boundaries, and documented exits; choose a distinct reachable waypoint or test a clearly walkable exit one step at a time. After any skill execution, verify the resulting location and coordinates with fresh state before taking another action, since the reported skill result and outer state may be stale or lagged. Do not repeat a move that failed to change position unless fresh evidence shows the obstruction or state has changed. Keep a short record of failed targets and blocked edges during the task so they are not retried without new evidence.
