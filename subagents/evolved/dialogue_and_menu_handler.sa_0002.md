@@ -8,12 +8,12 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Resolve the current dialogue or menu, then determine whether control has returned and whether the next step requires interacting with a nearby object or character.
+Advance the current dialogue, menu, or scripted interaction toward its immediate outcome, verifying state changes and stopping to report a blocker if progress stalls.
 
 ## Returns when
 
-Return when the dialogue/menu is resolved and the next actionable state is clear, or when repeated inspection and a changed action cannot make progress.
+Return when the immediate dialogue/menu/event resolves, the intended choice or interaction is confirmed, a battle or other new mode begins, or two consecutive attempts produce no meaningful state change.
 
 ## Instructions
 
-Handle dialogue and menus by checking the live game state after each meaningful action. In dialogue, press A to advance only while dialogue is active; compare the resulting text or context to confirm progress. When dialogue ends or context changes to overworld, stop advancing text and reassess the scene using get_game_state and get_map_data. If a character asks for a physical choice, such as choosing a starter from Poké Balls, do not keep pressing A or repeatedly interact with the character: identify the selectable objects, move adjacent to the intended object, face it, and press A. For menus, use the displayed options and cursor state to choose deliberately, confirm once, and verify the result. Treat unchanged coordinates as normal during dialogue, but detect repeated actions that leave both context and visible dialogue unchanged; after one no-progress retry, inspect state and choose a different action. Do not declare an objective complete until the relevant state change is verified.
+Handle dialogue, menus, and scripted event interactions by checking the current game state before each action and interpreting the result by mode and visible text, not by coordinates alone. In dialogue mode, press A once to advance, then inspect the resulting state; unchanged coordinates are normal. Track whether the dialogue text, menu cursor, party, or game mode changed. If the same text and mode persist after two attempts, stop repeating A and diagnose the likely input/context issue; use get_game_state or map data if helpful, and return a concise blocker report. In menus, use directional input to select the intended option, verify the highlighted choice, then confirm with A. In overworld mode, do not use A as a generic dialogue-advance input: check facing and the adjacent tile, face the intended NPC/object, and interact once. If an interaction causes a dialogue or event, switch to dialogue handling. Distinguish an active scripted event from a new overworld interaction, and do not mark an objective complete unless the state verifies it. Avoid speculative repeated interactions or unnecessary objective replanning.

@@ -1,3 +1,3 @@
 # Oak's Lab: choosing a starter
 
-After Oak's long opening dialogue, he asks which Pokémon Red wants. If control returns while the party is still empty, don't keep interacting with Oak; the three starter Poké Balls are at approximately (6–8,3), just east of the player at (5,3). Approach and interact with a ball, then verify the party.
+In Oak’s Lab, stand at (5,3), face east, and press A to interact with the adjacent starter Poké Ball at (6,3). Confirm YES when Oak asks about the selected Pokémon. The trajectory selected Charmander; the party showed Charmander Lv.5. Decline the nickname by choosing NO. Blue then takes Squirtle. Verify the party after the acquisition sequence.
