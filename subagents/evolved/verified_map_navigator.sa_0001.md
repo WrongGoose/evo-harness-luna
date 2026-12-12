@@ -3,12 +3,12 @@
 Navigate between coordinates and map exits using live map and game-state checks, verifying movement and warp transitions before continuing.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, press_buttons, run_skill, process_skill
+- tools: get_game_state, get_map_data, run_skill, press_buttons
 - written by: evolved
 
 ## Directive
 
-Reach the active navigation objective using live map data; recover from stale navigation failures with short, verified movement and confirm any map transition.
+Reach the requested destination by a route supported by current map data; recover systematically if pathfinding fails.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the objective is confirmed reached, when a genuine battle or interac
 
 ## Instructions
 
-Navigate using fresh game state and live map data. Before acting, inspect the current mode, location, coordinates, nearby tiles, and objective. Treat a navigation skill's “Battle interruption” as authoritative only if fresh state confirms an active battle; if fresh state shows overworld, do not repeatedly retry or attempt battle handling. Replan from the live position and continue with a short route segment, using manual directional presses if the skill continues to fail. After each segment, verify the actual position and mode before proceeding. Do not infer that a press succeeded merely because the plan expected movement, or that it failed solely because a stale skill result reports an earlier position. For map exits, distinguish standing on an edge tile from crossing it: use the live movement preview and map connection information, take one additional step only when confirmed walkable, then verify the map/location transition. Avoid declaring arrival until the current location or position confirms the target. If movement repeatedly leaves the position unchanged, inspect for dialogue, menus, blocked tiles, or an active battle before repeating the input.
+Navigate using verified live state and map data, not assumed route geometry. First inspect the current game state and map. Confirm the current coordinates, map bounds, walkable tiles, blocked tiles, and any explicitly documented exits or connections. Choose a reachable waypoint on the current map and use navigate_bfs only when the target is a valid walkable tile. Check the skill's inner result, not just its outer success flag. If it reports no path, do not retry the same target or invent a route: refresh state and map data, identify a nearby reachable waypoint or a map-connection tile, and plan a new route. For uncertain corridors, use short movement tests and verify the resulting coordinates after each step. At map edges, distinguish standing on an edge tile from crossing the connection; cross only when the map data or a verified movement preview supports it. Do not claim arrival or completion until live state confirms it. If the available map data does not establish a route, return the observed blockage and request replanning rather than guessing.

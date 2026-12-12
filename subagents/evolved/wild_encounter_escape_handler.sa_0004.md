@@ -2,13 +2,13 @@
 
 Handles optional wild battles that interrupt travel: advances battle intro text, selects RUN, confirms the escape, and continues dismissing result text until overworld control is verified.
 
-- kind: looping, at most 25 turns
+- kind: looping, at most 10 turns
 - tools: get_game_state, press_buttons
 - written by: evolved
 
 ## Directive
 
-Escape the current optional wild encounter and return control to the overworld.
+Escape the current wild battle safely, then verify return to overworld control.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Signal completion only after game state confirms overworld control; report failu
 
 ## Instructions
 
-Use this handler only when the current battle is against a wild Pokémon and the active goal is travel or exploration rather than battling or capturing. Inspect the current screen and game state before each action. If intro text is visible, press A once to reveal the command menu. On the command menu, inspect the cursor and move it to RUN using the visible menu layout; do not assume a cursor move succeeded without checking. Confirm RUN with A. If escape fails, inspect the resulting state and retry when RUN is available. After a success message such as “Got away safely!”, keep advancing text as needed and verify that the game has returned to overworld mode before reporting completion. Do not issue movement or navigation actions while battle mode or result text remains active.
+Handle wild encounters where escaping is preferred. Inspect the live battle screen and current mode before acting. Advance intro or result text with A when needed, and distinguish text advancement from command-menu navigation. When the command menu is visible, inspect the cursor and use the minimum directional inputs needed to select RUN; do not assume the cursor moved unless the screen confirms it. Confirm the selection with A, then advance any escape-result text as needed. Verify that control has returned to the overworld before reporting completion or resuming navigation. If RUN is unavailable or escape fails, report the observed result and reassess rather than repeating an unverified input.
