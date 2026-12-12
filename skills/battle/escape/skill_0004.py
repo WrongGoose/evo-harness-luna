@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle and resume the route: advance the encounter intro, select RUN from the command menu, confirm, dismiss the escape result, then verify the overworld state before moving.
+Successfully escaped an incidental wild Pidgey battle by selecting RUN and dismissing the success result to resume overworld travel.
 
 effectiveness: high
 """

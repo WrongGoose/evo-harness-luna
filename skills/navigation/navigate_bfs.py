@@ -1,8 +1,8 @@
 """BFS navigation
 
-Reliable for reachable waypoints on the current map, as shown by successful routes to the lab entrance and Oak's adjacent tile. It does not navigate across maps, and repeated requests to unreachable edge targets fail; choose a same-map waypoint, verify the live position, and use an explicit edge transition separately.
+BFS navigation has mixed results in this trajectory: several nearby waypoints succeeded, but repeated requests failed or stopped at unexpected coordinates. Prefer reachable, locally verified waypoints; after any mismatch or failure, inspect the live position and replan rather than retrying the same target.
 
-effectiveness: medium
+effectiveness: low
 """
 map_data = tools['get_map_data']()
 state = tools['get_game_state']()

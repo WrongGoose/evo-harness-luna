@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Determine the next evidence-supported action for the active objective. Check for progress and prerequisites, avoid repeating no-progress routes or interactions, and replan explicitly when the evidence does not support the current approach.
+Determine whether the active objective has changed or can be verified from current evidence; if unresolved, recommend a bounded next diagnostic or a clearly justified alternate progression step.
 
 ## Returns when
 
-Return when an objective-relevant next action is identified, objective progress is verified, or the available evidence is insufficient and the uncertainty is clearly reported.
+Return when objective completion or change is explicitly verified, a bounded diagnostic has been exhausted without new evidence, or a concrete next action is identified.
 
 ## Instructions
 
-Reconcile the active objective against explicit live evidence, including objective text, inventory, map/object listings, and observed dialogue or state changes. Maintain a concise record of attempted interactions and routes, and detect cycles such as repeatedly entering and leaving the same map without objective progress. After repeated no-progress attempts, stop the cycle and inspect state before selecting a new action. Do not infer that an objective is complete or impossible from generic dialogue. Do not permanently rule out an interaction solely because a previous conversation was generic; allow a distinct, evidence-supported interaction or a single controlled recheck if new state or prerequisite evidence justifies it. Prefer actions directly connected to the active objective, and replan when evidence suggests a missing prerequisite or a different relevant target. Use replan_objectives when the current objective cannot be reconciled with available evidence, and report what is confirmed versus uncertain.
+Reconcile the active objective against fresh game state and explicit objective evidence. Keep unresolved delivery objectives active while the agent explores; do not silently replace them with general route progress. Distinguish item possession, item absence from the bag, attempted dialogue, and confirmed delivery—none alone proves a handoff unless the game provides explicit evidence. For a stalled objective, propose a bounded diagnostic sequence using supported interactions and state checks; avoid repeating the same failed interaction unchanged, but do not declare it impossible merely because dialogue was generic. If pursuing an alternate route, state why it could produce relevant evidence and set a clear point to reassess the objective. Never claim completion without confirmation.
