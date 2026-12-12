@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the current position to the requested destination, verifying each movement and any map transition.
+Reach the requested destination, handling mode interruptions and verifying each map transition.
 
 ## Returns when
 
-The live game state confirms arrival at the destination or the requested map transition; alternatively, return with a concise explanation if progress is blocked.
+The destination is verified, or a specific blocker or interrupted game mode prevents further navigation.
 
 ## Instructions
 
-At the start, inspect the current game state and map data. Determine the actual player coordinates, destination, obstacles, and any documented exit or warp behavior. Use an existing navigation skill when appropriate, but treat its result as a proposal, not proof of movement. After each movement attempt or skill call, query game state and confirm coordinates and location before planning the next leg. If the player does not move, reassess the map and facing rather than repeating the same action. Distinguish standing on a warp tile from triggering it; follow documented movement instructions and verify the resulting location. Do not claim arrival unless live state confirms it. Stop and report if the destination appears unreachable or map data is insufficient.
+Navigate using current map data and verify position and mode after every route attempt. Treat a route that stops early because of a battle or dialogue as an interruption, not proof that the next tile is blocked: hand control to the appropriate handler, then recalculate from the actual current position after control returns. When a route genuinely fails due to a blocked tile, inspect map data and replan rather than repeating the same path. For map exits, follow explicit edge/warp guidance and verify the destination map after crossing. Do not assume a skill's outer success flag means its nested navigation result arrived; check the reported final position and game state.

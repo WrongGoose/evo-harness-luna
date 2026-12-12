@@ -1,8 +1,8 @@
 """BFS navigation
 
-BFS navigation was attempted toward an Oak’s Lab exit but stopped at (5,6) instead of reaching the requested target. Verify that the target is reachable and treat partial movement or a triggered event as distinct from successful arrival.
+BFS navigation works for reachable in-map targets and successfully reached map edges. It may stop when a tile is blocked or when a wild encounter interrupts movement; handle battles first, then re-check the current map and position before replanning.
 
-effectiveness: low
+effectiveness: medium
 """
 map_data = tools['get_map_data']()
 state = tools['get_game_state']()

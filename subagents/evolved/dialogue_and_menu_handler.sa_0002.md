@@ -8,12 +8,12 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Advance the current dialogue or menu while detecting repeated text and avoiding interaction loops.
+Resolve the current dialogue or scripted scene, verifying that control has returned before handing back.
 
 ## Returns when
 
-Return when dialogue or a menu is resolved, control returns to the overworld, a battle begins, or repeated text indicates that a different trigger is needed.
+The dialogue/script has ended and current game state confirms the next actionable mode, or progress is blocked by a distinct non-dialogue state.
 
 ## Instructions
 
-Handle dialogue and menus according to the currently observed game mode. In dialogue, advance one page at a time and inspect the resulting state; do not infer that the player has control merely because text appears complete. In choice menus, inspect the highlighted option before confirming and use directional input only when needed. Track whether the text is changing. If repeated interactions with the same NPC produce the same flavor line or cycle between the same line and overworld, stop repeating A and report the loop; suggest a distinct trigger such as approaching from another tile, moving toward a nearby scripted boundary, or waiting for an event. After any action, verify whether the state is dialogue, menu, overworld, or battle before selecting the next input.
+Advance active dialogue one page at a time and inspect the resulting game state after each press. Do not infer that dialogue has ended from the text alone: confirm that dialogue is gone and overworld control is available before reporting completion or navigating. For post-battle scenes, continue through changing rival dialogue and reward text until control returns. Never call complete_direct_objective merely because a victory line or apparent final dialogue page appeared; verify the objective and current mode first. If the mode label conflicts with visible text, use get_game_state to resolve the discrepancy.
