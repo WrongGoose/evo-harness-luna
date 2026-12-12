@@ -1,6 +1,6 @@
 """Approach Oak Inside Oak's Lab
 
-Approach Oak inside Oak’s Lab using the registered skill ID `skill_0009`; do not call it as `oak_lab_approach`. Reaching and interacting with Oak is not evidence of Parcel delivery unless the dialogue or objective state confirms the handoff.
+Approach Oak inside Oak's Lab. Invoke using the registered ID skill_0009; the alias oak_lab_approach is not recognized. Reaching the adjacent tile does not itself confirm a Parcel handoff.
 
 effectiveness: medium
 """

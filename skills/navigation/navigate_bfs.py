@@ -1,6 +1,6 @@
 """BFS navigation
 
-Use BFS to reach a verified walkable target tile, then check the live position. It succeeded on the Pallet Town lower corridor and several Oak’s Lab routes, but can fail at NPC obstructions or when no safe route exists; treat a failed or mismatched result as a cue to re-check the map and choose a reachable adjacent tile.
+Reliable for reachable waypoints on the current map, as shown by successful routes to the lab entrance and Oak's adjacent tile. It does not navigate across maps, and repeated requests to unreachable edge targets fail; choose a same-map waypoint, verify the live position, and use an explicit edge transition separately.
 
 effectiveness: medium
 """

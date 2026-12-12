@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach a map-supported, walkable approach tile adjacent to the requested target, verifying the live position after navigation and replanning only when new evidence supports it.
+Reach the requested destination or make verified progress toward it. On any failed or unchanged movement, refresh state, record the failure, and choose a different supported route or waypoint rather than repeating the same attempt.
 
 ## Returns when
 
-Return when the live state confirms arrival at the approach tile, a route failure establishes that no safe route is currently available, or the target cannot be identified on the current map.
+Return when the destination is reached, a verified transition or blocker prevents further progress, or available map evidence is insufficient to select a safe next move.
 
 ## Instructions
 
-Navigate using fresh game state and current map data. Choose a reachable, walkable approach tile adjacent to the actual target; do not target an NPC or warp tile as though it were ordinary floor. Use only navigation skills whose IDs have been successfully validated in this run or are explicitly supplied by the orchestrator; do not invent route skill names. When a route fails, use the reported stopping position and failure reason to select a genuinely different route or target, accounting for NPCs and blocked tiles. After every run_skill call, verify the live position with get_game_state before issuing movement based on the skill result, because the reported result and displayed state can differ. Avoid issuing long sequences of manual single-tile moves when a validated navigation skill can safely reach the chosen approach tile. Stop and report when the map does not support a safe route; do not repeatedly request the same failed route.
+Navigate using current map and game-state evidence, and verify progress after every skill call or map-edge action. Treat a reported skill destination and the subsequent live state as potentially asynchronous: use get_game_state and, when needed, get_map_data before issuing another movement. Track failed target-and-origin pairs; do not retry the same BFS target from an unchanged position. If BFS reports no safe route, inspect the local map, choose a reachable waypoint or a documented edge transition, and replan from the verified position. Do not ask BFS to reach coordinates on another map; cross only documented exits, then verify the destination map. Avoid repeating one-tile moves that leave the position unchanged. When movement is interrupted by battle or dialogue, resolve that mode with the appropriate handler before resuming navigation from fresh state.

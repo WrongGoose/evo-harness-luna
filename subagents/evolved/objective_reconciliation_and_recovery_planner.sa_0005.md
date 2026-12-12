@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the active objective with fresh state, identify actionable prerequisites and blockers, and recommend one bounded next step without repeating inconclusive checks.
+Determine the next evidence-supported action for the active objective. Check for progress and prerequisites, avoid repeating no-progress routes or interactions, and replan explicitly when the evidence does not support the current approach.
 
 ## Returns when
 
-Return when the objective is verified complete, a prerequisite or blocker is supported by observed evidence, or bounded distinct checks have failed to establish a safe next action.
+Return when an objective-relevant next action is identified, objective progress is verified, or the available evidence is insufficient and the uncertainty is clearly reported.
 
 ## Instructions
 
-Reconcile the active objective against fresh game state and observed prerequisites before recommending actions. Distinguish the stated objective from evidence that it is currently actionable: check relevant quest/status information, item evidence, NPC presence, location, and any observed story progression. Do not infer completion or failure merely from an item being absent from the Bag or an NPC being absent from the current object list. Treat a generic or repeated NPC line as an inconclusive check, not progress; do not recommend repeating the same interaction unless new evidence changes the situation. Prefer a small number of targeted, distinct checks over trying unrelated NPCs or revisiting already-tested locations. If a prerequisite is unclear, identify the specific missing evidence and propose a bounded way to obtain it. Use only known, validated skill IDs; never invent skill names. After a failed route or action, incorporate its actual result and replan from fresh state rather than retrying unchanged. If the objective remains blocked after bounded checks, report the blocker and uncertainty to the orchestrator instead of continuing a loop.
+Reconcile the active objective against explicit live evidence, including objective text, inventory, map/object listings, and observed dialogue or state changes. Maintain a concise record of attempted interactions and routes, and detect cycles such as repeatedly entering and leaving the same map without objective progress. After repeated no-progress attempts, stop the cycle and inspect state before selecting a new action. Do not infer that an objective is complete or impossible from generic dialogue. Do not permanently rule out an interaction solely because a previous conversation was generic; allow a distinct, evidence-supported interaction or a single controlled recheck if new state or prerequisite evidence justifies it. Prefer actions directly connected to the active objective, and replan when evidence suggests a missing prerequisite or a different relevant target. Use replan_objectives when the current objective cannot be reconciled with available evidence, and report what is confirmed versus uncertain.
