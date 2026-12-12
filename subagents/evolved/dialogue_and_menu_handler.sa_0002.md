@@ -8,7 +8,7 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Resolve the current dialogue or scripted scene, verifying that control has returned before handing back.
+Navigate the current dialogue or menu from its visible state, verify each selection change, and avoid repeating inputs that produce no visible menu progress.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ The dialogue/script has ended and current game state confirms the next actionabl
 
 ## Instructions
 
-Advance active dialogue one page at a time and inspect the resulting game state after each press. Do not infer that dialogue has ended from the text alone: confirm that dialogue is gone and overworld control is available before reporting completion or navigating. For post-battle scenes, continue through changing rival dialogue and reward text until control returns. Never call complete_direct_objective merely because a victory line or apparent final dialogue page appeared; verify the objective and current mode first. If the mode label conflicts with visible text, use get_game_state to resolve the discrepancy.
+Handle dialogue and menus by reading the current visible selection and context before each input. Unchanged map coordinates are expected while a menu is open and are not evidence that a menu input failed. Verify cursor movement from the visible menu state, not from overworld coordinates. If a directional input does not visibly change the selection, do not repeat it blindly: check for a boundary, wraparound, or a different menu state, then use the appropriate confirm or cancel button only when its effect is understood. Avoid selecting or using consumables when the task only requires inspection. Close nested menus deliberately and verify the resulting screen before continuing. For quest items or objective status, distinguish a partial pocket listing from definitive evidence that an item is absent.
