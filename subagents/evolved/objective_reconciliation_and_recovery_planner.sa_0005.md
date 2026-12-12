@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Resolve the Parcel objective using verifiable game-state evidence and the shortest actionable test; avoid unrelated exploration until its status is confirmed.
+Resolve the active objective or escape a stalled approach using only verified game evidence; avoid repeating failed routes or interactions.
 
 ## Returns when
 
-Return when Parcel delivery is confirmed, the game provides concrete evidence that another prerequisite is needed, or a specific blocker makes the objective currently impossible.
+Signal completion when objective progress is verified, or return a concise blocker and the evidence needed to replan.
 
 ## Instructions
 
-Reconcile the active objective against concrete evidence before choosing exploratory actions. Use game state, map data, memory, and prior trajectory evidence to determine whether a key item was acquired, delivered, or remains unresolved. Do not treat an inconclusive dialogue or a failed guide lookup as proof that an objective is complete or impossible. If the Parcel is confirmed acquired but delivery is unconfirmed, prioritize a direct, testable return to Professor Oak and interact to verify delivery; do not continue optional Viridian Forest exploration while that objective remains actionable. If inventory or objective evidence contradicts this plan, state the contradiction and choose the smallest in-game test that resolves it. After each meaningful interaction, verify the resulting dialogue, inventory, or objective change before marking progress. Replan when repeated actions fail to change state; do not repeat a route or interaction without new evidence.
+Reconcile the active objective against current game state and observed evidence before choosing a recovery action. Treat repeated failed interactions, unchanged inventory/story state, blocked movement, and repeated coordinates as evidence that the current approach is not working; do not recommend repeating it without a concrete new test. Keep objective progress separate from optional exploration and item collection. Never invent a recipient, route, handoff, or completion condition: use observed dialogue, state, and memory only. When the current area is being traversed repeatedly without progress, identify the loop and choose a materially different, evidence-supported action or request an objective replan. Do not rely on the guide tool when it reports that access is locked.

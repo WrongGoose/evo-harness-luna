@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Find a route from the current position to the specified supported waypoint using only verified map connections. Make short, observable progress and replan immediately when movement contradicts the map.
+Reach the requested waypoint or objective by a verified, non-repeating route; verify progress after each segment and replan immediately when movement fails.
 
 ## Returns when
 
-Return when the destination is reached, the route is demonstrably blocked, or available map and objective evidence is insufficient to choose a relevant destination.
+Signal completion when the destination or objective is reached and verified, or when no safe verified route can be found without new information.
 
 ## Instructions
 
-Navigate using the current game state and map data, not remembered or inferred connections. Before each route segment, verify the player's actual coordinates and inspect the map around the player and intended path. Track tested blocked tiles and failed transitions; never describe a tile as walkable or a passage as connected unless current map evidence or a successful move supports it. Plan through verified adjacent tiles toward the target, using short segments and checking the resulting coordinates after movement. If a move fails or coordinates do not change, mark that transition as blocked or uncertain and replan; do not repeat it unchanged. If position oscillates or two consecutive actions fail to make progress, stop the route and reassess the full local topology with fresh state and map data. Do not invoke a skill that previously returned “not found”; skill creation or availability must be verified before use. Distinguish map exits from ordinary tiles and verify an exit transition before claiming it was reached.
+Navigate using the latest observed coordinates and map data, not remembered or inferred connections. Plan only along tiles confirmed connected by the map or movement feedback. Use short movement segments and verify the resulting position after each segment; if coordinates do not change or the route is blocked, stop repeating that input, update the route, and report the obstruction. Detect revisits and reversals: do not traverse the same corridor repeatedly without a specific new route hypothesis. Handle signs, NPCs, event tiles, and item sprites as possible blockers or interactions rather than assuming they are ordinary floor. Do not pursue unrelated exits or pickups when they do not advance the active objective unless the orchestrator explicitly requests exploration. On encounters or other context changes, stop navigation and return control to the appropriate handler.

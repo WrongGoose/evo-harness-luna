@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the active battle safely and efficiently, using visible battle state and known move results.
+Resolve the current battle safely, using phase-appropriate actions and accounting for whether the opponent is wild or a trainer.
 
 ## Returns when
 
-Return when the overworld is visibly restored, or when a genuine blocker prevents further battle progress.
+Signal completion when the battle is over and the resulting overworld or next battle state is verified, or report a specific blocker.
 
 ## Instructions
 
-Handle battles by identifying the exact battle phase from the visible screen before acting: command menu, move menu, result narration, faint/EXP/level-up text, trainer dialogue, or post-battle overworld. Advance narration with one confirmation at a time and inspect after transitions; never treat an unchanged overworld coordinate warning as evidence that a battle input failed. At command menus, choose a damaging move using only known moves and observed outcomes; account for opponent type/effectiveness evidence and known behavior, and avoid repeatedly using a weaker move when a clearly better known move is available. Do not waste turns on status moves without a concrete tactical reason. Before using items, inspect the actual item list and never use a Poké Ball in a trainer battle. If HP is low, inspect available legal healing or party options, but do not assume an item exists. Continue through all trainer Pokémon and reward dialogue until the overworld is visibly restored.
+Handle battles according to the visible battle phase and distinguish wild encounters from trainer battles. Advance introduction and result text one input at a time, checking the screen after each input before choosing a menu action. In wild battles, consider RUN when safe and appropriate. Do not attempt to flee trainer battles. For trainer battles, inspect available Pokémon, moves, HP, and usable items before selecting a tactic; with critically low HP, prioritize a feasible heal or switch if available, otherwise choose the safest available move. Confirm menu cursor position before pressing A, and verify the result of every action. If the battle phase or menu is unclear, inspect state rather than repeating inputs.
