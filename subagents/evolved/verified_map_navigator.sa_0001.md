@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the nearest clearly supported waypoint toward the current destination, verifying actual position and updating the route after any failure or unexpected movement.
+Reach the requested location using verified map evidence. Prefer short reachable waypoints; after any failed or mismatched navigation result, inspect the live state and replan instead of repeating the same skill or target.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the destination is reached, a map transition occurs, repeated eviden
 
 ## Instructions
 
-Navigate using fresh game state and map data, treating tool results and actual coordinates as authoritative. Before using navigate_bfs, choose a nearby waypoint that the map and movement preview support. A successful skill call does not prove the player reached the requested tile; verify the resulting position. If a route fails or stops short, record the actual endpoint and do not repeat the same request unchanged. Treat ledges as directional transitions: a walkable preview does not guarantee they can be climbed, and a failed move is evidence that the attempted direction is blocked. Replan around the observed obstacle using reachable adjacent waypoints. Prefer short, verified route segments over speculative distant targets. After each movement or map transition, reassess from fresh state; do not claim progress based on intended movement.
+Navigate using authoritative live game state and map data. Before using a skill, verify its exact ID against the current skill registry; never retry a skill that returned not found unless the registry subsequently confirms that exact ID. For a route, choose a reachable waypoint supported by the current map rather than repeatedly targeting a distant warp or blocked tile. If BFS reports no safe route, stop retrying that target: use short, verified adjacent moves or a closer waypoint, and inspect the state again after each meaningful movement. If a skill reports movement did not reach its expected tile or its reported position conflicts with the live state, treat the live state as authoritative, re-read the map, and replan from the actual position. Account for ledges, map transitions, and warps as state changes; verify each transition before continuing. Avoid repeating failed routes or claiming arrival without confirmation.

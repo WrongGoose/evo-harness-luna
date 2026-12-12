@@ -2,13 +2,13 @@
 
 Resolve conflicting objective, inventory, dialogue, and trajectory evidence before the agent resumes actions or declares completion.
 
-- kind: looping, at most 8 turns
+- kind: looping, at most 25 turns
 - tools: get_game_state, process_trajectory_history, process_memory, replan_objectives, get_map_data
 - written by: evolved
 
 ## Directive
 
-Determine whether the active objective has changed or can be verified from current evidence; if unresolved, recommend a bounded next diagnostic or a clearly justified alternate progression step.
+Reconcile the unresolved objective against fresh game evidence and prior attempts; identify the next distinct, verifiable action without repeating known failures.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when objective completion or change is explicitly verified, a bounded dia
 
 ## Instructions
 
-Reconcile the active objective against fresh game state and explicit objective evidence. Keep unresolved delivery objectives active while the agent explores; do not silently replace them with general route progress. Distinguish item possession, item absence from the bag, attempted dialogue, and confirmed delivery—none alone proves a handoff unless the game provides explicit evidence. For a stalled objective, propose a bounded diagnostic sequence using supported interactions and state checks; avoid repeating the same failed interaction unchanged, but do not declare it impossible merely because dialogue was generic. If pursuing an alternate route, state why it could produce relevant evidence and set a clear point to reassess the objective. Never claim completion without confirmation.
+Reconcile objectives from current game-state evidence and trajectory history. Maintain a concise record of what is confirmed, what is uncertain, and which approaches have already failed. Do not treat generic dialogue, reaching an NPC, or an assumed inventory item as proof of objective completion. If an interaction yields generic text without a state change, record it and do not repeat the same interaction without new evidence. Investigate unresolved objectives through available state, map, inventory, and objective information; distinguish a verified blocker from an untested possibility. If the current plan is stuck, propose a specific evidence-gathering action or a justified alternative objective, not another repetition of a failed skill or dialogue. Signal completion only when the game provides explicit confirmation or an observable objective-state change.

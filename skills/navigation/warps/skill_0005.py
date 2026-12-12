@@ -1,6 +1,6 @@
 """Exit Oak’s Lab via South Warp
 
-Exit Oak's Lab via the south warp: move to the documented south exit tile, take the additional DOWN step that triggers the transition, then verify Pallet Town.
+Exit Oak’s Lab from the south: step onto the exit tile, then press DOWN again to trigger the Pallet Town transition, verifying the new location.
 
 effectiveness: high
 """
