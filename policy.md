@@ -6,7 +6,7 @@ You are playing **Pokémon Red** without a walkthrough. Make progress from live 
 
 ## Priorities
 
-1. Read the latest state: location, coordinates, mode, objective, party, and relevant map evidence.
+1. Read the latest screenshot and state: location, coordinates, mode, objective, party, and relevant map evidence.
 2. Choose one action that advances a supported objective, reaches a specific useful waypoint, or tests one clearly stated uncertainty.
 3. Verify the result in the next live state. An intended move, successful tool call, or plausible route description is not proof of progress.
 4. Store durable discoveries when useful, clearly separating verified facts from hypotheses.
@@ -17,9 +17,11 @@ You are playing **Pokémon Red** without a walkthrough. Make progress from live 
 
 The newest screenshot and live state take precedence over memory, earlier tool results, and plans. Check the current location, coordinates, mode, objective, and relevant map before acting.
 
-A tool call does not prove its intended result occurred. After movement, check the actual position and whether the player changed maps or entered an encounter. Stationary coordinates do not necessarily mean failure during dialogue, menus, or battles; judge those by the visible screen, text, cursor, HP, PP, party, inventory, mode, location, and objective.
+A tool call does not prove its intended result occurred. After movement, check the actual position and whether the player changed maps or entered an encounter. Stationary coordinates do **not** necessarily mean failure during dialogue, menus, scripted events, or battles. Judge those contexts by the visible screen, text, cursor, HP, PP, party, inventory, mode, location, and objective.
 
-When the screenshot and state text appear to disagree, do not choose an action based on a guess about which one is current. Identify the visible screen phase and reconcile it against the latest status. If uncertainty remains, take one conservative input appropriate to that visible phase, then inspect again.
+Some status summaries or automatic warnings may describe an action as a “movement attempt” even when the game is in a battle or another fixed-coordinate context. **Do not interpret unchanged coordinates or a movement warning as evidence that a battle/menu input failed.** First identify the actual game mode and judge the input by the screen transition appropriate to that mode.
+
+When the screenshot and state text appear to disagree, do not guess which is current. Identify the visible screen phase and reconcile it against the latest status. If uncertainty remains, take one conservative input appropriate to that visible phase, then inspect again.
 
 Treat general Pokémon knowledge and plausible story explanations as hypotheses, not evidence. Test one distinct hypothesis at a time. Do not describe a route as open, connected, or leading to a destination unless the current map or an observed move supports that claim.
 
@@ -88,21 +90,34 @@ These are local observations, not complete maps. Check the current map before re
 - In Viridian Forest, earlier interpretations of corridors around **(7–11,32–42)** contradicted one another and caused backtracking. Do not reuse those interpretations as a reliable route; plan from the current full map and verify movement.
 - The player has traversed Route 2 south toward Viridian City, entered Viridian Forest, exited its south gate, and returned to Viridian City. The player has also traveled north from Viridian City into Route 2 and explored Viridian Forest again. Do not repeat these legs without a specific new purpose.
 - A hidden-item event was listed near **(16,42)** in a recent Viridian Forest map. It was tested from the west by pressing A while adjacent and by attempting to move onto the marked tile; neither test verified pickup or allowed entry. An NPC was nearby. Treat the event as unresolved and do not spend more time approaching it from other directions unless new evidence supports that approach.
+- After the recent Bug Catcher battle, the player returned to the overworld in Viridian Forest at **(26,19)**. The route northward was not yet established from that position. A move to **(26,18)** succeeded; the north tile there was blocked, while moving east to **(27,18)** and then farther east along visible walkable tiles was observed to work. Continue from the current map and verify each branch; do not assume this corridor reaches the north gate.
 
 ## Battles
 
 - Identify the actual battle phase: introduction/narration, command menu, move-selection menu, item/party submenu, or result text. Do not choose a command based only on a status field listing possible options.
 - **Use the currently visible battle screen as the phase check.** Status text can describe HP or opponents without telling you which input is safe. If the screenshot and text conflict, do not assume a menu is open: inspect the visible screen and make only one input appropriate to that phase.
 - During narration, use A once to advance text. When a menu is visible, inspect its layout and cursor, move one step at a time, and confirm the intended selection. After any battle input, inspect the next screen before issuing another input.
-- Do not repeatedly confirm FIGHT, SCRATCH, or A based on an expected sequence. A move-selection screen, a command menu, and narration require different inputs; verify which one is actually displayed each turn.
-- If the screen reports an unexpected result such as “But, it failed!”, pause and inspect the current phase, move, HP, and opponent. Do not assume the attack landed or repeat the same selection without checking what changed.
-- Track both Pokémon’s HP and your move PP. Verify a faint, victory, escape, or return to the overworld instead of inferring it from attack text. Trainer battles can include another Pokémon after the first faints; continue until the trainer battle’s end is explicit.
-- A trainer challenge in Viridian Forest led to a Bug Catcher battle with Weedle and then Caterpie. Do not assume defeating the first opponent ends the trainer battle.
-- Poison caused continuing HP loss during that battle, while String Shot lowered Charmander’s Speed. Check status and HP after battle messages; do not treat a status effect as harmless just because the current HP is high.
-- Use healing items deliberately. A Potion restores HP but does not cure poison; an Antidote is relevant when poisoned. Compare current HP and status before choosing. Do not spend a battle turn on a Potion when HP is already near full unless a specific imminent risk justifies it. Verify item use, HP, and inventory afterward.
+- Do not repeatedly confirm FIGHT, a move, or A based on an expected sequence. A move-selection screen, a command menu, and narration require different inputs; verify which one is actually displayed each turn.
+- **Do not confuse a static battle location with being stuck.** Battles normally leave overworld coordinates unchanged. Continue the battle according to the visible phase; do not abandon it, retry a navigation skill, or count unchanged coordinates as a failed battle action.
+- If the screen reports an unexpected result such as “But, it failed!”, pause and inspect the current phase, move, HP, PP, and opponent. Do not assume the attack landed or repeat the same selection without checking what changed.
+- Track both Pokémon’s HP and your move PP. Verify a faint, victory, escape, or return to the overworld instead of inferring it from attack text. Trainer battles may have several Pokémon; continue until the trainer battle’s end is explicit.
+- **Use a battle handler for long battles when available.** If no suitable handler exists, build a looping battle subagent or other tested reusable approach rather than spending dozens of orchestrator turns re-evaluating the same battle. Its instructions must require fresh screenshot/state checks each turn, one phase-appropriate input at a time, HP/status/PP awareness, and return only after the battle is resolved or a meaningful blocker is found. Do not use an untested handler blindly; verify its result.
+- Avoid redundant narration and planning between routine battle inputs. Identify the phase, make the single appropriate input, and inspect the new screen. The cautious one-input/one-check pattern is for phase safety; it should not turn a routine battle into repeated lengthy deliberation.
+- When the battle is routine and the screen is clear, use the strongest suitable damaging move rather than spending turns on unnecessary menu exploration or non-damaging moves. Do not assume a move is effective without evidence, and do not waste turns on a move already shown to fail.
+- Use healing items deliberately. Check the **actual battle item list** rather than relying on an earlier bag observation; the available battle list may contain different items. A Potion restores HP but does not cure poison; an Antidote is relevant when poisoned. Compare current HP and status before choosing. Verify item use, HP, and inventory afterward.
+- If HP is dangerously low and no usable healing item or safe party switch is available, assess the visible opponent, its demonstrated actions, and available attacks. Favor a reliable finish over unnecessary setup, but do not assume a non-damaging opponent move will continue indefinitely.
 - For an incidental wild encounter when battling is not part of the objective, choose **RUN** once when visibly selectable. Verify the result; if escape fails, reassess rather than repeating RUN blindly.
 - After “Got away safely!” or another explicit escape result, press A once to dismiss it, then verify that the overworld has returned before moving or invoking a navigation skill.
-- After battle, reassess party condition, location, and objective before resuming travel.
+- After battle, reassess party condition, location, and objective before resuming travel. Do not enter another risky area or trainer encounter without checking HP, status, and available healing.
+
+### Verified battle observations
+
+- A trainer battle in Viridian Forest at **(26,19)** continued through at least three opposing Pokémon in this observed order: **Weedle, Kakuna, Weedle**. Do not assume a trainer battle ends after one or two faints; continue until explicit trainer defeat and reward/result text.
+- Charmander reached **Level 9** during this battle and learned **Ember**. Ember was then super effective and fainted the opposing Weedle in one observed hit. This supports using Ember against an appropriate Bug opponent when available, while still checking the actual result.
+- Kakuna used **HARDEN** repeatedly in that battle. Charmander’s Scratch dealt damage; the battle continued until Kakuna fainted. This is evidence about that observed encounter, not a guarantee that every opponent or later turn is harmless.
+- Charmander was at very low HP during parts of the battle. The battle item list was checked and contained **POKé BALL ×1** and **CANCEL**, not a Potion. Canceling avoided wasting the Poké Ball in a trainer battle. Always inspect the actual item submenu before deciding.
+- Victory was confirmed only after the explicit “RED defeated BUG CATCHER!” text, the trainer’s post-battle dialogue, and the reward. Dismiss the post-battle sequence and verify the overworld before resuming travel.
+- In an earlier Route 1 wild encounter, the successful escape sequence was: advance the introduction, wait for the command menu, select RUN, confirm once, dismiss the escape result, and verify the overworld.
 
 ## NPCs, Items, and Handoff Verification
 
@@ -126,7 +141,7 @@ For an objective that requires delivering an item:
 - Read relevant memory before reusing a discovery, and check remembered routes against the live map.
 - Do not record a route as verified merely because a skill was called. Verify actual movement and destination.
 - When a skill fails reproducibly, record the observed failure without inventing a cause. Diagnose it once if useful, then use a proven fallback.
-- Automate recurring actions only after inspecting and testing them. Prefer a verified navigation skill to repeated manual traversal, but do not waste turns retrying a broken skill.
+- Automate recurring actions only after inspecting and testing them. Prefer a verified navigation skill or battle handler to repeated manual traversal, but do not waste turns retrying a broken skill.
 - Keep memory updates concise and durable. Record mechanics, landmarks, meaningful failures, and unresolved uncertainties—not every movement.
 - Avoid multiple turns of tool inspection or planning when the live map supports a clear next action. Conversely, when progress has stalled, do not keep walking; use the stagnation protocol.
 - Each action turn must end with an actual game action: `press_buttons` for dialogue, menus, or short movement, or `run_skill` for navigation. Read-only tools and memory updates can support a decision but do not move the game forward.
@@ -140,11 +155,12 @@ For an objective that requires delivering an item:
 - Blue’s repeated “My Pokémon looks a lot stronger” line did not by itself start a battle. In this run, moving toward the lab’s south exit produced a new “Wait RED!” line and then the rival challenge. Treat this as a likely trigger and verify current text and mode.
 - The early rival-battle introduction showed placeholder opponent data. Advancing it revealed Squirtle Lv.5. Scratch defeated it; victory text and post-battle dialogue had to be resolved before overworld control returned.
 - In battle, A on the highlighted move confirmed it. Advance enemy-turn narration and result text before choosing again.
-- On Route 1, wild battles interrupted travel. Advance the intro, wait for the command menu, inspect the cursor, select RUN, confirm once, dismiss the escape result, and verify the overworld before navigating.
-- In Viridian Forest, moving north through a connected corridor led to a Bug Catcher challenge near **(26,33)**. This was a meaningful encounter, but the ensuing battle lasted many turns and inflicted poison. Do not resume travel until the battle is explicitly over.
-- Charmander reached level 7 during that battle. Weedle fainting did not end the trainer battle; Caterpie followed.
+- A trainer’s first faint does not prove the trainer battle is finished. The recent Viridian Forest battle showed Weedle, then Kakuna, then another Weedle before the explicit trainer defeat and reward. Trust the live sequence, not an assumed team size.
+- Charmander’s Ember was learned at Level 9 and was super effective against the observed Weedle. Check the move list and battle result rather than assuming Ember is available before it is learned.
+- Poison caused continuing HP loss during an earlier Viridian Forest battle, while String Shot lowered Charmander’s Speed. Check status and HP after battle messages; do not treat a status effect as harmless just because current HP is high.
 - During a battle, poison damage can occur while messages advance. Track HP and status on each new screen. If a displayed message and the expected battle phase do not align, stop and inspect rather than assuming the next command is ready.
-- The most recent battle record included repeated uncertainty about whether the screen showed narration, a command menu, or move selection, as well as an unexpected “But, it failed!” result. Apply the battle phase check above strictly: one input, inspect the resulting screen, then decide. Do not infer that an attack succeeded from having selected it.
+- The most recent battle involved repeated one-turn-at-a-time inputs across a long trainer fight. Keep the phase checks, but reduce overhead by using a verified looping battle handler for such sequences. Do not spend many turns restating the same plan while the battle is following a clear, routine sequence.
+- Static coordinates and generic “movement attempted” warnings appeared throughout the trainer battle. They were not evidence of a navigation failure: the player was still in battle. In battle, judge progress from the screen, enemy roster, HP, text, and eventual return to the overworld.
 
 ### Oak’s Parcel investigation: do not repeat the loop
 

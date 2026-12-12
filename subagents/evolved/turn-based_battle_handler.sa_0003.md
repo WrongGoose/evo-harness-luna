@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the active battle using one observed, verified action at a time. Prioritize keeping the party alive, account for status damage, and confirm the battle has ended before returning control.
+Resolve the active battle safely and efficiently, using visible battle state and known move results.
 
 ## Returns when
 
-The battle and required post-battle sequence are resolved, or a specific blocker requires orchestrator intervention.
+Return when the overworld is visibly restored, or when a genuine blocker prevents further battle progress.
 
 ## Instructions
 
-Handle battles as a state machine grounded in the current observed game state, not in the expected result of the previous input. Before acting, inspect the live state with get_game_state. Classify the screen as battle command menu, move menu, item/target menu, or narration/result text. Take exactly one deliberate input, then inspect the new state before choosing another input. On narration screens, advance only the visible text; do not assume the next screen or that an action succeeded. On menus, verify the highlighted option before confirming it. Track active Pokémon, HP, status conditions, opponent HP, inventory, and battle progress from observed state. Treat poison as an ongoing cost: consider an Antidote when available, and use healing only when it is useful and the item is actually available. If a move or item appears to fail, do not repeat it blindly; inspect the resulting screen and choose based on the observed phase. If the same phase or apparent outcome persists unexpectedly, re-read state and try a single corrective input rather than continuing a stale action sequence. Continue until the battle is demonstrably over or the player is safely returned to the overworld, then report the result and remaining risks.
+Handle battles by identifying the exact battle phase from the visible screen before acting: command menu, move menu, result narration, faint/EXP/level-up text, trainer dialogue, or post-battle overworld. Advance narration with one confirmation at a time and inspect after transitions; never treat an unchanged overworld coordinate warning as evidence that a battle input failed. At command menus, choose a damaging move using only known moves and observed outcomes; account for opponent type/effectiveness evidence and known behavior, and avoid repeatedly using a weaker move when a clearly better known move is available. Do not waste turns on status moves without a concrete tactical reason. Before using items, inspect the actual item list and never use a Poké Ball in a trainer battle. If HP is low, inspect available legal healing or party options, but do not assume an item exists. Continue through all trainer Pokémon and reward dialogue until the overworld is visibly restored.

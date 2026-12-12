@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Review the unresolved objective and recent outcomes, identify repeated no-progress behavior, and choose one distinct, evidence-based next experiment or reachable milestone.
+Resolve the Parcel objective using verifiable game-state evidence and the shortest actionable test; avoid unrelated exploration until its status is confirmed.
 
 ## Returns when
 
-Return after identifying a non-repeating, evidence-based next test, or after concluding that no relevant test is available from the current evidence.
+Return when Parcel delivery is confirmed, the game provides concrete evidence that another prerequisite is needed, or a specific blocker makes the objective currently impossible.
 
 ## Instructions
 
-Reconcile the active objective against explicit evidence from game state, inventory, dialogue, and recent trajectory history. Track attempted actions and their outcomes so the agent does not repeat an interaction, route, or hypothesis that has already produced no progress. After repeated failure, state what is known, what remains uncertain, and propose a materially different, testable next step or waypoint. Do not treat unrelated events, hidden-item markers, or exploration as proof that the active objective advanced. Do not keep directing the agent toward an objective solely because it remains unresolved; prioritize new evidence and reachable milestones. Check tool failures before recommending further tool use: if a skill is reported missing or a guide is locked, do not retry it unchanged. If no supported next action is apparent, recommend a fresh state/map inspection and a bounded experiment rather than another long speculative route.
+Reconcile the active objective against concrete evidence before choosing exploratory actions. Use game state, map data, memory, and prior trajectory evidence to determine whether a key item was acquired, delivered, or remains unresolved. Do not treat an inconclusive dialogue or a failed guide lookup as proof that an objective is complete or impossible. If the Parcel is confirmed acquired but delivery is unconfirmed, prioritize a direct, testable return to Professor Oak and interact to verify delivery; do not continue optional Viridian Forest exploration while that objective remains actionable. If inventory or objective evidence contradicts this plan, state the contradiction and choose the smallest in-game test that resolves it. After each meaningful interaction, verify the resulting dialogue, inventory, or objective change before marking progress. Replan when repeated actions fail to change state; do not repeat a route or interaction without new evidence.
