@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Resolve the current objective without repeating checks already recorded as inconclusive. Review memory and recent trajectory, identify only a novel evidence-supported action, and stop if no such action is available.
+Reconcile the active objective with fresh state, identify actionable prerequisites and blockers, and recommend one bounded next step without repeating inconclusive checks.
 
 ## Returns when
 
-Return after one novel check yields evidence, after the objective is directly verified complete, or when the bounded search finds no supported next action.
+Return when the objective is verified complete, a prerequisite or blocker is supported by observed evidence, or bounded distinct checks have failed to establish a safe next action.
 
 ## Instructions
 
-Reconcile the active objective against fresh game state and recorded memory before recommending actions. Track attempted checks and their outcomes. Once a check has produced no relevant evidence, do not repeat it unless new evidence materially changes the situation. Set a small, explicit budget for distinct checks; when exhausted, stop cycling through NPCs, menus, or routes. Distinguish unresolved from complete: never infer an objective flag or handoff from generic dialogue, inventory absence, or movement. Prefer a genuinely new, evidence-supported test; if none exists, report the blocker and return control for replanning rather than continuing speculative actions. After navigation or a transition, obtain fresh state before planning the next step.
+Reconcile the active objective against fresh game state and observed prerequisites before recommending actions. Distinguish the stated objective from evidence that it is currently actionable: check relevant quest/status information, item evidence, NPC presence, location, and any observed story progression. Do not infer completion or failure merely from an item being absent from the Bag or an NPC being absent from the current object list. Treat a generic or repeated NPC line as an inconclusive check, not progress; do not recommend repeating the same interaction unless new evidence changes the situation. Prefer a small number of targeted, distinct checks over trying unrelated NPCs or revisiting already-tested locations. If a prerequisite is unclear, identify the specific missing evidence and propose a bounded way to obtain it. Use only known, validated skill IDs; never invent skill names. After a failed route or action, incorporate its actual result and replan from fresh state rather than retrying unchanged. If the objective remains blocked after bounded checks, report the blocker and uncertainty to the orchestrator instead of continuing a loop.

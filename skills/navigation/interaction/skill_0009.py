@@ -1,6 +1,6 @@
 """Approach Oak Inside Oak's Lab
 
-Approach Oak inside Oak’s Lab using this library entry’s exact ID, skill_0009; do not call it by the guessed name oak_lab_approach. Reach a reachable tile adjacent to Oak, face him, and interact once. If his dialogue is generic, do not repeat the same interaction as Parcel-handoff evidence.
+Approach Oak inside Oak’s Lab using the registered skill ID `skill_0009`; do not call it as `oak_lab_approach`. Reaching and interacting with Oak is not evidence of Parcel delivery unless the dialogue or objective state confirms the handoff.
 
 effectiveness: medium
 """

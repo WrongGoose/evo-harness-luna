@@ -1,6 +1,6 @@
 """Interact with adjacent target
 
-Interact with an adjacent target: in overworld, face the target with a blocked directional move, then press A once. If dialogue opens, advance it separately and verify its text; do not treat unrelated dialogue as objective completion.
+For an adjacent blocked NPC, press toward the NPC to face them, then interact with A. A blocked movement can be expected when facing a target; verify the facing/target before interacting.
 
-effectiveness: medium
+effectiveness: high
 """

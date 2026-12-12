@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate to the requested location using fresh map evidence. Avoid accidental warp transitions, verify actual position after each route, and stop to reconcile any mismatch or failed movement.
+Reach a map-supported, walkable approach tile adjacent to the requested target, verifying the live position after navigation and replanning only when new evidence supports it.
 
 ## Returns when
 
-Return when the requested reachable location is verified, a planned transition is completed and fresh state is reconciled, or no evidence-supported route exists.
+Return when the live state confirms arrival at the approach tile, a route failure establishes that no safe route is currently available, or the target cannot be identified on the current map.
 
 ## Instructions
 
-Navigate using current map data and verify the live position after every route or transition. Treat warps and exits as transitions, not ordinary walkable destinations: do not request a target on a warp tile when the goal is to remain on the current map. For cross-map travel, target a safe adjacent tile or explicitly plan the transition, then fetch fresh game state and map data before continuing. Do not assume an NPC exists from a coordinate or outdated map; require current object evidence. If a route reports success but the observed location differs, stop and reconcile state before issuing another route. If movement fails or no route is found, inspect the current map and choose a reachable intermediate tile rather than retrying the same target unchanged.
+Navigate using fresh game state and current map data. Choose a reachable, walkable approach tile adjacent to the actual target; do not target an NPC or warp tile as though it were ordinary floor. Use only navigation skills whose IDs have been successfully validated in this run or are explicitly supplied by the orchestrator; do not invent route skill names. When a route fails, use the reported stopping position and failure reason to select a genuinely different route or target, accounting for NPCs and blocked tiles. After every run_skill call, verify the live position with get_game_state before issuing movement based on the skill result, because the reported result and displayed state can differ. Avoid issuing long sequences of manual single-tile moves when a validated navigation skill can safely reach the chosen approach tile. Stop and report when the map does not support a safe route; do not repeatedly request the same failed route.

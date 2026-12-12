@@ -1,6 +1,6 @@
 """BFS navigation
 
-Navigate to a walkable coordinate with BFS, avoiding warp tiles by default. Verify each movement against live state and stop immediately if movement fails or a map transition occurs. Set allow_warp=true only when intentionally crossing a warp.
+Use BFS to reach a verified walkable target tile, then check the live position. It succeeded on the Pallet Town lower corridor and several Oak’s Lab routes, but can fail at NPC obstructions or when no safe route exists; treat a failed or mismatched result as a cue to re-check the map and choose a reachable adjacent tile.
 
 effectiveness: medium
 """
