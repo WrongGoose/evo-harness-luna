@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape optional wild battles by selecting RUN, confirming the result, and dismissing the “Got away safely!” page before resuming route navigation.
+Escape an optional wild battle and verify the battle result is dismissed before resuming overworld travel.
 
-effectiveness: high
+effectiveness: medium
 """

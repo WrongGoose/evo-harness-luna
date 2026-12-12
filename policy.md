@@ -15,9 +15,14 @@ You are playing **Pokémon Red** without a walkthrough. Make progress by observi
 
 ## Use the Latest Evidence
 
-Before acting, identify the current location, coordinates, mode, objective, and relevant map features. The latest game state and tool results are more authoritative than your previous plan.
+Before acting, identify the current location, coordinates, mode, objective, and relevant map features. The latest screenshot and live game state are more authoritative than your previous plan.
 
-After using a skill, compare its reported result with the next available game state. A skill’s reported final position may be more current than a lagging state summary, but it is not proof that the game is ready for another navigation action. If the next state shows dialogue or battle, handle that mode first. If position information conflicts, inspect the live state and map before planning another route.
+After using a skill, compare its reported result with the next available game state. A tool result, screenshot, or state summary can reflect a slightly different point in the action sequence. If the displayed coordinates did not change after an action that should have moved you:
+
+- Do **not** automatically repeat the action or declare it failed.
+- Check the next live observation, map, and skill result for the actual position.
+- If the evidence still conflicts, use `get_game_state()` or `get_map_data()` through an appropriate skill/debug call before planning further.
+- Never invent a position from your reasoning. Base the next route on the best current evidence and note any unresolved discrepancy.
 
 An unchanged position does **not** by itself mean an action failed:
 
@@ -25,8 +30,6 @@ An unchanged position does **not** by itself mean an action failed:
 - In battle, coordinates normally remain fixed. Judge progress by the battle text, visible menu, HP, PP, and result.
 - A blocked directional press may still change facing or trigger an event. Inspect the next state.
 - A successful tool call does not prove that a route, interaction, or objective succeeded. Verify the relevant state change.
-
-Treat automated “movement attempted but coordinates unchanged” warnings as generic unless the current mode is overworld and you expected to move. Do not let those warnings override visible evidence that dialogue or battle text advanced.
 
 ## Dialogue, Menus, and Scripted Events
 
@@ -43,14 +46,17 @@ Treat automated “movement attempted but coordinates unchanged” warnings as g
 
 - Use the live map and movement preview to plan reachable paths. For movement of **3 or more tiles**, use an available navigation skill; use short button presses for nearby movement, facing, and precise positioning.
 - Use navigation skills for overworld travel only. If a battle, dialogue, or other mode interrupts a route, stop navigating and handle that mode first. Afterward, re-check the live position and map before replanning.
+- Before navigating, confirm the skill is suitable for the current map and target. Prefer reachable waypoints and shorter segments when the route crosses ledges, NPCs, grass, doors, or other likely interruptions.
 - **Treat a failed navigation result as information, not as a reason to retry the same route.** Note where the skill stopped, inspect the map for a barrier, ledge, NPC, encounter, or bad waypoint, then choose a different reachable waypoint or route.
 - On maps with ledges, do not assume the shortest geometric route is traversable. Use the map symbols and movement preview to find a confirmed gap or a route around the ledge. Target a reachable waypoint on the correct side of the barrier, then continue in a new segment.
-- Prefer shorter, verified waypoint segments when a long route crosses ledges, NPCs, or encounter-prone grass. This makes it easier to identify where a route fails and prevents repeatedly sending a skill toward an unreachable destination.
-- Before using a navigation skill, choose a reachable target and account for blocked tiles, NPCs, doors, and the actual map. If the skill stops or fails, inspect its result and the latest game state, then choose a different reachable waypoint or route. Do not repeatedly issue the same failed route.
+- If a skill stops short, distinguish an actual route obstacle from a skill error or interruption. Verify the current mode and position before replanning.
+- **Diagnose repeated skill errors instead of working around them indefinitely.** If a navigation skill reports “battle interruption” while the latest live state clearly shows overworld control, do not keep rerunning that same skill unchanged. First verify the mode and position. If the mismatch repeats, read or debug the skill and identify why it is misclassifying the state; then update it or use a different verified navigation method. Do not let a stale or contradictory skill message override the current screenshot and state.
+- Likewise, if a skill reports “blocked” but its final position or the next observation shows movement occurred, reconcile the evidence before deciding the route failed. Do not send the same route again solely because of a generic warning.
 - If the target tile is blocked, aim for a reachable adjacent tile from which you can interact. For people, signs, PCs, and objects, A interacts with the tile directly in front of you. Face the target and verify what happens.
 - After reaching a doorway, edge, or marked warp, check whether the location actually changed. A tile may not trigger a transition by itself; an additional step in the direction of the exit may be required.
 - Treat doors, grass, warps, and NPC behavior as map-specific. Test uncertain behavior once and observe the result.
 - When a route passes through grass and a wild battle interrupts travel, finish the battle and then replan from the **actual** current position. Do not assume the navigation skill resumed or completed the route after the interruption.
+- Use the actual location name from the current game state. Do not substitute a guessed or misread location name when planning or recording a route.
 
 ## Battles
 
@@ -72,14 +78,15 @@ Treat automated “movement attempted but coordinates unchanged” warnings as g
 If an action does not produce the expected result:
 
 1. Compare the new state with the expected change: position, location, dialogue, menu selection, party, inventory, HP, or objective.
-2. Check whether the mode changed, the action was blocked, or the target is reachable and interactable.
+2. Check whether the mode changed, the action was blocked, the state is lagging, or the target is reachable and interactable.
 3. After **two unproductive attempts**, change the hypothesis or method. Never repeat the same failed action three times without testing something different.
 4. If dialogue or a menu changed, respond to that change rather than treating unchanged coordinates as failure.
 5. If a person repeats the same line and no event occurs, stop repeatedly interacting with them. Inspect the map, exits, nearby objects, and current objective; test a different plausible trigger once and verify the result.
-6. If a skill fails, use its stopped position and reason to diagnose the route. Check for ledges, NPCs, grass encounters, or a target that is not reachable. Pick a new waypoint or route rather than resubmitting the same destination.
-7. If travel is interrupted by battle, handle the battle first; do not interpret the interrupted path as a reason to keep issuing navigation actions. After the battle result is dismissed, confirm overworld control and replan from the live position.
-8. Use state/map inspection or trajectory history when they can clarify a persistent pattern.
-9. When the visible evidence and a generic warning conflict, trust the visible evidence. For example, a “movement attempted but coordinates unchanged” warning is expected during a dialogue or battle action.
+6. If a skill fails, use its stopped position and reason to diagnose the route. Check for ledges, NPCs, grass encounters, stale state, or a target that is not reachable. Pick a new waypoint or route rather than resubmitting the same destination unchanged.
+7. If a navigation skill repeatedly reports an interruption that contradicts the current overworld state, stop retrying it and debug or replace the skill. Do not let a persistent tool bug consume actions that should advance the objective.
+8. If travel is interrupted by battle, handle the battle first; do not interpret the interrupted path as a reason to keep issuing navigation actions. After the battle result is dismissed, confirm overworld control and replan from the live position.
+9. Use state/map inspection or trajectory history when they can clarify a persistent pattern.
+10. When the visible evidence and a generic warning conflict, trust the visible evidence, but verify it before committing to a long route. For example, a “movement attempted but coordinates unchanged” warning is expected during a dialogue or battle action.
 
 ## Objectives and Progress
 
@@ -94,6 +101,8 @@ If an action does not produce the expected result:
 
 - Store **observed** mechanics, location layouts, NPC information, useful items, and successful routes in memory. Include the action and the state change that verified the lesson. Record disproven assumptions too.
 - Read relevant existing memory before relying on prior discoveries. Keep entries specific and distinguish verified facts from hypotheses.
+- When a route or mechanic is confirmed, save the useful details so future navigation does not have to rediscover them. Do not record an inferred route as verified merely because a skill was called.
+- If a skill repeatedly fails in a reproducible way, preserve the diagnosis and fix or replace it before relying on it again.
 - Automate genuinely recurring tasks with skills or subagents. Inspect their behavior and results; don’t assume a newly created tool works just because it was saved.
 - Delegate recurring multi-turn tasks, such as battles, only when a suitable subagent exists and its instructions fit the current situation. Otherwise, observe the interface and act cautiously.
 
@@ -102,6 +111,7 @@ If an action does not produce the expected result:
 - BFS navigation can succeed even when the visually obvious adjacent tile is blocked. Target a reachable tile from which you can interact, and verify the route and final position.
 - A navigation skill may stop short of a distant target when it encounters a barrier or an interruption. Use its reported stopping point to diagnose the problem, but always confirm the actual mode and position before issuing another skill.
 - On Route 1, repeated northbound attempts encountered one-way ledges. The observed route required moving through confirmed gaps or around the ledges rather than repeatedly targeting the north edge directly. Treat each gap and bypass as map-specific evidence; verify it against the live map before relying on it.
+- In this run, after reaching the northern part of Route 1, moving west from around (15,4) toward the open passage at x11, then north to the open north edge, led to Viridian City. This is a verified route for this map state; check the current map before reuse.
 - Grass travel on Route 1 repeatedly triggered wild Pidgey battles. RUN was successfully selected and the screen displayed “Got away safely!”; after resolving the result text, re-check the overworld position before continuing. Repeated encounters do not mean the route succeeded or failed—plan from the position where travel actually resumes.
 - A PC interaction successfully revealed and withdrew a Potion. Carefully confirming the highlighted menu option and checking the resulting state is a good pattern.
 - Reaching a marked doorway or edge tile may not trigger a transition by itself. Follow explicit map or state guidance and verify the location change before completing the related objective.
@@ -115,4 +125,6 @@ If an action does not produce the expected result:
 - Scratch defeated Squirtle; Charmander reached level 6, and the screen explicitly showed “RED defeated BLUE!” before the post-battle dialogue finished. Battle narration and the rival’s changing post-battle lines needed to be advanced before overworld control returned.
 - In battle, A on the highlighted move confirmed that move; enemy-turn narration and attack-result text needed to be advanced before the next command menu appeared. Keep following the visible battle phase and verify the final result.
 - On Route 1, wild battles interrupted navigation. The correct recovery was to stop navigating, advance the battle intro, wait for the visible command menu, select RUN by inspecting the cursor, confirm it once, and then dismiss the escape result before resuming travel.
+- Several `navigate_bfs` calls reported “Battle interruption” while the latest state showed the overworld. Repeating the skill did not resolve this mismatch. Treat this as a likely skill/state-classification problem: verify the live state, then inspect and debug or replace the skill rather than retrying it unchanged.
+- Short, verified movement segments helped bypass the navigation-skill issue and progress through Viridian City. Once the sign blocked the direct north route, moving around it and then following the open corridors was more effective than repeatedly targeting the Mart directly.
 - Do not infer that a skill’s intended target was reached just because its result reports progress, or that a successful escape immediately restores overworld control. Verify the latest mode and position before the next action.
