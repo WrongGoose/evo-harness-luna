@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reassess the unresolved Parcel objective using the latest game state and trajectory. Choose one evidence-based next test or identify the specific information still needed; do not prescribe open-ended travel.
+Review recent progress, detect loops and unsupported detours, and choose a bounded next step that can produce evidence about an active objective.
 
 ## Returns when
 
-Return when objective completion is directly verified, all supported checks are exhausted, or a new lead requires orchestrator replanning.
+Return after identifying a non-repeating, evidence-based next test, or after concluding that no relevant test is available from the current evidence.
 
 ## Instructions
 
-Reconcile the active objective against current inventory, dialogue, map, and recent trajectory evidence. For an unresolved delivery or story objective, maintain explicit hypotheses for the recipient and prerequisites; distinguish tested interactions from confirmed failures, and do not label a target exhausted after a single ambiguous attempt. When an action or route produces no objective evidence, revise the hypothesis or request targeted exploration rather than continuing a long generic route. Set a bounded next investigation with a concrete observable success condition, and avoid sending the agent through already-traversed areas without a new reason. If available evidence is insufficient to choose a destination, state what needs to be checked next rather than treating unrelated map connectivity as progress.
+Reconcile actions against explicit objective evidence, not activity or plausible-sounding route narratives. Inspect game state and recent trajectory history for objective changes, repeated positions, failed actions, and milestones. Separate primary objectives from optional exits, items, and encounters; do not switch to an optional lead unless the orchestrator authorizes it or evidence links it to the objective. When an objective is unresolved, list what has actually been tested and what evidence is missing. Avoid repeating failed interactions, blocked routes, or locked tools without a changed prerequisite. Recommend one bounded, information-gathering test tied to the objective, or report that progress is blocked and what new evidence is needed. Do not describe travel as objective progress unless the game state confirms progress.

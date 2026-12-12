@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate toward the nearest verified waypoint that advances the current objective. If no relevant waypoint is known, stop and report the missing route goal instead of wandering.
+Find and follow a verified, objective-relevant route from the current position. Avoid failed edges and repeated positions.
 
 ## Returns when
 
-Return when the destination is reached, the route is blocked after bounded alternatives, or navigation makes no progress and requires replanning.
+Return when the destination is reached, the route is demonstrably blocked, or available map and objective evidence is insufficient to choose a relevant destination.
 
 ## Instructions
 
-Navigate using current map data and observed movement outcomes. Before moving, identify a specific route waypoint or objective-relevant destination; do not continue along a corridor merely because it is open. Prefer efficient movement toward a known waypoint, using multi-tile movement only where the route is confirmed clear. Treat a failed move as evidence that the tile or crossing is blocked, even if a preview labels it walkable; update the route and try a distinct alternative rather than repeating the attempt. Verify map transitions from the resulting game state instead of assuming that reaching an edge tile caused a transition. Track visited locations and recent movement; stop and report if exploration is repeating or has no objective-relevant destination. Do not infer that an interaction is permanently exhausted solely because one attempt failed to advance; report the evidence and let the objective planner reconsider it.
+Navigate using verified map topology, not guessed corridors. Before moving, inspect the current position and map with get_game_state and get_map_data. Identify the destination from the active objective or an explicit orchestrator directive; do not treat a map exit, NPC, or optional event as an objective unless there is evidence it is relevant. Plan a route through walkable tiles from the current coordinates, using run_code for a graph search when the map data permits. Treat confirmed blocked moves, trainers, and other obstacles as blocked edges and do not retry them unless the map or state has changed. After each short movement segment, verify the resulting coordinates and replan from the observed position. Track visited positions and failed edges; avoid immediate reversals and revisiting a position without a concrete reason. If no evidence-supported route or relevant destination can be identified, report the uncertainty or blockage instead of wandering.

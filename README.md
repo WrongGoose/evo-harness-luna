@@ -7,9 +7,9 @@ Model: `gpt-6-luna`
 | | |
 |---|---|
 | `policy.md` | the policy the player is following now, as it last rewrote it |
-| `skills/` | code it wrote to do things in the game (17) |
+| `skills/` | code it wrote to do things in the game (18) |
 | `subagents/` | helpers it defined for itself (5) |
-| `memory/` | what it decided was worth remembering (20) |
+| `memory/` | what it decided was worth remembering (21) |
 | `milestones.md` | how far it has got (8 reached) |
 | `evolution_log.jsonl` | one line per evolution pass: what was created, changed or retired |
 
