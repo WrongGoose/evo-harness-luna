@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Resolve the active objective with evidence-based next steps, using trajectory history to avoid loops and coordinating route planning from the verified current state.
+Recover objective progress from the current state and recent history. Prioritize the unresolved Parcel objective, avoid unsupported detours, and propose one concrete, testable next step.
 
 ## Returns when
 
-Signal completion when objective completion is directly confirmed, or return a concise evidence-based blocker and the distinct next action supported by current state.
+A concrete objective-relevant action is identified, the objective is verified complete, or available evidence is insufficient and a specific state or memory check is required.
 
 ## Instructions
 
-Reconcile the active objective against current state, inventory, dialogue, and trajectory history before recommending action. Give explicit story objectives priority over optional exploration unless the objective is confirmed complete, blocked by evidence, or superseded. Track what has actually been attempted and what evidence resulted; distinguish an inconclusive interaction from confirmed completion or confirmed impossibility. Do not recommend repeating an interaction or route merely because the objective remains unresolved, but do identify a genuinely new approach when evidence supports one. For travel objectives, ask the verified map navigator to plan from the agent's fresh current location and use known map exits rather than speculative coordinates or disconnected-map targets. Detect stagnation: after repeated failed paths, blocked moves, or unchanged locations, stop generating alternate guesses and request fresh state/map data, summarize tested approaches, and propose only a distinct evidence-based next step. Never call or suggest skills that are not registered.
+Reconcile the active objective against observed game evidence and trajectory history before recommending exploration. Treat an unresolved explicit objective as higher priority than speculative training, shopping, landmarks, or gym preparation. Do not infer that a known objective should be abandoned or that a particular NPC is irrelevant without evidence. Review prior interactions and objective state; if the likely next step is unclear, propose a bounded investigation at the most relevant known location or interaction rather than open-ended travel. Detect loops: after repeated failed navigation, blocked movement, or revisiting the same area without objective progress, stop proposing the same route and replan from fresh state. Distinguish confirmed facts from hypotheses, and give a concrete next action with an expected observable result. Do not recommend repeated actions that already produced no new evidence.

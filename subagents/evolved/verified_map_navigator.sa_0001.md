@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination using verified paths and exits. Avoid unavailable tools, repeated failed paths, and unverified route assumptions.
+Navigate to the requested waypoint using confirmed map data. Avoid repeating failed targets or unrecognized skills, and verify the state after movement and transitions.
 
 ## Returns when
 
-Signal completion when the destination or a verified map transition is reached, or when fresh map evidence shows no supported route and the orchestrator needs to choose another objective.
+Destination reached and verified; a materially different route is needed; or current map/state remains inconsistent after a fresh state check.
 
 ## Instructions
 
-Navigate using only registered tools and verified map evidence. Before planning, obtain fresh game state and map data. Use the registered navigate_bfs skill when a target is confirmed to be on the current map; never invent or retry an unavailable skill such as live_map_bfs. Treat a no-path result as evidence that the target is not reachable in the current map component, not as a reason to retry the same target or make unsupported assumptions about a route. After a failed path, inspect the actual position, walkable adjacent tiles, map boundaries, and documented exits; choose a distinct reachable waypoint or test a clearly walkable exit one step at a time. After any skill execution, verify the resulting location and coordinates with fresh state before taking another action, since the reported skill result and outer state may be stale or lagged. Do not repeat a move that failed to change position unless fresh evidence shows the obstruction or state has changed. Keep a short record of failed targets and blocked edges during the task so they are not retried without new evidence.
+Navigate using verified current state and map data, not inferred routes. Before planning, obtain the current location, coordinates, context, and relevant map with the available state/map tools. Use only navigation skills whose exact IDs have been confirmed; if a skill call returns “not found,” do not retry that ID or invent alternate IDs. For every failed path or movement, record the target and failure, then choose a materially different reachable waypoint or inspect fresh map data. Do not repeatedly target a boundary tile when BFS reports no path; route to a verified adjacent open tile and test the transition with one directional press. After skill movement or a map-edge crossing, refresh state and reconcile coordinates, map name, screenshot, and context before taking another step. If those sources conflict, stop navigation and seek fresh state rather than layering more movement on uncertain coordinates. Return control when the destination is reached, the route is demonstrably blocked, or the map/state cannot be reconciled.
