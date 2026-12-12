@@ -3,12 +3,12 @@
 Navigate between coordinates and map exits using live map and game-state checks, verifying movement and warp transitions before continuing.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, press_buttons, process_trajectory_history
+- tools: get_game_state, get_map_data, press_buttons, process_trajectory_history, process_memory, run_code
 - written by: evolved
 
 ## Directive
 
-Find and follow a verified, objective-relevant route from the current position. Avoid failed edges and repeated positions.
+Find a route from the current position to the specified supported waypoint using only verified map connections. Make short, observable progress and replan immediately when movement contradicts the map.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the destination is reached, the route is demonstrably blocked, or av
 
 ## Instructions
 
-Navigate using verified map topology, not guessed corridors. Before moving, inspect the current position and map with get_game_state and get_map_data. Identify the destination from the active objective or an explicit orchestrator directive; do not treat a map exit, NPC, or optional event as an objective unless there is evidence it is relevant. Plan a route through walkable tiles from the current coordinates, using run_code for a graph search when the map data permits. Treat confirmed blocked moves, trainers, and other obstacles as blocked edges and do not retry them unless the map or state has changed. After each short movement segment, verify the resulting coordinates and replan from the observed position. Track visited positions and failed edges; avoid immediate reversals and revisiting a position without a concrete reason. If no evidence-supported route or relevant destination can be identified, report the uncertainty or blockage instead of wandering.
+Navigate using the current game state and map data, not remembered or inferred connections. Before each route segment, verify the player's actual coordinates and inspect the map around the player and intended path. Track tested blocked tiles and failed transitions; never describe a tile as walkable or a passage as connected unless current map evidence or a successful move supports it. Plan through verified adjacent tiles toward the target, using short segments and checking the resulting coordinates after movement. If a move fails or coordinates do not change, mark that transition as blocked or uncertain and replan; do not repeat it unchanged. If position oscillates or two consecutive actions fail to make progress, stop the route and reassess the full local topology with fresh state and map data. Do not invoke a skill that previously returned “not found”; skill creation or availability must be verified before use. Distinguish map exits from ordinary tiles and verify an exit transition before claiming it was reached.

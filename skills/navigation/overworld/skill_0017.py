@@ -1,6 +1,6 @@
 """Viridian Forest Lower-Row Approach to Hidden Item
 
-From the westbound lower corridor in Viridian Forest at y=42, move left toward the marked hidden-item event at (16,42). Stops at or near x=17 for a deliberate final approach; does not claim that the item was collected.
+Approach the mapped lower-row location near the hidden-item marker only. The recent attempt did not verify item acquisition: facing the marker and trying to enter it both failed, so do not claim a pickup or repeat those interactions without new evidence.
 
-effectiveness: medium
+effectiveness: low
 """
