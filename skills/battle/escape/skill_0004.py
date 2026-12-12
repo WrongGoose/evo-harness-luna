@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle by confirming the battle introduction, selecting RUN from the command menu, confirming the escape result, and verifying return to the overworld. The Route 1 encounter was escaped successfully with this pattern.
+Escape a wild battle by selecting RUN, confirming the escape, then dismissing the escape message and verifying that overworld control has resumed.
 
 effectiveness: high
 """

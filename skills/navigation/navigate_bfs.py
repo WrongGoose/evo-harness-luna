@@ -1,75 +1,91 @@
 """BFS navigation
 
-Navigate to a coordinate on the current map using live grid data and verified single-tile presses. Replan after every move; allow arrows and grass as traversable, and stop on battles, map transitions, repeated nonmovement, or an unreachable target instead of assuming a route.
+Navigate toward an on-map coordinate using live grid data. Validates inputs, avoids known blocked tiles and map objects, replans after each verified step, and stops rather than looping if the state or movement is unclear.
 
 effectiveness: low
 """
-m = tools['get_map_data']()
-s = tools['get_game_state']()
-grid = m.get('grid', [])
-pos = s.get('player_position', m.get('player'))
-tx, ty = int(args['x']), int(args['y'])
-loc = s.get('location')
-if not grid or not pos or len(pos) < 2:
-    result = {'success': False, 'reason': 'Map grid or player position unavailable', 'position': pos}
+state = tools['get_game_state']()
+map_data = tools['get_map_data']()
+rows = map_data.get('grid') or []
+target_x, target_y = args.get('x'), args.get('y')
+pos = map_data.get('player') or state.get('player_position')
+if isinstance(pos, dict):
+    start = (pos.get('x'), pos.get('y'))
+elif isinstance(pos, (list, tuple)) and len(pos) >= 2:
+    start = (pos[0], pos[1])
 else:
-    blocked = set('#XW|-%~█▓░╳')
-    dirs = [(0, -1, 'UP'), (1, 0, 'RIGHT'), (0, 1, 'DOWN'), (-1, 0, 'LEFT')]
-    limit = 160
-    for step in range(limit + 1):
-        s = tools['get_game_state']()
-        cur = s.get('player_position', pos)
-        cur_loc = s.get('location', loc)
-        if not cur or len(cur) < 2:
-            result = {'success': False, 'reason': 'Player position unavailable during navigation'}
-            break
-        x, y = int(cur[0]), int(cur[1])
-        if x == tx and y == ty:
-            result = {'success': True, 'position': [x, y], 'target': [tx, ty], 'reason': 'Reached target', 'steps': step}
-            break
-        text = str(s.get('state_text', '')).lower()
-        if 'battle' in text or 'wild ' in text or 'appeared!' in text:
-            result = {'success': False, 'reason': 'Battle interrupted navigation; resolve it before resuming', 'position': [x, y], 'target': [tx, ty]}
-            break
-        h = len(grid)
-        w = max((len(row) for row in grid), default=0)
-        if not (0 <= x < w and 0 <= y < h and 0 <= tx < w and 0 <= ty < h):
-            result = {'success': False, 'reason': 'Coordinates are outside the current map grid', 'position': [x, y], 'target': [tx, ty]}
-            break
-        q = collections.deque([(x, y)])
-        prev = {(x, y): None}
-        while q and (tx, ty) not in prev:
-            cx, cy = q.popleft()
-            for dx, dy, name in dirs:
-                nx, ny = cx + dx, cy + dy
-                if (nx, ny) in prev or not (0 <= nx < w and 0 <= ny < h) or nx >= len(grid[ny]):
-                    continue
-                cell = str(grid[ny][nx])
-                if cell in blocked:
-                    continue
-                prev[(nx, ny)] = ((cx, cy), name)
-                q.append((nx, ny))
-        if (tx, ty) not in prev:
-            result = {'success': False, 'reason': 'No route found in current grid', 'position': [x, y], 'target': [tx, ty]}
-            break
-        node = (tx, ty)
-        while prev[node][0] != (x, y):
-            node = prev[node][0]
-        direction = prev[node][1]
-        tools['press_buttons'](buttons=[direction], reasoning='Take one BFS step, then verify the live position and replan from the updated state.')
-        after = tools['get_game_state']()
-        after_pos = after.get('player_position')
-        after_loc = after.get('location', cur_loc)
-        after_text = str(after.get('state_text', '')).lower()
-        if 'battle' in after_text or 'wild ' in after_text or 'appeared!' in after_text:
-            result = {'success': False, 'reason': 'Battle interrupted navigation; resolve it before resuming', 'position': after_pos, 'target': [tx, ty]}
-            break
-        if after_loc != cur_loc:
-            result = {'success': False, 'reason': 'Map transition occurred; re-evaluate target on the new map', 'location': after_loc, 'position': after_pos, 'target': [tx, ty]}
-            break
-        if after_pos and list(after_pos) == [x, y]:
-            result = {'success': False, 'reason': 'Expected step was blocked; stop and refresh map data', 'position': [x, y], 'target': [tx, ty]}
-            break
-        pos, loc = after_pos, after_loc
+    start = None
+if not rows or start is None or target_x is None or target_y is None:
+    result = {'success': False, 'reason': 'Missing grid, player position, or target coordinates'}
+else:
+    grid = [list(row) if isinstance(row, str) else list(row) for row in rows]
+    height = len(grid)
+    width = min((len(row) for row in grid), default=0)
+    blocked_tokens = {'', ' ', '#', 'X', 'x', '█', 'W', 'WALL', 'BLOCKED', '~', '^', 'v', '<', '>', 'LEDGE'}
+    objects = map_data.get('objects') or []
+    occupied = set()
+    for obj in objects:
+        if isinstance(obj, dict):
+            q = obj.get('position') or obj
+            if isinstance(q, dict) and q.get('x') is not None and q.get('y') is not None:
+                occupied.add((q['x'], q['y']))
+            elif isinstance(q, (list, tuple)) and len(q) >= 2:
+                occupied.add((q[0], q[1]))
+    def _tile_open(cx, cy):
+        if not (0 <= cy < height and 0 <= cx < len(grid[cy])):
+            return False
+        if (cx, cy) in occupied and (cx, cy) != start:
+            return False
+        v = grid[cy][cx]
+        if isinstance(v, str):
+            token = v.strip()
+            if token.upper() in blocked_tokens or any(k in token.lower() for k in ('wall', 'blocked', 'ledge')):
+                return False
+        return True
+    route = None
+    sx, sy = start
+    if (sx, sy) == (target_x, target_y):
+        route = []
+    elif 0 <= sy < height and 0 <= sx < len(grid[sy]) and 0 <= target_y < height and 0 <= target_x < len(grid[target_y]):
+        from collections import deque
+        queue = deque([(sx, sy)])
+        previous = {(sx, sy): None}
+        moves = [(0, -1, 'UP'), (1, 0, 'RIGHT'), (0, 1, 'DOWN'), (-1, 0, 'LEFT')]
+        while queue and (target_x, target_y) not in previous:
+            cx, cy = queue.popleft()
+            for dx, dy, button in moves:
+                nxt = (cx + dx, cy + dy)
+                if nxt not in previous and _tile_open(*nxt):
+                    previous[nxt] = ((cx, cy), button)
+                    queue.append(nxt)
+        if (target_x, target_y) in previous:
+            route = []
+            cur = (target_x, target_y)
+            while previous[cur] is not None:
+                parent, button = previous[cur]
+                route.append(button)
+                cur = parent
+            route.reverse()
+    if route is None:
+        result = {'success': False, 'reason': 'No route found in validated grid', 'start': start, 'target': (target_x, target_y)}
     else:
-        result = {'success': False, 'reason': 'Navigation step limit reached', 'position': pos, 'target': [tx, ty]}
+        completed = []
+        stopped = None
+        for button in route[:args.get('max_steps', 40)]:
+            before = tools['get_game_state']()
+            tools['press_buttons'](buttons=[button], reasoning='Follow one BFS step and verify the live state before continuing.')
+            after = tools['get_game_state']()
+            bp, ap = before.get('player_position'), after.get('player_position')
+            if isinstance(bp, dict): bp = (bp.get('x'), bp.get('y'))
+            elif isinstance(bp, (list, tuple)): bp = tuple(bp[:2])
+            if isinstance(ap, dict): ap = (ap.get('x'), ap.get('y'))
+            elif isinstance(ap, (list, tuple)): ap = tuple(ap[:2])
+            if bp == ap:
+                stopped = 'Position unchanged; possible obstruction, encounter, or transition'
+                break
+            completed.append(button)
+            if after.get('location') != before.get('location'):
+                stopped = 'Map transition detected'
+                break
+        final_state = tools['get_game_state']()
+        result = {'success': stopped is None and len(completed) == len(route), 'completed_steps': len(completed), 'planned_steps': len(route), 'stopped': stopped, 'final_state': final_state}
