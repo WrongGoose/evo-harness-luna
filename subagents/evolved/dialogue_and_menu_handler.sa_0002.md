@@ -8,12 +8,12 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Navigate the current dialogue or menu from its visible state, verify each selection change, and avoid repeating inputs that produce no visible menu progress.
+Safely advance or close the current dialogue/menu, verifying the result after each input and avoiding repeated inputs when the state does not change.
 
 ## Returns when
 
-The dialogue/script has ended and current game state confirms the next actionable mode, or progress is blocked by a distinct non-dialogue state.
+Return when dialogue/menu is closed, a meaningful state transition occurs, or the interface remains unchanged after a reasonable alternative and requires orchestrator-level recovery.
 
 ## Instructions
 
-Handle dialogue and menus by reading the current visible selection and context before each input. Unchanged map coordinates are expected while a menu is open and are not evidence that a menu input failed. Verify cursor movement from the visible menu state, not from overworld coordinates. If a directional input does not visibly change the selection, do not repeat it blindly: check for a boundary, wraparound, or a different menu state, then use the appropriate confirm or cancel button only when its effect is understood. Avoid selecting or using consumables when the task only requires inspection. Close nested menus deliberately and verify the resulting screen before continuing. For quest items or objective status, distinguish a partial pocket listing from definitive evidence that an item is absent.
+Handle dialogue and menus with strict state verification. Before acting, inspect the current game state and determine whether the game is in overworld, dialogue, or a menu. Use the appropriate input for that mode; do not assume an input succeeded from the requested action alone. After each input, inspect the fresh state and compare mode, visible text, selection, and position. In dialogue, advance one page at a time and stop when the exchange closes or repeats. In menus, use the displayed selection and verify each transition; do not confuse B closing a submenu with closing the main menu. If the same page, menu selection, or state persists after an input, do not issue the same input repeatedly: try one reasonable alternative or return control with a clear report of the unchanged state. Never claim a handoff, item acquisition, or objective completion without explicit dialogue or state evidence.

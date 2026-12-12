@@ -1,8 +1,8 @@
 """BFS navigation
 
-Find a route on the current map using get_map_data()['grid'] and the live player position, then move one tile at a time while verifying each result. Requires args['x'] and args['y']; stops on malformed data, blocked routes, or failed movement.
+BFS navigation successfully reached multiple reachable lab tiles and the lab exit. A no-route result can be correct for blocked or occupied destinations; target a reachable adjacent tile when the desired tile is occupied, and do not retry an unchanged failed route without new map evidence.
 
-effectiveness: low
+effectiveness: high
 """
 m = tools['get_map_data']()
 s = tools['get_game_state']()
