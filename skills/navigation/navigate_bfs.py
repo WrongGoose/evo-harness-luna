@@ -1,6 +1,6 @@
 """BFS navigation
 
-Navigate to a coordinate using live map data and one-tile verified movement. Recomputes the path after each step, marks failed moves as blocked, and stops if a battle is detected.
+Navigate to a coordinate on the current map using live map data. Verify position and location after each move; stop and report if movement is blocked, a battle actually interrupts movement, or a warp changes maps. Do not treat a stale battle-interruption message as proof that the player is in battle, and do not continue toward a target from a different map.
 
 effectiveness: medium
 """
