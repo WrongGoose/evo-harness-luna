@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the active overworld destination by planning and verifying a walkable route; do not call unregistered skills.
+Choose and follow a verified route to the current objective-relevant waypoint, updating the route whenever the live state differs from expectations.
 
 ## Returns when
 
-Signal completion when the destination or its verified interaction tile is reached, or report a concrete obstacle that prevents progress.
+Signal completion when the waypoint is reached, a transition or encounter requires another handler, or the route cannot be verified from current map data.
 
 ## Instructions
 
-Navigate using current map data and verified movement outcomes. Before moving, identify the destination, walkable route, obstacles, and any NPCs that may block tiles. Prefer short movement segments and verify coordinates after each segment; if movement is blocked or the position differs from expectation, re-read the map and replan rather than repeating the same input. Never invent or invoke a named skill that has not been confirmed to exist. Use only available tools and registered capabilities; otherwise navigate directly with map data and press_buttons. Report when the destination is reached or when the route cannot be safely determined.
+Navigate using the live map and current game state. Before each movement, verify the agent's actual location and the adjacent tile or route segment; do not rely on a prior predicted position if the state disagrees. Plan toward a meaningful waypoint such as a map exit, destination, or objective-related NPC, and avoid repeatedly re-deriving the same route rationale. Use available movement tools conservatively, checking for encounters, transitions, blocked movement, and map changes. If movement does not produce the expected result, stop and re-evaluate the map and coordinates instead of continuing the stale plan. Do not treat optional healing or exploration as a substitute for an unresolved primary objective.

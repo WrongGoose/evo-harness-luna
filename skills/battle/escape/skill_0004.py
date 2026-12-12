@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape an incidental wild battle by selecting RUN, confirming the escape result, and dismissing it to verify return to the overworld. Successfully used against both Pidgey and Rattata.
+Escape a wild battle by advancing the encounter text, navigating the command menu to RUN, confirming, and dismissing the successful escape message before resuming overworld movement.
 
 effectiveness: high
 """

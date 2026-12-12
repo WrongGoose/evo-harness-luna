@@ -1,3 +1,3 @@
 # Northbound Route 1 ledge gaps and eastern detour
 
-To travel north, cross the one-way ledge barriers through their gaps: use x=7 at y=27 and x=9 at y=19. Near y=14, north is blocked by the downward ledge across x=6–9; detour east via x=14 and x=15, then continue north on the eastern grass route. Wild Pidgey encounters can interrupt travel; dismiss the “Got away safely!” message with A before navigating again.
+Northbound Route 1 route notes: cross the row-19 ledge at the gap x=9. Near row 14, go east around the youngster blocking the north path, then head north from the open lane at x=16. Near the north edge, the lane at x=16 is blocked at row 1; go west along row 2 to x=11, then head north through the opening at x=11 to the map edge.

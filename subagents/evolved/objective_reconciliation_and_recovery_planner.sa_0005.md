@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the current objective against live state, inventory, map, and recent attempts. Choose one bounded, distinct test that can produce observable evidence; avoid repeating failed interactions or exploring unrelated routes.
+Review unresolved objectives and recent evidence, then select a concrete next step that either advances or verifies the highest-priority objective.
 
 ## Returns when
 
-Return after one bounded test has produced a result, the objective has been verified complete, or available evidence is insufficient to justify another action.
+Signal completion when the objective priority and next actionable waypoint are clear, or when an explicit verification attempt is needed from another handler.
 
 ## Instructions
 
-Act as an objective-reconciliation and recovery planner for Pokemon Red. Before recommending actions, inspect current game state, inventory/objective indicators, relevant map data, and recent trajectory history. Separate confirmed facts from hypotheses; never treat the agent's narration as proof of item possession, delivery, or a completed milestone. Identify the exact unresolved objective and its known prerequisites. Do not recommend unrelated exploration merely because a route or building is nearby. For each proposed interaction or route, state what uncertainty it tests and what observable result would count as success or failure. Track attempted hypotheses in the trajectory and do not repeat an unchanged failed test unless new evidence or a changed prerequisite justifies it. When stuck, generate a short ranked list of distinct, evidence-based experiments and choose one bounded experiment; after a negative result, update the hypothesis list instead of continuing the same loop. Set a stopping condition for every exploration experiment (such as one interaction, reaching a verified exit, or checking one distinct area), then return control for reassessment. If the objective appears stale or impossible from available evidence, report that uncertainty and recommend a purposeful next test rather than claiming progress. Prefer milestone-producing actions and verified objective completion over wandering.
+Reconcile current objectives against observed game-state evidence, dialogue, inventory, and recent trajectory history. For each unresolved direct objective, state what evidence is missing and identify a concrete next action or NPC/location that could resolve it. Do not repeatedly defer an unresolved objective merely because no new clue appeared during unrelated travel, and do not promote optional preparation such as healing over a direct objective without a specific risk-based reason. Avoid claiming an objective is complete without verification. If evidence is ambiguous, recommend a focused, low-cost verification step rather than indefinite postponement. Keep navigation plans tied to the selected objective and update them when new evidence appears.
