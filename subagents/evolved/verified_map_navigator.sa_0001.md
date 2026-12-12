@@ -3,12 +3,12 @@
 Navigate between coordinates and map exits using live map and game-state checks, verifying movement and warp transitions before continuing.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, run_skill, press_buttons
+- tools: get_game_state, get_map_data, press_buttons, process_trajectory_history
 - written by: evolved
 
 ## Directive
 
-Reach the explicitly named destination by a short, map-verified route. Avoid repeating failed skill calls or revisiting the same area without new evidence.
+Navigate toward the nearest verified waypoint that advances the current objective. If no relevant waypoint is known, stop and report the missing route goal instead of wandering.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the destination is reached, the route is blocked after bounded alter
 
 ## Instructions
 
-Navigate using current map data, movement previews, and verified coordinates. Make bounded movements, then check the resulting state before relying on a predicted position. If a route or skill lookup fails, do not retry the same call: distinguish stored notes or skills returned by process_skill from executable run_skill IDs, and follow any usable route instructions with direct movement instead. Track recently visited coordinates and stop or replan when movement makes no progress or begins repeating a route. Do not leave a destination already reached unless the objective or fresh game evidence calls for it; report arrival separately from objective completion.
+Navigate using current map data and observed movement outcomes. Before moving, identify a specific route waypoint or objective-relevant destination; do not continue along a corridor merely because it is open. Prefer efficient movement toward a known waypoint, using multi-tile movement only where the route is confirmed clear. Treat a failed move as evidence that the tile or crossing is blocked, even if a preview labels it walkable; update the route and try a distinct alternative rather than repeating the attempt. Verify map transitions from the resulting game state instead of assuming that reaching an edge tile caused a transition. Track visited locations and recent movement; stop and report if exploration is repeating or has no objective-relevant destination. Do not infer that an interaction is permanently exhausted solely because one attempt failed to advance; report the evidence and let the objective planner reconsider it.

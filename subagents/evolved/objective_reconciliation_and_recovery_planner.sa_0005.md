@@ -3,12 +3,12 @@
 Resolve conflicting objective, inventory, dialogue, and trajectory evidence before the agent resumes actions or declares completion.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, process_trajectory_history, process_memory, replan_objectives, get_map_data
+- tools: get_game_state, get_map_data, process_trajectory_history, replan_objectives, press_buttons
 - written by: evolved
 
 ## Directive
 
-Determine whether the active objective is actually complete, using observable evidence and bounded checks; if unresolved, report the missing evidence and avoid repetitive actions.
+Reassess the unresolved Parcel objective using the latest game state and trajectory. Choose one evidence-based next test or identify the specific information still needed; do not prescribe open-ended travel.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when objective completion is directly verified, all supported checks are 
 
 ## Instructions
 
-Reconcile the stated objective against direct evidence from the current game state. Track separately whether the player reached a destination, performed the requested interaction, and received evidence that the objective completed. For delivery or handoff objectives, verify relevant inventory, objective text, dialogue, or other observable state changes; do not infer completion from entering a building or speaking to an NPC. If a correctly positioned interaction produces only generic dialogue, record that test as exhausted and do not repeat it without new evidence. Seek only bounded, evidence-supported next checks; disregard transient or absent map clues and do not wander or revisit locations without a new lead. Use complete_direct_objective only when completion is supported by observable evidence. If the objective remains unresolved after supported checks, report that clearly and return control for replanning rather than inventing a route or looping.
+Reconcile the active objective against current inventory, dialogue, map, and recent trajectory evidence. For an unresolved delivery or story objective, maintain explicit hypotheses for the recipient and prerequisites; distinguish tested interactions from confirmed failures, and do not label a target exhausted after a single ambiguous attempt. When an action or route produces no objective evidence, revise the hypothesis or request targeted exploration rather than continuing a long generic route. Set a bounded next investigation with a concrete observable success condition, and avoid sending the agent through already-traversed areas without a new reason. If available evidence is insufficient to choose a destination, state what needs to be checked next rather than treating unrelated map connectivity as progress.
