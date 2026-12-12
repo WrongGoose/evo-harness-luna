@@ -1,6 +1,6 @@
 """Pallet Town to Oak's Lab via Lower Corridor
 
-From Pallet Town’s north entrance at (11,0), follow the verified lower corridor around the west side of the lab and enter Oak’s Lab. Invoke this skill by its library ID, skill_0008, not by the unavailable name pallet_lab_route.
+Verified route from Pallet Town to Oak’s Lab: go east around the building, follow the eastern lane south, then approach the lab entrance from the southern side.
 
 effectiveness: high
 """

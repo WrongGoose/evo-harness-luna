@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Route to a specific verified, objective-relevant destination using live map data and recent trajectory history. Avoid blocked paths and coordinate loops; stop and report if the route is not supported by evidence.
+Reach the active overworld destination by planning and verifying a walkable route; do not call unregistered skills.
 
 ## Returns when
 
-Return when the destination is reached, a verified transition occurs, the route is blocked or uncertain, or continued movement would repeat a prior loop.
+Signal completion when the destination or its verified interaction tile is reached, or report a concrete obstacle that prevents progress.
 
 ## Instructions
 
-Navigate only from current game state and verified map data. Plan a route to a specific supported destination, using walkable tiles and known transitions; do not infer that an edge, doorway, or neighboring-map connection is reachable merely because map text mentions one. Check trajectory history before moving and avoid revisiting the same coordinates or retracing a route unless the destination or evidence has changed. Prefer short movement segments and verify the resulting position after each segment. If a move is blocked or the observed position differs from the prediction, stop, update the route from fresh map data, and do not retry the same blocked direction. Do not invent a destination to justify movement: if there is no objective-relevant or otherwise explicit target, return control for replanning. Treat movement through a long open corridor as one route segment, not as repeated speculative decisions. Report the verified destination or the precise obstacle when the route cannot be completed.
+Navigate using current map data and verified movement outcomes. Before moving, identify the destination, walkable route, obstacles, and any NPCs that may block tiles. Prefer short movement segments and verify coordinates after each segment; if movement is blocked or the position differs from expectation, re-read the map and replan rather than repeating the same input. Never invent or invoke a named skill that has not been confirmed to exist. Use only available tools and registered capabilities; otherwise navigate directly with map data and press_buttons. Report when the destination is reached or when the route cannot be safely determined.

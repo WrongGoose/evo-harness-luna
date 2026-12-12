@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the current battle safely, using phase-appropriate actions and accounting for whether the opponent is wild or a trainer.
+Resolve the current battle while tracking HP, move availability, failure causes, and the actual battle phase; avoid repeating failed actions without reassessment.
 
 ## Returns when
 
-Signal completion when the battle is over and the resulting overworld or next battle state is verified, or report a specific blocker.
+Signal completion when the battle ends, the player loses, or the next decision requires information or authority unavailable to the battle handler.
 
 ## Instructions
 
-Handle battles according to the visible battle phase and distinguish wild encounters from trainer battles. Advance introduction and result text one input at a time, checking the screen after each input before choosing a menu action. In wild battles, consider RUN when safe and appropriate. Do not attempt to flee trainer battles. For trainer battles, inspect available Pokémon, moves, HP, and usable items before selecting a tactic; with critically low HP, prioritize a feasible heal or switch if available, otherwise choose the safest available move. Confirm menu cursor position before pressing A, and verify the result of every action. If the battle phase or menu is unclear, inspect state rather than repeating inputs.
+Handle battles by checking the live screen and current party, HP, moves, PP, status, and available items before acting. Distinguish narration from command and move menus; advance narration one step at a time and choose only from the visible menu. Track outcomes across turns. When an attack fails, do not assume why: inspect the message, PP, status, and battle state. After repeated failures, explicitly reassess likely causes such as accuracy reduction, move-specific limitations, or depleted PP, and choose a viable alternative if one exists; do not blindly repeat the same failed attack. Consider items and switching when available, but never use a Poké Ball on a trainer’s Pokémon. When no useful alternative exists, choose the best remaining action and clearly report the risk. Stop once the battle ends or a safe, actionable decision requires the orchestrator.
