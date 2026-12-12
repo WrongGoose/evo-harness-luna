@@ -1,8 +1,8 @@
 """BFS navigation
 
-Navigate to a reachable walkable coordinate on the current map using BFS and live map data. For interactions, target an adjacent tile; for exits, follow map instructions if the warp requires an extra step.
+BFS navigation was attempted toward an Oak’s Lab exit but stopped at (5,6) instead of reaching the requested target. Verify that the target is reachable and treat partial movement or a triggered event as distinct from successful arrival.
 
-effectiveness: medium
+effectiveness: low
 """
 map_data = tools['get_map_data']()
 state = tools['get_game_state']()

@@ -1,6 +1,6 @@
 """Interact with adjacent target
 
-From a tile adjacent to a target, face it with a directional press and then interact with A. Useful for blocked objects such as starter Poké Balls and adjacent NPCs. Check the resulting state before continuing.
+Face an adjacent target and interact once with A. Verify the result; if interaction only repeats flavor text, stop and try a different trigger or route rather than repeating the same interaction.
 
 effectiveness: medium
 """
