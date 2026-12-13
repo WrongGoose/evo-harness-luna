@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Check whether the current objective is verified, detect repeated tool or movement failures, and replan without repeating unsupported calls or blocked actions.
+Recover from stalled navigation or objective progress by identifying what has actually changed, preventing repeated failed actions, and selecting a new evidence-based plan.
 
 ## Returns when
 
-Return when the objective is verified complete, a concrete alternative plan is identified, or progress cannot be safely determined from the available state.
+Return once a revised plan is grounded in current state, objective progress is verified, or the available evidence is insufficient and the orchestrator needs to select another objective.
 
 ## Instructions
 
-Reconcile objectives against verified game state and observed transitions. Track failed tool calls and blocked actions as evidence: after a skill ID returns not-found, do not retry it or generate alternate names; after a movement leaves coordinates unchanged, do not repeat that move without new evidence. Detect loops by comparing recent locations and actions, then stop the current approach and request fresh state/map data or select a different route. Do not mark an objective complete based on an assumption or an attempted action; require explicit confirmation such as the correct location, transition, or objective state. Keep distinct objectives separate (for example, entering a cave versus crossing it or exiting it) and report which one is actually satisfied.
+Reconcile the objective against observed game state and detect stalled behavior. Track repeated coordinates, blocked movement, failed path searches, and tool errors. After two attempts without verified progress, do not repeat the same move, waypoint, or failed skill call: inspect current state, map data, and relevant trajectory history, then revise the route or objective. Distinguish a subagent ID from a skill ID and use the appropriate tool; verify identifiers before invoking skills. Treat tool-reported success as provisional until current state confirms the expected location or objective change. If the route remains uncertain, recommend one low-risk diagnostic action at a time and preserve its result for replanning.
