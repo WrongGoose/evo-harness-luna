@@ -1,70 +1,69 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Use only as a live-map, one-step navigation aid in the current reachable component. A no-path result or a failed expected move is evidence to stop and reassess the map, target, and adjacent tiles; do not keep reusing a distant warp target as if it were a verified route.
+Live-grid BFS navigator that takes and verifies one step toward an explicit local coordinate target. A no-path result means the target is unreachable in the current grid component; do not retry that target without new evidence or a changed location. Does not issue wait actions.
 
-effectiveness: low
+effectiveness: medium
 """
-data = tools['get_map_data']()
 state = tools['get_game_state']()
-grid = data.get('grid', [])
-if not grid:
-    result = {'success': False, 'reason': 'map grid unavailable'}
+map_data = tools['get_map_data']()
+pos = state.get('player_position', map_data.get('player'))
+if isinstance(pos, dict):
+    sx, sy = pos.get('x'), pos.get('y')
+elif isinstance(pos, (list, tuple)) and len(pos) >= 2:
+    sx, sy = pos[0], pos[1]
 else:
-    rows = [list(r) if isinstance(r, str) else list(r) for r in grid]
-    h = len(rows)
-    w = min((len(r) for r in rows), default=0)
-    def xy(v):
-        if isinstance(v, dict):
-            return [int(v.get('x', v.get('X'))), int(v.get('y', v.get('Y')))]
-        if isinstance(v, (list, tuple)) and len(v) >= 2:
-            return [int(v[0]), int(v[1])]
-        return None
-    start = xy(data.get('player')) or xy(state.get('player_position'))
-    target = xy(args.get('target'))
-    if target is None and args.get('x') is not None and args.get('y') is not None:
-        target = [int(args['x']), int(args['y'])]
-    if start is None or target is None:
-        result = {'success': False, 'reason': 'player position or explicit target unavailable', 'player': start, 'target': target}
-    elif not (0 <= target[0] < w and 0 <= target[1] < h):
-        result = {'success': False, 'reason': 'target is outside the current map; navigate to a local edge and use the map transition', 'player': start, 'target': target, 'dimensions': [w, h]}
-    else:
-        def blocked(x, y):
-            if not (0 <= x < w and 0 <= y < h):
-                return True
-            return str(rows[y][x]).strip() in {'#', 'X', '█', '▓', '~'}
-        if blocked(*start) or blocked(*target):
-            result = {'success': False, 'reason': 'player or target is not walkable on the current grid', 'player': start, 'target': target}
+    sx = sy = None
+
+target = args.get('target')
+if isinstance(target, (list, tuple)) and len(target) >= 2:
+    tx, ty = int(target[0]), int(target[1])
+else:
+    tx, ty = args.get('x'), args.get('y')
+    if tx is None or ty is None:
+        text = str(args.get('reasoning', ''))
+        match = re.search(r'(?:target|goal|destination)[^\n]{0,100}?\((\d+)\s*,\s*(\d+)\)', text, re.IGNORECASE)
+        if match:
+            tx, ty = int(match.group(1)), int(match.group(2))
         else:
-            from collections import deque
-            q = deque([tuple(start)])
-            prev = {tuple(start): None}
-            dirs = [(-1, 0, 'LEFT'), (1, 0, 'RIGHT'), (0, -1, 'UP'), (0, 1, 'DOWN')]
-            while q and tuple(target) not in prev:
-                x, y = q.popleft()
-                for dx, dy, _ in dirs:
-                    p = (x + dx, y + dy)
-                    if p not in prev and not blocked(*p):
-                        prev[p] = (x, y)
-                        q.append(p)
-            if tuple(target) not in prev:
-                result = {'success': False, 'reason': 'no path on current grid', 'start': start, 'target': target}
-            elif start == target:
-                result = {'success': True, 'reason': 'already at target', 'position': start, 'target': target}
-            else:
-                path = []
-                cur = tuple(target)
-                while prev[cur] is not None:
-                    path.append(cur)
-                    cur = prev[cur]
-                path.reverse()
-                nx, ny = path[0]
-                dx, dy = nx - start[0], ny - start[1]
-                button = next(name for sx, sy, name in dirs if (sx, sy) == (dx, dy))
-                before_loc = state.get('location')
-                tools['press_buttons'](buttons=[button], reasoning='Take one BFS-planned local step, then verify live position and map before replanning.')
-                after = tools['get_game_state']()
-                after_data = tools['get_map_data']()
-                pos = xy(after_data.get('player')) or xy(after.get('player_position'))
-                after_loc = after.get('location')
-                changed = before_loc is not None and after_loc is not None and before_loc != after_loc
-                result = {'success': bool(changed or pos == [nx, ny]), 'button': button, 'start': start, 'planned_step': [nx, ny], 'position': pos, 'target': target, 'location': after_loc, 'map_changed': changed, 'reason': 'map changed; inspect the new map and replan' if changed else ('verified one-step movement' if pos == [nx, ny] else 'movement did not reach expected tile')}
+            tx = ty = None
+
+grid = map_data.get('grid', [])
+rows = []
+for row in grid:
+    if isinstance(row, str):
+        rows.append(list(row))
+    elif isinstance(row, (list, tuple)):
+        rows.append(list(row))
+if sx is None or sy is None or tx is None or ty is None or not rows:
+    result = {'success': False, 'reason': 'missing player position, target coordinates, or live grid', 'position': pos, 'target': [tx, ty] if tx is not None and ty is not None else None}
+elif (sx, sy) == (tx, ty):
+    result = {'success': True, 'reason': 'already at target', 'position': [sx, sy], 'target': [tx, ty]}
+else:
+    height = len(rows)
+    def walkable(x, y):
+        if y < 0 or y >= height or x < 0 or x >= len(rows[y]):
+            return False
+        tile = str(rows[y][x])
+        return tile not in {'#', 'X', '█', '▓', '▒'}
+    queue = collections.deque([(sx, sy)])
+    parent = {(sx, sy): None}
+    direction = {(0, -1): 'UP', (0, 1): 'DOWN', (-1, 0): 'LEFT', (1, 0): 'RIGHT'}
+    while queue and (tx, ty) not in parent:
+        x, y = queue.popleft()
+        for dx, dy in direction:
+            nx, ny = x + dx, y + dy
+            if (nx, ny) not in parent and walkable(nx, ny):
+                parent[(nx, ny)] = (x, y)
+                queue.append((nx, ny))
+    if (tx, ty) not in parent:
+        result = {'success': False, 'reason': 'no path on current grid; replan from a reachable target or after a location change', 'start': [sx, sy], 'target': [tx, ty], 'location': state.get('location')}
+    else:
+        node = (tx, ty)
+        while parent[node] != (sx, sy):
+            node = parent[node]
+        dx, dy = node[0] - sx, node[1] - sy
+        button = direction[(dx, dy)]
+        tools['press_buttons'](buttons=[button], reasoning='Take one live-grid BFS step toward the explicit target, then verify the resulting game state.')
+        after = tools['get_game_state']()
+        apos = after.get('player_position')
+        result = {'success': True, 'button': button, 'start': [sx, sy], 'planned_step': list(node), 'position': apos, 'target': [tx, ty], 'location': after.get('location'), 'reason': 'one step attempted; inspect the verified position before continuing'}

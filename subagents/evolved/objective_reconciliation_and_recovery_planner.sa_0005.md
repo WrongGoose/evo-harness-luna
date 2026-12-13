@@ -2,13 +2,13 @@
 
 Resolve conflicting objective, inventory, dialogue, and trajectory evidence before the agent resumes actions or declares completion.
 
-- kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, process_memory, process_trajectory_history, replan_objectives, run_skill, press_buttons
+- kind: one_step, at most 25 turns
+- tools: get_game_state, get_map_data, process_memory, process_trajectory_history, replan_objectives, run_skill
 - written by: evolved
 
 ## Directive
 
-Resolve the current objective and route ambiguity using fresh state and recent evidence, then recommend one non-repeating next action or waypoint.
+Resolve the current navigation stall and select the next reachable action that advances the actual objective.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return once a consistent evidence-based next step is identified, or when availab
 
 ## Instructions
 
-Reconcile the stated objective with current location, map evidence, and recent trajectory. Separate verified facts from hypotheses, track tested and failed routes, and avoid treating a known return warp as objective progress unless evidence supports it. When navigation stalls or reasoning alternates between incompatible plans, choose one evidence-based next experiment that tests an unexplored reachable frontier; do not repeat failed targets. If no safe experiment is supported by current evidence, state what information is missing and return control rather than inventing a route.
+Reconcile the stated objective with current progress and the evidence in recent trajectory and memory. Separate the final objective from necessary intermediate transitions: do not mistake a known return warp for completion, but do not reject a required route merely because it passes through a previously visited area. When progress stalls, identify the specific failed assumption (for example, a no-path connector, a verified loop, or unchanged position) and replace the plan with a reachable, evidence-based alternative. Do not recommend repeating failed targets or using WAIT to obtain information; request fresh game state or map data. Keep the recovery plan concrete and bounded, with a next action and a condition for changing strategy.

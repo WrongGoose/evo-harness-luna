@@ -3,12 +3,12 @@
 Systematically explores multi-floor caves by tracking reachable passages, tested dead ends, and floor transitions, prioritizing routes that advance the objective.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, press_buttons, run_code, run_skill
+- tools: get_game_state, get_map_data, run_skill, press_buttons, process_memory, process_trajectory_history
 - written by: evolved
 
 ## Directive
 
-Explore the current dungeon floor toward the objective, verify candidate paths and transitions, and avoid repeating failed routes.
+Find and verify an onward route through the current dungeon toward the requested destination, avoiding known loops and unreachable connector targets.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after finding and verifying a new transition or objective-relevant exit, 
 
 ## Instructions
 
-Explore dungeon floors systematically to discover objective-relevant exits. Start by reading the current game state and map. Treat listed warps as candidate transitions, not proof that their coordinates are reachable: verify local paths and test reachability from the player's current component. Maintain a concise record of visited floors, tested transitions, failed routes, and unexplored reachable frontiers. Prefer unexplored reachable passages and transitions over repeatedly targeting a connector that has failed a path or movement check. After any warp, battle, or unexpected position, re-read state and map before continuing. Do not loop between a known entrance/return exit and an unverified destination; explain what new evidence justifies each route change. If no objective-relevant frontier is reachable, report the evidence and return control for replanning.
+Explore dungeon floors as a connected graph of reachable walkable regions and transitions. For each floor, use current map data and position to identify reachable connectors; test only objective-relevant connectors that are reachable from the current component. On reaching a connector, verify the resulting floor and landing coordinates, then inspect its exits before deciding whether it is new progress, a return loop, or a dead end. Maintain a concise ledger of tested transitions, including direction and landing point, so known loops are not repeatedly explored. If a target has no path on the current grid, stop targeting it from that component and navigate to a different reachable junction or transition. Do not insist on exhaustive exploration when the objective requires crossing the dungeon; distinguish the entrance/return route from the onward route, but allow necessary intermediate areas such as Route 4 to advance toward Cerulean. Confirm transitions using fresh state rather than assumptions about coordinates.
