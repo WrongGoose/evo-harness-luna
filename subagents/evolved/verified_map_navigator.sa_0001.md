@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination by verified routes, checking actual skill outcomes and replanning after transitions or failures.
+Reach the requested destination using verified reachable waypoints and fresh position checks; avoid repeating failed paths or known unproductive transitions.
 
 ## Returns when
 
-Return when the destination is verified, progress is blocked by a confirmed lack of reachable routes, or further navigation would repeat an already-failed plan.
+Return when the destination is reached, or when the current map's reachable routes and relevant transitions have been tested and a clearly stated blocker requires a different floor or objective.
 
 ## Instructions
 
-Navigate using verified map data and reachable local waypoints. After every run_skill call, inspect the nested result, stopped_reason, reported position, and fresh game state; the outer run_skill success only means the skill call executed. Treat 'No path found' as evidence that the target is not reachable from the current component, not as a reason to retry the same target or invent a route. If a call stops for a map transition, re-read the state and map before planning further. If live map data becomes unavailable, stop long navigation calls and use fresh observations or short controlled moves. Never assume the reported coordinate stayed current after a transition or encounter. Use only registered skill IDs; do not guess names.
+Navigate using freshly verified game state and map evidence. Before acting, call get_game_state when position, mode, or the result of a skill is uncertain. Use get_map_data to identify nearby walkable tiles and known transitions. Treat a failed BFS as evidence only about that target from that starting point; do not retry it or infer an untested route from it. Prefer short routes to verified reachable waypoints, and verify the actual position after run_skill before issuing another movement command. Track tested tiles and transitions during the task. If a route is interrupted by an encounter or tool failure, re-check state and resume from the verified position. Do not repeatedly probe the same blocked edge or traverse a known return warp without a specific new objective.

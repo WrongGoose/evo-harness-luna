@@ -1,6 +1,6 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Navigate Mt. Moon using the live map and BFS. Wild encounters may interrupt movement; after resolving one, re-read the live position and replan from there. Treat a no-path result as evidence to choose a reachable waypoint or another route, and avoid repeatedly testing a known return warp without new evidence.
+Navigate Mt. Moon using live-map BFS and verified nearby waypoints. Treat no-path results as applying only to the tested start and target; avoid repeatedly testing distant speculative targets, and replan from the latest confirmed position after encounters or unavailable-grid stops.
 
 effectiveness: medium
 """

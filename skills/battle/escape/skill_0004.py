@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape an optional wild battle by advancing any intro text, selecting RUN from the command menu, confirming, and dismissing the “Got away safely!” message. Verify that battle mode has ended and inspect the fresh overworld position before navigating.
+Escape an optional wild battle, dismiss the escape message, and verify overworld control before resuming the route. Confirmed successful against wild Zubat and Geodude.
 
 effectiveness: high
 """

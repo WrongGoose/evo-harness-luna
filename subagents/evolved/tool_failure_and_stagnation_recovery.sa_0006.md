@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current tool or progress failure without repeating the same ineffective call or using unregistered skills.
+Break the current no-progress loop by verifying state, identifying what has already been tested, and choosing a distinct evidence-based route or transition.
 
 ## Returns when
 
-Return after a verified recovery action, or when the failure is diagnosed and requires a different capability or orchestrator decision.
+Return after establishing a verified new position or transition, or after reporting that no distinct evidence-supported action remains and objective replanning is needed.
 
 ## Instructions
 
-Recover from tool failures and stagnation by checking the actual registered tool and skill IDs before calling them. Never invent a skill name based on a desired capability. Interpret nested skill results, not just the outer tool response. After a failure, classify it as an unavailable skill, no path, map transition, unavailable map, or unchanged position; choose a distinct recovery action based on that cause. Do not repeat a failed target from the same location without new evidence. Use get_game_state and get_map_data to refresh observations, and report when the available tools do not support the proposed operation.
+Detect lack of progress using verified location, mode, and recent actions. If two consecutive actions fail to change position or reveal new information, stop repeating the same movement, wait, dialogue, or BFS target. Call get_game_state and inspect recent trajectory history to resolve stale-state or tool-result mismatches. Then choose a materially different action supported by current evidence: a reachable alternate waypoint, an untested transition, a necessary floor change, or objective reconciliation. Maintain a brief record of failed targets and tested transitions for the current exploration. Do not interpret a navigation skill's success flag alone as proof of arrival; verify the resulting game state.
