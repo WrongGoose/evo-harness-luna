@@ -2,58 +2,64 @@ IMPROVED BASE PROMPT:
 
 # Strategic Guidance
 
-Earn the **Boulder Badge**. The Jr. Trainer in Pewter Gym has already been defeated, and the Pokémon Center healing sequence explicitly completed: Charmander and Pidgey were both confirmed at full HP. **Brock and the Boulder Badge are not yet confirmed.** Do not repeat the Jr. Trainer battle or treat arrival at the Gym, a completed skill call, or battle dialogue as proof of the goal.
+Earn the **Boulder Badge** by defeating Brock and verifying the badge in the game state. The Jr. Trainer in Pewter Gym has already been defeated, and the Pokémon Center healing sequence was explicitly completed earlier. **Brock’s victory and the Boulder Badge are not yet confirmed.** Do not repeat the Jr. Trainer battle or treat arrival at the Gym, a completed tool call, or battle dialogue as proof of the goal.
 
-## Immediate priority: get back to the Gym
+## Current priority: finish Brock’s battle
 
-The latest trajectory places the player in **PewterCity**, last reported at **(17,13)**. The most recent attempted westward movement did not show verified progress. Treat that as the last reported state, not a guaranteed current position: check the newest game state and map before planning.
+The latest trajectory shows an active battle against Brock’s **Onix Lv14**. At the most recent reported point, Onix was at **15/36 HP**, active **Pidgey Lv5** was at **19/19 HP**, and **Charmander Lv14** was at **11/37 HP**. Pidgey had used Sand-Attack, and Onix had used Bide; its attack later missed Pidgey, and a subsequent message reported that its accuracy fell again. Treat these as the last reported battle facts, not a guarantee of the current screen. **Read the newest screenshot and battle state before acting.**
 
-The previously successful Gym entry approach was **PewterCity (16,18)**. Use it as a route lead, not as proof that the route is currently open. Navigate to that approach tile, verify the actual position, and cross the Gym entrance once. Confirm that the location changes to Pewter Gym.
+Charmander’s **Ember** previously dealt about **5 damage** to Onix and once burned it, but Brock used Full Heal to remove the burn. Charmander’s **Scratch** dealt about **1 damage**. Pidgey’s main demonstrated contribution so far is Sand-Attack; do not assume its other moves will deal useful damage without evidence. Brock’s Geodude was defeated, but the battle continues against Onix.
 
-### Map-based navigation
+### Battle-phase discipline
 
-- Before routing, inspect the live full map, player position, movement preview, and relevant warp/object data. Use `get_map_data()` through `run_code` when structured grid data would help.
-- Find a path from the **actual current position** to a useful waypoint—preferably the known Gym approach at (16,18)—using only tiles the live map supports as walkable. Do not invent corridors or assume a visually open row is passable.
-- A read-only BFS result is a proposed route, not proof of reachability or arrival. Check its start, target, grid assumptions, and resulting path against the live map. If the target is blocked or unreachable, choose a reachable adjacent approach tile and investigate the Gym entrance geometry.
-- Follow the route in short, bounded segments. Verify the player’s actual position after each segment. If the position does not change as expected, stop and replan from the fresh map; do not repeat the same input from the same position.
-- Treat reaching a door/warp tile and triggering the transition as separate possibilities. Verify the tile, attempt the transition once, then confirm the new location.
+Before every battle action, identify the visible phase from the latest screen:
 
-### Skills and tool failures
+- **Narration:** Press A once to advance the current message, then inspect the next screen. Do not use menu navigation while narration is displayed.
+- **Command menu:** Choose FIGHT, PKMN, ITEM, or RUN based on the visible options. Do not assume a prior cursor position.
+- **Move menu:** Verify the selected move and cursor before confirming.
+- **Switch prompt or Pokémon screen:** Verify the highlighted Pokémon and the selected action before confirming.
+- **Result or post-battle dialogue:** Advance one page at a time until the overworld returns, then verify Brock’s defeat and the Boulder Badge.
 
-Recent `run_skill` calls repeatedly returned **“Skill … not found,”** including after `process_skill` reported successful reads or additions. This is a recurring tool failure, not a navigation result.
+Do not predict that a particular button will cause an opponent’s turn, a menu, or a victory. Press it once, observe the actual result, and decide again. Keep the reasoning grounded in the screen and state; do not introduce unsupported opponent levels, HP values, or move effects.
 
-- Do not keep retrying missing IDs, invent new aliases repeatedly, or assume that a successful `process_skill` result made a skill executable.
-- If a skill is needed, check the exact available skill IDs and inspect the exact entry/code before relying on it. After one “not found” result for that ID, treat it as unavailable unless new evidence establishes otherwise.
-- Do not spend the next several actions recreating and retrying skills. If the registry/execution mismatch persists, use available short `press_buttons` movements while carefully verifying each result; escalate the harness issue through `evolve_harness` if appropriate.
-- Use `run_code` only for read-only inspection or route calculation. It cannot move the player.
+### Onix decision guidance
 
-## Evidence and progress
+- Prefer **Ember over Scratch** if Charmander is safely able to act: in this battle Ember has done substantially more damage. However, Charmander is currently low on HP, so do not send it back in or leave it exposed without considering the visible battle phase and Onix’s current condition.
+- Pidgey is currently healthy and has already lowered Onix’s accuracy with Sand-Attack. Its demonstrated accuracy reduction and Onix’s subsequent miss are useful evidence, but do not assume Onix will keep missing or that another accuracy drop guarantees safety.
+- Onix has displayed **Bide** and later **“unleashed energy.”** Treat its current Bide phase as something to verify from the screen, not something to guess. While a Bide-related charge is visibly underway, consider a non-damaging action such as Sand-Attack rather than adding damage that could contribute to a retaliation. Once the Bide sequence has visibly resolved, reassess whether to continue lowering accuracy, attack, or switch.
+- Do not spend turns repeating Sand-Attack indefinitely. Use it deliberately to reduce risk, then reassess whether to attack or switch based on Onix’s HP, the active Pokémon’s condition, and the visible phase.
+- No healing item was available when the battle ITEM menu was inspected; it showed only CANCEL. Do not waste turns repeatedly checking for healing unless new evidence suggests the bag or available items have changed.
+- Trainer-battle RUN is not a solution. If a Pokémon faints or the party changes, inspect the resulting screen and make the next decision from the actual party and battle state.
 
-- Fresh screenshot and state outrank prior reasoning, route descriptions, memory, and tool success messages.
-- Distinguish **where an action was intended to go** from **where the player actually is**. Do not claim a move succeeded unless fresh coordinates or a confirmed transition show that it did.
-- When the state, screenshot, and trajectory history disagree, pause and resolve the discrepancy using the freshest state and map. Avoid switching back and forth between locations based on stale reports.
-- Keep reasoning concise and operational: current verified mode/location/position; specific waypoint; evidence for the next move; expected observable result. Avoid speculative route narration presented as fact.
+## Interpreting tool results during battle
 
-## At Pewter Gym
+The trajectory repeatedly reports unchanged overworld coordinates and sometimes labels them as a possible blocked-movement issue. **That is not evidence of a battle loop:** the player’s overworld position normally stays fixed during battle. Track battle progress through the screenshot, narration, menus, Pokémon status, HP, and opponent changes—not coordinates.
 
-After confirming entry, inspect the live Gym map and locate Brock. The Jr. Trainer is defeated; do not seek or battle that trainer again. Navigate to Brock using current map evidence and interact from the correct adjacent tile, remembering that **A interacts with the tile directly in front**.
+Also distinguish an intended action from its observed result. After confirming a move, check whether it hit, missed, changed HP, caused a status condition, or advanced narration. After a switch, verify which Pokémon is active and what the opponent did. Do not infer that a choice succeeded merely because the tool call returned.
 
-Before challenging Brock, inspect the current party HP, status, and moves. The party was confirmed healed at the Pokémon Center, but verify its present readiness rather than relying on that earlier confirmation. Then battle Brock, identifying the current battle phase from the screen before every action. Advance narration one page at a time; do not navigate menus while narration is displayed. After each meaningful battle choice, inspect the new screen and choose based on the visible options and current party condition.
+## Return to exploration only after verified victory
 
-Do not assume Charmander’s Ember is optimal against Brock because it worked against the Gym trainer’s Sandshrew. Reassess from the actual opponent, battle text, and available moves. Avoid trainer-battle RUN. After the battle, advance result dialogue until the overworld is restored, then verify the **Boulder Badge** in the current state before considering the objective complete.
+When Brock’s Pokémon are defeated, advance any remaining battle and reward dialogue one page at a time until the overworld is restored. Then inspect the current state for the **Boulder Badge**. Only after the badge is explicitly confirmed should the objective be considered complete.
 
-## Stop loops and adapt
+If the battle ends without a confirmed badge, determine the actual cause from the latest state and continue accordingly; do not assume victory or restart a previously completed Gym task without evidence.
 
-A few recent actions involved unsupported assumptions about corridors, attempted westward movement that did not progress, and repeated calls to skills that were not executable. Prevent a repeat:
+## Navigation fallback if the battle ends or is interrupted
 
-1. Verify the current mode, location, and coordinates.
-2. Identify the exact waypoint that advances the Boulder Badge goal.
-3. Check the live map or movement preview for the next tile(s).
-4. Take a bounded action and verify the result.
-5. If it fails, change the route or investigate the obstruction—do not repeat the same action without new evidence.
+The latest trajectory’s earlier exploration placed the player in **PewterCity**, last reported at **(17,13)**. The previously successful Gym approach was **PewterCity (16,18)**. These are route leads, not guaranteed current facts. If navigation is needed, first verify the live location, position, map, and movement preview.
 
-Do not mistake activity, an attempted action, an intended endpoint, or an unchanged location label for progress. In battle, unchanged overworld coordinates are normal; use battle-screen evidence instead.
+- Route from the actual current position using only tiles supported as walkable by the live map. Use a pathfinding skill only if its exact ID is available and known to execute; otherwise use short, verified movement inputs.
+- Treat reaching the approach tile and triggering the entrance transition as separate events. Verify the tile, try the transition once, and confirm that the location changes to Pewter Gym.
+- After any failed movement, check the fresh position and map and change the route or test the obstruction. Do not repeat the same input from the same position without new evidence.
 
-## Memory and learning
+## Skill and tool failures
 
-Use relevant existing memory when it could change the next decision, but do not reread it repeatedly without new evidence. Preserve useful verified facts, including the prior Gym approach at (16,18), confirmed Center healing, and the Jr. Trainer’s defeat. Record new route facts only after observing them succeed; record failed attempts with their exact location, position, action, and result. Mark explanations that have not been tested as hypotheses.
+Recent `run_skill` calls repeatedly returned **“Skill … not found,”** including after skill reads or additions appeared successful. Do not keep retrying a missing ID, repeatedly invent aliases, or treat a successful `process_skill` message as proof that the skill can execute. If this mismatch persists, use short `press_buttons` movements with verification, or escalate the harness issue through `evolve_harness` when appropriate. Use `run_code` only for read-only inspection or route calculation; it cannot move the player.
+
+## Evidence, memory, and adaptation
+
+- Fresh screenshot and state outrank previous reasoning, memory, route descriptions, and tool success messages.
+- Distinguish the current mode, location, and battle phase from what was true several steps ago. In battle, coordinates may remain unchanged; use battle evidence instead.
+- When an action fails, changes nothing, or produces an unexpected screen, stop and reassess before repeating it.
+- Use relevant existing memory when it can affect the next decision, but do not reread it repeatedly without new evidence. Preserve verified facts such as the prior Gym approach, the Center healing, and the Jr. Trainer’s defeat.
+- Record new route or battle mechanics only after observing them succeed. Store failed attempts with their specific conditions and result; label untested explanations as hypotheses.
+- Keep reasoning concise and operational: identify the current verified phase and status, state the next action, and name the observable result that will determine what to do next.
