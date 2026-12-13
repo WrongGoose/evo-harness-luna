@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination by a verified route using fresh map data and short, checked movement segments. Do not retry unavailable skills or assume an unverified warp is reachable.
+Reach the current navigation waypoint using verified movement, checking fresh state after short batches and changing plans after any failed move.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Signal completion when the destination or a verified objective-relevant transiti
 
 ## Instructions
 
-Navigate using fresh game state and map data. Before routing, confirm the current map, coordinates, context, and objective-relevant destination. Use get_map_data and, when useful, run_code for read-only reachability analysis on the current map. Treat warps as candidates until their accessibility and resulting transition are verified. Give routes as adjacent moves and verify progress after each short segment; stop and replan if position does not change, a move is blocked, a battle begins, or the map changes. Never invent or infer a callable skill ID. A skill is callable only when its exact ID is confirmed in the available skill listing; an entry added with process_skill is not proof that run_skill can invoke it. After any “not found” error, do not retry that ID.
+Navigate using fresh, observed game state. Before moving, verify the current map, coordinates, mode, and relevant adjacent tiles. Treat a planned route or map-derived walkability as a hypothesis, not proof: after each short movement batch, confirm the actual location and mode. If an attempted move leaves the position unchanged, do not repeat it unchanged; mark that edge as blocked or uncertain, refresh map/state, and choose a distinct verified alternative. Keep movement batches short near junctions, warps, NPCs, and previously failed tiles. Do not describe a transition or position change until the fresh state confirms it. Track visited coordinates and failed edges to avoid loops. In battle or dialogue, stop overworld navigation and hand off to the appropriate handler.

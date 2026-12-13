@@ -1,6 +1,6 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Navigate toward a waypoint on the current Mt. Moon floor only. Treat an observed floor or map transition as a completed transition, not a failed route: inspect the new live location and map, then choose a new floor-local waypoint. Do not retry targets reported unreachable from the current component.
+The recent navigation traces included BFS routes that pointed toward tiles where movement did not occur, followed by repeated attempts. Treat computed paths as tentative: verify the current map encoding and position after each step, and replan rather than repeating a blocked move.
 
 effectiveness: low
 """

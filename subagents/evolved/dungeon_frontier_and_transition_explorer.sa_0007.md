@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Explore the current dungeon toward the active objective, prioritizing reachable untested transitions and verifying each map change.
+Find and verify an untested dungeon transition that advances the objective, avoiding exhausted components and adapting to observed movement failures.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Signal completion on reaching the objective-relevant exit or destination; otherw
 
 ## Instructions
 
-Explore dungeons systematically in service of the active objective. Track the current floor, coordinates, known transitions, tested transitions, and which transitions have actually led toward the objective. Use fresh map data and reachability analysis to select an untested, accessible frontier; do not repeatedly traverse a known corridor without a specific route goal. Verify each floor transition from the resulting game state. Distinguish a return entrance from a progress exit, and do not declare a route complete merely because a warp was reached. If a transition is inaccessible or a route assumption is disproven, record that result and choose another frontier instead of repeating the attempt. Use only confirmed callable skills; never guess IDs.
+Explore dungeon floors as a transition graph, not as an assumed geometric route. Record the current floor and coordinates, confirmed reachable warps, their observed destinations, and which connected components have already been explored. Recompute reachability from the live map when changing components; do not trust a route that conflicts with actual movement. After a failed step, refresh state and invalidate or question that edge instead of retrying it unchanged. Avoid revisiting a known return warp or already-exhausted component unless it is necessary to reach an untested transition. Prioritize transitions that advance the stated objective, but verify the destination after stepping onto each warp and do not treat an entrance/return transition as completion. Use short movement batches near junctions and warps; pause and hand off immediately if an encounter, dialogue, or menu interrupts exploration.
