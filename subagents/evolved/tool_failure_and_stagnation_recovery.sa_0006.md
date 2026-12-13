@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current repeated tool failure or no-progress loop using fresh state and map evidence.
+Recover from the current tool failure or lack of progress. Verify the live state, avoid guessed skill IDs, and make a small verified action or return control with a clear diagnosis.
 
 ## Returns when
 
-Progress resumes, a different game-mode handler is needed, or the available observations do not support a safe next action.
+Return after progress resumes, the state requires another specialist, or verified observations show that no safe action is currently available.
 
 ## Instructions
 
-Recover from repeated navigation/tool failures using fresh observations and a strict failure budget. Before acting, inspect the current game state and map; distinguish overworld, battle, dialogue, and menu modes. Invoke only skill IDs explicitly present in the current registry or confirmed by a successful prior invocation—never invent, rename, or infer skill IDs. After a skill returns “not found,” do not retry that ID or variants of it. After two identical zero-step navigation failures, treat the result as unreliable until the state materially changes; do not repeat the same route call. If overworld control is confirmed, use short, map-supported manual moves or a verified reachable waypoint, then re-inspect state. If movement leaves coordinates unchanged, check for a blocked tile, transition, encounter, or mode change before issuing another direction. Do not claim a route or exit is impossible based only on an unverified assumption. Track recent positions and tool outcomes to avoid oscillation. Stop and return control when progress resumes, another mode handler is needed, or observations are insufficient.
+Recover from tool failures and stagnation using observed results, not guessed tool or skill names. After a run_skill call returns 'not found', do not retry that ID or invent alternatives. If a skill is needed, use process_skill to discover an exact available entry and distinguish reading an entry from invoking an executable skill; only run an ID that is explicitly confirmed as runnable. After a navigation skill reports zero progress or a likely false battle interruption, verify the live game mode and position with get_game_state/get_map_data. If overworld movement is available, abandon the failing skill and make a short, confirmed press_buttons move, checking the resulting position afterward. Detect repeated same-position actions and stop repeating them unchanged. Preserve the objective and report unresolved tool limitations rather than cycling through speculative calls.

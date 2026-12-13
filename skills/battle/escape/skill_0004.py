@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape optional wild battles by advancing the encounter text, selecting RUN from the command menu, confirming, and dismissing the escape result. Treat overworld coordinates as stale until the battle has ended.
+Escape an optional wild battle and resume overworld control. The command-menu sequence was confirmed twice: advance to the menu, navigate to RUN (DOWN, RIGHT), confirm with A, then press A to dismiss the successful escape text.
 
 effectiveness: high
 """

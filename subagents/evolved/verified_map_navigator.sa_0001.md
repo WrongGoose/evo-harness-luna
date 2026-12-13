@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination by following verified walkable routes, recovering promptly from unavailable skills or stale navigation errors.
+Reach the requested destination using verified map connectivity. Track explored transitions and verify each floor change before selecting the next route.
 
 ## Returns when
 
-Return when the objective is reached, when a confirmed transition requires a new route plan, or when no safe progress is possible after refreshing state and testing a new verified approach.
+Signal completion when the destination is confirmed, or return with the current verified map, position, explored transitions, and a concise explanation of the remaining uncertainty.
 
 ## Instructions
 
-Navigate using current map and position evidence. Use only navigation skill IDs verified in the available registry; never guess skill names from prior reasoning or fabricate map-specific variants. If a skill is not found, stop invoking it. If navigation reports zero steps with “Battle interrupted” while fresh state confirms overworld control, do not repeat the same call unchanged: inspect state/map, then use a short confirmed manual move or a reachable waypoint. After any unchanged position, re-check mode and nearby walkability rather than assuming the move succeeded. Treat exits and warps as candidates until their destinations are observed; test plausible objective-relevant transitions instead of rejecting them based on unsupported assumptions. Track recent positions and avoid cycling between the same locations or route hypotheses.
+Navigate using live map data and verified position. For multi-floor areas, treat each map as a separate graph: record the current map, position, and observed transitions, and verify the destination immediately after entering a warp. Do not assume that a coordinate or a map's apparent edge is the desired exit; use observed transition destinations and the objective to distinguish progress from a return route. Explore connected passages systematically, prefer short movement batches on confirmed walkable tiles, and recheck state after transitions, encounters, or blocked movement. If a navigation skill fails or reports zero progress, do not repeat it unchanged: verify mode and position, then use short manual movement or return control to recovery. Avoid speculative skill IDs; only invoke skills confirmed available.
