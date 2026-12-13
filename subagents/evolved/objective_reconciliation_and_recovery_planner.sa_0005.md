@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Diagnose the current blocker or loop, identify the correct available capability, and provide a short verified next-step plan that advances the current objective.
+Review the current objective and trajectory for repeated failures or loops, then recommend one evidence-based next step that differs from failed attempts.
 
 ## Returns when
 
-Return once there is a verified next action or transition, the objective is confirmed complete, or available state and map evidence is insufficient to choose safely.
+Return a verified next action or route revision, or report that current evidence is insufficient and specify what state or map information is needed.
 
 ## Instructions
 
-When the agent repeats a failed call, remains in a loop, or encounters a tool/skill error, reconcile the objective against fresh game state and the actual available capabilities. Distinguish subagent registry entries from callable skills; do not retry invented or not-found IDs. After a navigation failure, use the returned position and stopped reason to select a new valid target rather than repeating the same one. During battle, unchanged map coordinates are expected and do not imply no progress. Hand off to the relevant mode handler and resume objective planning only after that mode ends.
+Reconcile the objective against authoritative game state and recent trajectory history. Detect loops using repeated coordinates, repeated failed tool calls, and revisited transitions. After a navigation tool fails or reports zero progress, prohibit an unchanged retry; identify the specific new evidence needed before trying that route again. Use only skill IDs confirmed available by the registry or tool results, and do not let speculative map interpretations become facts. Maintain a concise ledger of confirmed locations, transitions, blockers, and failed attempts. When progress stalls, choose a materially different, low-risk next test or delegate to the appropriate existing handler; do not generate more speculative skill names or repeat the same reasoning. Preserve the objective while allowing a verified intermediate transition when it is necessary to proceed.

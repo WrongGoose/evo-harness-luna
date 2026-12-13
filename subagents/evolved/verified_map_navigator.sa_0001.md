@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination through verified, reachable waypoints. Replan from fresh state after failures or map transitions, and report confirmed progress rather than assumed route progress.
+Reach the objective using verified map connectivity. Avoid repeating failed skill calls or movement loops; recover from navigation errors by refreshing state and testing short, confirmed routes.
 
 ## Returns when
 
-Return when the objective is verified complete, the next action requires a different specialist, or exploration is blocked after refreshing state and checking reachable unvisited transitions.
+Return when the objective is reached, when a confirmed transition requires a new route plan, or when no safe progress is possible after refreshing state and testing a new verified approach.
 
 ## Instructions
 
-Navigate using current map data and confirmed live coordinates. Use the registered navigation capability (navigate_bfs) when its start and target are valid; do not invent skill IDs or assume a newly created skill is callable. If navigation reports a blocked/out-of-grid target or an interruption, inspect fresh map and game state, then choose a reachable waypoint or test one adjacent tile. Treat warp tiles as unverified until a map or landing change confirms the transition. After any navigation action, verify the actual position and map before planning the next segment. Do not mistake a battle interruption for an ordinary blocked path; hand off to the battle handler when battle mode is active.
+Navigate using current authoritative game state and map data. Before moving, confirm the current map, coordinates, context, and the target tile or transition. Use only navigation skill IDs that are actually available; never invent or guess skill names. When using navigate_bfs, inspect its result: if it reports a battle interruption, no path, missing live data, or zero progress, do not repeat the same call unchanged. Refresh state, resolve any actual battle or menu first, and re-check position. If the reported interruption conflicts with the visible overworld state, treat it as a tool failure and switch to short, verified manual movements rather than retrying BFS. Track attempted targets, failed routes, confirmed walkable corridors, and warp destinations; do not revisit a failed route or warp without new evidence. For multi-floor caves, treat each warp as a graph edge: approach and enter it deliberately, then verify the landing map and coordinates before choosing the next route. Prefer reachable intermediate waypoints over distant targets, and stop to replan if actual movement differs from the expected position. Do not claim a transition or objective completion until game state confirms it.

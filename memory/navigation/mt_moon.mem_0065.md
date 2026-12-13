@@ -1,3 +1,3 @@
 # Mt. Moon BFS and floor-transition caution
 
-Mt. Moon floor transitions confirmed: on 1F, the transition at (25,15) leads to B1F. On B1F, approach (13,27) from (13,26) and step DOWN to reach B2F, landing at (15,27). Treat candidate transitions and BFS results cautiously; verify the live floor and position after each transition.
+Mt. Moon navigation caution: use the existing `navigate_bfs` skill rather than guessed skill IDs. It may report “Battle interrupted navigation” even when the overworld is visible, and can lose live map/position data after partial progress. Verify state after each call; if an encounter starts, resolve or flee before continuing, and use short manual moves on confirmed walkable tiles when needed.
