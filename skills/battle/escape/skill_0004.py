@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle by selecting RUN from the battle command menu, then clear the escape message and verify return to the overworld before resuming navigation.
+Escape a wild battle by selecting RUN, advance the escape message, then verify overworld control and resume navigation from the fresh position.
 
 effectiveness: high
 """

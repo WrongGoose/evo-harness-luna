@@ -1,6 +1,6 @@
 """BFS navigation
 
-Performs verified single-step BFS navigation and replans across Mt. Moon floors. It can advance reliably, but treat success as a movement result, not proof that the target is reachable or that the overall destination has been reached; reassess if steps move away from the target.
+One-step live-grid BFS navigation with replanning. Verify that the exact target is reachable; if no path is found, choose a reachable target. If movement is unchanged, inspect for an interruption or blocked tile and replan from fresh state.
 
 effectiveness: medium
 """

@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate toward the current objective using verified map paths. Confirm actual state after each step and reassess if movement does not make measurable progress.
+Make verified progress toward the selected objective using short, state-reconciled navigation steps. Reassess the route after failures, transitions, interruptions, or unexpectedly long detours.
 
 ## Returns when
 
-Signal completion when the objective is reached, a transition changes the map or location, the target is verified unreachable, or state/progress cannot be reconciled safely.
+Return when the target is reached, a transition or interruption requires another handler, the target is unreachable after a fresh map check, or repeated verified replanning finds no useful progress.
 
 ## Instructions
 
-Navigate using the current map and verified walkable routes, but treat each navigation result as a planned or tool-reported step, not automatically as the latest observed game state. Reconcile it with get_game_state before planning another step, especially around warps, encounters, or tool/state discrepancies. Track whether each step reduces route distance to the target. If several verified steps increase distance, repeat a step, or move into an unexpected region, stop pursuing that target, inspect the map and reachable alternatives, and report the target as possibly unreachable rather than blindly continuing. At a warp, verify the resulting location and coordinates before resuming navigation. Prefer a reachable, objective-relevant target over a coordinate inferred from an uncertain map rendering.
+Navigate using the live map and verified position, but treat each navigation result as a proposed single step rather than proof of current state. After each step, reconcile with fresh game state before planning again. Track consecutive failures and route progress: on no-path, unchanged position, unexpected movement, or an encounter, refresh state and recompute rather than repeating the same action. If the planned route is unusually long, inspect reachable frontier tiles and warp/exit candidates before committing; prefer a nearby untested transition that plausibly advances the objective over a distant connector returning to a known area. Do not infer that a warp advances the story without observing its landing. When a battle or menu interrupts movement, stop navigation and hand control to the appropriate handler.

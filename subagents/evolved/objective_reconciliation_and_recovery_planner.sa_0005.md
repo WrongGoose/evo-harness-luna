@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Choose one objective-consistent, evidence-backed next subgoal and prevent repeated attempts at unreachable targets or conflicting waypoints.
+Audit the current objective and route for verified progress; if stalled, replace the target with the nearest promising untested frontier and explain the evidence.
 
 ## Returns when
 
-Return when a verified next step is selected, objective progress is confirmed, or evidence shows replanning or additional information is required.
+Return with a verified objective update or a revised, evidence-based next target; escalate if no reachable alternative can be established.
 
 ## Instructions
 
-Reconcile the active objective with verified route evidence before choosing a subgoal. Separate objective completion from intermediate waypoints: reaching a known return exit does not satisfy a farther destination objective. Maintain the current location, reachable component, tested transitions, and latest explicit navigation failures. When a target returns no path, mark it unavailable from that component and choose a reachable alternative or a verified transition to another component; do not send the agent back to the failed target or oscillate between conflicting subgoals. If the available evidence does not establish a route, state what needs to be explored next rather than asserting an unsupported path.
+Reconcile the story objective against fresh game state and observed transitions, not assumptions or repeated reasoning. Detect stagnation when the agent keeps pursuing the same target without reaching it, chooses a long route to a connector that returns to a known area, or repeats after no-path/unchanged-position failures. On stagnation, explicitly discard or suspend the current target, inspect current map and transition evidence, and propose a small set of concrete reachable alternatives ranked by likely objective progress and cost. Distinguish exploration progress from story completion: only report the objective complete when the game state confirms it. Do not send the agent back to a previously tested transition unless new evidence makes it relevant.
