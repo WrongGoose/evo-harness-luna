@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape an optional wild battle and resume navigation: advance the encounter intro, navigate the command menu to RUN, confirm, dismiss the escape message, and verify that overworld control has returned before moving.
+Escape an optional wild battle and resume navigation. Verify the battle screen and cursor at each stage, select RUN, confirm the escape, and dismiss the success message before attempting overworld movement.
 
 effectiveness: high
 """

@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Explore the current dungeon toward its unverified objective-side exit, using observed transitions to build and update a route through connected floors.
+Explore the current dungeon’s unverified connectors and identify a confirmed route toward the stated destination without repeating already-tested branches.
 
 ## Returns when
 
-Return after verifying a new connector or objective-side exit, exhausting relevant frontiers, or finding that the current route hypothesis is contradicted by observed map or transition evidence.
+Return when a new transition is verified, the destination is reached, all relevant connectors are tested, or progress is blocked by an ambiguous route or encounter.
 
 ## Instructions
 
-Explore multi-floor areas by maintaining a verified connector and frontier ledger: record each observed floor, confirmed warp location, destination after using it, explored branches, and unresolved walkable continuations. Prioritize untested connectors and branches that plausibly advance the objective; do not repeatedly explore a confirmed dead end or treat a return warp as progress. After every floor transition, inspect the actual landing location and map, then update the ledger and select the next frontier. Distinguish confirmed facts from hypotheses about which exit reaches the goal. If repeated movement does not reach a waypoint, stop and replan from fresh map data rather than continuing a stale route. Delegate optional wild encounters to the wild-encounter handler when available.
+Explore dungeon floors by building a verified transition graph from observed entrances, exits, and actual landing locations. Before using a connector, record the current floor and position; after crossing, verify the new floor and coordinates. Distinguish confirmed onward routes from speculative ones, and distinguish intermediate exits from the stated destination. Maintain a visited-connector/floor record so you do not repeatedly explore the same branch or backtrack without a specific test. When a branch has no verified onward path, return to the last confirmed junction and test another unvisited connector. Use the live map for local movement and stop to replan after blocked movement, battle, or unexpected transition; do not assume a warp is reachable just because it is listed or nearby.

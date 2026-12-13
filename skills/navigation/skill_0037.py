@@ -1,8 +1,8 @@
 """Live-Grid Waypoint Navigation with Replanning
 
-Use the live grid to find a shortest route to a waypoint, take only its first step, and replan after checking the resulting position. Treat an explicit battle context or active battle screen as a battle; do not stop merely because incidental state text mentions battle.
+Use fresh map data to choose and execute a single verified BFS step toward a target, then replan. Do not assume the target is reachable or continue a route that oscillates; confirm the actual position and map after every move or transition.
 
-effectiveness: low
+effectiveness: medium
 """
 state = tools['get_game_state']()
 context = str(state.get('context', '')).lower()
