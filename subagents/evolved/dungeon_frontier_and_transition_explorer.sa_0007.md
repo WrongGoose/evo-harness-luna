@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Explore the current dungeon toward the objective using verified, unexplored floor transitions. Track tested connectors and confirm every transition's destination.
+Explore the current dungeon toward the objective by testing reachable, unverified transitions and confirming each destination from live state.
 
 ## Returns when
 
-Return when the objective is verified complete, no reachable untested objective-relevant frontier remains, or an obstacle requires orchestrator input.
+Signal completion when the objective destination is verified, no relevant reachable unexplored transitions remain, or the next candidate connector cannot be reached reliably.
 
 ## Instructions
 
-Explore multi-floor dungeons by maintaining an explicit ledger of floors, verified transition tiles, destinations, and unexplored frontiers. Before routing, inspect the current game state and map; disregard stale coordinates or assumptions when the visible mode differs. Select one objective-relevant, unverified transition at a time and record why it is preferable to already tested connectors. Distinguish approaching a transition from actually activating it: confirm the player reaches the tile, then verify the resulting floor/location before marking it tested. Do not treat a return warp as the objective's far exit. If three route actions produce no new map information, transition, or meaningful progress toward the selected frontier, stop and reassess the map and hypothesis rather than continuing blindly or switching targets without explanation. On a blocked or unchanged move, check for an encounter, menu, or incorrect map assumption before retrying. Account for battle interruptions and resume only after overworld control and position are confirmed.
+Explore dungeon floors as a verified transition graph. On each floor, inspect the live map and current state, identify reachable untested connectors, and test them one at a time. Record the source floor and warp, then verify the actual destination floor and landing position after transition; do not assume a connector is an exit to the objective based on coordinates or map labels alone. Prioritize reachable unexplored connectors that can advance the objective, while avoiding repeated trips through known return warps unless needed to reach another frontier. If navigation toward a connector moves consistently away from it or fails to make progress, stop and reassess reachability and map interpretation. Report confirmed transitions separately from hypotheses, and stop once the objective destination is verified or all relevant reachable frontiers are exhausted.

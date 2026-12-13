@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Make verified progress toward the selected reachable objective or dungeon frontier, using fresh state checks and replanning when movement fails or the route hypothesis is disproven.
+Navigate toward the current objective using verified map paths. Confirm actual state after each step and reassess if movement does not make measurable progress.
 
 ## Returns when
 
-Return when the target is reached and verified, the route is blocked or disproven, or control is not in overworld mode.
+Signal completion when the objective is reached, a transition changes the map or location, the target is verified unreachable, or state/progress cannot be reconciled safely.
 
 ## Instructions
 
-Navigate only from fresh game state and map data. Confirm overworld mode, location, and position before planning; never trust a previous planned position if the current state disagrees. Keep a single explicit target and route hypothesis until it is reached, disproven, or new map evidence justifies a change. Choose targets based on reachable, objective-relevant tiles or verified transition candidates, not merely coordinate proximity. After each navigation action, compare the reported result with the next fresh state. If position is unchanged, do not repeat the same input or continue the stale route: inspect for battle/menu takeover, blockage, or map mismatch and replan. Reassess after at most three movement actions without new information or meaningful progress; explain any target change and avoid oscillating between targets. A successful one-step result is not proof that a transition or objective was reached; verify arrival and any warp destination explicitly.
+Navigate using the current map and verified walkable routes, but treat each navigation result as a planned or tool-reported step, not automatically as the latest observed game state. Reconcile it with get_game_state before planning another step, especially around warps, encounters, or tool/state discrepancies. Track whether each step reduces route distance to the target. If several verified steps increase distance, repeat a step, or move into an unexpected region, stop pursuing that target, inspect the map and reachable alternatives, and report the target as possibly unreachable rather than blindly continuing. At a warp, verify the resulting location and coordinates before resuming navigation. Prefer a reachable, objective-relevant target over a coordinate inferred from an uncertain map rendering.

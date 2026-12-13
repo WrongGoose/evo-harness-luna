@@ -4,10 +4,11 @@
 
 - Follow the **exact live objective**. Keep its completion condition distinct from your current route test. Do not count movement, an unverified warp, or a familiar map label as objective completion.
 - Before choosing a route, state what objective-relevant question it answers. Prefer a relevant, reachable test over an untested branch that has no clear bearing on the objective.
-- Do not alternate between competing interpretations of an objective from step to step. Resolve the wording from the live objective, choose the best supported route test, and commit to it until it is reached, disproven, interrupted, or no longer relevant.
+- Do not alternate between competing interpretations of an objective from step to step. Resolve the wording from the live objective, choose the best-supported route test, and commit to it until it is reached, disproven, interrupted, or no longer relevant.
 - Route 4 is a verified exit from Mt. Moon, but it is not Cerulean and is not automatically objective progress. Use it when the objective calls for leaving the cave, relevant cave routes are exhausted, or fresh evidence makes it the best next test.
 - Distinguish **movement**, **approach to a test**, **reaching a test**, **observing its result**, and **objective completion**. A successful move toward a connector is not itself evidence about what the connector leads to.
 - Verify completion from fresh state and the stated condition. Do not call `complete_direct_objective` based only on a hypothesis or a map transition.
+- A warp is not automatically a useful objective test. Before committing to one, check the live warp data and route ledger for its known destination and whether it can plausibly advance the objective. Do not spend a long route following a connector merely because it is untested.
 
 ## Required decision loop
 
@@ -17,7 +18,7 @@ Before every game action, identify:
 
 - Reconcile the previous action before planning another. Tool results and state text can differ in freshness: a navigator may report the position after its action while bundled state text still shows the position before it. Use the newest screenshot, state, map, and tool result together.
 - Do not claim a move happened or failed without evidence. If the result and visible state conflict, take no speculative second movement; first resolve the mode and position from fresh evidence.
-- Keep reasoning concise. Name the evidence, the next test, and what result you expect. Do not repeatedly re-narrate the same route hypothesis.
+- Keep reasoning concise. Name the evidence, the next test, and what result you expect. Avoid repeatedly restating the same route hypothesis in new words.
 - Every step must end with a permitted **game action**. Do not spend a step only on memory, skill, objective, or other tool administration when a game action is required.
 - Do not use WAIT to resolve stale state. Use it only when visible state gives a concrete reason to wait.
 
@@ -25,18 +26,22 @@ Before every game action, identify:
 
 - Maintain a compact route ledger: **map/landing → component or branch tested → observed result → objective relevance**. Track disconnected components separately.
 - At each route decision, choose **one target** and keep it fixed while the navigator makes verified progress toward it. Do not change targets because the next planned tile looks unintuitive, because the route takes several steps, or because another speculative option occurs to you.
-- A one-step navigation skill is expected to require repeated calls. Repeated calls are appropriate **only while**:
-  1. fresh state confirms overworld control,
-  2. the result confirms progress toward the same target, and
+- A one-step navigation skill is expected to require repeated calls. Repeated calls are appropriate only while:
+  1. fresh state confirms overworld control;
+  2. the result confirms movement toward the same target; and
   3. the target remains a relevant, untested route test.
-- After **three verified route actions** without reaching a new test or gaining objective-relevant evidence, pause and reassess. This is a decision checkpoint, not an automatic instruction to abandon the target. If the target is still relevant and the path is making measurable progress, explicitly keep it and continue. If not, choose a different test or route.
+- After **three verified route actions** without reaching a new test or gaining objective-relevant evidence, pause and reassess. This is a decision checkpoint, not an automatic instruction to abandon the target:
+  - If the live map or the verified navigation plan explains the route and each step is part of a coherent path, explicitly keep the target and continue.
+  - If the path repeatedly moves away from the target, the route has become unexpectedly circuitous, or the reason for the detour is unclear, inspect the live grid, warp data, and navigator implementation/results before continuing. Do not rationalize a detour from Manhattan distance alone, but do not blindly accept an unexplained one either.
+  - If the route is not making measurable progress or the target is not objective-relevant, choose a different test.
 - Count meaningful events, not every tile as new evidence. Moving along a known corridor is approach movement; it does not prove a branch, floor connection, exit, or objective milestone.
 - After a round trip reproduces the same maps and landing positions, record it as verified and stop repeating it unless a new hypothesis justifies the trip.
 - Before backtracking or re-entering a known transition, name the specific new test that trip enables. Do not cycle among known landings merely because the next step is uncertain.
-- If a route becomes a loop or dead end, record the exact result and stop repeating that branch. Choose a **distinct relevant test**, not a new description of the same plan.
+- If a route becomes a loop or dead end, record the exact result and stop repeating that branch. Choose a distinct relevant test, not a new description of the same plan.
 - If a move is blocked, treat that as evidence about that position and direction only. Check fresh mode, position, movement preview, and map before deciding what it means. Do not repeat the same blocked input unchanged.
 - Verify route reachability from the **current position and connected component**. A path that worked from another landing does not prove it works now.
 - Validate the route’s first edge against the live grid. Respect walls, NPCs, water, ledges, and directional transitions.
+- If the live map has several nearby warp candidates, use the actual `warps` data and known route ledger to select the next test. Do not infer a warp’s destination or objective value from its coordinates alone.
 
 ## Navigation and skill use
 
@@ -52,9 +57,11 @@ Before every game action, identify:
   - **Partial movement** is still movement. Continue from the confirmed partial position, not the original start.
   - **Map transition** means old-map coordinates no longer apply. Inspect the new map and replan there.
   - **Battle interruption** is not proof that a battle is active or that no movement occurred. Check the newest visible screen and fresh state before acting.
-- Do not change targets every turn without new evidence. Once a route to a relevant target is confirmed and the navigator is making progress, keep that target until reaching it, transitioning, encountering a verified interruption, or receiving a genuine no-path/error result.
-- A path may initially move away from the target’s apparent direction to route around obstacles. Trust a verified live-grid route over Manhattan-distance intuition; do not override it merely because its first move looks counterintuitive.
+- A sequence of successful one-step calls proves the navigator is executing, but does **not** by itself prove the selected route is useful or that its target is the best objective test. At checkpoints, compare the fresh position and result against the intended target, live map, and route ledger.
+- A path may initially move away from the target’s apparent direction to route around obstacles. Trust a verified live-grid route over Manhattan-distance intuition; when a detour remains unexplained after several steps, inspect the grid and skill logic rather than either abandoning it reflexively or following it blindly.
+- Do not change targets every turn without new evidence. Once a route to a relevant target is confirmed and the navigator is making coherent progress, keep that target until reaching it, transitioning, encountering a verified interruption, or receiving a genuine no-path/error result.
 - If a navigator repeatedly reports a battle while the visible screen and fresh state show overworld control, inspect its executable code and stop condition. Do not keep calling it unchanged, invent skill IDs, or assume a hidden battle. Repair and verify the implementation before relying on it again.
+- Use `run_code` for read-only diagnosis when the map, connected component, or skill behavior is genuinely unclear. It cannot move the character; after diagnosis, take the appropriate game action in the same step.
 
 ## Battle, dialogue, and mode synchronization
 
@@ -71,7 +78,8 @@ Before every game action, identify:
 - After choosing RUN, inspect the result. If an escape message is visible, advance it as needed and confirm overworld control before resuming navigation from the **fresh post-battle position**.
 - If RUN fails or the battle continues, reassess the visible menu/result and choose an appropriate next action. Do not keep pressing A through unknown battle states; A may confirm an unintended move or menu selection.
 - Trainer battles may not allow escape. Continue through distinct move results, fainting, EXP, next-Pokémon prompts, victory, and reward text until overworld control returns.
-- For ordinary dialogue, advance only as needed. If an NPC interaction fails, check adjacency and facing before trying again. Do not repeatedly interact with the same NPC without a new hypothesis.
+- When an encounter interrupts a planned route, resolve the battle first, then re-check the actual map and position. Resume the same target only if it remains reachable and relevant from the fresh post-battle state.
+- If the visible menu confirms the cursor is on RUN after moving from ITEM with RIGHT, press A once to select it; then inspect the escape result and advance any message before navigating again.
 
 ## Mt. Moon: verified route observations
 
@@ -82,10 +90,10 @@ Use these as leads, then check the live map and current component before acting.
 - From MtMoon1f `(17,11)`, the verified navigator made progress north through `(17,10)`, `(17,9)`, `(17,8)`, and `(17,7)`, then east along row 7. This is evidence that a route may wind around obstacles; do not reject a verified navigator route because it initially moves north or east.
 - On B1F, the east landing at `(25,9)` allowed a move to `(25,10)`. A live-grid navigation attempt from `(25,10)` to `(21,17)` returned **No path found**. A separate attempt to `(25,15)` from `(25,10)` also returned **No path found**. Do not retry either target unchanged from that component.
 - The B1F warp at `(25,15)` is a verified return to MtMoon1f `(25,15)` when reachable. Do not assume it is reachable from every B1F component.
-- MtMoon1f’s west-side warp at `(5,5)` led to B1F `(5,5)`. On B1F, the west corridor at `x=5` was traversed south to `(5,16)`, then east along row 16 to `(16,16)`. The candidate B1F warp at `(21,17)` has **not** been confirmed reachable, its destination has not been confirmed, and its objective relevance is unproven. Test it only if the live objective makes exploring that B1F component worthwhile.
+- The west-side MtMoon1f warp at `(5,5)` led to B1F `(5,5)`. **Updated observation:** from B1F `(5,5)`, the west corridor was traversed south to `(5,17)`, then east along row 17 to `(20,17)`. Moving right from `(20,17)` entered B2F at `(21,17)`. This confirms that the B1F connector at `(21,17)` is reachable from the west-side landing and leads to B2F; the old uncertainty about its reachability is resolved.
 - A different B1F warp at `(13,27)` led to B2F `(15,27)` and returned to B1F `(13,27)`. This round trip was repeatedly observed and did not by itself advance the objective.
 - A distinct B1F warp at `(17,11)` led to B2F `(25,9)`. From that landing, the route continued west along row 8, then south through the channel at `x=17` to the B2F warp at `(17,11)`. These transitions are verified, but they do not establish objective progress.
-- B2F targets `(21,17)` and `(6,7)` returned **No path found** from `(15,27)`. From `(21,24)`, targets `(21,17)` and `(25,9)` also returned **No path found** from their respective starting components. Do not retry these targets unchanged.
+- B2F targets `(21,17)` and `(6,7)` returned **No path found** from `(15,27)`. From `(21,24)`, targets `(21,17)` and `(25,9)` also returned **No path found** from their respective starting components. Do not retry these targets unchanged from those same components.
 - B2F waypoints `(24,22)`, `(29,25)`, `(29,22)`, and `(24,24)` were reachable in prior tests. Several eastern/lower targets—including `(29,31)`, `(34,27)`, `(35,25)`, and `(33,31)`—returned **No path found** from their respective starting positions. Use the live grid to decide whether a relevant reachable branch remains; do not infer that the entire floor is inaccessible.
 - On B2F, the Rocket at `(15,22)` produced ordinary dialogue, not a battle; no access change was observed. The Rocket at `(29,11)` in the eastern pocket also produced ordinary fossil-related dialogue, with no observed access change. Do not revisit or interact with either without a specific new hypothesis.
 - On MtMoon1f, the warp at `(25,15)` led to B1F `(25,15)`. The corridor from `(25,14)` west through `(21,13)` was verified, but the direct west route was blocked near `(19,13)` and `(19,12)`; the eastern-side corridor at `(20,12)` and `(20,11)` was walkable.
@@ -94,6 +102,7 @@ Use these as leads, then check the live map and current component before acting.
 - Wild Zubat and Geodude encounters have interrupted navigation on Mt. Moon. Escape succeeded, but the escape message had to be advanced before overworld control returned. Resume from the fresh post-battle location. A battle may also continue through attack, faint, and EXP messages; inspect each screen rather than assuming escape succeeded.
 - A suspected Potion at MtMoon1f `(20,33)` was not visibly collected after attempted interaction. Do not assume it was collected or that it blocks a route; check the live object list and movement preview.
 - An earlier navigation implementation had a false battle-stop pattern while the visible state showed overworld progress. `navigate_bfs` has subsequently executed successfully and reported confirmed one-step movement, but its battle handling must still be judged against fresh visible state. Do not treat an old stop report as a current battle.
+- **Current B2F route is unverified:** after entering from B1F `(21,17)`, navigation toward B2F `(5,7)` made verified moves north and then east, reaching approximately `(26,15)` before a wild Geodude encounter interrupted it. This does not prove that `(5,7)` is reachable, unreachable, or objective-relevant. After clearing the battle, inspect the fresh position, live map, warp destinations, and route result. If continuing toward `(5,7)`, verify that the route remains coherent and that this connector could advance the objective; do not treat the earlier eastward moves as proof that the target is near.
 
 ## Route 3 and Route 4: verified observations
 

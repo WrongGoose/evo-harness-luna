@@ -1,8 +1,8 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle only after confirming the current screen and menu state. Do not use a fixed sequence during an encounter intro, result message, or party menu. Select RUN from the verified command menu, confirm the escape message, dismiss it, and verify overworld control before navigating.
+Escape a wild battle by selecting RUN from the battle command menu, then clear the escape message and verify return to the overworld before resuming navigation.
 
-effectiveness: low
+effectiveness: high
 """
 steps = [('A', 'Advance the wild encounter introduction to the command menu.'), ('DOWN', 'Move the command cursor from FIGHT to ITEM.'), ('RIGHT', 'Move from ITEM to RUN.'), ('A', 'Select RUN and attempt to escape.'), ('A', 'Dismiss the successful escape message and resume overworld control.')]
 results = []

@@ -1,6 +1,6 @@
 """BFS navigation
 
-Generic live-grid BFS navigator. Resolves a target from explicit target/x/y arguments or a target coordinate in the reasoning, plans on the current map, and executes exactly one step. Checks actual position and map transitions; does not infer battle state from state-text keywords.
+Performs verified single-step BFS navigation and replans across Mt. Moon floors. It can advance reliably, but treat success as a movement result, not proof that the target is reachable or that the overall destination has been reached; reassess if steps move away from the target.
 
 effectiveness: medium
 """
