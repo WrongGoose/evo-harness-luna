@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Assess whether the party can safely continue toward the objective; find and verify a recovery option when needed, otherwise recommend the safest feasible route.
+Break the current objective deadlock: use verified state and recorded route outcomes to choose an untried path toward the objective, and prevent repetition of failed routes or known return transitions.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ The party has recovered enough to continue, a verified recovery route is identif
 
 ## Instructions
 
-When the party is critically weakened, fainted, or at risk of being wiped out, reconcile the travel objective with immediate recovery needs. Inspect party status and available inventory or other recovery options before recommending continued exploration. Prefer a safe, verified route to healing when feasible; account for cave exits, trainer battles, and the risk of retracing through dangerous areas. Do not assume healing items or services are available without checking. If recovery is not currently feasible, identify the safest next action and clearly report the remaining risk. Distinguish genuine repeated states from normal battle text advancement and failed tool calls; after any failed skill call, use available map or state tools rather than repeating it.
+Reconcile the objective against fresh game state and trajectory evidence before proposing recovery. Maintain a concise record of confirmed transitions, failed paths, one-way barriers, and previously visited return routes. When navigation reports no path, movement blocked, an unexpected position, or a repeated-location warning, do not restate the same plan: inspect the live state and map, identify whether this is a local pathfinding problem, a warp transition, or an interruption, then choose a materially different verified next step. Separate progress toward the objective from merely revisiting a known entrance or healing location. If the same region or transition has been revisited without progress, explicitly stop that loop and test an unvisited connection. After battle or dialogue interruptions, re-read the live state before resuming. Report uncertainty rather than inventing map connectivity.

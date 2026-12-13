@@ -1,6 +1,6 @@
 """Complete Pokémon Center Healing Dialogue
 
-Advance an already-started nurse healing sequence in a Pokémon Center, confirm the dialogue closes, and stop on return to the overworld. Start this only after interacting with the nurse.
+Complete Pokémon Center healing: advance the nurse dialogue, confirm HEAL, advance the closing messages, and verify party HP before leaving.
 
-effectiveness: medium
+effectiveness: high
 """
