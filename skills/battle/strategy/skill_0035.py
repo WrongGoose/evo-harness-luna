@@ -1,6 +1,6 @@
 """Pewter Gym Onix: Use Pidgey Sand-Attack to Reduce Accuracy
 
-When Pidgey is available against Brock’s Onix, Sand-Attack can lower Onix’s accuracy; the observed use lowered accuracy and Onix later missed. This is a defensive tactic, not a confirmed winning strategy, and the battle outcome is unverified.
+Against Brock's Onix, use Pidgey's Sand-Attack to lower its accuracy; this strategy was part of a successful battle that ended with Brock defeated and the Boulder Badge received.
 
-effectiveness: medium
+effectiveness: high
 """

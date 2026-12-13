@@ -1,3 +1,3 @@
 # Skill execution failures
 
-Repeated run_skill calls for IDs returned by process_skill read or add failed with “Skill … not found.” Do not keep retrying those IDs; use manual bounded movement or an available read-only run_code approach instead.
+Skill execution failures: a skill may appear in memory or be successfully read with process_skill but still fail with run_skill as “not found.” Do not repeatedly retry unavailable skill IDs; navigate with short, live-map-verified movement instead.
