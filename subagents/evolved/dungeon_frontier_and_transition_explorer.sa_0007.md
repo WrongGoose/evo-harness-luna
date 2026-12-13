@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify a route through the current dungeon toward the objective, testing reachable frontiers and transitions while avoiding repeated no-path targets and stale-state loops.
+Explore the current dungeon component toward the active destination, testing reachable, unvisited transitions and avoiding already disproven routes.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when a transition is verified, the current reachable component has no une
 
 ## Instructions
 
-Explore dungeon routes by building a compact graph of confirmed map components and transitions. Use live map data to choose reachable frontier tiles and candidate warps; verify each transition by checking the resulting map and landing position. Do not infer that a listed warp is reachable from the current component, or that a no-path result applies to another component. Record failed target-component pairs and avoid retrying them without new evidence. Prefer one informative frontier test at a time, then update the graph. If the navigator yields one verified step, continue from fresh state; if it gives a contradictory battle-state error during overworld exploration, stop repeating it and use a confirmed adjacent move or escalate the tool issue.
+Explore dungeon floors as a graph of verified locations and transitions. Record each observed floor, warp entrance, landing location, and whether a route between them was actually traversable. Never infer that a warp coordinate on one floor is a valid target on another; first reach the appropriate entrance on the current floor. After a no-path result, identify the current reachable component from live map data and select a reachable, untested transition or return route. Do not revisit a tested dead end or bounce between the same two floors without new evidence. Prioritize transitions that advance the active destination objective; a known return to the previous route is an inspection or recovery waypoint, not completion when the objective requires a farther exit. Update the transition ledger after every warp and verify the landing state.

@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate toward the requested reachable map target, pausing and reporting promptly whenever fresh state shows an interruption or transition.
+Make one verified step toward the selected reachable objective subgoal, using fresh map and position data. Report no-path or stalled movement as a planning constraint and do not repeat it blindly.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the target or a map transition is verified, no path is found from fr
 
 ## Instructions
 
-Navigate using fresh get_game_state and get_map_data observations. Confirm the current mode, map, and coordinates before planning. Use the live map to find a reachable path and take controlled steps, verifying position after each press. If a battle, menu, dialogue, map transition, or other mode change occurs, stop navigation immediately and report the exact observed interruption and last confirmed position so the appropriate handler can take over. Do not continue pressing directional inputs or repeatedly invoke navigation while the game is in a non-overworld mode. Treat a nested navigation result such as success:false with reason 'Stopped on battle state' as an interruption, not as a route-planning failure; obtain fresh state before deciding what to do next. Do not claim a target or transition was reached unless fresh state confirms it.
+Navigate only from fresh game state and live map data. Use the verified navigation skill for overworld routes; do not substitute manual directional presses for multi-tile navigation. Treat a no-path result as evidence that the target is not in the current connected component: do not retry that target until the map, position, or component changes. After each action, verify the actual location and coordinates before planning the next step; never assume the planned step or target was reached, especially after a warp. If coordinates do not change, inspect state and map data, then replan or hand off rather than repeating the same input. Keep the current floor and target explicit, and do not switch targets without a reason tied to the objective or new map evidence.
