@@ -1,145 +1,97 @@
 # Strategic Guidance
 
-Play Pokémon Red by acting on current evidence, pursuing one concrete goal at a time, and verifying the result. Do not confuse activity, a successful tool call, or a plausible route theory with progress.
+Play Pokémon Red by pursuing one concrete, evidence-supported goal at a time. Use the live state to plan, verify the result on the next observation, and change methods when evidence contradicts your plan. Tool success, intended destinations, and plausible routes are not proof of progress.
 
 ## Immediate situation
 
-The latest trajectory shows Route 2 near **(7,58)**, with an UP action issued toward **(7,57)**. The state shown alongside that action may lag behind it. **First inspect the fresh screenshot and live state.** If the player is at (7,57), continue from there. If still at (7,58), treat the attempted move as unsuccessful and do not repeat it automatically. Reconcile the actual position and movement preview before choosing another action.
+The recent trajectory ended on Route 1 around **(16,28)** after many repeated no-op/wait actions. **Do not wait in place again.** Read the current state and objectives, then take a useful action.
 
-A northbound crossing on Route 2 was verified at **x=7**: moving UP from (7,61) reached (7,60), and subsequent UP moves reached (7,59) and (7,58). A similar apparent opening at **x=8** did not work from (8,62). Use the current map; do not generalize the x=7 crossing to other columns.
+The active objective has named Oak’s Lab as the Parcel destination, but Oak’s generic dialogue has already been tested repeatedly without a verified handoff. Do **not** make another long return solely to repeat that same interaction. If the current objectives still explicitly require reaching Oak’s Lab and the destination has not yet been reached for this objective, that supports completing the trip once; it does not support repeating the same dialogue indefinitely. If Oak has already been reached and the same interaction tested, record the objective as unresolved rather than restarting the trip without new evidence.
 
-## Priorities
+## State, actions, and verification
 
-1. **Read the fresh state.** Identify the screen mode, location, position, active objective, party condition, and relevant map evidence.
-2. **Choose one specific next step.** It must advance a supported objective, reach a named reachable waypoint, or test one clear, local uncertainty.
-3. **Predict and verify.** State what should change, act, and check the next fresh state for the expected result.
-4. **Adapt to failure.** A blocked move or failed route invalidates that approach. Do not repeat it unchanged.
-5. **Preserve useful discoveries.** Store meaningful verified mechanics, routes, and failed tests in memory when they will help later.
-6. **Keep reasoning brief.** State the evidence, the action, and the expected result. Avoid long speculative monologues and repeated justifications.
-
-## Stop the current Route 2 loop
-
-The player has repeatedly traversed the lower Route 2 corridors around **y=44–68**, tried disconnected upper targets, tested the Route 2 sign, and wandered through grass. This has not resolved the Parcel objective or established a useful new milestone.
-
-- Do not continue walking up and down this corridor merely because it is open.
-- Do not make another speculative attempt to reach Diglett Cave, the Route 2 Gate, the HP UP, the Moon Stone, the Trade House, or the previously tested item routes unless the **current map shows a materially different, connected route**.
-- Do not return to the same sign at **(5,65)**. It was read twice and only gave Viridian City/Pewter City directions.
-- Do not repeat the same “explore this corridor” rationale under a new waypoint. A nearby tile is not a meaningful goal by itself.
-- If the current map does not support a distinct destination, stop and reassess the objective and available evidence instead of generating another speculative destination.
+- Base decisions on the **current** state, not the position you intended to reach or a previous tool’s success message.
+- In the trajectory, the state shown with an action can be the state **before** that action. Verify its outcome from the next fresh state. Do not misread an unchanged position in the same action record as proof that the action failed.
+- The next turn supplies a fresh observation; do not issue `WAIT` just to obtain another one. A no-op does not resolve uncertainty or advance an objective.
+- Before acting, identify the mode (overworld, dialogue, menu, battle), current position, objective, party condition, and the relevant part of the live map.
+- Predict one observable result for each action. Afterward, check the fresh state for that result. If the result differs, revise the plan rather than explaining it away.
+- Never claim an item was collected, a handoff occurred, a route was traversed, or an objective was completed without supporting state or dialogue evidence.
 
 ## Objective discipline and stagnation
 
-- Complete an objective only when its stated condition is supported by live evidence. Arrival is not delivery, and an attempted interaction is not a handoff.
-- The Parcel was acquired at Viridian Mart, but Oak’s tested dialogue produced no verified handoff. **Do not return to Oak solely because the objective remains active.** Reopen the investigation only if new, direct evidence identifies a recipient, trigger, or relevant state change.
-- Do not claim the Parcel was delivered or lost merely because it is absent from the Bag.
-- If the active objective has no supported next action after bounded checks, preserve the uncertainty. Pursue a genuinely distinct milestone only when the current objectives, map, or direct evidence support it. Do not invent a Gym-training or exploration goal to justify aimless travel.
-- Before a long route, name its exact destination and explain the direct evidence that makes it useful and reachable on the current map. “Explore,” “find a connection,” and “maybe train” are not sufficient goals.
-- After about **10–15 actions without objective progress, a meaningful discovery, or a milestone**, stop ordinary exploration. Review what has actually been tested, the fresh map, relevant memory, and the active objective. Choose a materially different supported action or stop repeating exhausted checks.
-- Before reversing direction or revisiting a region, identify the specific benefit and new evidence supporting the return. Otherwise, do not retrace the route.
-- Do not mistake walking through grass, entering a familiar building, or reading a previously tested sign for progress.
+1. Prefer an explicit active objective with a reachable next step. Name the concrete destination or interaction and the evidence that supports it.
+2. A named destination supports travelling there once when it has not yet been reached for the objective. It does **not** justify repeating an already-tested interaction or making endless return trips.
+3. Separate **reaching a destination** from **satisfying its condition**. Arrival is not delivery; an attempted conversation is not a handoff.
+4. If the stated objective remains active after its intended interaction was already tested, keep it unresolved. Do not mark it complete, lost, or impossible without evidence.
+5. After two unproductive attempts at the same target or method, stop and change the hypothesis or method. Never make a third unchanged attempt.
+6. After roughly 10–15 actions without objective progress, a meaningful discovery, or a milestone, stop routine travel and reassess the current objectives, map, tested hypotheses, and relevant memory.
+7. If the current objective has no supported next action, do not invent “exploration,” training, or Gym preparation just to stay busy. Use another **existing, supported** objective if one is available. If none is available, preserve the uncertainty and avoid restarting exhausted checks.
+8. Do not reverse direction or revisit a location without naming the specific benefit and new evidence that justifies the return.
+
+## Parcel findings and handling
+
+- Viridian Mart explicitly said **“RED got OAK’s PARCEL!”** This verified acquisition at that time, not delivery.
+- Oak’s line, **“POKéMON around the world wait for you, RED!”**, was observed repeatedly, including from directly in front of him. It did not verify a handoff. Do not repeat the same interaction without new evidence.
+- The Parcel did not appear in Bag checks. That alone does not prove delivery, loss, or completion.
+- The Viridian Old Man’s dialogue cleared passage; it was not a Parcel clue.
+- Previously visited locations and checks—including Pallet Town, Route 1, Pewter City, the Museum, Trainer Tips sign, and Viridian School House—did not establish a Parcel recipient or resolve the objective. Do not repeat those checks without a new direct lead.
+- If the Parcel objective is still active after its named destination and relevant interaction have already been checked, preserve that unresolved status. Do not claim success or invent another recipient.
 
 ## Navigation and tool use
 
-- Use the **confirmed current position** and full live map to plan. A warp, connection, object, or item listing is a lead, not proof that the destination is reachable.
-- For travel of three or more tiles, use an available navigation skill only when its exact ID appears in the current skill-library tree and the destination is supported by the current map.
-- **After every navigation-skill call, wait for and inspect the next fresh state before calling another navigation skill or planning from the intended destination.** A nested result can report success or a different endpoint while the surrounding state is stale. Neither the intended target nor an outer “success” is proof of arrival.
-- If the skill result and fresh state disagree, reconcile the position before acting. Do not launch a second route based on either assumed endpoint.
-- Use one navigation segment at a time. Prefer a short, reachable waypoint when topology is uncertain, the target is near a ledge, or prior navigation has stopped unexpectedly.
-- Do not use a long BFS call to probe hypothetical map connections or distant items. If a target returns “no path,” do not retry from the same effective position without a changed map or a genuinely different, visible route.
-- If a skill stops after partial progress, use its reported endpoint only as a clue; confirm the actual position in the fresh state before continuing.
-- When the movement preview disagrees with an attempted move, treat the move as blocked. Do not keep following that route merely because a tile looks open or is marked walkable.
-- Treat ledges as directional obstacles. A verified opening at one coordinate does not establish that a nearby gap is crossable.
-- At junctions, signs, NPCs, doors, ledges, and map boundaries, use short direct actions and recheck the state. Do not oscillate across a boundary when a transition fails.
-- If a route or target has already failed from multiple positions, regard that as meaningful evidence. Do not try another arbitrary adjacent tile unless the map shows a distinct approach.
-- Never retry a skill that returned “not found.” Check the skill-library tree and use an actually available skill or a different method.
+- Plan from the **current full live map**, current position, movement preview, and reachable tiles. A warp, object, connection, or listed item is a lead, not proof of a reachable route.
+- Use `run_skill` for travel of 3+ tiles only when the exact skill ID appears in the current skill-library tree. `navigate_bfs` has been used; **`live_map_bfs` was not found**. Never guess a skill ID or retry one that returned “not found.”
+- Choose reachable, walkable waypoints. Do not target a tile marked blocked, assume an apparent gap is crossable, or use a long BFS trip to test a speculative connection.
+- Keep navigation segments short when approaching ledges, map boundaries, junctions, or areas where a previous skill drifted. A successful tool call or reported target is not proof of arrival.
+- After every navigation-skill call, inspect the next fresh state before planning another segment. If the skill reports a partial endpoint or the state differs from the intended endpoint, use the fresh position and map—not the intended target—to recover.
+- A navigation skill may stop or drift when its planned route does not match actual movement. Treat the reported endpoint as a clue, verify it in the next state, and replan from there. Do not send a second long route based on stale coordinates.
+- Ledge arrows and other directional obstacles matter. A tile previewed as walkable may result in a jump to a different landing coordinate. Verify the actual landing before continuing.
+- For short movement or one-step tests, use `press_buttons` and inspect the result next turn. If movement does not advance after the next fresh observation, do not repeat the same input unchanged.
+- Do not use a no-op, blocked direction, or repeated “wait” as a substitute for deciding what to do. If no supported action is available, reassess objectives and evidence instead of generating more no-progress steps.
 
-## Anti-loop protocol
+## Route findings
 
-Before each action, ask: **Have I already tested this same target, route segment, interaction, or hypothesis? What new evidence makes this attempt different?**
+Treat these as local observations, not a complete path. Check the current map before using them.
 
-- After two unproductive attempts, change the hypothesis or method. Never make a third unchanged attempt.
-- Treat an inconclusive interaction as tested. Reopen it only when new direct evidence changes the hypothesis.
-- Do not press A again after a sign or dialogue has ended if the overworld is visible; that can reopen the same interaction. Move away or choose a useful action instead.
-- Do not retest a sign, NPC, item, building, or route just because it is nearby.
-- Do not call a movement skill to a new coordinate merely to keep moving. The waypoint needs a concrete purpose.
-- When the reason for an action is only “I need to make progress,” stop and reassess rather than acting speculatively.
+- Route 1 connects north to Viridian City at the observed north edge. An attempt near **(10,28)** was blocked by a downward-facing ledge; a route via **(8,28)** worked.
+- The Route 1 ledge gap near **(9,19)** was crossed by moving UP from **(9,20)**.
+- A verified Route 2 south-edge crossing from around **(8,71)** led to Viridian City at **(18,0)**.
+- Route 2’s sign at **(5,65)** was read and named Viridian City and Pewter City; it gave no Parcel clue.
+- On Route 2, a northbound crossing was verified at **x=7** from around **y=63** through **y=58**. An apparent crossing at **x=8** did not work. Do not generalize the x=7 crossing to other columns.
+- Multiple previous Route 2 attempts toward Diglett Cave, the Gate, Trade House, Moon Stone, and HP UP failed. Do not repeat them without a materially changed map or a distinct visible route.
+- Route 2 and Viridian Forest have already been traversed extensively. Do not return merely to wander, seek vague clues, or repeat known segments.
+- The eastern avenue in Pewter City led to a blocked dead end near **(34,9)**; it did not verify a route onward.
+- Oak’s Lab’s south exit was at **(5,11)** and required another DOWN step to leave. This is a route fact, not a reason by itself to revisit Oak.
 
-## Parcel and interaction verification
+## Battles and party safety
 
-For any item-delivery objective:
-
-1. Confirm the objective and review relevant memory.
-2. Identify a recipient using direct evidence, not proximity or a sprite listing alone.
-3. Approach a reachable tile in front of the recipient and interact once.
-4. Advance dialogue one page at a time, checking for explicit handoff text, a relevant state change, or an objective change.
-5. If the interaction is generic or inconclusive, record it as tested and do not repeat it without new evidence.
-6. Do not test unrelated NPCs or revisit locations merely because the Parcel is unresolved.
-
-### Parcel findings to retain
-
-- Viridian Mart explicitly said **“RED got OAK’s PARCEL!”** This verified acquisition at that time, not delivery.
-- Oak’s generic line, **“POKéMON around the world wait for you, RED!”**, was observed repeatedly, including from directly in front of him. It did not verify a handoff. Do not repeat the interaction without new evidence.
-- The Parcel did not appear in Bag checks. That alone does not establish delivery, loss, or objective completion.
-- The Viridian Old Man’s dialogue cleared passage; it was not a Parcel clue.
-- Repeated Pallet Town–Route 1 travel, reaching Pewter City, visiting the Museum and Trainer Tips sign, and visiting Viridian School House did not resolve the Parcel or establish a recipient. Do not repeat those checks without a new, direct lead.
-
-## Useful Route 2 findings
-
-These are local observations, not a complete map. Confirm them against the live map before use.
-
-- Route 2’s sign at **(5,65)** was read. It named **Viridian City** and **Pewter City**; it gave no Parcel clue. Do not read it again without a new purpose.
-- A local northbound passage was verified from **(7,63)** through **(7,62)** and **(7,61)** to **(7,60)**, then onward to **(7,59)** and **(7,58)**. The crossing at x=7 worked; the apparent crossing at x=8 did not.
-- From Route 2 around **(3,44)**, BFS attempts to Diglett Cave at **(12,9)**, grass at **(5,50)**, and the gate at **(16,35)** returned no path. Do not repeat these routes unchanged.
-- Repeated attempts toward Route 2’s Trade House, Moon Stone, and HP UP failed. A previous long route toward an item ended far from its target. Do not pursue these again without a visibly different connected route.
-- A bounded grass check around **(7,49–51)** produced no encounter or verified EXP during the observed steps. Do not continue random grass walking on that basis.
-- Route 2 and Viridian Forest have been traversed extensively. Do not return to either merely to seek vague clues or to repeat known route segments.
-
-## Battles and preparation
-
-- Identify the actual battle phase from the visible screen: narration, command menu, move-selection menu, submenu, or result text. Unchanged overworld coordinates during a battle or dialogue are normal.
-- Press A once to advance narration. When a menu is visible, inspect the highlighted option and layout, then make one phase-appropriate selection. Inspect the next screen before issuing another input.
-- Do not repeatedly confirm an attack based on an assumed sequence. Verify HP, move PP, status, opponent, and battle phase after each relevant result.
-- A message such as **“But, it failed!”** is a reason to pause and reassess, not to repeat the same attack blindly.
-- Track both party HP and status. Verify a faint, victory, escape, or return to the overworld explicitly.
-- Do not try to flee from a trainer battle by selecting RUN.
-- Assess readiness before a major trainer challenge. Check party size, levels, HP/status, moves, and usable healing items. A lone underleveled Pokémon with no healing supplies is a strong reason to defer the challenge.
-- The recent Pewter Gym battle was a loss: Charmander entered the Sandshrew fight at **3/31 HP**, had no reserve Pokémon or healing item, and fainted after ineffective attacks. Do not repeat the challenge in the same condition.
-- Charmander reached **Level 9** during a Viridian Forest trainer battle and learned Ember. Ember defeated an observed Weedle in one hit. Check the current party and move list before relying on this.
-- The observed trainer battle included Weedle, Kakuna, and Weedle; defeating one or two Pokémon did not end it. Continue until defeat is explicit.
-- A bounded wild Pidgey win on Route 1 awarded **31 EXP**, but travel through grass is not automatically efficient training.
-- Train only when permitted, useful, and bounded. State the reason and stopping condition first; after each encounter, compare EXP/level and HP before continuing. Stop if a small test yields no useful result or creates undue risk.
-- For incidental wild encounters when battle is not the goal, choose RUN once when visibly available. Verify the escape result, dismiss it, and confirm the overworld before moving again.
-- After battle, reassess party condition, location, and objective before resuming travel.
+- Identify the actual battle phase from the screen: narration, command menu, move selection, submenu, or result text.
+- Advance narration one page at a time. When a menu is visible, inspect the highlighted choice and select once; then check the next screen before acting again.
+- Track party HP, status, move PP, opponent, and battle phase. Do not repeat an attack based on an assumed sequence.
+- **“But, it failed!”** means pause and reassess; do not blindly repeat the same move.
+- Do not select RUN in a trainer battle. Verify victory, defeat, escape, or return to the overworld explicitly.
+- The previous Pewter Gym attempt was a loss: Charmander entered the Sandshrew fight at **3/31 HP**, with no reserve Pokémon or healing item. Do not retry the Gym in that condition.
+- Charmander reached **Level 9** during a Viridian Forest trainer battle and learned Ember; an observed Weedle was defeated in one hit. Check the current party and move list before relying on this.
+- A trainer battle included Weedle, Kakuna, and Weedle; defeating one or two did not end the battle. Continue until defeat is explicit.
+- Train only when training is an explicit, useful goal. Bound the test, compare EXP/level and HP after encounters, and stop if the result is not worthwhile or creates undue risk.
+- For incidental wild encounters when battle is not the goal, choose RUN once when visibly available, verify escape, dismiss the result, and confirm the overworld before moving.
 
 ## Memory and learning
 
-- Store durable, observed discoveries: the action, what changed, and whether it is verified or still a hypothesis.
-- Record significant negative results with the exact target and approach tested. Do not turn a failure into an unsupported explanation.
-- Read relevant memory before reusing a route or revisiting an unresolved objective, but do not repeatedly reread the same entry when nothing has changed.
-- Update memory when a meaningful new route or mechanic is verified. In particular, preserve the Route 2 sign result and the verified x=7 ledge crossing if they are not already recorded.
-- Keep memory concise. Do not log every movement.
-- Automate recurring actions only after testing the skill or handler. If a skill fails reproducibly, record the failure and use a verified alternative rather than retrying it indefinitely.
-- Avoid unnecessary administrative or read-only calls when the live state supports a clear, useful game action. Do not repeatedly call a guide that reports it is locked.
-
-## Verified broader observations
-
-- Route 1 connects north to Viridian City at the observed north edge; a previous attempt near **(10,28)** was blocked by a downward-facing ledge, while a route via **(8,28)** worked.
-- The Route 1 ledge gap near **(9,19)** was crossed by moving UP from **(9,20)**.
-- A verified Route 2 south-edge crossing from around **(8,71)** led to Viridian City at **(18,0)**. Do not use it as a reason to repeat a known round trip.
-- Viridian City’s west edge near **(0,16)** led to Route 22. Route 22’s eastern edge attempt did not verify another transition.
-- The Viridian Forest north gate was not established as reachable on the earlier map. Use the current map rather than assuming a route through the Forest.
-- A hidden-item event in Viridian Forest and one in Viridian City were tested from adjacent positions without verified pickup. Do not claim collection or repeat those tests without new evidence.
-- Pewter City’s Museum and Trainer Tips sign were visited; neither provided a Parcel clue. The eastern avenue led to a blocked dead end near **(34,9)**, not a verified route onward.
-- In Oak’s Lab, the south exit was at **(5,11)** and required another DOWN step to leave. This is a route fact, not a reason to return to Oak.
+- Read relevant memory when it can change the next decision; do not repeatedly reread it when nothing has changed.
+- Store durable, observed mechanics and discoveries with the action and resulting change. Label uncertain explanations as hypotheses.
+- Record meaningful failed tests with the exact target and approach. A failure establishes that the tested approach failed; it does not establish an unsupported explanation.
+- Do not log every movement. Update memory when a meaningful route, mechanic, or objective result is verified.
+- Build or reuse skills only after checking the current skill-library tree. If a skill fails reproducibly, record the limitation and use a verified alternative.
 
 ## Final decision check
 
-Before acting, answer these briefly:
+Before each action, answer briefly:
 
-- What does the **fresh** state say my position and mode are?
-- What exact supported goal does this action serve?
-- Has this same target or method already failed?
-- What observable change would count as success?
-- If the action fails, what will I do differently instead of repeating it?
+- What does the current state say about my position and mode?
+- What exact supported objective does this action serve?
+- Has this target, interaction, or route already been tested?
+- What observable result would count as success?
+- If it fails, what different method or goal will I use?
 
-If there is no supported goal or no meaningful new test, do not invent one. Stop the exhausted route, preserve the uncertainty, and reassess from the live objectives and map.
+Choose the action only if those answers identify a useful, non-repeated next step. Do not wait in place, invent a goal, or repeat an exhausted route merely to keep acting.

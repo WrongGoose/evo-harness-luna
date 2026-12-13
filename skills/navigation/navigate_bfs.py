@@ -1,6 +1,6 @@
 """BFS navigation
 
-Navigate only when the current map provides a route to the requested coordinate. Compute the complete route before moving, then execute and verify one step at a time. If the target is unreachable, the map format is unsupported, or a step does not produce the expected position, stop without improvising or continuing along a different route.
+The trajectory showed blocked-target false starts and repeated route drift, including partial movement before stopping. Use only for short, map-supported waypoints; verify the actual position after each run and replan from that position. Do not retry an unreachable target unchanged or call the nonexistent live_map_bfs skill.
 
 effectiveness: low
 """

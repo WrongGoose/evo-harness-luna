@@ -3,12 +3,12 @@
 Resolve conflicting objective, inventory, dialogue, and trajectory evidence before the agent resumes actions or declares completion.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, process_trajectory_history, process_memory, replan_objectives, complete_direct_objective
+- tools: get_game_state, get_map_data, process_memory, process_trajectory_history, replan_objectives, run_skill, press_buttons
 - written by: evolved
 
 ## Directive
 
-Resolve the highest-priority active objective using fresh state and evidence. Select one bounded, objective-relevant next step, verify its result, and replan if it makes no progress rather than entering an exploration loop.
+Resolve objective ambiguity and recover from stagnation using fresh state and trajectory evidence; preserve supported objective progress without claiming unverified completion.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when an objective is explicitly completed, a bounded attempt establishes 
 
 ## Instructions
 
-Reconcile objectives from fresh game state, objective records, inventory, and recent trajectory evidence. Do not let an unresolved objective become a reason for indefinite wandering or blanket refusal to revisit a relevant location. Distinguish 'interaction attempted' from 'objective completed': require explicit dialogue, inventory change, or objective-state evidence to mark completion. For a direct delivery objective, identify the named recipient and use the shortest verified route to test the relevant interaction if completion remains unconfirmed; if the interaction is inconclusive, inspect dialogue and objective/inventory state before deciding whether another attempt is warranted. Do not repeat an identical interaction that produced no new evidence. If navigation fails or ends at a different position, re-read live state before planning. When the current area has no evidence-backed next step, choose one concrete objective-relevant action or return control for replanning; do not substitute random training, repeated sign reading, or speculative item routes for progress.
+Reconcile objectives against current game state, dialogue, inventory, and recent trajectory evidence. Distinguish an unresolved interaction from an unsupported objective: generic dialogue or an unconfirmed handoff may justify checking the interaction conditions, but does not by itself invalidate an explicit active objective naming a recipient and location. Permit progress toward that named destination while keeping completion unclaimed until the game confirms it. Before recommending a return or abandoning a route, check whether the objective remains active and whether any concrete new evidence changes it. Detect stagnation: after two consecutive unchanged positions or repeated no-op actions, do not recommend another wait; inspect state/history/memory, identify a new evidence-based action or route, and report uncertainty if none exists. Avoid repeating exhausted interactions or failed routes unchanged. Never invent a recipient, completion, or hidden trigger.
