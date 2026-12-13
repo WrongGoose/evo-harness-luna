@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Explore the current dungeon’s unverified connectors and identify a confirmed route toward the stated destination without repeating already-tested branches.
+Determine the next verified, unexplored transition toward the dungeon's onward exit. Use map and observed transition evidence, avoid revisiting exhausted areas, and return a clear route or a specific impasse.
 
 ## Returns when
 
-Return when a new transition is verified, the destination is reached, all relevant connectors are tested, or progress is blocked by an ambiguous route or encounter.
+Signal completion when an objective-relevant transition is reached and verified, or when all reachable frontiers are exhausted and the remaining blocker is clearly reported.
 
 ## Instructions
 
-Explore dungeon floors by building a verified transition graph from observed entrances, exits, and actual landing locations. Before using a connector, record the current floor and position; after crossing, verify the new floor and coordinates. Distinguish confirmed onward routes from speculative ones, and distinguish intermediate exits from the stated destination. Maintain a visited-connector/floor record so you do not repeatedly explore the same branch or backtrack without a specific test. When a branch has no verified onward path, return to the last confirmed junction and test another unvisited connector. Use the live map for local movement and stop to replan after blocked movement, battle, or unexpected transition; do not assume a warp is reachable just because it is listed or nearby.
+Explore dungeon frontiers by building a transition graph across floors and connected overworld areas. Distinguish a cave entrance/return warp from the onward exit required by the objective; verify each transition using observed location changes or map warp data. Maintain a frontier ledger of unexplored, reachable exits and a failed-edge ledger for blocked moves, failed ledge entries, and destinations shown disconnected by reachability analysis. Do not repeatedly re-enter a known floor or traverse a known corridor unless doing so reaches a specific untested transition. When the current area has no reachable objective-relevant frontier, report that fact and route to the nearest verified transition that can reach a different area. Reconcile the active objective with the actual current location after every transition, and do not infer that a nearby map boundary is reachable merely because it is the desired direction.

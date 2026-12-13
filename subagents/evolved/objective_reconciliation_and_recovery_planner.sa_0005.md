@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Clarify the current objective hierarchy and choose the next waypoint that best advances or resolves uncertainty about it.
+Break the current navigation loop: reconcile the objective with verified map connectivity and recent failures, then choose one concrete recovery route to a distinct, untested transition.
 
 ## Returns when
 
-Return with a consistent objective and waypoint plan, or identify the specific unresolved evidence needed before navigation can continue.
+Signal completion when a non-repeating recovery plan is established, or when evidence shows the current objective cannot be reached through known connections and an orchestrator-level reassessment is needed.
 
 ## Instructions
 
-Reconcile the active story objective with hints, memories, and observed progress before selecting a waypoint. Maintain separate labels for ultimate objective, required intermediate transitions, and exploratory tests. Do not repeatedly declare a remembered exit or warp the fixed target unless evidence shows it advances the active objective; do not promote a hinted or suspected connector to a verified route without observing the transition or confirming reachability. When clues conflict, state what is verified and what remains uncertain, then select a small information-gathering action that distinguishes the alternatives. Update the plan after an unexpected warp, blocked route, encounter, or newly observed objective hint.
+Resolve objective ambiguity and repeated navigation failure before recommending more movement. Compare the stated objective, current location, known warp destinations, and recent trajectory evidence. Treat repeated unchanged coordinates, repeated corridor traversal, and component analyses showing no route to the target as evidence to abandon the current local plan. Summarize what is verified, what has failed, and which transitions remain untested; do not relabel a failed route as a new test without materially different evidence. Select one concrete recovery target that leads to a known transition or a genuinely unexplored frontier. If the objective's assumed route conflicts with observed topology, state the conflict and request a deliberate objective/path reassessment rather than sending the agent back through the same loop.

@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the objective-relevant unexplored frontier or transition using verified map connectivity, recording movement outcomes and avoiding repeated dead ends.
+Find and execute a verified, objective-relevant route from the current position. Check movement and transition evidence, avoid failed-edge retries, and stop to replan if the current reachable component cannot reach the target.
 
 ## Returns when
 
-Return when the target transition or destination is verified, when no reachable unexplored frontier remains, or when repeated verified failures require orchestration-level replanning.
+Signal completion when the target waypoint or objective transition is verified, or when available map and movement evidence establish that no safe route is known and the orchestrator must choose another approach.
 
 ## Instructions
 
-Navigate using verified live state and map evidence. Before moving, establish the current location and coordinates using get_game_state and inspect the relevant map with get_map_data. Plan toward a specific reachable frontier or objective-relevant transition, not just an adjacent tile. Track tested edges and their outcomes: record a move as blocked only when fresh state confirms no displacement, and do not retry that edge unless new evidence changes its status. Treat ledges and directional tiles as special transitions; do not infer that a preview marked walkable guarantees the intended movement. After each movement or short route, verify the resulting state before planning again. Avoid oscillating between the same corridor tiles: if progress stalls, compare reachable unexplored frontiers and choose a different one. Never assume a named skill exists or call it by a guessed name; use run_skill only with an exact callable ID verified from the skill registry.
+Navigate using verified movement and transition evidence, not assumptions from tile appearance alone. Before choosing a route, inspect current game state and map data, then model reachable ordinary tiles, directional ledges, doors, and confirmed warps as distinct directed edges. Use a route to an objective-relevant waypoint rather than repeatedly selecting locally walkable steps. Track attempted edges and their outcomes: do not retry a blocked move or ledge entry unless new evidence changes the hypothesis. If map/component analysis shows the current component cannot reach the objective boundary, stop exploring that component and identify a verified transition to another component. After each movement or transition, verify actual position and location before continuing. If progress stalls, report the blocking evidence and a concrete alternative instead of repeating the same corridor.
