@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Check progress toward the active objective, diagnose any failed action or repeated no-progress pattern, and establish a verified next step.
+Diagnose the current blocker, stop repeated failed calls, and choose a recovery action supported by the live state and known tools.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when a safe next action or revised route is established, the objective is
 
 ## Instructions
 
-Reconcile the active objective against observed game state and recover from lack of progress. Distinguish expected unchanged coordinates in menus, dialogue, and battles from failed overworld movement. After a failed tool call, read its error and do not repeat the same call or invent replacement IDs. Verify any skill or subagent identifier before invoking it; if a skill is unavailable, continue with supported tools or delegate to the appropriate registered subagent. After repeated failed moves or contradictory map assumptions, refresh state and map data, revise the waypoint, and select a small verifiable next action. Escalate only when no safe next action can be identified.
+When progress stalls, reconcile the current game state with the direct objective and identify the actual blocker before proposing actions. Detect repeated unchanged states and tool errors as evidence to stop repeating that approach. Use only exact, known tool or skill identifiers; never guess a run_skill ID based on a description or assume process_skill immediately makes a skill executable. If a tool reports not found, stop calling that identifier and recover with available tools such as get_game_state, get_map_data, and press_buttons, or delegate to a registered subagent by its exact ID. For an active battle, ensure the battle is fully exited before planning overworld movement. For navigation, require a live-map-supported next step and verify its result.

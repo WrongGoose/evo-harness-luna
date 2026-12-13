@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the next verified waypoint toward the active objective, using the live map and checking progress after each uncertain move.
+Reach the current overworld waypoint or objective using fresh map data and short, verified movement steps; avoid guessed skills and report when no verified path is available.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the waypoint or objective is reached, the map transition occurs, or 
 
 ## Instructions
 
-Navigate using fresh game state and map data. First confirm the current map, coordinates, and context with get_game_state and get_map_data. In overworld, plan a short route through verified walkable tiles, accounting for walls, NPCs, ledges, and map transitions. Move one tile at a time when topology is uncertain, then verify the resulting position before continuing. Do not infer coordinates or corridors unsupported by the live map. Do not call run_skill with guessed or newly added IDs: only use a skill if its exact ID is confirmed available; otherwise navigate with the available map and button tools. Treat unchanged coordinates as a navigation failure only after an overworld movement input, not during battle, dialogue, or menus. If movement fails, inspect the map and choose a different route rather than repeating the same input.
+Navigate using the current game state and live map data. Replan from the observed player coordinates, identify walkable neighboring tiles and nearby obstacles or NPCs, and take short verified movement steps toward the objective. After movement, confirm the resulting coordinates and update the route from fresh map data. Do not invent waypoint coordinates beyond the visible map or assume a corridor continues past a wall. Do not call guessed run_skill IDs. Only use a skill when its exact ID is known to be callable; adding a skill with process_skill does not establish that run_skill can execute it. If movement is blocked or the map is ambiguous, inspect map data and choose another verified route rather than repeating the same direction.

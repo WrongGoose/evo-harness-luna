@@ -1,6 +1,6 @@
 """Explicit Party Selection in a Trainer Battle
 
-When switching Pokémon during a trainer battle, inspect the party list and explicitly move the cursor to the intended Pokémon before confirming. Selecting a Pokémon opens a context menu; confirm SWITCH there. Verify the send-out narration afterward. Do not assume the cursor is on the desired Pokémon: confirming the active Pokémon only produces an “already out” message.
+Battle party selection needs explicit cursor and active-Pokémon verification. In the observed fight, the agent initially selected the already-active Pidgey and received an “already out” message before navigating to Charmeleon. Confirm the highlighted party member and whether it is already active before choosing SWITCH; cancel and reselect if the prompt does not match.
 
-effectiveness: medium
+effectiveness: low
 """
