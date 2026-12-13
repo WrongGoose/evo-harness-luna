@@ -1,8 +1,8 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Mt. Moon live-map BFS step navigator. Invoke using the exact listed ID skill_0047 with run_skill; aliases such as mtmoon_bfs_nav, live_grid_bfs_stepper, and moon_live_bfs are not valid skill IDs. Stops for battle resolution and replans from the latest live state.
+Mt. Moon live-map BFS waypoint navigation. Invoke using the exact library ID skill_0047; do not substitute guessed IDs such as mtmoon_bfs_nav. Use only for reachable waypoints on the current floor and verify the live position after each step.
 
-effectiveness: medium
+effectiveness: low
 """
 md = tools['get_map_data']()
 state = tools['get_game_state']()

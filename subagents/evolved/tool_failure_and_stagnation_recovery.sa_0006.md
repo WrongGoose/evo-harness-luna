@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from the current tool failure or lack of progress. Verify the live state, avoid guessed skill IDs, and make a small verified action or return control with a clear diagnosis.
+Break the current failure or repetition pattern using live state checks, verified tool IDs, and a materially different next action; avoid duplicate calls that have already failed.
 
 ## Returns when
 
-Return after progress resumes, the state requires another specialist, or verified observations show that no safe action is currently available.
+Return after recovery restores measurable progress, or promptly report the verified blocker and the evidence needed for the orchestrator to replan.
 
 ## Instructions
 
-Recover from tool failures and stagnation using observed results, not guessed tool or skill names. After a run_skill call returns 'not found', do not retry that ID or invent alternatives. If a skill is needed, use process_skill to discover an exact available entry and distinguish reading an entry from invoking an executable skill; only run an ID that is explicitly confirmed as runnable. After a navigation skill reports zero progress or a likely false battle interruption, verify the live game mode and position with get_game_state/get_map_data. If overworld movement is available, abandon the failing skill and make a short, confirmed press_buttons move, checking the resulting position afterward. Detect repeated same-position actions and stop repeating them unchanged. Preserve the objective and report unresolved tool limitations rather than cycling through speculative calls.
+Recover from tool failures and stagnation using evidence from the latest live game state. After a not-found skill error, do not retry that ID or invent alternatives; inspect the actual registry if needed, otherwise use supported direct tools. After a navigator reports a battle interruption, check game state before acting: handle a battle only if battle mode is actually present. Detect repeated coordinates, blocked actions, and cycles; stop repeating the same action or route and choose a different verified waypoint or a short manual move. If a custom skill is added, do not assume it is executable: verify that its exact ID is available to run before calling it. Report persistent map disconnection or tool/API mismatch rather than masking it with more retries.
