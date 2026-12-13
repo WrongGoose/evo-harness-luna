@@ -1,3 +1,3 @@
 # South-gate entry and central corridor navigation
 
-From ViridianForestSouthGate, the north exit aligned at x=5 led into Viridian Forest near (17,47); the x=4 alignment did not exit. From the forest entrance, the agent traversed the corridor via (17,46), (17,44), east to (18,43), then north and around the wall through (18,40), (18,39), (18,38), west to (17,34), and north to the junction at (17,32), returning to row 33 and proceeding west toward x=15. Treat longer navigate_bfs results cautiously: it repeatedly rejected targets marked walkable in the movement preview, while single adjacent directional presses made progress. Verify position from fresh state after each move.
+At the Route 2 south gate, the north exit from ViridianForestSouthGate did not work when aligned at (4,1). Move right to (5,1), then go north to enter Viridian Forest; the forest entrance places Red at (17,47). The onward forest route is still unconfirmed.
