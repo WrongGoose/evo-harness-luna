@@ -1,3 +1,3 @@
 # Eastern-side southbound corridor checkpoint
 
-From the eastern area near (32,7), the passage reaches the southbound corridor at x31 and is confirmed walkable through at least (31,23). Connection to the far southern exit near (15,35) has not been verified; inspect the live map before assuming it connects.
+From the B1F lower corridor, row 26 is walkable east to x=25 and connects to the east-side vertical passage. The agent reached (25,26) and moved north to (25,24); continue north to investigate the far exit. The Route 4 return at (27,3) is not the Cerulean-side exit.

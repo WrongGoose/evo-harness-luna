@@ -1,94 +1,66 @@
 """BFS navigation
 
-Navigate to a reachable coordinate on the current map using live-grid BFS. Recheck state and replan after each step; stop for an explicitly detected battle, map transition, or blocked movement. Do not infer battle mode from stale diagnostics.
+Use live map data for a bounded, ragged-grid-safe BFS waypoint route. Stops without moving when the target is unreachable and verifies every movement; Mt. Moon's split floor components may legitimately have no path between them.
 
-effectiveness: medium
+effectiveness: low
 """
-import collections
-
-# Read fresh state and map. Only stop for a battle when the live state explicitly says one is active.
-gs = tools['get_game_state']()
 md = tools['get_map_data']()
-state_text = str(gs.get('state_text', '')).lower()
-context = str(gs.get('context', '')).lower()
-if context == 'battle' or 'wild ' in state_text and ' appeared' in state_text or 'trainer wants to fight' in state_text:
-    result = {'success': False, 'stopped_reason': 'Battle explicitly detected; resolve or escape before navigating'}
+gs = tools['get_game_state']()
+raw = md.get('grid', [])
+grid = [list(row) if isinstance(row, str) else list(row) for row in raw] if isinstance(raw, list) else []
+pos_of = lambda v: (int(v.get('x')), int(v.get('y'))) if isinstance(v, dict) and 'x' in v and 'y' in v else (int(v[0]), int(v[1])) if isinstance(v, (list, tuple)) and len(v) >= 2 else None
+start = pos_of(gs.get('player_position')) or pos_of(md.get('player'))
+target = (int(args['x']), int(args['y'])) if 'x' in args and 'y' in args else (int(args['target'][0]), int(args['target'][1])) if isinstance(args.get('target'), (list, tuple)) and len(args['target']) >= 2 else None
+blocked = {'#', 'X', 'x', 'W', 'w', '█', '0', ''}
+definitely_no_def = None
+if not grid or start is None or target is None:
+    result = {'success': False, 'start': start, 'target': target, 'stopped_reason': 'Missing or invalid live grid, player position, or target'}
 else:
-    def pos_xy(value):
-        if isinstance(value, dict):
-            x = value.get('x', value.get('X'))
-            y = value.get('y', value.get('Y'))
-            if x is not None and y is not None:
-                return (int(x), int(y))
-        if isinstance(value, (list, tuple)) and len(value) >= 2:
-            return (int(value[0]), int(value[1]))
-        return None
-
-    start = pos_xy(gs.get('player_position')) or pos_xy(md.get('player'))
-    target = (int(args['x']), int(args['y']))
-    grid = md.get('grid', [])
-    rows = [list(row) if isinstance(row, str) else list(row) for row in grid]
-    height = len(rows)
-    width = max((len(row) for row in rows), default=0)
-    walls = set('#Xx█▓ ')
-
-    def walkable(x, y):
-        if y < 0 or y >= height or x < 0 or x >= len(rows[y]):
-            return False
-        cell = rows[y][x]
-        if isinstance(cell, (int, float)):
-            return cell == 0
-        text = str(cell)
-        return text not in walls and text.lower() not in ('wall', 'blocked', 'void')
-
-    max_moves = int(args.get('max_moves', 200))
-    completed = 0
-    stopped = None
-    while start is not None and start != target and completed < max_moves:
-        md = tools['get_map_data']()
-        gs = tools['get_game_state']()
-        live_context = str(gs.get('context', '')).lower()
-        live_text = str(gs.get('state_text', '')).lower()
-        if live_context == 'battle' or 'wild ' in live_text and ' appeared' in live_text or 'trainer wants to fight' in live_text:
-            stopped = 'Battle explicitly detected; resolve or escape before navigating'
-            break
-        live_pos = pos_xy(gs.get('player_position')) or pos_xy(md.get('player'))
-        if live_pos is not None:
-            start = live_pos
-        if str(gs.get('location', '')) != str(md.get('location', gs.get('location', ''))):
-            stopped = 'Map transition detected'
-            break
-        grid = md.get('grid', [])
-        rows = [list(row) if isinstance(row, str) else list(row) for row in grid]
-        queue = collections.deque([start])
-        previous = {start: None}
-        while queue and target not in previous:
-            x, y = queue.popleft()
-            for nxt in ((x, y - 1), (x + 1, y), (x, y + 1), (x - 1, y)):
-                if nxt not in previous and walkable(nxt[0], nxt[1]):
-                    previous[nxt] = (x, y)
-                    queue.append(nxt)
-        if target not in previous:
-            stopped = 'No path to target on current live grid'
-            break
-        step = target
-        while previous[step] != start:
-            step = previous[step]
-        dx, dy = step[0] - start[0], step[1] - start[1]
-        button = 'UP' if dy < 0 else 'DOWN' if dy > 0 else 'LEFT' if dx < 0 else 'RIGHT'
-        old_location = gs.get('location')
-        tools['press_buttons'](buttons=[button], reasoning='BFS next adjacent step toward requested waypoint; recheck live state after movement.')
-        completed += 1
-        gs_after = tools['get_game_state']()
-        md_after = tools['get_map_data']()
-        after = pos_xy(gs_after.get('player_position')) or pos_xy(md_after.get('player'))
-        if gs_after.get('location') != old_location:
-            stopped = 'Map transition detected'
-            break
-        if after == start:
-            stopped = 'Movement did not change position; stopping to avoid a loop'
-            break
-        if after is not None:
-            start = after
-
-    result = {'success': start == target, 'start': pos_xy(gs.get('player_position')) or pos_xy(md.get('player')), 'target': target, 'position': start, 'steps_completed': completed, 'stopped_reason': stopped or ('Target reached' if start == target else 'Maximum moves reached')}
+    def in_grid(p):
+        x, y = p
+        return 0 <= y < len(grid) and 0 <= x < len(grid[y])
+    def open_tile(p):
+        if not in_grid(p): return False
+        return str(grid[p[1]][p[0]]) not in blocked
+    if not in_grid(start) or not in_grid(target):
+        result = {'success': False, 'start': start, 'target': target, 'stopped_reason': 'Start or target is outside the live grid'}
+    else:
+        from collections import deque
+        q = deque([start])
+        parent = {start: None}
+        moves = [((0, -1), 'UP'), ((0, 1), 'DOWN'), ((-1, 0), 'LEFT'), ((1, 0), 'RIGHT')]
+        while q and target not in parent:
+            x, y = q.popleft()
+            for (dx, dy), button in moves:
+                nxt = (x + dx, y + dy)
+                if nxt not in parent and open_tile(nxt):
+                    parent[nxt] = ((x, y), button)
+                    q.append(nxt)
+        if target not in parent:
+            result = {'success': False, 'start': start, 'target': target, 'position': start, 'steps_completed': 0, 'stopped_reason': 'No path to target on current live grid'}
+        else:
+            path = []
+            cur = target
+            while cur != start:
+                prev, button = parent[cur]
+                path.append((cur, button))
+                cur = prev
+            path.reverse()
+            current = start
+            completed = 0
+            reason = 'target reached'
+            for expected, button in path:
+                state_before = tools['get_game_state']()
+                actual_before = pos_of(state_before.get('player_position'))
+                if actual_before != current:
+                    reason = 'player position changed unexpectedly'; break
+                if 'battle' in str(state_before.get('state_text', '')).lower():
+                    reason = 'battle interrupted navigation'; break
+                tools['press_buttons'](buttons=[button], reasoning='Follow one verified live-grid BFS step and confirm the resulting position before continuing.')
+                state_after = tools['get_game_state']()
+                actual_after = pos_of(state_after.get('player_position'))
+                if actual_after != expected:
+                    reason = 'movement did not reach the expected adjacent tile'; break
+                current = actual_after
+                completed += 1
+            result = {'success': current == target, 'start': start, 'target': target, 'position': current, 'steps_completed': completed, 'stopped_reason': reason}
