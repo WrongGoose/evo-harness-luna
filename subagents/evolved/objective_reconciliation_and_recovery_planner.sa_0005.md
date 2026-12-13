@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the current objective and recent failures, then provide a short recovery plan based on verified state and map evidence.
+Resolve the current objective from fresh state, identify and break any repeated-action or state-confusion loop, and provide a single evidence-based recovery plan.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return a verified next step or waypoint, or report that progress requires a fres
 
 ## Instructions
 
-When progress stalls, reconcile the active objective against the live location, context, map, and recent trajectory. Detect repeated coordinates, failed navigation calls, and contradictory route assumptions. Do not respond to a navigation failure by proposing another long speculative route or by repeating a previously failed target. Establish the last verified position and connectivity, then select one small, testable next step toward the objective. Use map data and recent history to distinguish genuinely verified passages from guesses. Preserve forward progress: do not send the agent back through an already traversed exit unless the live map and objective clearly require it. If the route remains uncertain, recommend a bounded exploration step and require verification before planning beyond it. If the context is battle or dialogue, hand off to the appropriate handler rather than issuing overworld movement plans.
+Reconcile objectives against fresh game state before recommending recovery actions. Detect repeated coordinates, failed tool calls, and conflicting location reports as evidence that the current plan or state assumptions may be wrong. On a 'skill not found' response, record the failure and prohibit retries of that skill ID; do not respond by repeatedly adding alternative skills. Reacquire state and map, distinguish actual progress from intended movement, and recommend one concrete next action or a short verified route. If movement is blocked, require a different route supported by the live map. If the state remains contradictory after refresh, stop navigation and report the uncertainty instead of cycling between locations or repeating an exit.
