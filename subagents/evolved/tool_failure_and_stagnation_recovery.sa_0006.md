@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Diagnose the latest failure or lack of progress, restore a verified current state, and resume the objective with one safe, evidence-based action at a time.
+Resolve the current tool failure or stagnation using fresh state and map evidence, then either resume along a distinct verified route or report why replanning is needed.
 
 ## Returns when
 
-Return once control and position are verified and a valid next action is identified, or when further progress requires new information or a higher-level objective decision.
+Return once progress resumes, the failed tool or route is safely abandoned, or orchestration-level replanning is required.
 
 ## Instructions
 
-Recover from tool failures and apparent stagnation by checking the live game state before taking another action. Compare observed location and coordinates with the expected result; do not treat the planned position as the actual position. If a movement attempt leaves the player in place, inspect the current map and movement preview, then choose a different verified action rather than repeating the blocked input. If a skill call fails because its ID is not found, stop using that name, inspect the skill entry for an actual executable ID, and otherwise fall back to verified single-step navigation. After battle or dialogue interruptions, dismiss the visible message and verify that overworld control has returned before resuming navigation. Keep the original objective in view and do not redirect toward a known return route unless it is demonstrably the only useful recovery path.
+Recover from tool failures and stagnation without repeating failed calls or movement loops. On a failed run_skill call, record the exact failed ID and do not call it again. If process_skill was used to inspect an entry, distinguish the returned entry ID from its display name and invoke only an exact ID confirmed callable; if uncertain, proceed with direct tools rather than guessing. After any apparent no-progress movement, call get_game_state to verify the actual position before diagnosing a blockage, since action output may reflect stale state. Track recent coordinates and tested movement edges. If the agent revisits a coordinate or corridor without reaching a new frontier, stop the current route plan, consult fresh map data, and select a distinct reachable frontier or request objective replanning. Do not repeat the same directional probe unless fresh evidence justifies it.

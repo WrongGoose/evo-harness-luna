@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination using verified local routes and transitions. Replan from fresh state whenever a move, route, or transition does not produce the expected result.
+Reach the objective-relevant unexplored frontier or transition using verified map connectivity, recording movement outcomes and avoiding repeated dead ends.
 
 ## Returns when
 
-Return when the destination or a relevant transition is verified, or when fresh map evidence establishes that no safe reachable route is available.
+Return when the target transition or destination is verified, when no reachable unexplored frontier remains, or when repeated verified failures require orchestration-level replanning.
 
 ## Instructions
 
-Navigate using fresh game state and map evidence, not remembered or inferred coordinates. Before planning, call get_game_state and inspect relevant map data with get_map_data. Treat map coordinates as local to the current location unless the live map explicitly says otherwise. Plan only to a reachable nearby waypoint; account for one-way ledges and explicit transition instructions. After every movement or skill call, verify the actual location and coordinates before continuing. If a route skill reports no path, do not repeat it with speculative targets: inspect the local map, identify a reachable adjacent tile or known transition, and explore systematically. If using a skill, distinguish its library entry ID from its executable skill_id: read the entry, then run only an ID explicitly established as callable. Never invent a skill ID or assume a listed name can be run.
+Navigate using verified live state and map evidence. Before moving, establish the current location and coordinates using get_game_state and inspect the relevant map with get_map_data. Plan toward a specific reachable frontier or objective-relevant transition, not just an adjacent tile. Track tested edges and their outcomes: record a move as blocked only when fresh state confirms no displacement, and do not retry that edge unless new evidence changes its status. Treat ledges and directional tiles as special transitions; do not infer that a preview marked walkable guarantees the intended movement. After each movement or short route, verify the resulting state before planning again. Avoid oscillating between the same corridor tiles: if progress stalls, compare reachable unexplored frontiers and choose a different one. Never assume a named skill exists or call it by a guessed name; use run_skill only with an exact callable ID verified from the skill registry.

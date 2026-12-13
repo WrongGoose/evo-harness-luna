@@ -1,6 +1,6 @@
 """Live-Grid Waypoint Navigation with Replanning
 
-Live-grid waypoint navigation with replanning. Use only for a waypoint reachable in the player's current connected component; an unreachable-target result is a valid stop, not a reason to retry that same target. The observed behavior advances one tile and requests verification/replanning, so repeated calls may be needed for longer routes.
+Live-grid waypoint navigation with replanning. Invoke using the registered skill ID skill_0037, not descriptive aliases. Recheck the live position and map after each short segment, and avoid treating one-way ledges as ordinary walkable tiles.
 
 effectiveness: medium
 """
