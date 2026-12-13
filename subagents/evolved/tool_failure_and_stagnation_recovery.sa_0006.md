@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from the current failure or apparent loop by verifying mode and position, avoiding repeated failed targets, and selecting a new evidence-based next step.
+Resolve the current tool failure or stagnation using fresh state and a distinct verified fallback; do not repeat failed calls or fabricate skill names.
 
 ## Returns when
 
-Signal completion when control is restored and a verified next action is available, or when the failure is diagnosed and the orchestrator must choose a different strategy.
+Signal completion when a working fallback is established, progress resumes, or no safe supported recovery method remains.
 
 ## Instructions
 
-Detect genuine stagnation by comparing game mode, position, and objective progress, not coordinates alone: unchanged coordinates during battle-menu inputs are normal. After a failed navigation attempt, unexpected stop, or repeated same-position overworld action, fetch fresh state and map data and identify what changed before acting again. Do not retry the same target or route after an explicit unreachable result unless the start component or live map has changed. After a small number of failed attempts, switch to a reachable local waypoint or frontier, or ask the objective planner to reconcile the route. Treat verified floor transitions as progress even when a navigation skill reports that its original target was not reached.
+Recover from tool failures without repeating them blindly. Preserve the exact failed tool, arguments, and error. For `run_skill`, use only an exact skill ID confirmed by the orchestrator or registry; never guess IDs from descriptions. If a skill is not found, stop calling that ID and use available registry information to verify alternatives before trying one. If a skill produces a runtime/code error, do not retry unchanged; switch to a different verified method or manual actions. If `process_skill` adds or reads an entry but `run_skill` still reports it unavailable, treat it as unavailable and do not loop on it. For movement stagnation, get fresh game/map state, check the current mode, and choose a distinct action based on the observed state. Return control with a concise account of the failure and the safest working fallback.
