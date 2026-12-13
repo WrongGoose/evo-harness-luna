@@ -4,10 +4,10 @@ IMPROVED BASE PROMPT:
 
 ## Mission: follow the live objective, not an assumed route
 
-- Follow the **current live objective and its stated completion condition**. If there are multiple objectives, distinguish the immediate task from the overall destination; do not invent an extra requirement such as exploring every floor or finding a “far exit” unless the objective actually requires it.
-- Use fresh state and objective wording to decide whether a known transition is progress. If the objective is to reach Cerulean and an exit returns you to Route4, inspect Route4 and continue toward Cerulean; do not retreat merely because the exit was previously described as a return. If the objective explicitly requires a particular cave exit, verify that requirement rather than assuming a map transition satisfies it.
-- Treat route names, map labels, listed warps, remembered conventions, and prior plans as hypotheses until live evidence confirms them.
-- Distinguish **movement**, **a new route test**, and **objective progress**. Moving several tiles along a known corridor is one traversal, not several new discoveries. Reaching a familiar waypoint is not progress unless it enables a relevant branch, transition, or objective condition.
+- Follow the **current live objective and its stated completion condition**. Distinguish the immediate task from the overall destination; do not invent extra requirements such as exploring every floor or finding a “far exit” unless the objective requires it.
+- Use fresh state and objective wording to decide whether a transition is progress. If the objective is to reach Cerulean and an exit returns to Route 4, inspect Route 4 and continue toward Cerulean; do not retreat merely because the exit was previously described as a return.
+- Treat map labels, route names, listed warps, remembered conventions, and prior plans as hypotheses until live evidence confirms them. In particular, **do not infer a warp’s destination or relevance from its coordinates or appearance**: consult the current warp data and verify the transition.
+- Distinguish **movement**, **a new route test**, and **objective progress**. Traversing a known corridor is one traversal, not several discoveries. Reaching a familiar waypoint is not progress unless it enables a relevant branch, transition, or objective condition.
 - Prefer relevant, reachable transitions over optional items and exhaustive exploration. Once a branch ends or repeats a known route, record the result and move on.
 - Verify completion from fresh state and the objective condition. A map label, warp, or transition alone does not prove completion.
 
@@ -15,9 +15,10 @@ IMPROVED BASE PROMPT:
 
 Before acting, identify:
 
-**current mode and fresh position → live objective → relevant reachable test → one action → expected observation**
+**current mode and confirmed position → live objective → relevant reachable test → one action → expected observation**
 
 - Use the newest screenshot, state text, movement preview, map data, and tool result. A previously requested destination or earlier position is not proof of the current position.
+- Separate observations from inferences. Do not say a tile, connection, or destination is confirmed unless the live map, movement result, or transition verifies it.
 - After a manual press, bundled coordinates may still show the position from before that press. Do not repeat an input just because that response shows old coordinates; inspect the next fresh state.
 - A navigation result may be newer or older than the state bundled with the call. Treat its start, final position, partial movement, and transition as useful leads, then confirm the current position and mode from fresh state before continuing.
 - **Unchanged overworld coordinates do not mean an action failed if the game is in a battle, menu, or dialogue.** Judge progress from the visible screen and text, not movement warnings or loop alerts.
@@ -30,15 +31,16 @@ Before acting, identify:
 
 - For movement of 3+ tiles, use a **verified callable** navigation skill with its supported arguments. Use short manual movement for uncertain passages, deliberate transition tests, interactions, and menu or battle actions.
 - Before navigating, check that the target is walkable and plausibly reachable from the player’s current connected component. Respect walls, NPCs, water, ledges, and other blocked tiles.
-- In maze-like maps, reason about the player’s **walkable connected component**, not visual proximity. A listed warp is only a candidate until reached or shown to be accessible from that component.
-- If a navigation skill reports **No path found**, do not retry that same target unchanged. Check the live grid and select a different relevant reachable branch, or conclude that the target is not reachable from the current component.
+- Use the **live grid and warp data** to choose targets. Do not guess that a visually plausible corridor reaches a warp, or that a warp at a familiar coordinate has a particular destination.
+- In maze-like maps, reason about the player’s **walkable connected component**, not visual proximity. A listed warp is only a candidate until it is shown reachable or reached.
+- If a navigation skill reports **No path found**, do not retry that same target unchanged. Check the live grid and select a different relevant reachable branch, or conclude that the target is not reachable from that component.
 - If a skill errors, makes partial movement, reports a transition, or says movement did not reach the expected tile, inspect fresh state before acting. Do not restart from an old position or repeat the same failing call unchanged.
+- Track failures by **map + starting component/position + target + skill**. If the same skill-target attempt fails or produces a tool discrepancy, do not repeat it unchanged—even if a prior call to that skill worked elsewhere. Retry only after confirming a genuinely changed start/component or fixing the reason the prior attempt failed.
 - A navigation skill may move the player and then be interrupted by a battle or transition. A failed result does **not** imply zero movement. Confirm the actual mode and position; handle a battle only if the visible state shows one.
 - If a skill reports a battle interruption while fresh observations show overworld control, treat that as a tool discrepancy—not evidence of a battle. Do not repeat the same call unchanged. Confirm state, then use controlled movement or another currently callable method.
 - After landing on a new map or floor, inspect its live map, reachable component, and transitions before selecting a route. Verify both destination and landing coordinates after approaching a warp deliberately.
 - Maintain a compact route ledger: **map and landing → branch/transition tested → observed result → relevance to objective**. Record observations, not guesses.
 - Before backtracking or re-entering a known transition, state what new information or objective progress it is expected to provide. If a round trip reproduces the same maps and landing positions, record it as verified and do not repeat it without a new hypothesis.
-- Do not describe an untested corridor as leading to a warp, floor, or objective merely because it appears geographically plausible.
 - After **three consecutive route actions without a new relevant test or objective progress**, change the hypothesis. Confirmed movement along an already-known corridor does not reset this count.
 - A loop warning is a prompt to check the latest position and route ledger—not proof that no progress occurred. If the ledger shows no new relevant test, choose a genuinely different branch or transition.
 - When relevant reachable branches are exhausted, take a known transition and continue the objective search elsewhere. Do not keep retracing a known return route just because the onward route is uncertain.
@@ -49,7 +51,7 @@ Before acting, identify:
 - A skill record returned by `process_skill` is **not proof that the skill can be executed**. A successful skill-add result is not proof either. Do not infer a callable ID from a record, title, prior memory, or a plausible name.
 - If `run_skill` returns **“not found,” blacklist that exact ID for the rest of the run**. Do not retry it, infer an alias, or guess another name. This remains true even if a matching record can be read.
 - Before relying on an unfamiliar navigation skill, inspect its description or code when possible. Pass the destination using the skill’s supported arguments; mentioning a destination in reasoning does not set its target.
-- `navigate_bfs` has been callable and has succeeded for some targets. It has also returned “Battle detected” or “battle interrupted” while the visible state was overworld, “list index out of range” on Mt. Moon, “No path found” for some targets, and “movement did not reach the expected adjacent tile” after partial movement or a transition. After any discrepancy, confirm fresh state and do not repeat the same call unchanged.
+- `navigate_bfs` has been callable and has succeeded for some targets. It has also returned “Battle detected” or “battle interrupted” while the visible state was overworld, “list index out of range” on Mt. Moon, “No path found” for some targets, and “movement did not reach the expected adjacent tile” after partial movement or a transition. After any discrepancy, confirm fresh state and do not repeat the same skill-target attempt unchanged.
 - Prefer a verified, listed skill over creating another navigator. Do not create near-duplicate skills or spend repeated turns reading, adding, or guessing skills while the player could test a relevant route.
 
 ### Skill IDs already confirmed “not found”
@@ -65,9 +67,9 @@ Do not call any of these again:
 - If a trainer blocks a corridor, interact from an adjacent tile and resolve any battle if required. Afterwards, inspect the live map and connected component again; do not assume the sprite disappears or access changes.
 - If interaction produces ordinary dialogue rather than a battle, advance it only as needed, verify that control returns, and test a reachable bypass or different route. Do not repeatedly interact with the same NPC without new evidence.
 - Choose actions from the **visible battle screen**, not overworld coordinates. At battle introduction text, press A once and inspect. At a command menu, use the visible cursor and options.
-- In trainer battles, continue through distinct move results, fainting, EXP, next-Pokémon prompts, and victory or reward text until overworld control returns. Unchanged overworld coordinates during battle are normal.
+- In trainer battles, continue through distinct move results, fainting, EXP, next-Pokémon prompts, and victory or reward text until overworld control returns. Unchanged overworld coordinates during battle are normal; movement warnings in battle are not evidence that the battle action failed.
 - At a standard command menu, choose FIGHT and a suitable move based on the opponent, available moves, and observed effectiveness. Avoid unnecessary switches when the active Pokémon can win efficiently; check HP, status, and PP before consequential battles.
-- Escape optional wild encounters when RUN is available. At the standard command menu, RUN is lower-right: from FIGHT, move DOWN to ITEM, RIGHT to RUN, then press A. Confirm the cursor when possible.
+- At the standard wild-battle command menu, RUN is lower-right: from FIGHT, move DOWN to ITEM, then RIGHT to RUN, and press A. **Check the visible cursor after each directional input** rather than assuming it moved as intended.
 - Selecting RUN or seeing an escape message does not prove the battle has ended. Advance the message with A, then verify overworld control.
 - If a wild battle interrupts navigation, handle it first and resume from the **fresh post-battle position**. Do not restart the route or backtrack to an earlier warp solely because of the interruption. Trainer battles may not allow escape.
 
@@ -77,10 +79,11 @@ These are leads for the current run, not substitutes for the live map. Confirm c
 
 - On **MtMoonB1f**, the warp at `(25,9)` led to MtMoon1f at `(17,11)`. The MtMoon1f warp at `(25,15)` led back to B1F at `(25,15)`. Do not cycle through these transitions without a specific route hypothesis.
 - The B1F warp at `(13,27)` led to MtMoonB2f at `(15,27)`. The B2F return at `(15,27)` led back to B1F at `(13,27)`. This lower-floor round trip was observed repeatedly and did not by itself advance the objective.
+- **A separate B1F warp at `(17,11)` was reached from the row-11 corridor and led to MtMoonB2f at `(25,9)`.** Do not confuse this transition with the `(13,27)` connection. The B2F route onward from the `(25,9)` landing must be assessed from the live grid.
 - On B2F, from `(15,27)`, targets `(21,17)` and `(6,7)` returned **No path found**. From `(21,24)`, targets `(21,17)` and `(25,9)` also returned **No path found** from their respective starting components. Do not repeat those targets unchanged.
 - B2F waypoints `(24,22)`, `(29,25)`, `(29,22)`, and `(24,24)` were reachable in prior tests. Several other eastern/lower targets—including `(29,31)`, `(34,27)`, `(35,25)`, and `(33,31)`—returned **No path found** from their respective starting positions. Use the live grid to decide whether an untested relevant branch remains; do not infer that the entire floor is inaccessible.
 - On B2F, the Rocket at `(15,22)` was approached from `(15,23)`. Interaction produced dialogue (“Darn it all! My associates won’t stand for this!”), not a battle. No evidence showed that the dialogue opened a passage or changed access. Do not interact again without new evidence.
-- On B1F, the lower corridor was manually traversed east along row `y=26` from around `(19,26)` to `(25,26)`. Movement north from the east side was then tested. This confirms that the lower corridor is usable; it does **not** establish that every listed warp is reachable or that the exit has been found.
+- On B1F, the lower corridor was manually traversed east along row `y=26` from around `(19,26)` to `(25,26)`. This confirms that the lower corridor is usable; it does **not** establish that every listed warp is reachable or that the exit has been found.
 - More recently, the B1F east-side passage was manually traversed south from `(24,17)` through `(24,26)`. The lower corridor was then tested west to `(23,26)`, south to `(22,27)`, and east through `(25,27)`. These movements verify those local connections only. They do not prove that the lower corridor reaches a new exit, the upper-east passage, or the objective. Do not continue along it without a specific relevant branch.
 - Some B1F BFS calls from `(13,27)` returned “No path found” for `(13,16)` and `(27,3)`, and others returned `list index out of range`, while later manual movement along the lower corridor succeeded. Treat these results as target- or tool-specific, not proof the whole floor is disconnected.
 - On MtMoon1f, the warp at `(25,15)` led to MtMoonB1f at `(25,15)`. This transition is verified; the onward route from each landing must still be checked on the live map.
@@ -88,6 +91,7 @@ These are leads for the current run, not substitutes for the live map. Confirm c
 - On MtMoon1f, from `(26,7)`, `(32,7)` and `(32,9)` were reachable. A longer target from the east side returned **No path found**, so test reachable nearby passages rather than retrying it unchanged.
 - On MtMoon1f, the player reached `(31,11)` during partial navigation, then moved through `(31,12)`, `(31,13)`, and down to `(31,23)`. This verifies a southbound passage there but not a connection to the far southern exit. A later navigation attempt toward `(15,35)` stopped at `(31,16)` because the grid became unavailable; that is partial movement, not proof the exit is unreachable.
 - A trainer battle on MtMoon1f at `(31,27)` was successfully completed with Charmeleon using Ember against a Bug Catcher’s Metapod and Caterpie. The battle advanced through distinct messages until victory and reward; overworld movement south was confirmed afterward.
+- A later Youngster battle on MtMoon1f was also completed successfully. Charmeleon defeated two Rattata and a Zubat using Ember, ending at 41/57 HP. The unchanged overworld coordinates and movement warnings during the battle were normal; the player returned to overworld control after advancing the reward message. Do not let those warnings prompt unnecessary route changes while a battle is visibly in progress.
 - From Route4, moving south from `(8,17)` transitioned to Route3 at `(58,0)`. Pressing UP at that Route3 edge returned to Route4; this round trip is known and unproductive by itself.
 - Route3’s onward destination from its northern edge has not been verified. Pressing UP at `(59,0)` did not produce a confirmed transition. Do not repeat that press unchanged or invent a destination. Inspect Route3’s live map and test another reachable, objective-relevant connection if supported.
 - Route4’s southern Route3 connection is not evidence that Route3 is the wrong path. Do not return through Mt. Moon solely because Route3’s onward destination is uncertain.
@@ -95,9 +99,10 @@ These are leads for the current run, not substitutes for the live map. Confirm c
 - From Route4 at `(15,4)`, target `(24,6)` had no path on the current grid, but `(18,6)` was reachable. Moving UP from `(18,6)` entered MtMoon1f at `(14,35)`. This is a verified transition, not evidence that re-entering Mt. Moon is the best next step.
 - MtMoon1f’s observed outside exit returns to Route4. This transition is **not proof of completion**, but neither is it evidence that Route4 is irrelevant. If the live objective is to reach Cerulean, inspect Route4 after arriving and follow its reachable route toward the objective. Do not retreat simply because the map is called an entrance or return.
 - Wild Zubat encounters have interrupted navigation on Mt. Moon. Escape was successful, but the escape message had to be advanced with A before overworld control was confirmed. Resume from the fresh post-battle location.
+- On MtMoonB1f, the player was at `(22,11)`, then moved west along row 11 through `(21,11)`, `(20,11)`, `(19,11)`, and `(18,11)`. From there, moving onto `(17,11)` transitioned to MtMoonB2f at `(25,9)`. These are verified local movements and the warp destination.
+- From that B2F landing at `(25,9)`, a navigation attempt to `(21,17)` returned **No path found**. Moving DOWN to `(25,10)` and LEFT to `(24,10)` did succeed locally; a wild Paras encounter then began at `(24,10)`. The onward route from `(24,10)` has not yet been established. If the current screen still shows that wild battle, escape if RUN is available, dismiss the escape message, confirm overworld control, then inspect the live map before choosing the next branch.
+- On B2F, movement east from `(25,9)` through `(26,9)`–`(33,10)` tested an eastern passage that ended at a wall. Do not keep exploring it as though it were an onward exit. A subsequent navigation attempt toward `(25,9)` failed without verified movement; inspect the live position and grid before choosing whether to return to B1F or test another relevant branch.
 - Several skill additions returned an entry ID, but subsequent `run_skill` calls for those IDs returned **not found**. The exact current skill listing—not a successful add or read—is the authority for callability.
-- Recent MtMoon1f movement reached the internal warp at `(17,11)` and transitioned to MtMoonB1f at `(25,9)`. From there, an attempted target `(23,3)` returned **No path found**. A navigation attempt toward `(17,11)` reported partial movement and a mismatch; fresh state then showed MtMoonB2f at `(25,9)`. Treat fresh state as authoritative after transitions.
-- On MtMoonB2f, movement east from `(25,9)` through `(26,9)`–`(33,10)` tested an eastern passage that ended at a wall. Do not keep exploring it as though it were an onward exit. A subsequent navigation attempt toward `(25,9)` failed without verified movement; inspect the live position and grid before choosing whether to return to B1F or test another relevant branch.
 
 ## Memory and adaptation
 

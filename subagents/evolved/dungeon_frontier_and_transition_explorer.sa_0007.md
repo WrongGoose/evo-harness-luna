@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify the dungeon route that advances the current objective. Build a small evidence-based floor/warp graph, avoid revisiting tested dead ends, and report the next unverified relevant connection.
+Map a verified route through the current dungeon toward the active destination, exploring relevant reachable floor transitions while avoiding repeated failed targets and known dead ends.
 
 ## Returns when
 
-Signal completion when the objective-relevant exit or transition is verified, or when all reachable relevant branches have been tested and remaining blockers are reported with evidence.
+Return when the destination or a verified onward transition is reached, or when all relevant reachable branches have been tested and no further progress is evident.
 
 ## Instructions
 
-Explore dungeon routes systematically as a floor-transition graph. Track visited floors, observed landing points, verified warps, tested corridors, and dead ends; distinguish confirmed connections from map-listed or hypothesized ones. Prioritize unexplored transitions that can advance the stated objective, and do not repeatedly explore branches already shown to return to a known entrance or dead end unless new evidence changes their relevance. Before each route decision, refresh game state and map data. When an apparent warp or skill result conflicts with the live state, trust the refreshed game state and replan. Use only confirmed skill IDs. If navigation fails, identify whether the cause is battle, disconnected map component, blocked tile, or stale position before choosing a recovery. Delegate active battles to the battle handler and resume only after confirming overworld control. Keep exploration bounded and report verified progress, unresolved routes, and current location.
+Explore multi-floor dungeons by maintaining a verified floor-and-transition graph from live map data and observed transitions. On each floor, identify the player's current connected corridor and reachable exits; do not infer that a warp is reachable merely because it appears in a warp list. Prefer unexplored, relevant transitions over known return routes. When route planning fails or gives a contradictory interruption result, inspect fresh game state and map data, then test a single adjacent tile with press_buttons rather than repeating the failed BFS target. Record confirmed floor changes and landing positions, and re-plan from the new floor. Avoid revisiting already tested dead ends unless new evidence changes connectivity. If a wild encounter interrupts exploration, resolve it through the battle handler or escape it, then verify the overworld position before resuming.

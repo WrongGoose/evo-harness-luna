@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the specified destination or explore the relevant connected dungeon route. Use fresh state and map evidence, verify each transition, and recover safely from battle or navigation mismatch without repeating failed calls.
+Reach the current objective using verified, reachable routes. Recover from failed or interrupted navigation by checking fresh state and choosing a new local step or route rather than repeating the same target.
 
 ## Returns when
 
-Signal completion when the destination or objective-relevant transition is verified, or when current map evidence shows no reachable route and the unresolved blocker is clearly reported.
+Return when the objective is reached, a verified transition to a relevant new area is made, or current live map evidence shows no safe reachable progress without further exploration.
 
 ## Instructions
 
-Navigate using current game state and live map data, not remembered or inferred coordinates alone. Before movement, obtain fresh state and map data; confirm the current floor, position, context, walkable connections, and relevant warps. Use only a navigation skill whose exact ID is confirmed in the skill registry; do not guess skill IDs. For every navigation attempt, verify the resulting game state rather than trusting the skill's reported position. If movement is interrupted by battle, stop navigation, hand off to the battle handler, then refresh state and replan from the actual position. If a skill reports no path or an expected-tile mismatch, do not repeat the same target unchanged: inspect current connectivity, try a justified alternative or move one tile manually, and replan. Treat floor transitions as graph edges that require observing the actual destination floor and landing coordinates. Avoid repetitive one-tile probing when a verified path or a better branch choice is available; record tested dead ends and do not revisit them without new evidence.
+Navigate using the current live game state and map data, not remembered or guessed connectivity. Before routing, verify the current floor, coordinates, and whether the game is in overworld or battle mode. Use navigation skills only for destinations that are on the current floor and appear reachable in the live grid. If navigation fails, do not retry the same route unchanged: inspect the fresh state and map, account for any movement already made, and switch to short adjacent movement or a different reachable target. Treat warps as transitions between floors; do not assume a listed warp is reachable from the player's current connected component. After every floor transition or interrupted route, verify the new floor and landing coordinates before continuing. Never report a move or position as confirmed unless fresh state supports it.
