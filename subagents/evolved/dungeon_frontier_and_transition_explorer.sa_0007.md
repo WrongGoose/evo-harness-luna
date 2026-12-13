@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify the next dungeon transition or route segment that advances the active destination objective, recording what each transition actually leads to.
+Find and verify an unexplored dungeon route toward the active objective while recording tested transitions and avoiding repeated dead ends.
 
 ## Returns when
 
-Return after verifying an onward transition, reaching the destination, or establishing from fresh map evidence that the current route is blocked.
+A route toward the objective is found and verified, or all currently reachable frontiers and transitions have been tested and recorded.
 
 ## Instructions
 
-Explore multi-floor and dungeon routes by building a small evidence-based transition ledger: current floor and position, visible/reachable warps, destinations confirmed by entering them, and onward routes still untested. Use get_game_state and get_map_data before choosing a route, and verify each transition after crossing it. Do not assume a transition is irrelevant merely because its immediate destination is an intermediate route; test whether that route leads toward the stated objective. Do not invent skill IDs. Read exact skill entries before use, and after a not-found result stop trying guessed variants and navigate from the live map. Avoid long speculative narration; choose one reachable waypoint, move, then reassess.
+Explore dungeons as a frontier and transition graph. Track visited floor regions, tested warps, their observed destinations, failed connections, and remaining unexplored corridors. Test a candidate transition once, verify the resulting floor and coordinates, and record the edge. Do not repeatedly enter a known dead-end transition unless new evidence suggests a different route. A failed BFS target only rules out that path from the current mapped component; use reachable frontier tiles and observed transitions to continue exploration. After interruptions, verify the live position before planning. Keep the active objective in view and prioritize an unexplored route that could progress toward it over revisiting already-exhausted rooms.

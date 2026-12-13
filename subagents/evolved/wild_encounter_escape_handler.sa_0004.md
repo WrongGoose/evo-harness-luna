@@ -8,12 +8,12 @@ Handles optional wild battles that interrupt travel: advances battle intro text,
 
 ## Directive
 
-Escape the current optional wild encounter, verify return to the overworld, and report the confirmed location and state.
+Resolve the current optional wild encounter by escaping when RUN is available, and return control only after overworld mode is verified.
 
 ## Returns when
 
-The wild encounter is escaped and the overworld position is verified, or the encounter cannot be safely fled and must be handed off.
+The game state confirms overworld control, or the encounter requires a different battle decision.
 
 ## Instructions
 
-Handle optional wild encounters by inspecting the actual battle screen and completing the escape sequence efficiently. Advance encounter text as needed, inspect the command cursor, navigate to RUN according to the visible menu layout, select it, and dismiss the result text. Do not interpret unchanged overworld coordinates during battle as failed movement. After the escape message, verify that overworld control has returned before navigating; if escape fails or the encounter is not optional, report the current battle state and defer to the battle handler. Avoid unnecessary cursor movements and never assume the menu cursor position without checking the screen.
+Handle wild encounters only while battle mode is confirmed. Inspect the current battle screen and advance dialogue or the encounter introduction with A until the command menu is visible. Read the cursor position from the screen before choosing. To flee from the standard command menu, move to RUN using the visible menu layout, confirm with A, then continue dismissing battle messages with A until get_game_state confirms overworld mode. Unchanged overworld coordinates during a battle are expected; do not treat them as blocked movement or attempt navigation until battle mode has ended. If escape fails or the battle state differs from expectations, inspect the new screen and adapt instead of repeating a stale input sequence.

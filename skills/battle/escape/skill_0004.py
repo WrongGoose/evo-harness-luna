@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape an optional wild battle: select RUN from the battle command menu, confirm, and advance the escape message until overworld control returns. Verified against a wild Zubat in Mt. Moon.
+Escape an optional wild battle, dismiss the escape message, and verify that overworld control has returned before resuming navigation. The sequence worked against Geodude, Paras, and Zubat in this trajectory.
 
 effectiveness: high
 """

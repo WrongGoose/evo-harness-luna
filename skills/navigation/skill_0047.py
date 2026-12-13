@@ -1,6 +1,6 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Mt. Moon live-map BFS step navigator. Invoke the exact registered skill ID skill_0047; names read from other skill entries or invented aliases such as live_map_bfs and fresh_component_bfs are not valid run_skill IDs. This skill was not successfully tested in the recent trajectory.
+Navigate Mt. Moon using the live map and BFS. Wild encounters may interrupt movement; after resolving one, re-read the live position and replan from there. Treat a no-path result as evidence to choose a reachable waypoint or another route, and avoid repeatedly testing a known return warp without new evidence.
 
 effectiveness: medium
 """

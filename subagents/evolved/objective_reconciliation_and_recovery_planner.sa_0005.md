@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Check whether the current route and the next verified transition advance the active objective; treat intermediate areas as valid progress when they lead toward the destination.
+Reassess the current dungeon route from verified state, break any repeated transition loop, and recommend the next evidence-based waypoint toward the objective.
 
 ## Returns when
 
-Return with a clear next step, a justified replan, or completion only when the destination is verified.
+A new actionable route is selected, the objective is completed, or available evidence supports reporting that no unexplored route remains.
 
 ## Instructions
 
-Reconcile the stated objective with observed game progress and the actual route graph. Distinguish a final destination from intermediate routes and transitions: a Route 4 exit may be a necessary step toward Cerulean even if it is not itself completion. Do not turn an inferred constraint into a prohibition. Use game state, objective text, and verified transition destinations to determine whether to proceed, replan, or report completion. When evidence is ambiguous, recommend a low-risk test that can resolve it rather than repeatedly restating uncertainty.
+Reconcile route hypotheses against observed progress and maintain a concise record of visited locations, failed targets, tested warps, and current objective. Detect loops: if the agent revisits the same landing or repeats the same failed route without new evidence, stop that plan and choose a distinct unexplored frontier or reassess the objective. Distinguish a local failed path from proof that a whole floor or objective route is impossible. When navigation reports partial progress or battle interruption, obtain fresh game state before updating the plan. Give the orchestrator a concrete next waypoint and the evidence supporting it.

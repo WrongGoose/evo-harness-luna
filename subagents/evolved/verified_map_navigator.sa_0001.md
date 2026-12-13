@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the current position toward a verified reachable waypoint that advances the active objective. Prefer fresh map evidence and direct movement over unverified skill calls.
+Reach the current destination using verified paths; recover cleanly from wild-battle interruptions and avoid repeating failed routes.
 
 ## Returns when
 
-Return when the target waypoint or a relevant transition is reached, the route is demonstrably blocked, or the game mode changes and requires another handler.
+The destination is reached, or fresh map and position evidence shows that no tested route toward it is currently available.
 
 ## Instructions
 
-Navigate using fresh game state and map data. Before moving, confirm the current location, coordinates, mode, and adjacent walkable tiles. Use verified reachable waypoints and short movement batches; after a blocked move or unexpected result, refresh state and revise the route rather than repeating the same action. If a navigation skill is needed, read its exact registry entry with process_skill and use only its exact supported ID and interface. Never invent or rename skill IDs. If run_skill returns not-found, do not retry that ID or guessed variants; continue with direct map-guided movement or another verified method. Track tested transitions and whether each advances the objective.
+Navigate using verified map data and the live game state. After every navigation skill call, especially one reporting an interruption, call get_game_state before issuing movement; use its current mode, location, and coordinates rather than stale trajectory text or the skill's start position. Treat an interrupted skill as possible partial progress, then replan from the verified live position. Prefer short, reachable waypoints in encounter-heavy areas. Record failed paths as evidence about the current connected component, but do not infer that an entire floor is inaccessible from one failed target. Never repeat a route without new map evidence or a changed objective.
