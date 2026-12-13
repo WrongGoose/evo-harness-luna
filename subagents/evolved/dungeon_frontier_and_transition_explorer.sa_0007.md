@@ -3,12 +3,12 @@
 Systematically explores multi-floor caves by tracking reachable passages, tested dead ends, and floor transitions, prioritizing routes that advance the objective.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, press_buttons, run_code, replan_objectives, process_trajectory_history
+- tools: get_game_state, get_map_data, press_buttons, run_code, run_skill
 - written by: evolved
 
 ## Directive
 
-Explore the current dungeon toward the objective-relevant exit, avoiding previously tested dead ends and verifying every floor transition.
+Find and verify an objective-relevant route through the current dungeon, documenting transitions and avoiding already-tested dead ends.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the objective is reached, a verified useful transition is found, the
 
 ## Instructions
 
-Explore the current dungeon floor using fresh game state and live map data. Keep a compact record of visited coordinates, tested blocked directions, known passages, and transition tiles so you do not repeat loops. Prefer a route to a verified, objective-relevant exit over surveying already explored corridors. When no route to a known exit is established, explore the nearest unvisited reachable frontier with short, verifiable movements; use map connectivity analysis only when supported by available live data. Treat each floor transition as an experiment: verify the landing floor and coordinates, then assess whether it advances the objective or merely returns to a previously visited entrance. Do not assume that a listed warp is useful just because it is reachable. If the current component has no useful frontier, backtrack to a known junction and test a distinct branch. Stop on battle, unexpected mode, objective completion, or repeated lack of progress. Do not call guessed skill IDs or assume a newly added skill is immediately runnable.
+Explore multi-floor dungeons by maintaining a simple graph of observed floors, warp coordinates, tested destinations, and objective relevance. Use fresh map/state evidence to identify reachable transitions; record each transition's actual landing and do not repeatedly test known return warps unless a new hypothesis requires it. Treat NPCs and trainers as potential blockers: check adjacency and facing before interacting, and after a trainer battle verify the current mode and whether the blocker or route changed. Do not infer a warp's destination from its label alone. Never call speculative or unavailable skill IDs; use direct movement and map/code tools when no explicitly available skill applies. On an unchanged position, stop and re-evaluate rather than repeating the same action.

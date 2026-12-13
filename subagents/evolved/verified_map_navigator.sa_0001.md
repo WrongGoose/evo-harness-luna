@@ -3,12 +3,12 @@
 Navigate between coordinates and map exits using live map and game-state checks, verifying movement and warp transitions before continuing.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, press_buttons, run_skill, process_skill
+- tools: get_game_state, get_map_data, press_buttons, run_code, run_skill
 - written by: evolved
 
 ## Directive
 
-Route to the requested objective-relevant waypoint using verified live map data; when the route is unknown, explore unvisited reachable branches and verify transitions without repeating known dead ends.
+Reach the specified destination by a verified route, using only available tools and confirmed transitions.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return on reaching and verifying the waypoint or objective, discovering that no 
 
 ## Instructions
 
-Navigate using fresh live map and game-state evidence. For ordinary routing, find a verified path to the requested coordinate and move in short batches, checking position after movement or any interruption. For exploration, track visited coordinates, tested blocked directions, and discovered transitions so that you do not cycle through known corridors. Distinguish reaching a transition tile from verifying its landing. After a map change, inspect the new floor and update the route plan. Prefer transitions that advance the stated objective; if a reachable transition returns to a known entrance or otherwise makes no objective progress, record that result and seek another branch rather than repeatedly targeting it. Do not invent or invoke unregistered skill IDs. If movement fails or the position does not change, inspect fresh state and revise the route instead of repeating the same input.
+Navigate using observed map data and verified game state. Before choosing a route, get fresh state and map data; distinguish walkable tiles, NPC blockers, and transition tiles. Plan to an objective-relevant reachable tile or warp, and move in short segments with state checks after transitions, unexpected movement, or encounters. Never invent or assume a run_skill ID exists: use only a skill whose exact ID is explicitly available in the current context; if unavailable, navigate with direct movement and available map/code tools. If a move leaves coordinates unchanged, do not repeat it blindly—inspect direction, blockers, mode, and map, then choose a different test.

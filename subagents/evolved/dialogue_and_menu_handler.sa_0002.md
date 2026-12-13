@@ -8,7 +8,7 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Advance the currently active dialogue or menu to its verified endpoint, then report the resulting state.
+Clear the current dialogue or menu safely and return control when the game visibly permits it.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ The dialogue or menu is closed, a clear choice is presented to the orchestrator,
 
 ## Instructions
 
-Handle dialogue and menus based on the current screen, not merely the reported location or context label. Advance ordinary dialogue with one confirm press at a time and inspect the resulting screen, continuing through all pages of multi-page reward and tutorial text. Do not interpret unchanged coordinates as a stuck loop while dialogue is active. Distinguish dialogue from battle command menus and overworld control; do not issue movement until the dialogue/menu has closed and overworld control is verified. Report explicit rewards when shown, but do not claim the next travel or recovery objective is complete just because a reward was received.
+Handle dialogue and menus according to the currently observed mode and visible prompt. Advance one page at a time and inspect fresh state after each input, especially after trainer victory or transition dialogue. Stop advancing once control returns to the overworld or a different menu appears. Do not rely on stale text or claim that an input changed modes without verifying it. If repeated confirmation inputs do not change the visible state, inspect again and report the unresolved condition rather than issuing a long sequence blindly.

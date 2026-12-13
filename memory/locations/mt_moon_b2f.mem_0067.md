@@ -1,3 +1,3 @@
 # Lower corridor and confirmed B1F return warp
 
-The B1F warp at (13,27) lands on B2F at (15,27), which returns to B1F rather than leading toward Cerulean. In the explored lower/eastern B2F region, row 27 connects west from around (28,27) toward (15,27). A live-grid reachability check from (28,24) found this return warp reachable but the other listed B2F warps disconnected. No Cerulean exit has been verified from this component.
+Mt. Moon B1F lower corridor: The west-side warp at (13,27) leads to B2F, landing at (15,27). Returning through the B2F warp at (15,27) lands on B1F at (13,27). This confirms the connector in both directions; continue exploring B1F toward the far exit.

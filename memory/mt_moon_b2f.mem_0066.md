@@ -1,3 +1,3 @@
 # B2F Rocket trainer blocks the onward route
 
-Entering B2F from the B1F transition at (13,27) lands near (15,27). A Team Rocket trainer at (15,24) triggers a battle and blocks the route onward. The trainer used Sandshrew Lv11 and Rattata Lv11; the battle was still in progress at the latest checkpoint.
+Mt. Moon B2F: From the B1F warp, land at (15,27); the south return warp at (15,27), approached from (15,26), returns to B1F at (13,27). The north corridor reaches the Rocket at (15,22). The Rocket was defeated, but the route onward was not confirmed; east from (14,22) still appeared blocked. Recheck the live map rather than assuming the passage is open.
