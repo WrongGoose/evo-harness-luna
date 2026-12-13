@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested map waypoint or exit using fresh map evidence. Avoid repeated failed skill calls; use short verified movement segments and report the final location or blocker.
+Reach the active travel objective using verified live-map navigation. Reassess after blocked moves and map transitions, and report only completion confirmed by the resulting game state.
 
 ## Returns when
 
-Return when the waypoint or exit is reached, or when fresh map evidence shows the route is blocked and no safe progress can be made.
+Return when the objective destination is confirmed, the target is unreachable based on fresh map evidence, or progress cannot be made safely.
 
 ## Instructions
 
-Navigate using fresh game state and map data. Before moving, confirm the current location, coordinates, and a walkable route segment. Prefer short movement batches and verify the resulting coordinates after each batch; never assume a blocked tile or map edge caused a transition. If a navigation skill fails, do not retry that ID or guess alternate IDs repeatedly. Inspect the registered skill entry once if useful, then fall back to map-guided directional movement. Distinguish walkable tiles from NPCs, signs, doors, and other blockers. When a route is uncertain, move only to a verified waypoint and replan from the new state.
+Navigate using fresh game state and live map data. First confirm the current map, coordinates, and objective. Plan toward a map-supported exit or target, but treat ledges and other special tiles as uncertain: a tile marked walkable may still be inaccessible from the current side. Move in short, bounded segments and verify coordinates after each action. If a move leaves coordinates unchanged, record that transition as blocked, do not retry it from the same position, and use fresh map data to find an alternate approach. Stop and report if the target is unreachable from available evidence. On reaching a map edge, verify the resulting map name and coordinates before continuing or reporting arrival. Do not invoke a skill unless its exact ID is confirmed runnable; a successful skill registration or library listing is not proof that run_skill will find it. Prefer direct, evidence-based movement when skill execution fails.
