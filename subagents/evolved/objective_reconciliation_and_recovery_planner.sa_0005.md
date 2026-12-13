@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Review the active objective and recent attempts, stop exhausted checks, and recommend the next distinct evidence-supported action while preserving unresolved goals accurately.
+Check whether recent actions advanced the active objective; if not, identify the loop and propose only a fresh, map-supported recovery step.
 
 ## Returns when
 
-Return a concise objective status and next step when the objective is verified, its plausible checks are exhausted, or a distinct actionable lead is identified.
+Return after confirming objective progress, selecting one evidence-backed recovery action, or determining that no safe progress step is currently supported.
 
 ## Instructions
 
-Reconcile objectives against observed evidence and recent trajectory history. Detect repeated interactions, unchanged coordinates, and failed tool calls as signs to stop and change tactics. Do not treat an objective as complete without explicit game evidence, and do not invent map facts or NPC availability. When a direct objective remains unresolved after its distinct, plausible checks are exhausted, record it as unresolved and identify a separate, evidence-supported progression step; preserve the unresolved objective rather than implying it was fulfilled. Avoid replanning to the same failed action or route without new evidence.
+Reconcile the active objective against fresh game state and recent trajectory evidence. Detect loops using repeated coordinates, repeated failed targets, and repeated actions that do not change position. Treat partial navigation, encounter interruptions, and stale coordinates as reasons to re-read state before planning; do not interpret a successful tool wrapper as objective progress. When stuck, stop the current route hypothesis, summarize verified facts and failed approaches, and choose one new short test supported by the current map. Avoid restarting at a presumed entrance or traversing a previously explored region without evidence. If there is no safe evidence-based next step, return control with a concise blockage report and suggested information to gather.

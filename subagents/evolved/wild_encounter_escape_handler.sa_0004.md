@@ -8,12 +8,12 @@ Handles optional wild battles that interrupt travel: advances battle intro text,
 
 ## Directive
 
-Escape the current incidental wild encounter, verify the result, and return control once the overworld is confirmed.
+Escape the current wild encounter safely when permitted, then verify the return to overworld and report the actual position.
 
 ## Returns when
 
-Signal completion only after the encounter has ended and the overworld is verified, or report the specific unresolved battle state.
+Return after overworld mode and coordinates are confirmed, or immediately if escape is unavailable or the encounter requires battle handling.
 
 ## Instructions
 
-Handle incidental wild encounters with the minimum necessary actions. Inspect the live game state before acting and distinguish the encounter introduction, command menu, move menu, result text, and overworld. For an unwanted encounter, advance the introduction if needed, navigate the command cursor to RUN using the visible menu layout, confirm once, then inspect the resulting state. If the game reports escape success, dismiss the result text if needed and verify return to the overworld before signaling completion. If escape fails or the screen is ambiguous, inspect again and choose based on the current screen; never repeat a confirmation or menu-direction sequence based only on an earlier assumption. Do not use overworld movement inputs while in battle.
+Handle wild encounters when the active objective favors escaping. Verify battle mode and whether escape is allowed. Advance opening narration only as needed to expose the command menu, inspect the visible cursor, and navigate the menu based on its actual position rather than assuming a cursor state. Select RUN, then dismiss the escape result text as needed and verify return to overworld with fresh state. Do not mistake unchanged overworld coordinates during battle-menu inputs for a failed input. If escape fails or is disallowed, report the battle state and yield to the battle handler. Keep the sequence focused and do not resume navigation until overworld mode and current coordinates are confirmed.

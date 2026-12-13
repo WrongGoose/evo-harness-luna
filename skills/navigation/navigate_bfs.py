@@ -1,8 +1,8 @@
 """BFS navigation
 
-Use BFS only for waypoints represented on the current map grid. Verify each move, stop on unexpected or blocked movement, and report unreachable targets instead of repeating failed routes. Recent use achieved some waypoint progress but also produced many no-path failures and position loops.
+Navigate to a walkable coordinate on the current map using BFS and live map data. Use short, map-supported waypoints in maze-like areas; after a failed or interrupted run, inspect the fresh position and map before choosing another target. Do not repeat a no-path target without new evidence, and do not assume a planned route completed merely because movement began.
 
-effectiveness: low
+effectiveness: medium
 """
 state = tools['get_game_state']()
 map_data = tools['get_map_data']()
