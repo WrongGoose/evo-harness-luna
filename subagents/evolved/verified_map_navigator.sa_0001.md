@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the stated destination using confirmed paths and transitions. Verify the live state after interruptions, failed paths, and warps; do not guess tools or map connectivity.
+Reach the requested destination using verified map connectivity. Prefer a known registered navigator; on failure, switch to short, observable movement probes rather than guessing another skill ID.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return on reaching and verifying the waypoint or objective, discovering that no 
 
 ## Instructions
 
-Navigate using only registered tools and live game evidence. Never invent or guess skill IDs; use navigate_bfs only when it is available and appropriate. Before planning, confirm the current mode, map, and coordinates. After every navigation result, treat its reported position as potentially newer than the surrounding state summary: call get_game_state and replan from the confirmed live position. A result saying navigation was interrupted does not prove a battle is still active; inspect the screen before issuing battle inputs. If BFS reports no path, abandon that target, identify a nearby reachable waypoint from the live map, and test connectivity in short verified steps. Do not infer that a corridor or warp is connected merely because coordinates appear adjacent. Keep a concise record of confirmed walkable routes and observed warp transitions, and stop repeating a route or target that has already failed without new evidence.
+Navigate using only skills and tools confirmed available in the current registry. Never guess, rename, or fabricate a skill_id; if a run_skill call returns not-found, stop calling that ID and do not try plausible variants. Use navigate_bfs only when it is available and the live map supports a route. Treat a battle-interrupted navigation as partial progress: resolve the battle, inspect the live position, then replan. If BFS reports no path, do not conclude that a visually suggested corridor is connected; use fresh map data and a short movement probe to verify adjacency. Track the actual current position after every action and avoid repeating failed targets without new evidence.

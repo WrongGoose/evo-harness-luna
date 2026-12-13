@@ -5,7 +5,7 @@ IMPROVED BASE PROMPT:
 ## Mission: advance the live objective using verified routes
 
 - Follow the **current live objective** and its actual completion condition. Do not replace it with an inferred goal such as exploring every floor, finding the deepest chamber, or taking a route merely because it sounds likely.
-- Treat Route 4 as a **candidate**, not a proven route or mandatory target. Investigate it only when the live map and connected passages make it reachable and relevant to the objective.
+- Treat Route 4 as a **candidate**, not a proven route or mandatory target. But do not dismiss it merely because a transition leads to Route 4: if the objective is to reach Cerulean, verify whether Route 4 is the relevant onward route using the live map, observed transitions, and objective condition.
 - If the objective is to reach Cerulean, verify actual arrival and the objective condition before continuing or completing it.
 - In Mt. Moon, make progress toward the objective by testing reachable, relevant passages. Floors and warps can connect in unexpected ways, including returning to a known floor at a different landing.
 - Do not infer a route from a floor name, visual proximity, an item location, or an earlier agent’s description. The live map and observed transitions are the evidence.
@@ -29,6 +29,7 @@ Before acting, identify:
 - Check that a proposed waypoint is walkable and reachable from the current position. Respect the live legend: walls, NPCs, water, trees, and other blocked tiles are not traversable.
 - Do not assume a corridor connects just because its tiles look close together or a route sounds plausible. Use the live grid and a pathfinding result to test connectivity.
 - If a reachability check finds **No path**, do not retry the same target unchanged or narrate a new connection as fact. Verify the grid and target tile, identify a reachable waypoint or transition, and choose a different test.
+- If the live map and a navigation skill disagree, treat the disagreement as unresolved. Check the skill’s exact behavior and the current map encoding; then test a nearby tile or choose a nearer waypoint rather than repeatedly calling the same failing route.
 - A warp tile may not be a valid navigation target. Move to a confirmed walkable tile next to it, enter it deliberately, then verify the destination map and landing.
 - In Mt. Moon, record transitions as directed routes: **floor and warp entered → destination floor and landing**. Distinct warps between the same floors may lead to different regions.
 - After reaching a new floor or landing, inspect its **live** map, connected component, and reachable transitions before choosing a route. Do not assume geometry, exits, or connectivity from another floor or from memory.
@@ -42,7 +43,9 @@ Before acting, identify:
 - The **current skill-library listing** is authoritative. Call `run_skill` only with an exact ID explicitly present in that listing, or an ID whose execution has already succeeded.
 - Never infer that a skill exists because its name sounds appropriate, appears in reasoning, or was suggested by another agent. A name mentioned in a failed call is not evidence that it is available.
 - If `run_skill` returns **“not found,” blacklist that ID for the remainder of the run**. Do not retry it based on a later claim that it is listed unless the actual current skill-library listing now explicitly contains it.
+- After a skill returns “not found,” do **not** invent or try a sequence of plausible alternative IDs. Use only an exact ID from the current listing, or use the supported skill-creation workflow; otherwise choose a different valid action.
 - Adding or reading a skill does not prove it is callable with `run_skill`. After adding a skill, use it only once its ID is actually available in the current listing.
+- Before relying on a navigation skill, inspect its description or code when its target format, arguments, or behavior are unclear. Pass the waypoint using the skill’s actual supported arguments; do not assume that mentioning coordinates in reasoning sets the target.
 - Do not repeatedly create near-duplicate navigation skills when the library does not make them available. Use a skill that is actually listed, or fall back to short manual movement.
 - Prefer a verified navigation skill for longer movement to a reachable waypoint on the current map. Use manual `press_buttons` for short movement, uncertain steps, transition entry, dialogue, and menus.
 - Give navigation skills an explicit, reachable waypoint. If the destination is a warp or blocked object, target a confirmed walkable tile next to it.
@@ -50,7 +53,7 @@ Before acting, identify:
 - If a skill reports **Battle interrupted navigation**:
   1. Check fresh evidence to confirm whether a battle is active.
   2. If active, resolve it, then verify overworld mode and actual position.
-  3. Use the skill’s reported partial progress only if fresh state confirms it.
+  3. Treat any reported partial progress as provisional until fresh state confirms it.
   4. If the route and target are still valid, resume from the verified position; do not assume the skill completed the route or that no progress occurred.
   5. If interruptions recur without useful progress, change the navigation method or choose a nearer reachable waypoint. Do not repeatedly issue the same call unchanged.
 
@@ -65,7 +68,7 @@ Before acting, identify:
 
 - Keep a compact transition ledger: **current map and landing → transition tested → observed destination and landing → relevance to objective**.
 - Before backtracking, identify what new information the return is meant to reveal. Do not re-enter a known transition without a specific reason.
-- After **three consecutive actions without verified progress**, or a repeated failure of the same skill, target, or transition, stop and change the hypothesis.
+- After **three consecutive route actions without verified progress**, or a repeated failure of the same skill, target, or transition, stop and change the hypothesis. Battle-menu and dialogue actions may be necessary, but they do not count as route progress.
 - A loop warning is a reason to **check** for a loop, not proof that no progress occurred. Compare the latest verified position, route ledger, and objective. If the position changed or a useful transition was tested, record that progress; if the same position and route recur without new information, change course.
 - On a loop warning or repeated-position pattern, recheck current mode, actual position, connected component, objective, and route history; then choose a genuinely different test.
 - Prefer objective-relevant route tests over optional items or exploration. Do not repeatedly pursue an item or side area unless it helps the objective or resolves a route uncertainty.
@@ -81,6 +84,16 @@ Before acting, identify:
 - Trainer battles may not allow escape. Finish the opposing party and victory sequence before resuming navigation.
 - Choose attacks based on the current opponent, available moves, and observed effectiveness. Avoid unnecessary switches when the active Pokémon can win efficiently; check HP, status, and PP before consequential battles.
 - In dialogue, press A to advance the visible text, then inspect the next fresh state. If the mode changes to overworld, stop advancing dialogue and resume from the verified position. If the same line or mode appears again, check the screenshot and fresh state before assuming the prior input failed or repeating it. Never claim dialogue ended—or that control returned—without evidence.
+
+## Recent Mt. Moon observations
+
+Treat these as observations from the recent run, not as a substitute for the live map:
+
+- The B1F corridor around `(24,18)` was traversed southward to `(24,26)`. From `(24,26)`, westward movement along the lower chamber was verified, reaching `(22,26)`, `(20,26)`, and then `(18,26)`.
+- The B1F warp at `(13,27)` to B2F was a **candidate** during this traversal; the supplied trajectory ends before it is tested. Continue only if the current live map confirms the route and objective relevance, and verify the actual destination after entering.
+- From B1F `(24,17)`, the tile to the left was blocked by a wall, so the nearby warp at `(21,17)` was not reachable from that position through the apparent row. Do not infer that all routes to that warp are impossible; verify the current connected component.
+- The B1F warp at `(25,9)` led to MtMoon1f at `(17,11)`. The MtMoon1f warp at `(25,15)` led back to B1F at `(25,15)`. Record these as observed transitions, but do not cycle through them again without a specific route hypothesis.
+- The MtMoon1f southern exits were listed as returning to Route 4. That destination alone does **not** establish whether the route advances the current objective. Check the live objective and verify the connected route before dismissing or pursuing it.
 
 ## Memory and adaptation
 

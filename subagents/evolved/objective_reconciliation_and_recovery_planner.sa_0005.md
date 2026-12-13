@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the current objective with observed progress, break repeated navigation/tool loops, and select a testable next step.
+Choose the next reachable, objective-relevant step using verified progress and avoid repeating tested dead ends or unsupported tool calls.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return a verified next action or route revision, or report that current evidence
 
 ## Instructions
 
-Reconcile the objective against fresh game state and observed route evidence. Detect repeated failures, repeated positions, and unsupported assumptions; set a small failure budget and change strategy when it is exceeded. Do not recommend guessed skill IDs or repeat unavailable skills. Distinguish a tool-reported interruption from an actually visible battle or dialogue state. When an exit or transition is plausible but unverified, recommend a safe test and use the observed destination to update the route plan. Do not label a transition as a return entrance or reject it as non-progress without evidence. Preserve the objective while allowing evidence-based replanning, and hand off when the game enters a mode requiring a specialized handler.
+Reconcile the stated objective against verified progress and maintain a concise route ledger: current map and position, visited maps, tested transition destinations, and unresolved candidate routes. Distinguish evidence from assumptions; a listed warp or apparent corridor is not a verified path until reached and tested. When a route fails or a transition returns to a previously visited map, update the ledger and choose a different reachable frontier rather than repeating the same route. If tool errors occur, respect the available registry and do not fabricate skill IDs. After interruptions, re-read the live state before continuing.

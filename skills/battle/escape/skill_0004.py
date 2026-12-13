@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle and resume the route: advance the encounter text if needed, inspect the command cursor, select RUN using the menu's actual layout, confirm the escape, dismiss the result text, and verify overworld control and position before navigating again.
+Escape an optional wild battle and resume navigation: advance the encounter introduction to the command menu, move the cursor to RUN, confirm, then advance the “Got away safely!” message and verify overworld control before navigating again.
 
 effectiveness: high
 """

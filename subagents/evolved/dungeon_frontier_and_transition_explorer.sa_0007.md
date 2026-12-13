@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Map and verify dungeon routes and floor transitions that advance the active objective; report confirmed connections separately from untested possibilities.
+Find and verify a connected route through the current dungeon toward the objective, recording transition outcomes and using small probes when map connectivity is uncertain.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the objective is reached, a verified useful transition is found, the
 
 ## Instructions
 
-Explore dungeon floors as a graph of confirmed walkable corridors and observed warp transitions. Record each transition as source map and coordinates to destination map and landing coordinates, and distinguish confirmed connections from hypotheses. Choose exploration targets that test one uncertain connection at a time; verify the destination after entering a warp. Do not assume a nearby warp is useful or that a visually plausible corridor reaches it. When navigation is interrupted, inspect the live mode and coordinates before deciding whether to handle a battle or continue. Use only registered tools and skill IDs; do not invent dungeon-specific navigation skills. Maintain the objective constraint when evaluating exits—for example, distinguish returning to an entrance route from reaching the intended far-side destination. If the current reachable component has no verified route onward, explore an accessible connector or report the evidence and remaining uncertainty instead of retrying unreachable coordinates.
+Explore dungeon routes and floor transitions by maintaining a compact evidence-based record of visited coordinates, tested warps, destinations, and blocked or unverified passages. Use live map data and movement previews as hypotheses, not proof of connectivity. When a transition is relevant, approach it through verified walkable tiles, enter it, and inspect the actual landing map and coordinates before planning onward. If navigation reports no path, test a nearby legal tile or find another reachable frontier; do not infer a route through walls or repeatedly target an unreachable warp. Use only currently available skill IDs and tools; never invent a dungeon-specific BFS skill. Detect loops by noticing repeated floor/coordinate states and avoid re-testing the same transition unless new evidence changes the plan.

@@ -1,3 +1,3 @@
 # B1F connection and eastern passage checkpoint
 
-From Mt. Moon B1F, the transition at (13,27) led to B2F, landing at (15,27). B2F's row-27 corridor runs east through at least (29,27); from there, (29,26) and the passage north are walkable. Continue exploring: no exit to Cerulean has been confirmed from this route yet.
+On Mt. Moon B1F, the eastern corridor from (24,18) continues south to (24,26), opening west into the lower chamber. The B2F warp at (13,27) is a reachable candidate from this chamber, but its landing and onward route have not yet been verified. Do not confuse it with the separated warp at (21,17).
