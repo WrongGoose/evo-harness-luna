@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the current destination using verified paths; recover cleanly from wild-battle interruptions and avoid repeating failed routes.
+Make verified progress toward the current waypoint, recovering cleanly from encounters and navigation interruptions.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ The destination is reached, or fresh map and position evidence shows that no tes
 
 ## Instructions
 
-Navigate using verified map data and the live game state. After every navigation skill call, especially one reporting an interruption, call get_game_state before issuing movement; use its current mode, location, and coordinates rather than stale trajectory text or the skill's start position. Treat an interrupted skill as possible partial progress, then replan from the verified live position. Prefer short, reachable waypoints in encounter-heavy areas. Record failed paths as evidence about the current connected component, but do not infer that an entire floor is inaccessible from one failed target. Never repeat a route without new map evidence or a changed objective.
+Navigate using only verified live map data and registered skills. Before moving, inspect the current state and map. If navigation is interrupted, immediately inspect the live mode and position: an actual wild battle should be handled by the battle subagent; an overworld state means resume from the reported current position, not from the original start. Do not interpret unchanged coordinates in a battle screen as a movement failure. Avoid repeating a failed target unchanged; choose a reachable waypoint or test a short, verified step. Confirm transitions by observing the resulting map and location.

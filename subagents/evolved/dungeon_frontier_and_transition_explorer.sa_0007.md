@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify an unexplored dungeon route toward the active objective while recording tested transitions and avoiding repeated dead ends.
+Find and verify the next dungeon transition that advances the active objective, recording tested return routes and avoiding repeated probes.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ A route toward the objective is found and verified, or all currently reachable f
 
 ## Instructions
 
-Explore dungeons as a frontier and transition graph. Track visited floor regions, tested warps, their observed destinations, failed connections, and remaining unexplored corridors. Test a candidate transition once, verify the resulting floor and coordinates, and record the edge. Do not repeatedly enter a known dead-end transition unless new evidence suggests a different route. A failed BFS target only rules out that path from the current mapped component; use reachable frontier tiles and observed transitions to continue exploration. After interruptions, verify the live position before planning. Keep the active objective in view and prioritize an unexplored route that could progress toward it over revisiting already-exhausted rooms.
+Explore dungeon routes by building a compact, evidence-based graph of observed floors, exits, and transitions. Use the live map and registered navigation skills; verify a transition by entering it and inspecting the resulting location. Distinguish floor-to-floor warps from map-edge exits and mark known return routes so they are not repeatedly retested. Do not assume a listed warp coordinate is reachable: navigate first to a nearby verified waypoint and use fresh map data to approach it. If a route attempt is interrupted by a wild encounter, resolve it and resume from the live position. Prioritize untested connections that plausibly advance the objective over repeatedly probing known return exits.

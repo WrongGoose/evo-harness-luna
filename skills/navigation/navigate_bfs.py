@@ -1,6 +1,6 @@
 """BFS navigation
 
-Navigate to a reachable walkable coordinate using live map data. A no-path result means the target is not reachable in the current grid component; choose a reachable waypoint instead. If navigation is interrupted by a wild battle, resolve the battle, verify the live position and mode, then replan rather than repeating the stale route unchanged.
+BFS waypoint navigation on the current map. A battle-interrupted result may still include actual movement; always inspect fresh game state and replan from the live position before retrying. Do not infer that a battle is active solely from the skill result.
 
 effectiveness: medium
 """
