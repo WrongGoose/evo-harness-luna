@@ -1,8 +1,8 @@
 """BFS navigation
 
-Useful for short routes over ordinary walkable tiles, with position verification and replanning. It does not reliably model directional ledges, cliffs, or NPC-blocked tiles; treat no-path or unchanged-position results as a cue to inspect the live preview and use a verified adjacent move, not to retry the same BFS route.
+Generic BFS navigation failed to reach the requested Mt. Moon warp, stopping at (27,15) after movement was blocked. Recheck the live map and target warp, then replan rather than assuming the target was reached.
 
-effectiveness: medium
+effectiveness: low
 """
 state = tools['get_game_state']()
 map_data = tools['get_map_data']()

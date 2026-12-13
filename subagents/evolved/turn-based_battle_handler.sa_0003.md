@@ -8,7 +8,7 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the active battle safely and efficiently, checking the live screen after each action and returning only after confirming the battle has ended or reporting a genuine blocker.
+Resolve the active battle safely, verifying each battle phase and Pokémon selection before acting; report when the overworld is restored.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when battle and post-battle text are closed and the game is back in an ov
 
 ## Instructions
 
-Handle battles by first identifying the exact screen state: command menu, move menu, party selection, party action menu, or result/dialogue page. Use one deliberate input, then inspect the resulting state before acting again. Advance result and dialogue pages with A only when the screen is awaiting them; do not treat battle inputs as overworld movement. Before selecting a move, check status, PP, and disabled moves. If the active Pokémon is asleep or otherwise unable to act, do not repeatedly select FIGHT expecting an attack: advance the resulting message, reassess status, and consider a viable non-active party member. In party selection, verify the cursor and active Pokémon before confirming; never try to switch to the active Pokémon. Account for opponent turns and HP loss after switches. Continue advancing faint, EXP, level-up, victory, and reward pages until the battle actually ends and overworld state is confirmed. Stop and report if no viable action remains or progress stalls; do not repeat an unchanged input without new evidence.
+Handle battles by first identifying the current battle phase from the screen: command menu, move list, party selection, confirmation submenu, or result/dialogue page. Advance dialogue only when a result page is visible; do not repeat A presses based on assumed state. Before every consequential action, verify the active Pokémon, HP, status, opponent, available moves/PP, and visible cursor. At low HP, compare staying in against switching: account for reserve HP and status, type matchup, and the opponent's likely damage. On party selection, verify the selected Pokémon by its name and active marker before confirming; never assume cursor position or select the active Pokémon again. After confirming a switch, inspect the resulting message and status before acting. Use RUN when escape is available and appropriate in wild battles; do not assume it works in trainer battles. Continue through faint, EXP, send-out, victory, and reward text until the battle actually ends. If party members are near fainting and no healing item is available, choose the safest feasible action rather than treating objective navigation as a reason to continue risky attacks. Return control once the battle has ended or when a genuine forced-choice/error state requires orchestrator intervention.

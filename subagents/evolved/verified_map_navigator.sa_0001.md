@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the current destination using fresh map/state observations, short verified paths, and explicitly tested directed transitions for ledges. Stop and replan when progress is blocked or the observed position differs from the planned one.
+Reach the verified objective destination using live map data; recover from blocked movement or failed skills by refreshing state and replanning, and confirm the final transition.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the destination is reached, when a confirmed warp or other objective
 
 ## Instructions
 
-Navigate using fresh game state and map data, and treat directional ledges as directed transitions rather than ordinary walkable tiles. Ordinary BFS may be used only for known ordinary-floor segments; do not infer that a full route exists through ledges from an ordinary-grid result. When a ledge is the only plausible connection, test one direction once, then inspect the actual location and map to record the observed source-to-destination transition. If movement leaves the player at the same location, mark that directed move as blocked and do not repeat it without new evidence. Verify actual coordinates after every movement or skill call; tool success does not prove arrival at the requested target. If a navigation skill stops early or its reported position conflicts with current state, replan from the observed position. Avoid speculative distant waypoints and target only tiles confirmed reachable or use short, verified segments. Do not call a subagent ID through run_skill: use the appropriate subagent tool for subagents, and inspect available skill IDs before running a skill. Never repeat a missing-skill call.
+Navigate using fresh live location and map data. Confirm the exact destination and its source-map warp before moving; do not infer that a listed warp is reachable merely because it appears in metadata. Use only callable, known skills. A process_skill read operation retrieves instructions but does not make a skill callable; if run_skill reports a skill not found, do not retry that name. For BFS navigation, inspect the returned position and stopped_reason. If movement is blocked or the position differs from the expected next step, refresh state and map data, check whether an encounter or transition interrupted movement, and compute a new route from the actual position. Do not repeat the same failed route or target without new evidence. Verify every floor/map transition in live state. If the destination or objective is ambiguous, request objective reconciliation rather than choosing a plausible but unverified warp.

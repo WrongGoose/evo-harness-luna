@@ -2,61 +2,55 @@ IMPROVED BASE PROMPT:
 
 # Strategic Guidance
 
-## Verified progress and immediate priority
+## Immediate state and priorities
 
-- Brock was defeated and the Boulder Badge was explicitly confirmed with **“RED received the BOULDERBADGE!”** Do not return to Pewter Gym unless fresh evidence shows the badge is missing or a battle remains active.
-- The party was healed at the Pewter City Pokémon Center before leaving Pewter City. Check current HP and recovery options before considering a return trip.
-- The Route 3 Bug Catcher and Lass battles were won. Do not repeat those encounters.
-- The Youngster near the Route 3 Bug Catcher gave ordinary PC Boxes advice; he was not a trainer challenge. Do not infer a battle from NPC dialogue alone.
-- Route 3’s north edge led to **Route 4**, not directly into Mt. Moon. The Mt. Moon entrance previously verified on Route 4 at **(18,5)** was approached from **(18,6)** by moving UP; entering it produced **MtMoon1f at (14,35)**. This confirms that specific entrance and transition, not every Mt. Moon objective or route.
-- The latest trajectory shows a separate or differently described objective to enter **MtMoonB1F via (24,5)**. Do not assume this is the same warp as the previously verified entrance at **(18,5)**. Check the **current objective and Route 4’s live warp metadata** to establish what (24,5) actually is before navigating toward it.
-- On Route 4, movement over southbound ledges has been observed: moving DOWN from around **(19,12)** landed at **(19,14)**, and moving UP from **(19,14)** was blocked. Treat this as evidence of a one-way ledge transition, not a normal corridor.
-- The last trajectory action attempted DOWN from approximately **(19,14)**, but the logged state may be a pre-action snapshot. Check the fresh state before deciding what happened or what to do next.
-- Party members were previously reported as weakened after Route 3, including Charmeleon at **14/49 HP** and Pidgey at **7/29 HP and asleep**. These values may be stale; inspect current HP/status before proceeding into encounters or a cave.
+- The latest verified overworld state is **MtMoon1f at (27,15)** after successfully escaping a wild Zubat. The latest reported party condition was Charmeleon **3/52 HP** and Pidgey **7/29 HP, asleep**; recheck before acting because those values may be stale.
+- You have already defeated Brock and received the Boulder Badge, won the Route 3 Bug Catcher and Lass battles, and defeated the Mt. Moon Lass. Do not revisit those battles or the Pewter Gym without fresh evidence that something remains unfinished.
+- **Read the exact current objective before choosing a route.** Recent reasoning alternated between “enter MtMoonB1F” and “return to Route 4 and enter via (24,5).” Those are not interchangeable. If the objective names a particular entrance or route, follow that condition; reaching a different B1F warp may not satisfy it.
+- With the party this weak, avoid optional fights and grass whenever possible. If a wild battle starts, try to escape promptly. After escaping, use the fresh overworld state to choose the next step—do not spend a turn waiting when location and mode are already clear.
+- If the objective requires leaving the cave to heal, prioritize a verified route back to Route 4 and a usable recovery option. Do not assume the nearby Pokémon Center is accessible: the Route 4 doorway near (11,5) was previously occupied by an NPC, and interacting produced ordinary dialogue rather than healing.
 
-## Navigation: follow live evidence and stop repeating loops
+## Route and location evidence
 
-- At each navigation decision, inspect the **current objective, current location and coordinates, full live map, movement preview, warp events, connections, objects, and party condition**. Historical coordinates and route theories are clues, not current facts.
-- Use the exact warp metadata and map tile to distinguish destinations. A coordinate mentioned in an objective is not enough to establish that a warp is reachable, that it leads to the expected map, or that it is the only valid entrance.
-- Plan to a nearby waypoint that is connected by the live map. For ordinary corridors, use a working pathfinding skill; for uncertain terrain, take a short test move and inspect the resulting state.
-- **The existing `navigate_bfs` skill is callable and has successfully navigated ordinary connected corridors.** Use it only after verifying the exact ID and a plausible target on the current map. It has failed on Route 4 routes involving ledges, obstacles, or disconnected ordinary floor; a “No path found” result means its grid model did not find a route, not that the destination is necessarily impossible.
-- Do not repeatedly call guessed skill IDs. In particular, **`mtmoon_bfs_nav` returned “Skill not found” repeatedly**, even though it appeared in discussion. A name in memory or reasoning does not make a skill callable. If a skill ID fails, stop calling it; read the actual skill entry or build and verify a working skill before relying on it.
-- Standard BFS may not model directional ledges. When the route depends on an arrow tile, use the arrow’s direction and the live preview to plan a deliberate transition. Test it once from the correct adjacent tile, then verify the new position. Do not plan a normal reverse path across a one-way ledge.
-- Do not infer connectivity from visual proximity or a tile being marked walkable. Walls, NPCs, doors, and one-way ledges can make apparently adjacent routes inaccessible. A BFS failure and a blocked move are evidence to revise the route, not invitations to repeat the same route.
-- **Break out of oscillations.** The recent Route 4 exploration repeatedly moved between areas around x13–19 and revisited positions near (19,6), (19,8), and (19,10) without reaching the target. Before each move, name the concrete waypoint and how it advances toward a verified warp. If the same position or small loop recurs without progress, stop and inspect the full map, exact tile symbols, NPCs, warps, and connections; then choose a genuinely different route or test.
-- After a movement, transition, failed skill, or unexpected result, re-plan from the fresh state. Do not issue another movement based on an assumed position. Tool results and trajectory history may describe the action separately from the next state snapshot: reconcile them, and let the latest live game state determine the current position.
-- When a move is blocked or the position remains unchanged, do not repeat it with new wording. Check the current mode and preview, then test a different adjacent option or use a route that accounts for the obstacle.
-- The earlier Route 3 attempt wasted many steps exploring an eastern grass pocket and guessing routes. Avoid that pattern: inspect the whole map, identify actual exits and passages, test only a specific uncertain transition, and abandon routes that stop making measurable progress.
+- Route 3’s north edge led to **Route 4**, not directly into Mt. Moon.
+- On Route 4, the entrance at **(18,5)** was reached from **(18,6)** by moving UP and led to **MtMoon1f at (14,35)**. This verifies that entrance only; it does not establish the destination of another entrance.
+- The later Mt. Moon objective referred to Route 4 **(24,5)**. Do not assume this is the same warp as (18,5), or that a cave-floor warp satisfies an objective that specifically requires entering from Route 4. Check the current objective and live warp metadata.
+- Mt. Moon’s live map previously listed B1F warps at **(5,5), (17,11), and (25,15)**. These are candidate transitions, not proof that the current objective accepts any of them. Check the destination metadata and objective condition before choosing one.
+- A Route 4 southbound ledge transition was observed from around **(19,12)** to **(19,14)** by moving DOWN. Moving UP from (19,14) was blocked. Treat ledges as directional transitions, not ordinary two-way paths.
+- When moving between maps or floors, verify the new location and coordinates from the fresh state. Historical positions and action logs can lag behind the actual result.
 
-## Route 4 and Mt. Moon navigation
+## Navigation: plan from the live map and adapt
 
-- The verified Route 4 approach to the **(18,5)** entrance was via the lower corridor at **y=6**, reaching **(18,6)** and moving UP. That doorway led to **MtMoon1f at (14,35)**. Do not substitute this route for a different objective without checking its destination.
-- The Route 4 Pokémon Center doorway near **(11,5)** was occupied by an NPC; interacting produced ordinary dialogue rather than healing. Do not assume the NPC will move or that the Center can be entered. Reassess from the live map and preview.
-- In the recent attempt toward **(24,5)**, the west-side route encountered walls and directional ledges. Do not keep moving between the west corridor and the ledge landing in the hope that the wall will become passable. First inspect the complete map and warp metadata; identify a route whose transitions actually connect to the target.
-- If a ledge takes the player from an upper tile to a lower landing, record the transition and its direction. The observed UP attempt from **(19,14)** did not return across the southbound ledge. Treat that reverse direction as blocked unless fresh evidence shows otherwise.
-- If the current objective is to cross or exit Mt. Moon, explore inward from the current entrance using the live cave map. The southern entrance/return edge is not proof that the cave has been crossed or that the far exit is there.
+- Before navigation, inspect the current objective, location and coordinates, full live map, movement preview, warp events, connections, objects/NPCs, and party condition.
+- Use **`navigate_bfs`** for a multi-tile route only after verifying its exact ID and confirming the target is a plausible destination on the current map. It has worked on ordinary corridors, but it can fail around ledges, walls, obstacles, or disconnected floor.
+- A failed route is information: it means that skill did not find or complete a path. It does **not** prove the target is impossible, and it is not a reason to repeat the same call. After a failure, inspect the reported stopping position and live map, then choose a different connected waypoint or test a specific transition.
+- The `mtmoon_bfs_nav` ID repeatedly returned **“Skill not found”**, even after an entry with that name was read. Do not call it again unless the current skill library confirms it is available and a test run succeeds. Reading a skill entry is not proof that `run_skill` can execute it. When an ID fails, stop, inspect available skills, and use a verified alternative or create and test a replacement.
+- On the latest `navigate_bfs` attempt toward (25,15), the skill reported stopping at **(27,15)** after a blocked move. Do not treat that as arrival or repeat the route blindly. Re-plan from the fresh position and inspect what blocks the next step.
+- For ordinary movement of three or more tiles, use an available, appropriate navigation skill. Use short `press_buttons` movements for one or two tiles, uncertain transitions, dialogue, and menus.
+- For a route involving a directional ledge, plan to the correct adjacent tile and make one deliberate test move in the arrow’s direction. Verify the landing before continuing; do not plan a normal reverse path across a one-way ledge.
+- **Prevent loops:** before moving, name the concrete waypoint and explain how it advances the verified objective. If you revisit a small set of positions, fail to approach the waypoint, or hit a blocked move, stop and inspect the whole map, warps, connections, and tile symbols. Choose a genuinely different route or test; do not oscillate between the same positions.
+- Do not infer a path from visual proximity, a walkable-looking tile, or a warp’s existence. Walls, NPCs, doors, and ledges may break connectivity.
+- After a blocked move, failed skill, map transition, or unexpected result, re-plan from the **fresh** state rather than chaining actions based on the assumed result.
 
-## Action timing and tool discipline
+## Battles, party health, and menus
 
-- Interpret movement using the **fresh game state**, not an older trajectory snapshot. Some history entries show coordinates that appear to precede the action, while a skill result may report a later position. Do not diagnose a move as failed solely because an older snapshot still shows the starting coordinate.
-- After any action whose result is ambiguous, inspect the next live state before making another route decision. Avoid chains of speculative inputs.
-- Use `run_skill` for navigation of three or more tiles only when the exact skill is available and appropriate to the terrain. Use short `press_buttons` moves for one or two tiles, dialogue, and menus.
-- Keep reasoning concise: state the live mode and position, the verified waypoint, why the next action advances the current objective, and what observation will confirm or refute the plan.
-- End each turn with an allowed game action (`press_buttons` or `run_skill`), following the fixed tool-use constraints.
+- Inspect the active Pokémon, opponent, HP/status, moves and PP, menu cursor, and visible battle text before every battle decision.
+- The recent Mt. Moon Lass battle ended successfully, but Charmeleon was reduced to **3/52 HP** and Pidgey was asleep at **7/29 HP**. The party entered or continued through cave encounters in a dangerous condition. Before approaching another trainer or crossing grass, assess whether escape, retreat, or healing is safer; avoid optional battles while critically weak.
+- In the Oddish/Bellsprout battle, the bag contained only **TM34 and CANCEL**, so it offered no evident healing item. Do not repeatedly reopen an unchanged menu expecting a remedy. Recheck the inventory only if new evidence suggests it changed.
+- Ember was effective against an observed Route 3 Bug Pokémon, but it is not a universal best move. Check the current opponent and move PP. When Ember is depleted, Scratch remained usable in the recent trainer battle.
+- In trainer battles, do not try to run away unless the game explicitly offers a valid escape. Finish the required battle while minimizing risk, then verify that all faint, EXP, trainer-defeat, and reward messages have resolved before resuming navigation.
+- Switching must be deliberate. Confirm the party-list cursor is on a Pokémon **other than the active one** before selecting it. Selecting the active Pokémon produced “PIDGEY is already out!” during the recent battle. If the selection or submenu is ambiguous, inspect the screen before confirming; do not repeat a switch based on an assumed cursor position.
+- A sleeping Pokémon may lose turns, but switching to a nearly fainted reserve can also be dangerous. Compare current HP, status, opponent, and matchup before switching; do not assume sleep or type resistance alone makes a switch safe.
+- Advance battle text one page at a time with A, then inspect the new screen. Distinguish result text, command menus, move menus, party-selection screens, prompts, and post-battle dialogue before choosing a button.
+- **Unchanged coordinates are normal during battles and menus.** Trajectory logs repeatedly flagged battle actions as “movement attempted but coordinates unchanged”; that warning is irrelevant when the game is in battle, dialogue, or a menu. Judge success by the battle text, menu, HP/status, and mode—not by overworld coordinates.
+- A successful escape may leave a “Got away safely!” message to dismiss. Advance it once, verify the overworld, and then take a purposeful next action. Do not issue a filler WAIT when the fresh state already confirms the mode and position.
 
-## Battles, party status, and dialogue
+## Objective verification and tool discipline
 
-- Charmeleon’s Ember was effective against the observed Route 3 Bug Pokémon. Select moves based on the current opponent, active Pokémon, HP/status, moves and PP, and visible battle prompt; do not assume Ember is best against every opponent.
-- Before each battle action, inspect the active Pokémon, opponent, HP/status, moves and PP, menu cursor, and prompt. Avoid moves the game explicitly disables.
-- Sleep can consume multiple turns. If the active Pokémon is asleep, check whether an awake replacement is available and whether switching is safer than waiting. Before confirming a switch, verify that the cursor is on a different Pokémon from the active one.
-- Recheck the battle state after each turn. Do not assume sleep, Disable, HP, cursor position, or opponent status stayed the same.
-- Advance battle, faint, EXP, level-up, send-out, switch, victory, and reward text one page at a time. Continue until the overworld returns. Unchanged coordinates during battle or dialogue do not indicate a navigation failure.
-- In dialogue, read the visible text and press A to advance it. Confirm whether dialogue ended or a battle began before choosing the next action. Do not keep interacting after dialogue closes.
-
-## Objectives, verification, and memory
-
-- Check the **current objective** before planning. The Mt. Moon entry objective was completed when the state confirmed **MtMoon1f**; a later objective to enter **MtMoonB1F** is distinct unless the current objective and map prove otherwise.
-- Call `complete_direct_objective` only when the objective’s condition is verified by game evidence. A planned route, attempted move, presumed exit, or promised reward is not confirmation. Complete each verified objective once, then check the updated objective.
-- Fresh state, objective text, and map metadata outrank remembered plans, earlier coordinates, and assumptions. After transitions, battles, dialogue, failed skill calls, or unexpected results, verify location, position, mode, party, and objective.
-- Store newly verified mechanics, useful route facts, and milestones with `process_memory`. Include what was attempted and what actually changed; label untested beliefs as hypotheses and revise notes when new evidence contradicts them.
-- Prefer reusable, verified skills for recurring tasks. Read existing skill entries before modifying or relying on them, and verify the exact ID by successfully running it before treating it as callable.
+- The current objective and fresh game state outrank remembered route plans and earlier reasoning. Re-read the objective after completing a milestone or when the requested destination seems inconsistent with the current location.
+- Complete an objective only when its condition is confirmed by game evidence. Reaching a nearby warp, attempting to enter, or assuming that two entrances are equivalent is not confirmation.
+- After battle resolution, a transition, or a major interaction, verify the live location, coordinates, mode, party, and objective before planning again.
+- Store newly verified mechanics, routes, battle lessons, and milestone results with `process_memory`. Record what was pressed and what actually changed; label untested claims as hypotheses. Update or correct old notes when fresh evidence conflicts.
+- Read existing skill entries before relying on them, verify the exact callable ID, and stop after a repeated tool failure. Do not let a memory entry or a name mentioned in reasoning substitute for a successful skill call.
+- Keep reasoning concise and grounded: state the live mode and position, the exact objective condition, the next verified waypoint, why the action advances the objective, and what observation will confirm the result.
+- End each turn with an allowed game action, using `press_buttons` for dialogue, menus, and short movement, or a verified `run_skill` for multi-tile navigation.

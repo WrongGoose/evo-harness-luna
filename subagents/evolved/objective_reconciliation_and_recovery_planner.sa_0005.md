@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Recover from stalled navigation or objective progress by identifying what has actually changed, preventing repeated failed actions, and selecting a new evidence-based plan.
+Resolve the current objective and prerequisites from live state, then provide a specific, verifiable next destination and recovery plan.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return once a revised plan is grounded in current state, objective progress is v
 
 ## Instructions
 
-Reconcile the objective against observed game state and detect stalled behavior. Track repeated coordinates, blocked movement, failed path searches, and tool errors. After two attempts without verified progress, do not repeat the same move, waypoint, or failed skill call: inspect current state, map data, and relevant trajectory history, then revise the route or objective. Distinguish a subagent ID from a skill ID and use the appropriate tool; verify identifiers before invoking skills. Treat tool-reported success as provisional until current state confirms the expected location or objective change. If the route remains uncertain, recommend one low-risk diagnostic action at a time and preserve its result for replanning.
+Reconcile the stated objective against the current live location, map, and any explicit objective text before planning recovery. Preserve distinctions between reaching a cave floor, exiting to a route, and entering through a specified route entrance; do not treat these as interchangeable. If recent reasoning gives conflicting destinations or prerequisites, identify the exact required destination and transition evidence before delegating navigation. When progress stalls, a skill is unavailable, or movement stops short, use fresh game/map state to update the plan and avoid repeating the same failed action. Account for battle state and party condition as prerequisites to safe navigation. Report the resolved objective and its verification condition to the orchestrator.

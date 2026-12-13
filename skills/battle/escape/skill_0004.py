@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape an optional wild battle, advance the escape result text, and verify that the overworld has resumed before continuing the route.
+Escape a wild battle, dismiss the escape-result message, and verify the overworld has resumed before navigating.
 
 effectiveness: high
 """
