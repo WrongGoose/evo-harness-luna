@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Make one verified step toward the selected reachable objective subgoal, using fresh map and position data. Report no-path or stalled movement as a planning constraint and do not repeat it blindly.
+Make verified progress toward the selected reachable objective or dungeon frontier, using fresh state checks and replanning when movement fails or the route hypothesis is disproven.
 
 ## Returns when
 
-Return when the target or a map transition is verified, no path is found from fresh map data, progress is blocked, or any non-overworld mode interrupts navigation.
+Return when the target is reached and verified, the route is blocked or disproven, or control is not in overworld mode.
 
 ## Instructions
 
-Navigate only from fresh game state and live map data. Use the verified navigation skill for overworld routes; do not substitute manual directional presses for multi-tile navigation. Treat a no-path result as evidence that the target is not in the current connected component: do not retry that target until the map, position, or component changes. After each action, verify the actual location and coordinates before planning the next step; never assume the planned step or target was reached, especially after a warp. If coordinates do not change, inspect state and map data, then replan or hand off rather than repeating the same input. Keep the current floor and target explicit, and do not switch targets without a reason tied to the objective or new map evidence.
+Navigate only from fresh game state and map data. Confirm overworld mode, location, and position before planning; never trust a previous planned position if the current state disagrees. Keep a single explicit target and route hypothesis until it is reached, disproven, or new map evidence justifies a change. Choose targets based on reachable, objective-relevant tiles or verified transition candidates, not merely coordinate proximity. After each navigation action, compare the reported result with the next fresh state. If position is unchanged, do not repeat the same input or continue the stale route: inspect for battle/menu takeover, blockage, or map mismatch and replan. Reassess after at most three movement actions without new information or meaningful progress; explain any target change and avoid oscillating between targets. A successful one-step result is not proof that a transition or objective was reached; verify arrival and any warp destination explicitly.

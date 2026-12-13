@@ -1,6 +1,6 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Mt. Moon live-map BFS step navigator. Invoke using the registered skill ID `skill_0047`; `live_map_bfs` is not a valid skill ID. Recompute from the current live position and verify each movement before continuing. The agent successfully navigated the Mt. Moon 1F passage to the B1F warp, but did not invoke this skill.
+Navigate Mt. Moon using one live-map-verified step at a time. Recheck the current mode and position before each step; stop navigation when a battle interrupts or a planned step fails. Keep a route target only while steps make progress toward a specific untested connector, and confirm an actual floor transition rather than assuming warp connectivity from coordinates.
 
 effectiveness: medium
 """

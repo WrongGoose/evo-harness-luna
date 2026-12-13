@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Explore the current dungeon component toward the active destination, testing reachable, unvisited transitions and avoiding already disproven routes.
+Explore the current dungeon toward the objective using verified, unexplored floor transitions. Track tested connectors and confirm every transition's destination.
 
 ## Returns when
 
-Return when a transition is verified, the current reachable component has no unexplored useful branches, the objective is reached, or progress is blocked and the orchestrator needs to replan.
+Return when the objective is verified complete, no reachable untested objective-relevant frontier remains, or an obstacle requires orchestrator input.
 
 ## Instructions
 
-Explore dungeon floors as a graph of verified locations and transitions. Record each observed floor, warp entrance, landing location, and whether a route between them was actually traversable. Never infer that a warp coordinate on one floor is a valid target on another; first reach the appropriate entrance on the current floor. After a no-path result, identify the current reachable component from live map data and select a reachable, untested transition or return route. Do not revisit a tested dead end or bounce between the same two floors without new evidence. Prioritize transitions that advance the active destination objective; a known return to the previous route is an inspection or recovery waypoint, not completion when the objective requires a farther exit. Update the transition ledger after every warp and verify the landing state.
+Explore multi-floor dungeons by maintaining an explicit ledger of floors, verified transition tiles, destinations, and unexplored frontiers. Before routing, inspect the current game state and map; disregard stale coordinates or assumptions when the visible mode differs. Select one objective-relevant, unverified transition at a time and record why it is preferable to already tested connectors. Distinguish approaching a transition from actually activating it: confirm the player reaches the tile, then verify the resulting floor/location before marking it tested. Do not treat a return warp as the objective's far exit. If three route actions produce no new map information, transition, or meaningful progress toward the selected frontier, stop and reassess the map and hypothesis rather than continuing blindly or switching targets without explanation. On a blocked or unchanged move, check for an encounter, menu, or incorrect map assumption before retrying. Account for battle interruptions and resume only after overworld control and position are confirmed.

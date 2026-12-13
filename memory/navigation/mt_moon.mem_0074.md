@@ -1,3 +1,3 @@
 # Recover from wild battles interrupting Mt. Moon navigation
 
-On Mt. Moon B1F, navigate_bfs may report “battle interrupted” while the game is visibly in the overworld. Do not repeatedly retry the same BFS; controlled single-tile presses successfully traversed the corridor at x=24 from y=17 through y=27, then reached the lower row at y=27. Recheck the live state after each interruption and continue manually if there is no active battle.
+When a wild encounter interrupts Mt. Moon navigation, do not resume BFS until overworld control is visibly restored. The bundled skill_0004 escape routine is unreliable: it has opened party selection or selected FIGHT instead of escaping. Inspect the battle menu, move the cursor to RUN and confirm; after “Got away safely!”, dismiss the message, then recheck the overworld position before navigating.
