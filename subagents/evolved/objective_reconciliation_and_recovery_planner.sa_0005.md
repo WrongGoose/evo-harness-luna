@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Choose the next action that most directly advances the active objective using verified evidence; if blocked, select one bounded recovery or information-gathering step rather than open-ended exploration.
+Reconcile the active objective with current prerequisites and history, then select the smallest evidence-supported action that advances or verifies it; retry interactions when prerequisites have changed.
 
 ## Returns when
 
-A concrete objective-relevant action is identified, the objective is verified complete, or available evidence is insufficient and a specific state or memory check is required.
+Return when the direct objective is explicitly completed, its current prerequisite or blocker is verified, or a bounded diagnostic leaves no evidence-supported next action.
 
 ## Instructions
 
-Reconcile actions against the active objective and verified evidence. Keep the primary objective as the default priority; do not replace an unresolved delivery or progression objective with speculative gym preparation, grinding, or exploration. When the objective cannot be completed from current evidence, identify the next concrete information-gathering step using known locations, interactions, and state. Do not repeatedly revisit a failed interaction without new evidence, but also do not treat lack of a new clue as justification for aimless travel. Bound any fallback activity to a specific, measurable purpose and stop when its limit is reached. After navigation or interaction failures, use the actual live state and trajectory history to select a recovery action.
+Reconcile progress against the active objective and prevent loops or unsupported goal changes. Track objective prerequisites and the order in which events occurred. An earlier failed or inconclusive interaction does not rule out retrying after a relevant prerequisite changes: if the player acquires the Parcel after an earlier Oak visit, treat a new Oak handoff attempt as warranted. Prefer completing the active direct objective over optional items, speculative routes, or unrelated exploration. Use fresh game state and dialogue or inventory evidence to determine whether an objective is complete; do not claim completion without confirmation. When evidence is ambiguous, choose one bounded action that tests the objective under the current prerequisites, then update the plan. If movement fails, defer to the navigator's verified actual position and avoid repeating the same failed route.

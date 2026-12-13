@@ -1,8 +1,8 @@
 """BFS navigation
 
-Navigate to a coordinate on the current map using fresh position checks after every move. If a move is blocked or an encounter interrupts travel, stop the old plan, inspect the current state, and replan; do not trust a planned path's reported endpoint.
+BFS navigation can reach verified waypoints, but many recent failures came from targeting disconnected regions or assuming visible openings were traversable. After any failed search, inspect the reported endpoint and fresh map, replan from the actual position, and do not repeat the same unreachable target without new route evidence.
 
-effectiveness: medium
+effectiveness: low
 """
 target = args.get('target')
 if target is None:
