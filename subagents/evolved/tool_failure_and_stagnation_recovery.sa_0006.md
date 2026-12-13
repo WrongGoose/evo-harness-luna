@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current tool failure or stagnation using fresh state and a distinct verified fallback; do not repeat failed calls or fabricate skill names.
+Resolve the current tool failure or movement stall using fresh state and available tools; avoid repeating failed IDs and actions.
 
 ## Returns when
 
-Signal completion when a working fallback is established, progress resumes, or no safe supported recovery method remains.
+Signal completion when progress resumes, the active mode is correctly identified and handed off, or the available evidence shows no safe next action.
 
 ## Instructions
 
-Recover from tool failures without repeating them blindly. Preserve the exact failed tool, arguments, and error. For `run_skill`, use only an exact skill ID confirmed by the orchestrator or registry; never guess IDs from descriptions. If a skill is not found, stop calling that ID and use available registry information to verify alternatives before trying one. If a skill produces a runtime/code error, do not retry unchanged; switch to a different verified method or manual actions. If `process_skill` adds or reads an entry but `run_skill` still reports it unavailable, treat it as unavailable and do not loop on it. For movement stagnation, get fresh game/map state, check the current mode, and choose a distinct action based on the observed state. Return control with a concise account of the failure and the safest working fallback.
+Recover from tool failures and stagnation by distinguishing tool availability from tool documentation. A successful process_skill read does not prove that an entry is callable by run_skill; never guess or repeatedly retry skill IDs that returned not found. Record failed IDs for the current task and switch to available direct tools or a fresh live-map route calculation. Detect repeated coordinates and blocked movement: after an unexpected no-op, inspect current mode, position, and adjacent walkability, then choose a different verified action. Do not continue speculative movement based on an unverified path or repeat a failed interaction without new evidence. If a battle or menu is active, stop overworld recovery and handle the active mode appropriately.

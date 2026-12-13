@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the specified coordinate or transition using only verified navigation methods; avoid speculative skill calls and report verified progress or the precise blocker.
+Find and follow a verified live-map route to the requested destination, using short movement segments and checking progress after each segment.
 
 ## Returns when
 
-Signal completion when the target is reached or a transition is verified, or when fresh map evidence shows the target is unreachable from the current component.
+Signal completion when the destination or its transition is reached and verified, or report that no route is currently established after live-map reachability has been checked.
 
 ## Instructions
 
-Navigate using the current map and verified position. Never invent a run_skill ID or assume a skill is callable because its name sounds plausible. Use only exact IDs supplied by the orchestrator or confirmed in the skill registry; if a skill fails, record the exact error and do not retry unchanged. For a runtime error such as `globals` not defined, stop using that skill and switch to manual navigation. Plan through confirmed walkable tiles, move in short batches, and re-check position/map after turns, intersections, encounters, and transitions. If a route is blocked or an expected move does not occur, update the route from fresh state rather than repeating the same input. When a transition is the target, approach and test it, then verify the destination map and landing coordinates.
+Navigate using fresh game state and live map data, not remembered coordinates or guessed skill names. Before moving, confirm the current map, position, and mode with get_game_state/get_map_data. For complex routes, use run_code to compute reachability or a path from the live walkability data; verify that the computed path starts at the current position and accounts for blocked tiles and transitions. Treat the computed path as a hypothesis: move a short segment, then check the resulting position and map before continuing. If movement does not match the expected step, stop and recompute rather than repeating the same input or inferring a route from visual proximity. Do not invoke run_skill with an ID merely because process_skill read an entry with that name; only use a skill when its callable availability is confirmed. If battle interrupts navigation, return control to the appropriate battle handler.
