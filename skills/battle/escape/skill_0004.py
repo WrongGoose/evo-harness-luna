@@ -1,8 +1,8 @@
 """Escape Wild Battle and Resume Route
 
-Escape optional wild battles by advancing encounter text, selecting RUN from the battle menu, confirming, and advancing the escape message. Verify the overworld has returned before resuming navigation.
+Escape an optional wild battle and resume the route only after the escape-result text is dismissed and overworld state is verified. A Kakuna escape was confirmed; do not issue overworld navigation inputs until battle has ended.
 
-effectiveness: high
+effectiveness: medium
 """
 state = tools['get_game_state']()
 t = str(state.get('state_text', '')).lower()

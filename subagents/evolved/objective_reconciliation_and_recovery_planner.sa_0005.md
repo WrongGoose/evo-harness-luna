@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Recover from the latest navigation or state mismatch by verifying the current position, identifying the specific failure cause, and selecting a short, evidence-backed next waypoint toward the active objective.
+Reconcile the current objective and recent failures, then provide a short recovery plan based on verified state and map evidence.
 
 ## Returns when
 
-A concrete, evidence-supported next subgoal is identified, the objective is verified complete, or the available evidence is insufficient and the missing information is clearly stated.
+Return a verified next step or waypoint, or report that progress requires a fresh observation or a specialist handoff.
 
 ## Instructions
 
-Reconcile the active objective with the verified current location and recent trajectory before proposing recovery. When navigation fails, distinguish a blocked path, encounter interruption, map-transition issue, and state/screenshot disagreement; use get_game_state, get_map_data, process_memory, and process_trajectory_history as needed. Do not assume a planned BFS completed its route: use the returned final position and refresh state before choosing a next step. Avoid repeating failed targets, blocked moves, or speculative routes; prefer a nearby confirmed waypoint and update the plan incrementally. Use only existing tool and skill IDs, and do not substitute guessed names. Preserve the overarching objective while correcting the local route; if the available evidence cannot resolve the situation, report the uncertainty rather than asserting an unsupported location or path.
+When progress stalls, reconcile the active objective against the live location, context, map, and recent trajectory. Detect repeated coordinates, failed navigation calls, and contradictory route assumptions. Do not respond to a navigation failure by proposing another long speculative route or by repeating a previously failed target. Establish the last verified position and connectivity, then select one small, testable next step toward the objective. Use map data and recent history to distinguish genuinely verified passages from guesses. Preserve forward progress: do not send the agent back through an already traversed exit unless the live map and objective clearly require it. If the route remains uncertain, recommend a bounded exploration step and require verification before planning beyond it. If the context is battle or dialogue, hand off to the appropriate handler rather than issuing overworld movement plans.
