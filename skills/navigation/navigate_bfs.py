@@ -1,8 +1,8 @@
 """BFS navigation
 
-Use only with a freshly verified position and reachable target on the current map. Recent runs repeatedly stopped partway, reported no path, or led to loops. Treat any partial failure as a stop condition: inspect the new position and movement preview, choose a nearby reachable waypoint, and do not repeat the same failed target without new map evidence.
+Use for short, verified waypoint navigation. Long routes in encounter-prone areas may stop early or be interrupted by wild battles; check the fresh location and coordinates after each run, then replan from the actual position. Do not assume a failed long route means the target is unreachable.
 
-effectiveness: low
+effectiveness: medium
 """
 state = tools['get_game_state']()
 map_data = tools['get_map_data']()
