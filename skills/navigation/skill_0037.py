@@ -1,8 +1,8 @@
 """Live-Grid Waypoint Navigation with Replanning
 
-Use live-grid waypoint navigation with replanning for verified incremental progress. Reassess after each step, stop retrying a waypoint when the navigator reports no path from the current component, and verify the fresh location and coordinates before continuing.
+Live-grid waypoint navigation with replanning. Recent use stopped with a battle-detection false positive despite overworld control; verify the actual battle screen before treating this as a blocker, and use one-step navigation when battle state is ambiguous.
 
-effectiveness: medium
+effectiveness: low
 """
 state = tools['get_game_state']()
 map_data = tools['get_map_data']()

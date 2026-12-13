@@ -1,78 +1,70 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Navigate Mt. Moon using one live-map-verified step at a time. Recheck the current mode and position before each step; stop navigation when a battle interrupts or a planned step fails. Keep a route target only while steps make progress toward a specific untested connector, and confirm an actual floor transition rather than assuming warp connectivity from coordinates.
+Mt. Moon live-grid BFS navigator for a target within the current map. Computes and executes one verified step per call; rejects out-of-bounds targets and reports map transitions separately. Recheck state and replan after every call. Do not use it to route across Route 4 or other maps.
 
 effectiveness: medium
 """
-m = tools['get_map_data']()
-s = tools['get_game_state']()
-grid = m.get('grid', [])
-target = (int(args['x']), int(args['y'])) if 'x' in args and 'y' in args else None
-if target is None or not grid:
-    result = {'success': False, 'reason': 'target coordinates or live grid missing'}
+data = tools['get_map_data']()
+state = tools['get_game_state']()
+grid = data.get('grid', [])
+if not grid:
+    result = {'success': False, 'reason': 'map grid unavailable'}
 else:
-    p = m.get('player') or s.get('player_position')
-    if isinstance(p, dict):
-        start = (int(p.get('x', -1)), int(p.get('y', -1)))
-    elif isinstance(p, (list, tuple)) and len(p) >= 2:
-        start = (int(p[0]), int(p[1]))
-    else:
-        start = (-1, -1)
-    rows = [list(row) if isinstance(row, str) else list(row) for row in grid]
+    rows = [list(r) if isinstance(r, str) else list(r) for r in grid]
     h = len(rows)
-    w = max((len(row) for row in rows), default=0)
-    def _unused():
-        pass
-    def _cell_open(c):
-        v = str(c).strip().lower()
-        return v not in ('', '#', 'x', '█', '■', '0', 'wall', 'blocked')
-    if start[0] < 0 or start[1] < 0 or start[1] >= h or start[0] >= len(rows[start[1]]):
-        result = {'success': False, 'reason': 'player coordinate unavailable', 'player': start}
-    elif target[1] < 0 or target[1] >= h or target[0] < 0 or target[0] >= len(rows[target[1]]):
-        result = {'success': False, 'reason': 'target outside live grid', 'target': target}
+    w = min((len(r) for r in rows), default=0)
+    def xy(v):
+        if isinstance(v, dict):
+            return [int(v.get('x', v.get('X'))), int(v.get('y', v.get('Y')))]
+        if isinstance(v, (list, tuple)) and len(v) >= 2:
+            return [int(v[0]), int(v[1])]
+        return None
+    start = xy(data.get('player')) or xy(state.get('player_position'))
+    target = xy(args.get('target'))
+    if target is None and args.get('x') is not None and args.get('y') is not None:
+        target = [int(args['x']), int(args['y'])]
+    if start is None or target is None:
+        result = {'success': False, 'reason': 'player position or explicit target unavailable', 'player': start, 'target': target}
+    elif not (0 <= target[0] < w and 0 <= target[1] < h):
+        result = {'success': False, 'reason': 'target is outside the current map; navigate to a local edge and use the map transition', 'player': start, 'target': target, 'dimensions': [w, h]}
     else:
-        from collections import deque
-        q = deque([start])
-        prev = {start: None}
-        dirs = [((0, -1), 'UP'), ((1, 0), 'RIGHT'), ((0, 1), 'DOWN'), ((-1, 0), 'LEFT')]
-        while q and target not in prev:
-            x, y = q.popleft()
-            for (dx, dy), btn in dirs:
-                nxt = (x + dx, y + dy)
-                if nxt not in prev and 0 <= nxt[1] < h and 0 <= nxt[0] < len(rows[nxt[1]]) and _cell_open(rows[nxt[1]][nxt[0]]):
-                    prev[nxt] = ((x, y), btn)
-                    q.append(nxt)
-        if target not in prev:
-            result = {'success': False, 'reason': 'no path on current grid', 'start': start, 'target': target}
+        def blocked(x, y):
+            if not (0 <= x < w and 0 <= y < h):
+                return True
+            return str(rows[y][x]).strip() in {'#', 'X', '█', '▓', '~'}
+        if blocked(*start) or blocked(*target):
+            result = {'success': False, 'reason': 'player or target is not walkable on the current grid', 'player': start, 'target': target}
         else:
-            path = []
-            cur = target
-            while cur != start:
-                parent, btn = prev[cur]
-                path.append((cur, btn))
-                cur = parent
-            path.reverse()
-            done = start
-            stopped = None
-            for expected, btn in path:
-                before = tools['get_game_state']()
-                loc_before = before.get('location')
-                tools['press_buttons'](buttons=[btn], reasoning='Follow one verified BFS step; inspect state before continuing.')
+            from collections import deque
+            q = deque([tuple(start)])
+            prev = {tuple(start): None}
+            dirs = [(-1, 0, 'LEFT'), (1, 0, 'RIGHT'), (0, -1, 'UP'), (0, 1, 'DOWN')]
+            while q and tuple(target) not in prev:
+                x, y = q.popleft()
+                for dx, dy, _ in dirs:
+                    p = (x + dx, y + dy)
+                    if p not in prev and not blocked(*p):
+                        prev[p] = (x, y)
+                        q.append(p)
+            if tuple(target) not in prev:
+                result = {'success': False, 'reason': 'no path on current grid', 'start': start, 'target': target}
+            elif start == target:
+                result = {'success': True, 'reason': 'already at target', 'position': start, 'target': target}
+            else:
+                path = []
+                cur = tuple(target)
+                while prev[cur] is not None:
+                    path.append(cur)
+                    cur = prev[cur]
+                path.reverse()
+                nx, ny = path[0]
+                dx, dy = nx - start[0], ny - start[1]
+                button = next(name for sx, sy, name in dirs if (sx, sy) == (dx, dy))
+                before_loc = state.get('location')
+                tools['press_buttons'](buttons=[button], reasoning='Take one BFS-planned local step, then verify live position and map before replanning.')
                 after = tools['get_game_state']()
-                txt = str(after.get('state_text', '')).lower()
-                if 'battle' in str(after.get('context', '')).lower() or 'context: battle' in txt:
-                    stopped = 'battle'; break
-                if after.get('location') != loc_before:
-                    stopped = 'map changed'; break
-                mm = tools['get_map_data']()
-                pp = mm.get('player') or after.get('player_position')
-                if isinstance(pp, dict):
-                    actual = (int(pp.get('x', -1)), int(pp.get('y', -1)))
-                elif isinstance(pp, (list, tuple)) and len(pp) >= 2:
-                    actual = (int(pp[0]), int(pp[1]))
-                else:
-                    actual = (-1, -1)
-                if actual != expected:
-                    stopped = 'movement did not reach expected tile'; break
-                done = actual
-            result = {'success': done == target, 'position': done, 'target': target, 'stopped': stopped}
+                after_data = tools['get_map_data']()
+                pos = xy(after_data.get('player')) or xy(after.get('player_position'))
+                after_loc = after.get('location')
+                changed = before_loc is not None and after_loc is not None and before_loc != after_loc
+                result = {'success': bool(changed or pos == [nx, ny]), 'button': button, 'start': start, 'planned_step': [nx, ny], 'position': pos, 'target': target, 'location': after_loc, 'map_changed': changed, 'reason': 'map changed; inspect the new map and replan' if changed else ('verified one-step movement' if pos == [nx, ny] else 'movement did not reach expected tile')}

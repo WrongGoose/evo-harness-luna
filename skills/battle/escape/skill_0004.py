@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape an optional wild battle by selecting RUN from the visible battle menu, confirm the escape, and dismiss the success message before resuming overworld navigation. The sequence succeeded against wild Zubat twice in this trajectory.
+Escape an optional wild battle by advancing the encounter text, selecting RUN from the battle command menu, confirming it, and dismissing the successful escape message before resuming overworld navigation. Recent Geodude encounter escape succeeded.
 
 effectiveness: high
 """

@@ -1,8 +1,8 @@
 """BFS navigation
 
-Make one live-grid, obstacle-aware step toward a target and replan from the resulting position. Treat “No path found” as a terminal result for that target from the current connected component: do not retry the same target without new map evidence or a component transition. Verify the live position after each step because reported planned positions and displayed state can lag.
+Generic BFS navigation is unreliable on the recent Mt. Moon route: it selected steps away from the stated southern target and contributed to oscillation. Use only for a reachable target on the current local grid; verify each reported step and do not reuse unchanged after contradictory movement.
 
-effectiveness: medium
+effectiveness: low
 """
 state = tools['get_game_state']()
 map_data = tools['get_map_data']()

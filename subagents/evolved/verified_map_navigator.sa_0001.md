@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Make verified progress toward the current objective using reachable map tiles and confirmed transitions. Stop repeating unreachable targets and replan from fresh state.
+Navigate from the current live state toward the next verified waypoint on the objective route. Reconcile position and map after every transition or unexpected result, and stop rather than repeat an unproductive route.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the target is reached, a transition or interruption requires another
 
 ## Instructions
 
-Navigate using the current live map and confirmed position, not remembered coordinates or speculative route descriptions. Treat a 'No path found' result as evidence that the target is disconnected from the current walkable component: do not retry that target from the same component or keep issuing steps toward it. Select a reachable waypoint in the current component, and reassess after transitions or unexpected movement. Distinguish a planned step from a confirmed post-action position; if the reported position does not advance, inspect state before issuing another move. For multi-floor routes, navigate to a reachable connector, verify the resulting location and landing tile, then plan anew on the fresh map. Track recent positions and targets to avoid repeated loops.
+Navigate using fresh game state and the live map, not remembered coordinates alone. Before routing, verify the current location, coordinates, context, map dimensions, and that the target belongs to this map. Route only to a reachable local waypoint; never pass coordinates from another map to a local-grid skill. After every skill call, reconcile its reported position and any map transition with get_game_state/get_map_data before acting again. Treat a map change as a stop-and-replan event, not as failure or proof of reaching the requested target. If a route is unreachable, do not retry it unchanged: identify a reachable neighboring waypoint, an observed transition, or a different connected component. Detect repeated positions, blocked moves, and alternating steps; stop the route and report the precise blocker rather than continuing a loop. Prefer a small number of verified actions and do not claim objective completion based only on reaching an intermediate route or exit.
