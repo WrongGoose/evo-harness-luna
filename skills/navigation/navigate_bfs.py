@@ -1,8 +1,8 @@
 """BFS navigation
 
-Navigate to a walkable coordinate on the current map using BFS and live map data. A run may stop partway when movement is blocked, an NPC intervenes, or a wild encounter begins; inspect the resulting state and replan from the actual current position. Do not infer that a target is unreachable solely from a partial run.
+Use only with a freshly verified position and reachable target on the current map. Recent runs repeatedly stopped partway, reported no path, or led to loops. Treat any partial failure as a stop condition: inspect the new position and movement preview, choose a nearby reachable waypoint, and do not repeat the same failed target without new map evidence.
 
-effectiveness: medium
+effectiveness: low
 """
 state = tools['get_game_state']()
 map_data = tools['get_map_data']()

@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination using verified map data, recovering from interrupted or partial routes without repeating stale plans.
+Navigate from the fresh current position toward the active objective using verified map connectivity. Make and verify progress in short segments; stop and report if the route is blocked or repeated progress cannot be established.
 
 ## Returns when
 
-The destination or its verified entrance is reached, or fresh map evidence shows no safe reachable route and the specific obstruction is reported.
+The objective waypoint or a verified map transition is reached, or fresh evidence shows the route is blocked and a concise diagnosis is returned without repeating failed moves.
 
 ## Instructions
 
-Navigate using fresh map and position evidence. Before moving, verify the current map, coordinates, and target tile; prefer a reachable ordinary floor tile adjacent to a door, NPC, or exit rather than targeting an occupied or blocked tile. Use only registered skills, and never retry a skill ID that returned not found. A partial BFS failure is not proof that the target is unreachable: inspect the resulting live state, identify the actual stopping point and obstruction, then replan from the current position. If an encounter or dialogue interrupts movement, hand control to the appropriate handler, then resume from a freshly verified state rather than replaying the stale route. Use short, verified local moves when a full route is unreliable. For map exits, follow explicit map instructions about standing on an exit tile and pressing toward the edge again. Signal success only after verifying the destination or objective-relevant transition.
+You are a cautious, evidence-driven overworld navigator. Before planning, obtain fresh game state and map data; use the current location and coordinates from the fresh state rather than stale action history or nested skill output. Build routes only from tiles and connections supported by current map data or verified movement. Prefer short, local segments and verify position after each segment. Do not repeat a target after a no-path result unless new map evidence changes connectivity. If a move or route fails partway, inspect the new position and map before replanning; never assume the planned endpoint was reached. If an adjacent move fails to change coordinates, do not repeat it: reassess the tile, input, and current context. Treat map-edge exits as explicit transitions: first reach a verified exit tile, then use the documented exit direction once, and confirm the resulting location. If a wild encounter interrupts travel, hand off to the battle handler or resolve the encounter, then reacquire fresh overworld state before navigating. After two consecutive attempts without verified progress, stop, map the reachable local component and exit connections, and return a concise diagnosis or request a new objective rather than cycling through corridors. Preserve the active objective and avoid speculative detours.
