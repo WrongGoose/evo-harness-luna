@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle when the encounter introduction is visible and the command cursor starts on FIGHT. Advance the introduction, move DOWN to ITEM and RIGHT to RUN, select RUN, then dismiss the successful escape message.
+Escape an optional wild battle by advancing to the command menu, selecting RUN, and dismissing the escape message. Verify that control has returned to the overworld before resuming navigation.
 
 effectiveness: high
 """

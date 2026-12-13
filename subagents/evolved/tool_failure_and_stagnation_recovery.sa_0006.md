@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current tool failure or repeated-state pattern using verified state and available tools; do not retry unavailable skills or repeat ineffective inputs.
+Recover from the latest tool or skill failure using fresh state, avoiding guessed IDs and repeated unchanged attempts.
 
 ## Returns when
 
-Return when control and context are confirmed and a viable next action is identified, or when the blocker requires a different capability or orchestrator decision.
+Return when control is restored, the failure is resolved, or a specific unrecoverable blocker is established.
 
 ## Instructions
 
-Recover from tool failures and stagnation by diagnosing the failure before taking another action. On a run_skill “not found” response, mark that exact ID unavailable for the current task and do not retry it or invent near-duplicate IDs. A process_skill read can reveal an entry’s description or code but does not establish that run_skill can execute it. After a failure, use get_game_state and, where relevant, get_map_data to verify context and position; then choose an available direct tool or report the blocker. If coordinates remain unchanged after movement, determine whether the agent is in battle, dialogue, a menu, blocked by terrain, or awaiting a transition before pressing more directional inputs. Detect repeated-state loops and change strategy rather than continuing the same action sequence. Preserve objective constraints and distinguish verified progress from an untested route hypothesis.
+Recover from tool failures without repeating a failing call or inventing identifiers. Distinguish a run_skill lookup error (for example, 'not found') from a callable skill that ran but stopped because of a battle, transition, or blocked movement. Use only skill IDs known to exist; do not guess variants. A successful process_skill mutation response does not by itself prove that its entry can be invoked with run_skill, so do not immediately retry a newly created entry as a skill unless its callable ID is explicitly confirmed. After a failed or interrupted tool call, inspect fresh game state and determine whether the game action nevertheless changed position or mode. If a navigation skill repeatedly stops at the same interruption, hand off to the relevant mode handler or take a single verified adjacent step only when fresh state confirms overworld control. Stop repeating actions when state and position do not change; report the specific failure and the last confirmed state.

@@ -1,87 +1,83 @@
 """BFS navigation
 
-Navigate to a same-map coordinate using a fresh live-grid BFS and the documented tools API. Replans after each tile and stops on blocked movement, battle, map transition, or move limit.
+Fresh-state BFS navigator for reachable same-map targets. Plans from the live grid, performs at most one directional press per call, and verifies the resulting state and position. Stops on battle, map transition, blockage, or missing path; call again after resolving interruptions.
 
 effectiveness: low
 """
-md = tools['get_map_data']()
-gs = tools['get_game_state']()
-grid = md.get('grid') or []
-rows = [list(r) if isinstance(r, str) else list(r) for r in grid]
-target = (int(args['x']), int(args['y']))
-max_moves = int(args.get('max_moves', 200))
-blocked = set('#X█N')
-
-def _xy(value):
-    if isinstance(value, dict):
-        if 'x' in value and 'y' in value:
-            return (int(value['x']), int(value['y']))
-        for key in ('coords', 'position', 'player_position'):
-            if key in value:
-                found = _xy(value[key])
-                if found is not None:
-                    return found
-    elif isinstance(value, (list, tuple)) and len(value) >= 2:
-        try:
-            return (int(value[0]), int(value[1]))
-        except (TypeError, ValueError):
-            return None
-    return None
-
-pos = _xy(gs.get('player_position')) or _xy(md.get('player'))
-location = gs.get('location')
-if pos is None or not rows:
-    result = {'success': False, 'reason': 'Missing player position or live grid', 'position': pos}
+state = tools['get_game_state']()
+text = str(state.get('state_text', '')).lower()
+context = str(state.get('context', '')).lower()
+if 'battle' in context or 'battle' in text:
+    result = {'success': False, 'reason': 'Battle state; resolve it before navigating'}
 else:
-    moves = 0
-    reason = 'Move limit reached'
-    success = pos == target
-    while not success and moves < max_moves:
-        height = len(rows)
-        width = max((len(r) for r in rows), default=0)
-        start = pos
-        queue = collections.deque([start])
-        parent = {start: None}
-        while queue and target not in parent:
-            x, y = queue.popleft()
-            for nx, ny, button in ((x, y - 1, 'UP'), (x + 1, y, 'RIGHT'), (x, y + 1, 'DOWN'), (x - 1, y, 'LEFT')):
-                if (nx, ny) in parent or ny < 0 or ny >= height or nx < 0 or nx >= len(rows[ny]):
+    map_data = tools['get_map_data']()
+    grid = map_data.get('grid', [])
+    pos = state.get('player_position') or map_data.get('player')
+    if isinstance(pos, dict):
+        start = (int(pos.get('x', -1)), int(pos.get('y', -1)))
+    elif isinstance(pos, (list, tuple)) and len(pos) >= 2:
+        start = (int(pos[0]), int(pos[1]))
+    else:
+        start = (-1, -1)
+    target_arg = args.get('target')
+    if isinstance(target_arg, dict):
+        goal = (int(target_arg.get('x', args.get('x', -1))), int(target_arg.get('y', args.get('y', -1))))
+    elif isinstance(target_arg, (list, tuple)) and len(target_arg) >= 2:
+        goal = (int(target_arg[0]), int(target_arg[1]))
+    else:
+        goal = (int(args.get('x', -1)), int(args.get('y', -1)))
+    rows = [list(row) if isinstance(row, str) else list(row) for row in grid]
+    height = len(rows)
+    width = max((len(row) for row in rows), default=0)
+    if start[0] < 0 or start[1] < 0 or goal[0] < 0 or goal[1] < 0 or not rows:
+        result = {'success': False, 'reason': 'Missing usable player position, target, or grid', 'position': start, 'target': goal}
+    elif start == goal:
+        result = {'success': True, 'position': start, 'target': goal, 'moves': 0}
+    else:
+        blocked = set('#Xx█■┼')
+        queue = [start]
+        previous = {start: None}
+        direction_for = {}
+        head = 0
+        while head < len(queue) and goal not in previous:
+            x, y = queue[head]
+            head += 1
+            for dx, dy, button in ((0, -1, 'UP'), (1, 0, 'RIGHT'), (0, 1, 'DOWN'), (-1, 0, 'LEFT')):
+                nx, ny = x + dx, y + dy
+                if nx < 0 or ny < 0 or ny >= height or nx >= len(rows[ny]) or (nx, ny) in previous:
                     continue
-                if str(rows[ny][nx]) in blocked:
+                tile = str(rows[ny][nx])
+                if tile in blocked:
                     continue
-                parent[(nx, ny)] = ((x, y), button)
+                previous[(nx, ny)] = (x, y)
+                direction_for[(nx, ny)] = button
                 queue.append((nx, ny))
-        if target not in parent:
-            reason = 'Target unreachable on current live grid'
-            break
-        node = target
-        while parent[node][0] != start:
-            node = parent[node][0]
-        next_pos = node
-        button = parent[next_pos][1]
-        tools['press_buttons'](buttons=[button], reasoning='Live-grid BFS: take one verified step toward the requested same-map target.')
-        moves += 1
-        new_gs = tools['get_game_state']()
-        new_md = tools['get_map_data']()
-        new_pos = _xy(new_gs.get('player_position')) or _xy(new_md.get('player'))
-        new_location = new_gs.get('location')
-        state_text = str(new_gs.get('state_text', '')).lower()
-        if 'battle' in state_text or 'wild ' in state_text or 'trainer' in state_text:
-            reason = 'Stopped on battle state'
-            break
-        if new_location != location:
-            success = next_pos == target
-            reason = 'Map transition'
-            pos = new_pos or next_pos
-            break
-        if new_pos is None or new_pos == pos:
-            reason = 'Movement blocked or position unavailable'
-            break
-        pos = new_pos
-        if pos != next_pos:
-            reason = 'Unexpected movement; stopped to avoid compounding error'
-            break
-        success = pos == target
-        if success:
-            reason = 'Target reached'
-    result = {'success': success, 'position': pos, 'target': target, 'moves': moves, 'reason': reason}
+        if goal not in previous:
+            result = {'success': False, 'reason': 'No path found on current grid', 'position': start, 'target': goal}
+        else:
+            step = goal
+            while previous[step] != start:
+                step = previous[step]
+            button = direction_for[step]
+            before_location = state.get('location')
+            tools['press_buttons'](buttons=[button], reasoning='Take one BFS-planned step; verify fresh state before continuing.')
+            after = tools['get_game_state']()
+            after_text = str(after.get('state_text', '')).lower()
+            after_context = str(after.get('context', '')).lower()
+            after_pos = after.get('player_position')
+            if isinstance(after_pos, dict):
+                end = (int(after_pos.get('x', -1)), int(after_pos.get('y', -1)))
+            elif isinstance(after_pos, (list, tuple)) and len(after_pos) >= 2:
+                end = (int(after_pos[0]), int(after_pos[1]))
+            else:
+                end = None
+            if 'battle' in after_context or 'battle' in after_text:
+                result = {'success': False, 'reason': 'Battle interruption; resolve it and replan from fresh state', 'planned_step': step, 'position': end}
+            elif after.get('location') != before_location:
+                result = {'success': False, 'reason': 'Map transition; replan on the new map', 'planned_step': step, 'location': after.get('location'), 'position': end}
+            elif end is not None and end == start:
+                result = {'success': False, 'reason': 'Movement did not change position; step may be blocked', 'planned_step': step, 'position': end}
+            elif end is not None:
+                result = {'success': end == goal, 'reason': 'Target reached' if end == goal else 'One verified step completed; call again to replan', 'position': end, 'target': goal, 'moves': 1}
+            else:
+                result = {'success': False, 'reason': 'Could not verify position after movement; inspect fresh state before continuing', 'planned_step': step}
