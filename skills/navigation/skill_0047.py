@@ -1,6 +1,6 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Use live-map BFS for Mt. Moon corridors, but verify position and floor after each movement. A no-path or partial result is evidence only about the current grid representation and connected component; avoid inferring the dungeon route or objective completion without checking warps and the refreshed map.
+Mt. Moon live-map BFS step navigator. Invoke using the exact registered skill ID skill_0047; aliases such as verified_map_bfs, mtmoon_bfs_nav, or moon_live_bfs are not registered. Use for reachable same-map waypoints and verify any floor transition separately.
 
 effectiveness: medium
 """

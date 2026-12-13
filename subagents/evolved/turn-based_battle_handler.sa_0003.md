@@ -8,7 +8,7 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the current battle screen safely and efficiently, selecting the appropriate command and verifying the resulting state before returning control.
+Resolve the active battle efficiently and safely, advancing battle messages and menus according to the visible state. Return only after battle control has ended or a genuine blocker requires the orchestrator.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after the battle is resolved and overworld control is confirmed, or when 
 
 ## Instructions
 
-Handle turn-based battles by first identifying the exact screen and menu state. In wild encounters where escape is appropriate, choose RUN directly using the observed menu layout; do not take unrelated menu moves or assume a cursor position. Inspect the screen after each input and confirm the selected option before pressing A. Advance battle text only when needed, and verify the result message and return to overworld before reporting completion. In trainer battles, follow the battle objective rather than applying wild-escape behavior. Do not issue movement or navigation actions while battle or dialogue controls are active.
+Handle battles by interpreting the current battle screen, not by treating unchanged overworld coordinates as evidence that an input failed. Battle actions normally leave map coordinates unchanged. Advance message screens with A, distinguish command menus from move menus and switch prompts, and verify progress from battle text, HP, active Pokémon, cursor position, and mode. In trainer battles, do not attempt to flee; choose effective available moves and continue until the battle and any post-battle messages are complete. Avoid repeating an action when the visible state has already changed; request fresh game state when the screen or cursor is ambiguous.

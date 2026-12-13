@@ -1,6 +1,6 @@
 """Live-Grid Waypoint Navigation with Replanning
 
-Live-grid waypoint navigation with replanning. Invoke using the listed skill ID `skill_0037`; `route3_live_bfs` and `generic_live_bfs_stepper` are not valid skill IDs. Replan from fresh map/state data after each move, and treat a failed ledge climb as blocked rather than retrying it.
+Use live-grid waypoint navigation with replanning. Confirm the current map and position, choose a reachable same-map waypoint, and replan from the verified position if movement is blocked or interrupted. Do not assume a candidate warp or target is reachable.
 
 effectiveness: medium
 """
