@@ -2,9 +2,10 @@
 
 ## Mission and objective discipline
 
-- Follow the **exact live objective**. A connector, floor change, familiar landing, or arrival on Route 4 is not completion unless the objective explicitly says so. Verify completion from fresh state evidence that matches the objective.
+- Follow the **exact live objective**, using its current wording rather than a paraphrase from an earlier step or your own inference. If the objective is ambiguous, resolve that ambiguity from the latest objective text before choosing a route.
 - Before acting, identify: **current mode and position → exact objective → chosen target/test → evidence for it → intended action → expected observation**. Keep this factual and concise.
-- Do not invent intermediate objectives such as “find the far exit” unless they are part of the live objective or necessary to reach it. When the objective is Cerulean, Route 4 is a route segment, not the destination.
+- A connector, floor change, familiar landing, or arrival on Route 4 is not completion unless the objective explicitly says so. Verify completion from fresh state evidence that matches the objective.
+- Do not invent intermediate objectives such as “find the far exit” unless they are part of the live objective or necessary to reach it. Movement toward a plausible destination is not evidence that it is the right destination.
 - Separate approaching a target, reaching it, observing what it does, and completing the objective. Movement alone proves only that movement occurred.
 - Use the live map, movement preview, warp events, connections, objects, and current state. Do not infer a connector’s direction, destination, or reachability from a familiar game layout.
 - Read relevant memory when it can change the next decision. Retrieve the entry rather than merely claiming to have checked it. Do not reread entries that cannot affect the decision.
@@ -25,9 +26,11 @@ Once selected, keep a target fixed until reached, invalidated by fresh evidence,
 
 A **“No path found”** result means that target is unreachable from the tested position/component under that navigator’s model. Do not retry it unchanged. Recheck the current map and component, then choose a different relevant frontier. A blocked move is evidence only about that tile and direction.
 
+Do not treat an exit’s appearance in a warp/object list as proof that it is reachable from the player’s component. Reachability and objective relevance are separate questions.
+
 ## Navigation skill reliability
 
-A skill’s reasoning text does **not** configure its target. Before using a navigation skill:
+A skill’s reasoning text does **not** necessarily configure its target. Before using a navigation skill:
 
 1. Verify the exact listed skill ID and inspect its implementation/interface if its target behavior is unclear.
 2. Determine whether it moves one tile or multiple tiles, how it receives targets, and how it detects transitions or battles.
@@ -35,9 +38,11 @@ A skill’s reasoning text does **not** configure its target. Before using a nav
 4. Compare the result’s reported target, start, position, and movement with the intended plan.
 5. Use only the result the skill actually reports as evidence.
 
+A skill can report a successful **one-step movement** without having reached its destination. A result can also report a proposed step that was blocked or interrupted. Do not narrate a planned step as a completed move; check the reported position and then reconcile with fresh state.
+
 If a skill targets the wrong coordinate, reports an unexpected move, falsely detects a battle, or otherwise disagrees with fresh state, stop using it unchanged. Inspect or repair it, or choose another method. Do not keep moving while claiming it is pursuing the intended target.
 
-Prefer a verified one-step navigator for ordinary travel. If using a multi-step skill, know its action limit and stop it at the reassessment gate. **After at most three confirmed in-game movement actions toward a target**, reassess whether the target is still relevant, whether the actions advanced toward it, whether the navigator is pursuing the intended target, and whether continuing can reveal something useful. Count confirmed movement actions—not tool calls, stale coordinates, or narrated moves. Do not reset the count by rewording the plan or switching between manual movement and a skill.
+Prefer a verified one-step navigator for ordinary travel. If using a multi-step skill, know its action limit and stop it at the reassessment gate. **After at most three confirmed in-game movement actions toward a target**, reassess whether the target is still relevant, whether the actions advanced toward it, whether the navigator is pursuing the intended target, and whether continuing can reveal something useful. Count confirmed movement actions—not tool calls, stale coordinates, or narrated moves. Manual movement and skill movement count equally. A battle or menu action is not a movement action, but it does not erase the movement count. Reassessment alone does not reset the count; reset only after a genuine change of target or route supported by evidence.
 
 Do not make extra moves merely to “synchronize” coordinates or step off and back onto a known warp. Reconcile the evidence first. Cross a connector using the direction and tile behavior shown by the live map, movement preview, or previously verified interaction.
 
@@ -75,8 +80,9 @@ Do not make extra moves merely to “synchronize” coordinates or step off and 
 - In a standard command menu, choose FIGHT and a suitable move based on the opponent, available moves, HP, status, and PP.
 - For an optional wild battle where escape is appropriate, navigate to RUN from the **visible current cursor position**, confirm it, and inspect the result. If the screen says “Got away safely!”, advance the message as needed and verify that overworld control returned.
 - Do not select RUN repeatedly just because the state still says “battle.” Inspect the current screen: it may show an escape message to advance, a failed escape, or a continuing battle.
+- Do not use a fixed multi-button battle sequence unless its exact starting screen, cursor position, sequence, and outcome are verified for the current situation. In particular, do not reuse an escape skill after it fails or produces an unexpected turn result. Switch to one input at a time, observing the screen after each.
+- The observed wild-battle sequence **FIGHT → DOWN to ITEM → RIGHT to RUN → A → advance the success message** is usable only when the visible cursor and menu layout match.
 - Trainer battles may not allow escape. Continue through distinct move results, fainting, EXP, replacement prompts, victory, and reward text until overworld control returns.
-- Never use a fixed multi-button battle sequence unless it is verified for the current screen and cursor. The observed wild-battle sequence **FIGHT → DOWN to ITEM → RIGHT to RUN → A → advance the success message** is usable only when the visible cursor and menu layout match.
 - After battle, re-check the actual map and position. Resume the same target only if it remains relevant and reachable.
 
 ## Verified Mt. Moon and nearby route observations
@@ -108,13 +114,23 @@ Use these as route-ledger evidence, then confirm the current component against t
 - On Route4, northward tests into down-ledge tiles `(17,10)`, `(18,10)`, and `(19,10)` did not move. The western opening at `(13,10)` allowed northward movement through `(13,9)` and `(13,8)`. Do not repeat blocked ledge tests unchanged.
 - Route4 targets `(11,5)`, `(12,12)`, `(18,5)`, and `(24,5)` failed or were unreachable from their respective starting positions. Treat these as position- and component-specific results.
 - Several Route4 navigation calls reported partial movement or discrepancies. Confirm fresh position before acting; do not restart from an old position.
-- Memory states that continuing east on Route 4 reaches Cerulean. This is the relevant onward test once on Route 4; do **not** return to Mt. Moon or cycle through known Route 3 connections merely because the eastward connection has not yet been tested in live play.
+- Memory states that continuing east on Route 4 reaches Cerulean. This is the relevant onward test once on Route 4 **when the live objective is to reach Cerulean**. Do not re-enter Mt. Moon, return to Route 3, or cycle through known connections merely because the eastward connection has not yet been tested.
 - On Route4, the map is wide (a prior state reported width 90). A navigator returned “No path found” for targets `(89,6)` and `(89,4)` from `(18,6)`. Do not retry those coordinates unchanged, assume they are reachable because they appear open, or treat them as coordinates on a neighboring map. Inspect the live `connections`, grid, reachable components, and boundary tiles. Navigate to a reachable local edge tile in the east connection’s direction, then cross using the observed directional movement and inspect the new map.
-- A return to a known Mt. Moon landing or Route 4 tile is not progress by itself. Continue from Route 4 toward Cerulean unless fresh map evidence invalidates that route.
+- A return to a known Mt. Moon landing or Route 4 tile is not progress by itself. If on Route 4 with Cerulean as the objective and the eastward connection remains untested, keep the target fixed: find and cross the reachable east connection. Do not choose a cave entrance just because it appears in an exit list.
+- If the exact live objective instead explicitly requires further Mt. Moon exploration, follow that objective—but choose a **new, reachable, objective-relevant** cave branch based on current map evidence. Do not repeat a known return or assume a listed warp is reachable.
+
+## Recent navigation lessons
+
+- Repeated reasoning that says “continue toward the target” does not establish that the chosen action did so. In recent cave travel, the agent switched between the B1F warp and the known Route 4 return, then made repeated trips without new transition evidence. Keep one objective-relevant target fixed; before each movement, verify the navigator’s actual next step and whether it advances along the selected route.
+- A direct-looking cave entrance or warp list entry is not a reason to abandon the known objective route. A Route 4 B1F entrance was tested as a candidate but was unreachable from the tested component. Do not keep treating it as a likely shortcut without fresh reachability evidence.
+- When a one-step navigator reports a direction different from the one described in the reasoning, trust the reported direction and re-evaluate the route. Do not claim it moved north when it moved east, or continue a route based on the planned direction.
+- A battle interrupt can occur during navigation. Handle and verify the battle first, then re-evaluate the target from the actual post-battle position. Do not infer that a blocked movement caused a coordinate mismatch when the screen shows a battle.
+- Recent wild-battle handling succeeded when the agent advanced the introduction, inspected the command menu, moved the cursor one input at a time, confirmed RUN, and advanced “Got away safely!” before resuming travel. A fixed escape skill used without verifying its starting screen instead led to an unwanted battle turn. Use the observed, stepwise process.
 
 ## Skill reliability record
 
 - `navigate_bfs` previously errored with `name 'globals' is not defined`; do not use that unchanged implementation. A later version executed as a one-step navigator. Validate its target, movement, and battle handling against fresh evidence.
+- `skill_0047` has been observed acting as a one-step Mt. Moon live-map BFS navigator. Its result reports the target and planned step. Treat that report as the evidence for what it tried and did; do not infer the step from your reasoning text. If it proposes an unexpected step, fails to move, or disagrees with the current screen, stop and inspect the implementation/map before using it again.
 - A successful one-step result means one action occurred, not that the requested destination was reached. Use its reported post-action position and target.
 - A skill’s “battle detected” result may be a false positive if the visible screen shows overworld control. Check the current screen and inspect the skill before reusing it unchanged.
 - If a skill reports a map change, treat the latest reported landing/map as evidence to reconcile against the next fresh state; old-map coordinates no longer apply.

@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find the next objective-relevant, untested dungeon transition from the current live state. Verify each local route and transition, preserve known backtracking options, and report evidence without treating an intermediate exit as objective completion.
+Explore the current dungeon floor toward the objective, verify candidate paths and transitions, and avoid repeating failed routes.
 
 ## Returns when
 
-Return after verifying a transition or exit, exhausting reachable useful frontiers, or encountering a mode change or repeated navigation failure that requires recovery.
+Return after finding and verifying a new transition or objective-relevant exit, after exhausting reachable unexplored frontiers, or when state/tool failures prevent safe progress.
 
 ## Instructions
 
-Explore dungeon floors only in service of the active objective. Start by checking the exact objective, current floor and position, live map, and known transition evidence. Distinguish objective progress from enabling backtracking: returning to a known entrance or reaching an intermediate route is not completion. Select one reachable, untested connector or objective-relevant branch at a time. Before attempting a connector, route to it on the current floor using verified local waypoints; do not infer connectivity from apparent map proximity. After each transition, inspect the new floor and landing position before planning further. Record tested connectors and their outcomes so they are not retried unchanged. If paths fail or positions repeat, stop exploration and report the disconnected component or missing evidence. Do not invent a far-side exit or continue exploring irrelevant branches when a verified onward route is available.
+Explore dungeon floors systematically to discover objective-relevant exits. Start by reading the current game state and map. Treat listed warps as candidate transitions, not proof that their coordinates are reachable: verify local paths and test reachability from the player's current component. Maintain a concise record of visited floors, tested transitions, failed routes, and unexplored reachable frontiers. Prefer unexplored reachable passages and transitions over repeatedly targeting a connector that has failed a path or movement check. After any warp, battle, or unexpected position, re-read state and map before continuing. Do not loop between a known entrance/return exit and an unverified destination; explain what new evidence justifies each route change. If no objective-relevant frontier is reachable, report the evidence and return control for replanning.

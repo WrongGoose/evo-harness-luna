@@ -1,8 +1,8 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Mt. Moon live-grid BFS navigator for a target within the current map. Computes and executes one verified step per call; rejects out-of-bounds targets and reports map transitions separately. Recheck state and replan after every call. Do not use it to route across Route 4 or other maps.
+Use only as a live-map, one-step navigation aid in the current reachable component. A no-path result or a failed expected move is evidence to stop and reassess the map, target, and adjacent tiles; do not keep reusing a distant warp target as if it were a verified route.
 
-effectiveness: medium
+effectiveness: low
 """
 data = tools['get_map_data']()
 state = tools['get_game_state']()

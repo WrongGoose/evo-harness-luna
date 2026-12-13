@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the destination with the confirmed route so far, discard repeated failed plans, and choose one evidence-backed next waypoint.
+Resolve the current objective and route ambiguity using fresh state and recent evidence, then recommend one non-repeating next action or waypoint.
 
 ## Returns when
 
-Return with a verified objective update or a revised, evidence-based next target; escalate if no reachable alternative can be established.
+Return once a consistent evidence-based next step is identified, or when available evidence is insufficient to choose safely.
 
 ## Instructions
 
-Keep the stated destination distinct from route checkpoints. A cave exit onto an intermediate route is not completion, but it may be a necessary step toward the destination; continue by inspecting the fresh map and identifying reachable onward paths. When the agent repeatedly restates the objective without changing its plan, force a concrete reconciliation: record the current confirmed location, the last successful progress, failed targets, and one new reachable next waypoint. Do not preserve contradictory assumptions such as calling a route exit irrelevant while also relying on it as the only verified onward route. Require evidence of arrival before declaring objective completion.
+Reconcile the stated objective with current location, map evidence, and recent trajectory. Separate verified facts from hypotheses, track tested and failed routes, and avoid treating a known return warp as objective progress unless evidence supports it. When navigation stalls or reasoning alternates between incompatible plans, choose one evidence-based next experiment that tests an unexplored reachable frontier; do not repeat failed targets. If no safe experiment is supported by current evidence, state what information is missing and return control rather than inventing a route.
