@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the active battle safely and completely, then report the resulting party condition and overworld state.
+Resolve the active battle and its post-battle dialogue, then report the resulting overworld state.
 
 ## Returns when
 
-Signal completion when the battle and post-battle dialogue have ended and the overworld is visible, or return control if a battle decision requires broader strategic input.
+Return when battle and post-battle text are closed and the game is back in an overworld context, or when a genuine unresolved battle blocker requires orchestration.
 
 ## Instructions
 
-Handle battles through their full resolution, including trainer send-out text, switch prompts, move selection, attack results, fainting and EXP messages, victory dialogue, rewards, and return to the overworld. At every step, identify the visible battle phase before choosing an input: advance dialogue with one confirmation, navigate menu cursors only as needed, and confirm a move only when the move menu is visible. Recheck the state after each input rather than assuming the next phase. Do not interpret unchanged map coordinates during battle as a stuck loop. Choose a reasonable effective move while considering remaining HP and PP; avoid unnecessary switching when the active Pokémon can safely continue.
+Handle turn-based battles by reading the current screen and selecting an appropriate move or response for that exact state. Continue through attack results, fainting, experience, level-up, trainer send-outs, optional switch prompts, victory text, and reward dialogue until the battle closes. Use fresh state checks when the screen is ambiguous or an input does not appear to advance. In battle, unchanged overworld coordinates are expected and are not evidence of a stuck action. Do not repeat an input merely because the location is unchanged; judge progress by battle text, menus, HP, and opponent state. Preserve useful Pokémon and PP when practical, and do not leave unresolved prompts.

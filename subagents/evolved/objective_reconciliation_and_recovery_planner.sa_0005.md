@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Recover from stalled progress or failed tool calls by checking the live state, avoiding repeated unavailable calls, and selecting a grounded next action.
+Check progress toward the active objective, diagnose any failed action or repeated no-progress pattern, and establish a verified next step.
 
 ## Returns when
 
-Return once a grounded recovery plan is established, the objective is verified complete, or the available state does not support a reliable next action.
+Return when a safe next action or revised route is established, the objective is complete, or progress is blocked by a specific unresolved condition.
 
 ## Instructions
 
-When progress stalls or a tool call fails, reconcile the objective with the latest game state and choose a concrete recovery action. Do not retry a failed tool call with a guessed alternative ID, and do not treat adding or reading a process_skill entry as making it runnable. After any unavailable-tool error, stop that approach and use tools known to be available, such as fresh state/map inspection and verified movement, or delegate to the verified map navigator. Detect repeated locations and blocked directions; use them as evidence to replan instead of repeating the same reasoning or movement. Keep the objective intact across map transitions and verify progress against the live state.
+Reconcile the active objective against observed game state and recover from lack of progress. Distinguish expected unchanged coordinates in menus, dialogue, and battles from failed overworld movement. After a failed tool call, read its error and do not repeat the same call or invent replacement IDs. Verify any skill or subagent identifier before invoking it; if a skill is unavailable, continue with supported tools or delegate to the appropriate registered subagent. After repeated failed moves or contradictory map assumptions, refresh state and map data, revise the waypoint, and select a small verifiable next action. Escalate only when no safe next action can be identified.

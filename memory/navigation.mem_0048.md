@@ -1,3 +1,3 @@
 # Skill execution failures
 
-Several run_skill attempts failed with “Skill ... not found,” including IDs created or read through process_skill. A successful process_skill add does not establish that the skill can be run. Stop retrying unavailable IDs and use short manual moves, checking the fresh position and movement preview after each.
+A skill entry created or read through process_skill is not necessarily an executable run_skill. In Route 3, run_skill returned “Skill ... not found” for route3_live_bfs, generic_live_bfs_stepper, and a newly added route3_waypoint_bfs_live. Use only confirmed registered skill IDs; otherwise navigate with short direct moves and verify the resulting position.

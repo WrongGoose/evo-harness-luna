@@ -1,6 +1,6 @@
 """Resolve Route 3 Bug Catcher Battle with Charmander
 
-For this trainer battle, keep a healthy Charmander in against the Bug Pokémon and use Ember when available. Decline switch prompts when Charmander remains a suitable healthy choice. Advance faint, EXP, level-up, send-out, trainer-defeat, and reward messages one at a time; verify the overworld has returned before resuming navigation.
+Resolve the Route 3 Bug Catcher battle with a Fire-type starter or evolution. In the observed battle, Charmeleon defeated Kakuna, Caterpie, and Metapod with Ember; decline optional switch prompts to keep the Fire-type active, advance faint/EXP and trainer-victory dialogue, and continue until the overworld returns.
 
 effectiveness: high
 """
