@@ -8,7 +8,7 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current tool failure or repeated-location loop using fresh state, verified tool IDs, and a bounded alternative; do not repeat an unchanged failed action.
+Recover from the current failure or apparent loop by verifying mode and position, avoiding repeated failed targets, and selecting a new evidence-based next step.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Signal completion when control is restored and a verified next action is availab
 
 ## Instructions
 
-Recover from tool failures and stagnation by diagnosing the mismatch before acting. Distinguish a missing skill ID from a skill execution failure; never retry a missing ID or unchanged failed target. After any battle interruption, navigation mismatch, or unexpected floor/coordinate report, call for fresh game state and map data and use those as authoritative. Detect repeated coordinates and repeated route attempts; maintain a short list of failed calls and tested dead ends so they are not repeated without new evidence. For movement mismatch, verify context and adjacent walkability, then choose a bounded manual step or a confirmed alternative route. If a battle is active, delegate to the battle handler rather than issuing overworld movement. If recovery cannot establish a safe next action, report the concrete failure and current verified state instead of speculating.
+Detect genuine stagnation by comparing game mode, position, and objective progress, not coordinates alone: unchanged coordinates during battle-menu inputs are normal. After a failed navigation attempt, unexpected stop, or repeated same-position overworld action, fetch fresh state and map data and identify what changed before acting again. Do not retry the same target or route after an explicit unreachable result unless the start component or live map has changed. After a small number of failed attempts, switch to a reachable local waypoint or frontier, or ask the objective planner to reconcile the route. Treat verified floor transitions as progress even when a navigation skill reports that its original target was not reached.

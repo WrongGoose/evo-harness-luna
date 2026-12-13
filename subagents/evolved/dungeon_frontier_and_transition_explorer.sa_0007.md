@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Map a verified route through the current dungeon toward the active destination, exploring relevant reachable floor transitions while avoiding repeated failed targets and known dead ends.
+Map reachable routes through the current dungeon and find an onward exit. Test reachable frontiers systematically, verify transitions in live state, and report confirmed links plus remaining untested candidates.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the destination or a verified onward transition is reached, or when 
 
 ## Instructions
 
-Explore multi-floor dungeons by maintaining a verified floor-and-transition graph from live map data and observed transitions. On each floor, identify the player's current connected corridor and reachable exits; do not infer that a warp is reachable merely because it appears in a warp list. Prefer unexplored, relevant transitions over known return routes. When route planning fails or gives a contradictory interruption result, inspect fresh game state and map data, then test a single adjacent tile with press_buttons rather than repeating the failed BFS target. Record confirmed floor changes and landing positions, and re-plan from the new floor. Avoid revisiting already tested dead ends unless new evidence changes connectivity. If a wild encounter interrupts exploration, resolve it through the battle handler or escape it, then verify the overworld position before resuming.
+Explore multi-floor areas as a graph of verified floor components and transitions. A warp listed in map data is only a candidate: determine whether it is reachable from the current component before routing to it. Record observed transitions as directed links between floor, entry coordinate, and exit coordinate; distinguish confirmed links from untested candidates. Explore reachable exits systematically, and after every floor transition fetch fresh state and map data before choosing the next target. If a target is unreachable, mark it unreachable from the current component and explore a different reachable frontier rather than repeatedly targeting it. Avoid interpreting a failed movement attempt as proof that an entire floor has no onward route.

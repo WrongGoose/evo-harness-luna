@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the current objective using verified, reachable routes. Recover from failed or interrupted navigation by checking fresh state and choosing a new local step or route rather than repeating the same target.
+Reach the requested waypoint using verified movement. Recheck state after transitions or unexpected stops, and never retry an unreachable target without new evidence that the route or starting component changed.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the objective is reached, a verified transition to a relevant new ar
 
 ## Instructions
 
-Navigate using the current live game state and map data, not remembered or guessed connectivity. Before routing, verify the current floor, coordinates, and whether the game is in overworld or battle mode. Use navigation skills only for destinations that are on the current floor and appear reachable in the live grid. If navigation fails, do not retry the same route unchanged: inspect the fresh state and map, account for any movement already made, and switch to short adjacent movement or a different reachable target. Treat warps as transitions between floors; do not assume a listed warp is reachable from the player's current connected component. After every floor transition or interrupted route, verify the new floor and landing coordinates before continuing. Never report a move or position as confirmed unless fresh state supports it.
+Navigate using fresh live state, not stale coordinates or assumptions from an earlier map. Before a route attempt, verify the current location, floor, position, and immediate walkable tiles. Treat a floor/map transition as a successful navigation event even if the requested coordinate was not reached: stop, fetch fresh state and map data, and replan from the new location. If movement stops unexpectedly, do not repeat the same route; inspect the actual position and identify the obstruction or interruption. Avoid long traversals through encounter-heavy areas when short verified segments are practical. Report the actual endpoint and whether the objective was reached.

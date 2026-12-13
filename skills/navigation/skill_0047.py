@@ -1,8 +1,8 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Navigate Mt. Moon using live-map BFS and verified nearby waypoints. Treat no-path results as applying only to the tested start and target; avoid repeatedly testing distant speculative targets, and replan from the latest confirmed position after encounters or unavailable-grid stops.
+Navigate toward a waypoint on the current Mt. Moon floor only. Treat an observed floor or map transition as a completed transition, not a failed route: inspect the new live location and map, then choose a new floor-local waypoint. Do not retry targets reported unreachable from the current component.
 
-effectiveness: medium
+effectiveness: low
 """
 m = tools['get_map_data']()
 s = tools['get_game_state']()
