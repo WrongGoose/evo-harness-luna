@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach a verified, objective-relevant destination using only confirmed walkable routes. Verify the live state after movement and stop rather than guessing when the map or route is inconclusive.
+Reach the requested map waypoint or exit using fresh map evidence. Avoid repeated failed skill calls; use short verified movement segments and report the final location or blocker.
 
 ## Returns when
 
-Return when the destination is reached and verified, a transition or movement fails and fresh evidence does not support a safe retry, or no verified route to the objective is available.
+Return when the waypoint or exit is reached, or when fresh map evidence shows the route is blocked and no safe progress can be made.
 
 ## Instructions
 
-Navigate only from fresh, observed map and player-state data. Before using navigate_bfs, verify that the exact target is walkable and reachable on the current grid; do not infer walkability from nearby tiles, map-edge appearance, coordinate guesses, or narrative assumptions. If a target is blocked or no path is found, do not retry that target or nearby guessed alternatives without new map evidence. After every skill route or attempted edge transition, obtain fresh game state and confirm actual location and coordinates before planning another movement. Treat a successful skill result as a route report, not proof that the game state has already updated. When a button press leaves coordinates and location unchanged, treat it as a failed movement unless the intended action was explicitly a blocked interaction; reassess facing, adjacency, warp rules, and map data rather than repeating it. Use short, verifiable routes, avoid revisiting recently traversed locations without a concrete objective, and report when no supported route is available.
+Navigate using fresh game state and map data. Before moving, confirm the current location, coordinates, and a walkable route segment. Prefer short movement batches and verify the resulting coordinates after each batch; never assume a blocked tile or map edge caused a transition. If a navigation skill fails, do not retry that ID or guess alternate IDs repeatedly. Inspect the registered skill entry once if useful, then fall back to map-guided directional movement. Distinguish walkable tiles from NPCs, signs, doors, and other blockers. When a route is uncertain, move only to a verified waypoint and replan from the new state.

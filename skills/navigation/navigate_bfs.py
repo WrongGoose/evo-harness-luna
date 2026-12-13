@@ -1,29 +1,84 @@
 """BFS navigation
 
-Navigate to a walkable coordinate on the current map using BFS and live map data; use for movement of 3+ tiles.
+Finds and follows a shortest path on the current map grid to a walkable waypoint using the documented tools API. Accepts target coordinates as args['x'] and args['y']; stops if a step fails or the map transition changes location.
 
 effectiveness: medium
 """
-target=(args.get('x'),args.get('y'))
-max_moves=args.get('max_moves',40)
-walk=set('.~DI')
-for i in range(max_moves):
-    d=tools['get_map_data'](); p=d['player']; grid=d['grid']; start=(p['x'],p['y'])
-    if start==target: break
-    h=len(grid); w=len(grid[0]) if h else 0
-    q=[start]; prev={start:None}; step={}
-    for cur in q:
-        if cur==target: break
-        for dx,dy,b in [(0,-1,'UP'),(0,1,'DOWN'),(-1,0,'LEFT'),(1,0,'RIGHT')]:
-            nxt=(cur[0]+dx,cur[1]+dy)
-            if 0<=nxt[0]<w and 0<=nxt[1]<h and grid[nxt[1]][nxt[0]] in walk and nxt not in prev:
-                prev[nxt]=cur; step[nxt]=b; q.append(nxt)
-    if target not in prev: break
-    cur=target
-    while prev[cur]!=start: cur=prev[cur]
-    b=step[cur]
-    tools['press_buttons'](buttons=[b],reasoning=f'BFS navigate from {start} toward {target}')
-    now=tools['get_game_state']().get('player_position',{})
-    if (now.get('x'),now.get('y'))==start: break
-final=tools['get_game_state']().get('player_position',{})
-result={'target':target,'final':final,'arrived':(final.get('x'),final.get('y'))==target}
+m = tools['get_map_data']()
+s = tools['get_game_state']()
+grid = m.get('grid', [])
+p = m.get('player', s.get('player_position'))
+if isinstance(p, dict):
+    sx, sy = p.get('x'), p.get('y')
+elif isinstance(p, (list, tuple)) and len(p) >= 2:
+    sx, sy = p[0], p[1]
+else:
+    sx, sy = None, None
+tx, ty = args.get('x'), args.get('y')
+if not grid or sx is None or sy is None or tx is None or ty is None:
+    result = {'success': False, 'reason': 'Map grid, player position, or target coordinates unavailable'}
+else:
+    h = len(grid)
+    w = max((len(row) for row in grid), default=0)
+    blocked = set(['#', 'X', '█', '▓', '■', '1', ' '])
+    def passable(x, y):
+        if x < 0 or y < 0 or y >= h or x >= len(grid[y]):
+            return False
+        return grid[y][x] not in blocked
+    start = (int(sx), int(sy))
+    target = (int(tx), int(ty))
+    queue = collections.deque([start])
+    parent = {start: None}
+    step_for = {}
+    moves = [(-1, 0, 'LEFT'), (1, 0, 'RIGHT'), (0, -1, 'UP'), (0, 1, 'DOWN')]
+    while queue:
+        x, y = queue.popleft()
+        if (x, y) == target:
+            break
+        for dx, dy, button in moves:
+            nxt = (x + dx, y + dy)
+            if nxt not in parent and passable(nxt[0], nxt[1]):
+                parent[nxt] = (x, y)
+                step_for[nxt] = button
+                queue.append(nxt)
+    if target not in parent:
+        result = {'success': False, 'reason': 'No path found to target on the current grid', 'start': start, 'target': target}
+    else:
+        path = []
+        node = target
+        while node != start:
+            path.append(step_for[node])
+            node = parent[node]
+        path.reverse()
+        stopped = False
+        for button in path:
+            before = tools['get_game_state']()
+            tools['press_buttons'](buttons=[button], reasoning='Follow one step of the current-map BFS path and verify movement before continuing.')
+            after = tools['get_game_state']()
+            if after.get('location') != before.get('location'):
+                stopped = True
+                break
+            q = after.get('player_position')
+            if isinstance(q, dict):
+                ax, ay = q.get('x'), q.get('y')
+            elif isinstance(q, (list, tuple)) and len(q) >= 2:
+                ax, ay = q[0], q[1]
+            else:
+                ax, ay = None, None
+            if ax is None or ay is None:
+                stopped = True
+                break
+            expected = {'LEFT': (-1, 0), 'RIGHT': (1, 0), 'UP': (0, -1), 'DOWN': (0, 1)}[button]
+            bp = before.get('player_position')
+            if isinstance(bp, dict):
+                bx, by = bp.get('x'), bp.get('y')
+            elif isinstance(bp, (list, tuple)) and len(bp) >= 2:
+                bx, by = bp[0], bp[1]
+            else:
+                bx, by = None, None
+            if bx is None or by is None or (ax, ay) != (bx + expected[0], by + expected[1]):
+                stopped = True
+                break
+        final = tools['get_game_state']()
+        fp = final.get('player_position')
+        result = {'success': not stopped and final.get('location') == s.get('location'), 'target': target, 'state': final}
