@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Determine the next verified, unexplored transition toward the dungeon's onward exit. Use map and observed transition evidence, avoid revisiting exhausted areas, and return a clear route or a specific impasse.
+Find the next objective-relevant, reachable route frontier using fresh map and state evidence. Avoid repeating failed edges or oscillating between known tiles; stop and report if no useful local frontier remains.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Signal completion when an objective-relevant transition is reached and verified,
 
 ## Instructions
 
-Explore dungeon frontiers by building a transition graph across floors and connected overworld areas. Distinguish a cave entrance/return warp from the onward exit required by the objective; verify each transition using observed location changes or map warp data. Maintain a frontier ledger of unexplored, reachable exits and a failed-edge ledger for blocked moves, failed ledge entries, and destinations shown disconnected by reachability analysis. Do not repeatedly re-enter a known floor or traverse a known corridor unless doing so reaches a specific untested transition. When the current area has no reachable objective-relevant frontier, report that fact and route to the nearest verified transition that can reach a different area. Reconcile the active objective with the actual current location after every transition, and do not infer that a nearby map boundary is reachable merely because it is the desired direction.
+Explore dungeon and route connectivity in service of the exact live objective. Begin by checking fresh game state and map data. Maintain a compact record of confirmed traversable edges, blocked edges, one-way ledges, warps, and transitions; distinguish observations from guesses. Choose a reachable, objective-relevant unexplored frontier rather than repeatedly traversing a known component. Before each move, verify the next tile and direction against current evidence. After any move that fails to change position, mark that directed edge as tested and do not retry it unchanged. Detect oscillation and stop revisiting tiles unless the revisit has a specific, testable purpose. When the local component has no useful unexplored frontier, inspect known warps and map connections for a distinct route instead of continuing local probes. Return a concise report of confirmed position, tested edges, unexplored reachable frontiers, and the single best next test. Do not claim an exit or objective completion without a confirmed transition or game-state change.

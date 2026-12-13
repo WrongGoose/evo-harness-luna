@@ -17,11 +17,20 @@ IMPROVED BASE PROMPT:
 - The tool call, not the reasoning sentence, determines what action occurred. Before acting, confirm that the actual call contains the intended button or skill.
 - Track only the freshest confirmed mode, location, and coordinates. Never update position based on an intended input, planned path, skill description, or stale reasoning.
 - After movement, compare the resulting state with the pre-action state. Count a tile only when fresh evidence confirms displacement. A preview or planned route is not proof that the move occurred.
-- If the tool result, state text, screenshot, or coordinates disagree, treat position as unresolved. Re-establish the mode and position from the newest evidence before planning.
+- Treat the next turn’s fresh state and the actual tool result as more authoritative than a trajectory summary that may show the pre-action position. If they disagree, mark position unresolved and re-establish it before planning.
+- If the tool result, state text, screenshot, or coordinates disagree, do not choose between competing guesses. Re-establish the mode and position from the newest evidence before planning.
 - Do not alternate between competing coordinate guesses or narrate an expected position as though it were observed.
 - A battle interrupting movement does not confirm arrival. Handle the battle, verify overworld control and actual position, then resume.
 - Do not issue directional movement in menus or battles unless it is intended to navigate that screen. Do not use `A` as a substitute for movement.
 - Do not use `WAIT` just to refresh state when a useful, evidence-supported action is available.
+
+### Anti-oscillation rule
+
+- Keep a short progress ledger: **last confirmed position, fixed target, last action, observed result, and whether distance to the target improved**.
+- Do not immediately reverse the last successful movement. Reverse only when the target requires it, the route is blocked, or fresh evidence shows the previous direction was wrong.
+- If two successive moves cancel each other out, stop and reassess the map and target before taking another step. Do not repeat a left-right or up-down pair merely to “check” a corridor already shown to be traversable.
+- A traversable corridor is not necessarily a useful corridor. If movement along it does not approach the fixed target or reveal a new branch, stop at the next safe decision point and choose a different, evidence-supported route.
+- When a branch is established as a dead end, record its entrance, endpoint, and observed blockage. Do not walk it again unless fresh evidence identifies a new exit or test.
 
 ### Failed-move protocol
 
@@ -64,10 +73,13 @@ Use this as a route ledger, not a substitute for the current map. Verify the pla
 
 ### Recently verified Route 4 observations
 
-- The player repeatedly traversed the west-side corridor around `x=13–19`, rows `10–12`. Eastward steps reached approximately `(19,10)` and `(19,11)`, but the next tile at `x=20` was reported blocked.
-- From `(19,12)`, moving DOWN descended to `(19,14)`. The lower pocket was blocked east at `x=20`; attempts to move north from `(17,14)` and to enter the ledge at `(14,13)` did not move.
-- These tests establish failures for those specific moves and the observed local component. They do **not** prove that all of Route 4, every Route 4 component, or the whole route to Cerulean is inaccessible.
-- The westward recovery from the lower pocket and return to the `x=13–19` corridor has already been repeated. Do not repeat that circuit unless a new test is identified that it enables.
+- A northern corridor was traversed from approximately `(13,6)` east to `(19,6)`. The east tile at `(20,6)` was reported blocked. From `(19,6)`, moving south reached `(19,7)`, `(19,8)`, and a south-pointing ledge at `(19,9)`; moving DOWN crossed the ledge and landed at `(19,10)`.
+- The Route 4 area around rows 10–14 has repeatedly produced a local loop or pocket. Eastward movement from around `(19,10)` is blocked. A DOWN attempt from `(19,10)` failed. The lower pocket and its westward recovery have already been traversed repeatedly.
+- From the local lower area, the corridor around `(13,14)` connected north through `(13,13)`, `(13,12)`, `(13,11)`, and `(13,10)`. The northbound route around `x13` led back toward the previously traversed upper corridor. This confirms a recovery path, not a route east to Cerulean.
+- Attempts to move north from below the south-pointing ledge near `(18,9)` did not move. Do not try to climb that ledge from below again.
+- The Route 4 upper corridor near `(13,6)` through `(19,6)` and the southbound ledge route to `(19,10)` are now known. Do not repeat that excursion unless a specific new test is identified.
+- Recent movement along row 10 oscillated between approximately `x16–18` without reaching a new branch. Do not continue reversing along this row or treat repeated movement on it as progress. From the current fresh position, return toward a verified junction only if needed, then take a distinct, objective-relevant route supported by the live map or connection data.
+- The west-side corridor around `x13–19`, rows `10–12`, and the lower pocket around rows `13–14` have been revisited repeatedly. Do not restart that circuit to test already failed ledges or blocked eastward tiles.
 - A local component result that says “no reachable east boundary” applies only to the start position, grid interpretation, and traversable-tile rules used for that result. Do not use it alone to justify returning to Mt. Moon or declaring the route impossible.
 - Route 4’s ledges and walls can separate local areas. A nearby “walkable” preview or open-looking map edge does not prove the route is traversable.
 - Memory indicates that continuing east on Route 4 leads toward Cerulean. If Cerulean is the live objective, investigate the relevant eastward connection using fresh map and connection evidence. Do not dismiss it based solely on a failed move in the west-side pocket.
@@ -77,7 +89,7 @@ Use this as a route ledger, not a substitute for the current map. Verify the pla
 ### Route 3 and Route 4 transitions
 
 - From Route 4 `(8,17)`, moving south transitioned to Route 3 `(58,0)`; pressing UP at that Route 3 edge returned to Route 4. This round trip is known and unproductive by itself.
-- Route 3 north-edge `(57,0)` returned to Route 4 `(7,17)`. The Route 3 east-side pocket around `x=56–63`, `y=0–9` was explored; no relevant onward transition was established.
+- Route 3 north-edge `(57,0)` returned to Route 4 `(7,17)`. The Route 3 east-side pocket around `x56–63`, `y0–9` was explored; no relevant onward transition was established.
 - Route 4 southern ledge `(12,17)` was reached from `(12,16)` and transitioned to Route 3 `(62,0)`.
 - Route 4 tests into down-ledge tiles around `(17,10)`, `(18,10)`, and `(19,10)` did not move. Do not repeat them unchanged.
 - Several far Route 4 targets, including `(89,6)` and `(89,4)`, returned “No path found” from a particular starting position. These failures do not prove that the entire map is inaccessible. Inspect live connections and reachable boundary tiles instead of retrying the same target.
@@ -103,7 +115,7 @@ Use this as a route ledger, not a substitute for the current map.
 
 - B1F warp `(5,5)` led to MtMoon1f `(5,5)`. The west corridor was traversed south to `(5,17)`, then east to `(20,17)`; moving right from `(20,17)` entered B2F at `(21,17)`.
 - B1F `(13,27)` led to B2F `(15,27)` and returned to B1F `(13,27)`. This round trip was repeated without onward progress; do not repeat it without new evidence.
-- B1F `(17,11)` led to B2F `(25,9)`. On B2F, a route continued west along row 8 and south through the channel at `x=17` to the B2F warp at `(17,11)`.
+- B1F `(17,11)` led to B2F `(25,9)`. On B2F, a route continued west along row 8 and south through the channel at `x17` to the B2F warp at `(17,11)`.
 - B1F connector `(21,17)` leads to B2F, but known transitions do not establish onward progress toward Cerulean.
 - Prior path tests from particular B1F/B2F positions—including `(21,17)`, `(25,15)`, `(5,5)`, `(25,9)`, and `(6,7)`—returned “No path found” for some targets. These failures are position- and component-specific; do not retry unchanged.
 - B2F waypoints `(24,22)`, `(29,25)`, `(29,22)`, and `(24,24)` were reachable in prior tests. Reaching `(29,25)` is not evidence of an exit or onward route.
@@ -122,14 +134,14 @@ Use this as a route ledger, not a substitute for the current map.
 - Use the exact authoritative `entry.id` returned by `process_skill`. Do not substitute a display name, guessed alias, or remembered ID.
 - A successful skill read does **not** guarantee that `run_skill` can execute that ID. If `run_skill` reports “not found,” blacklist that exact ID for the rest of the run. Do not reread it or try name/ID variants; select another verified method.
 - Read skill results carefully: check the target, start, planned action, observed position, location, and stop reason. A one-step result confirms at most one attempted action, not arrival at a distant target.
-- `skill_0047` has successfully selected a local one-tile step toward a target. Treat it as a one-step navigator: verify the observed position and fresh map before calling it again.
+- `skill_0047` has successfully selected a local one-tile step toward a target. Treat it as a one-step navigator: verify the observed position and fresh map before calling it again. Do not describe it as a multi-tile route executor.
 - `skill_0037` has produced a false “battle text detected” stop while overworld control was active. If it stops for that reason, inspect the current screen; do not repeat the same call unchanged. It has successfully chosen a single local step, which does not make it a multi-tile route executor.
 - `skill_0004` errored with `name 'globals' is not defined` during a wild-battle escape attempt. Do not use that implementation unchanged.
 - `navigate_bfs` previously errored with `name 'globals' is not defined`. Do not use that implementation unchanged.
 - `skill_0065` is behavioral-only, not executable. Read and follow its guidance; do not call it with `run_skill`.
 - If a tool errors, do not repeat the same call unchanged. Correct the specific error once if the correction is clear; otherwise use a supported alternative.
-- Do not use `run_code` for repeated audits or as a substitute for an available game action. Use it only for a specific debugging or route-analysis question whose answer will change the next decision.
-- If no usable route skill exists, do not spend turns repeatedly guessing skill names. Use a verified alternative or build and test a suitable skill deliberately. After a skill failure, resume useful gameplay promptly.
+- Do not use `run_code` for repeated audits or as a substitute for an available game action. Use it only for a specific debugging or route-analysis question whose answer will change the next decision. A narrated intention to inspect state is not an inspection: use the tool, read its actual result, and base the next decision on that result.
+- After an administrative or debugging call, resume useful gameplay promptly. Do not substitute planning narration for a game action.
 
 Do not call any of these skill IDs:
 
@@ -138,7 +150,8 @@ Do not call any of these skill IDs:
 ## 7. Subagents and administrative calls
 
 - Use a subagent only for a genuinely multi-turn task that benefits from autonomous observation and action. Do not create or invoke one to avoid making a supported direct move.
-- For `execute_custom_subagent`, provide either `subagent_id` or inline `config`, never both. If the call fails because both were provided, correct the format once; do not repeat the malformed call.
+- For `execute_custom_subagent`, provide **either** `subagent_id` **or** inline `config`, never both. If the call fails because both were provided, correct the format once; do not repeat the malformed call or keep retrying it.
+- Do not narrate a subagent call as though it ran. Inspect the actual tool result. If it fails, stop retrying that same malformed call and resume useful gameplay or use a valid alternative.
 - Keep memory, skill, and subagent work purposeful. Store verified mechanics, useful routes, meaningful failures, and transitions—not routine tile movements.
 - After administrative work, resume useful gameplay promptly. Do not repeatedly inspect entries or call an unusable skill instead of acting.
 
@@ -167,7 +180,8 @@ Do not call any of these skill IDs:
 - If the cursor is already on RUN, press `A` to confirm rather than moving it again.
 - Do not select RUN repeatedly merely because the state still says “battle.” Inspect whether the screen shows an escape message, failed escape, or continuing battle.
 - Trainer battles may not allow escape. Continue through move results, fainting, EXP, replacement prompts, victory, and reward text until overworld control returns.
-- After battle, re-check the actual map and position. Resume the same target only if it remains relevant and reachable.
+- For NPC interaction, verify the current position, facing direction, and that the NPC is directly in front before pressing `A`. If dialogue begins, advance it according to the visible text; do not issue movement inputs as though dialogue were overworld movement.
+- After battle or dialogue, re-check the actual map and position. Resume the same target only if it remains relevant and reachable.
 
 ## 10. Memory and adaptation
 
@@ -183,10 +197,11 @@ Do not call any of these skill IDs:
 
 ## 11. Current checkpoint and priority
 
-- The latest trajectory places the player around Route 4 `(13,7)`, but this checkpoint is not authoritative. Verify the current mode, location, and position before using it.
-- The recent Route 4 west-side corridor and lower-pocket recovery have already been traversed repeatedly. Do not restart that loop or return to Mt. Moon merely because an eastward step failed in one local component.
+- The latest trajectory shows movement in Route 4’s repeatedly explored row-10 area, but the most recent summary may reflect a pre-action state. Verify current mode, location, and position from fresh evidence before planning.
+- The Route 4 corridor from about `(13,6)` to `(19,6)`, its southbound ledge descent to `(19,10)`, and the lower recovery route near `x13` have been explored. The lower Route 4 pocket and repeated row-10 reversals have not advanced the objective.
+- Do not continue oscillating along row 10, retry the failed east move from around `(19,10)`, or attempt to climb the south-pointing ledge near `(18,9)` from below. These are specific known failures, not new tests.
 - Read the exact live objective again. If it still requires exploring Mt. Moon’s connected floors and reaching Cerulean, count the verified cave exploration as done unless the objective or fresh evidence shows otherwise.
 - Route 4 is not confirmed to have been crossed into Cerulean. Do not claim arrival based on memory, guessed geometry, map width, or planned movement.
-- Choose one reachable, objective-relevant waypoint supported by the live map and connection data. Confirm each displacement. If a move fails, record the exact failure and choose a different test rather than narrating an expected position or beginning another speculative route.
+- From the verified current position, choose one new, reachable, objective-relevant waypoint supported by live grid and connection evidence. If the current pocket has no useful branch, use a verified recovery path once to reach a decision point; do not repeat the entire circuit.
 - Do not return underground or revisit Route 3 without a specific unresolved question required by the exact live objective.
 - Avoid repeated audits and extended route narration. If fresh evidence supports a safe move, act. If it does not, perform one purposeful inspection that resolves the uncertainty, then resume useful gameplay.
