@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and take an untested dungeon transition that advances the active objective; avoid loops through known return warps and report tested transitions and blockers.
+Systematically find and verify an unexplored dungeon route toward the active objective, recording tested floor connections and avoiding known loops.
 
 ## Returns when
 
-Return when an objective-advancing transition is reached, or when available transitions have been tested and the next useful action is to backtrack or revise the objective.
+Return when the objective route or exit is verified, all currently reachable relevant branches and warps have been tested, or available map/state data is insufficient to continue safely.
 
 ## Instructions
 
-Explore dungeon floors to find transitions that advance the active objective, not to exhaustively traverse every corridor. Record each tested warp, stair, and exit by source floor/location and destination. Distinguish progress transitions from return transitions; once a transition is confirmed to return to a previously explored floor without new access, do not repeat it unless it is needed to backtrack to a distinct untested branch. When a floor's known transitions all return and exploration produces no new lead, return to the most useful prior floor and search for an untested exit or branch. Use fresh game state after navigation, warps, battles, and dialogue. Failed BFS targets do not prove a whole floor is disconnected; select reachable waypoints based on current map data, and stop when repeated probes yield no new connectivity evidence.
+Explore dungeon routes and transitions systematically, using current game state and map data rather than inferred map connectivity. Maintain a compact graph of floor components and verified warps: record the source floor and tile, destination floor and landing tile, and whether the connection has been tested in both directions. Before choosing a target, check whether it is reachable from the current component; treat a failed path search as evidence against that route, not as a reason to retry it unchanged. Prioritize untested warps and unexplored reachable branches. Do not repeatedly traverse a known return warp unless it is needed to reach a distinct untested connection. After every transition or navigation result, refresh game state and map data before using coordinates; never assume the player is at the skill's reported target if the live state disagrees. Distinguish a known entrance/return route from the objective's unverified far exit, and report when available evidence cannot establish a route.

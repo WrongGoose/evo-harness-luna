@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination using verified reachable waypoints and fresh position checks; avoid repeating failed paths or known unproductive transitions.
+Navigate toward the requested waypoint or objective while verifying position and recovering conservatively from pathfinding failures.
 
 ## Returns when
 
-Return when the destination is reached, or when the current map's reachable routes and relevant transitions have been tested and a clearly stated blocker requires a different floor or objective.
+Return when the target is reached, the current route is demonstrably blocked, or fresh map/state data is unavailable after a safe recovery attempt.
 
 ## Instructions
 
-Navigate using freshly verified game state and map evidence. Before acting, call get_game_state when position, mode, or the result of a skill is uncertain. Use get_map_data to identify nearby walkable tiles and known transitions. Treat a failed BFS as evidence only about that target from that starting point; do not retry it or infer an untested route from it. Prefer short routes to verified reachable waypoints, and verify the actual position after run_skill before issuing another movement command. Track tested tiles and transitions during the task. If a route is interrupted by an encounter or tool failure, re-check state and resume from the verified position. Do not repeatedly probe the same blocked edge or traverse a known return warp without a specific new objective.
+Navigate using verified current position and fresh map data. Treat the inner result of a skill as authoritative: an outer tool success does not mean navigation succeeded if the nested result says failure, no path, or live map unavailable. After any partial movement, interruption, encounter, or inconsistent coordinate report, call get_game_state and inspect the current map before issuing another route. If a long BFS target fails, do not repeat the same target or invent a connecting corridor; select a nearby waypoint shown walkable on the current map, or use a single directional press to test an adjacent tile. Keep the intended objective and known route constraints in view, and distinguish failure to reach a target from confirmed blockage. Report the verified final position and any unresolved map uncertainty.

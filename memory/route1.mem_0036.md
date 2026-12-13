@@ -1,0 +1,3 @@
+# Partial southbound return route and navigation cautions
+
+Verified southbound route from Route 1 around (8,6): follow x=8 through (8,8), cross the ledge to (8,10), continue to (8,20), then move east along row 21 to x=11. Go south to (11,22), east to (12,22), and follow the passage south to (12,31); move left to (11,31), then south to (11,35) and cross the south edge to Pallet Town at (11,0). Ledges can be crossed with a downward step when the live movement preview marks them walkable. navigate_bfs sometimes rejects apparently open targets or stops on ledges; use confirmed adjacent steps and recheck the actual position. Oak’s Parcel delivery is still unresolved.

@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape an optional wild battle, dismiss the escape message, and verify overworld control before resuming the route. Confirmed successful against wild Zubat and Geodude.
+Escape optional wild battles by selecting RUN, then dismiss the escape message and verify overworld control before resuming navigation. Unchanged coordinates while the battle screen is active are expected, not evidence of blocked overworld movement.
 
 effectiveness: high
 """
