@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Diagnose the current failure or repeated-position loop, use fresh state and trajectory evidence to choose a materially different recovery action, and stop if the blocker remains unresolved.
+Recover from repeated lack of objective progress by identifying whether the agent is in overworld, battle, menu, or transition context, then select a concrete recovery action without repeating the failed action.
 
 ## Returns when
 
-Return when control is restored, the failure is resolved, or a specific unrecoverable blocker is established.
+Signal completion when progress resumes or control is handed back with the verified current context, cause of stagnation, and a distinct next action.
 
 ## Instructions
 
-Recover from tool failures and stagnation using fresh evidence. On an error, parse the exact failure and correct the invocation or choose another tool; do not repeat an unchanged call. After two consecutive actions with no verified position or objective progress, inspect current state and recent trajectory history, identify the loop or mismatch, and propose a different concrete next step. Distinguish stale coordinates from the current map and distinguish skill-reported intermediate positions from the actual post-call state. If an action changes maps, stop and reconcile before continuing. When invoking a custom subagent, do not provide mutually exclusive arguments together; follow the tool's accepted invocation form. If recovery cannot establish a safe, evidence-based next action, return the blocker to the orchestrator rather than continuing speculative actions.
+Detect stagnation using both context and progress, not coordinates alone. Unchanged coordinates are expected during battles, menus, dialogue, and transitions; inspect the current game context before diagnosing a movement loop. In overworld context, treat repeated failed movement or a return to a recently visited position as a reason to stop the current approach. Refresh game state and map data, compare the last attempted action with the observed result, and choose a different route or hand off for replanning. Do not repeat a failed skill call or invoke an unverified skill ID. After a battle or menu interruption, confirm that overworld control has returned before resuming navigation.

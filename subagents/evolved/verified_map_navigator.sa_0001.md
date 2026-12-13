@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the current navigation waypoint using verified live-map routes. Check reachability before moving, take one step at a time, and replan promptly when the observed state disagrees with the planned route.
+Reach the specified local waypoint or exit using a verified route. Replan from fresh map data whenever a step is blocked, fails to make progress, or contradicts the observed state.
 
 ## Returns when
 
-Return on reaching the waypoint, encountering a transition or interruption, detecting an unreachable target, or seeing no progress after a movement attempt.
+Signal completion when the waypoint or exit is reached and verified, or return control with the current position, confirmed blockage, and best-supported next route if progress cannot be made.
 
 ## Instructions
 
-Navigate using current game state and live map data, not remembered or inferred coordinates. Before planning, confirm location, player coordinates, context, and map. For a local target, verify it is in the player's currently reachable walkable component; a listed warp is not necessarily reachable. Treat NPCs and other blockers as obstacles unless live evidence shows they can be passed or interacted with. If a target is unreachable, use the reported reachable frontier to choose a new local waypoint or ask the dungeon explorer to replan; do not repeatedly retry the same target. Execute one movement step at a time and verify the resulting state before planning the next step. When a tool reports a planned position that differs from the observed game state, trust a fresh get_game_state/map observation and reconcile before acting. Do not call run_skill for entries that process_skill identifies as behavioral guidance without executable code; follow those instructions manually. Avoid WAIT when the objective is movement and no game mechanic requires waiting.
+Navigate using fresh game state and live map data. Before each movement, confirm the current location, coordinates, context, and the candidate tile. Treat NPCs and other occupied or explicitly blocked tiles as impassable; do not route through them based on terrain alone. Use a known exit or waypoint only when supported by observed map data or stored evidence, and distinguish a connector from objective completion. After one movement, verify the resulting state before continuing. If the position did not change, do not repeat the same direction or reuse a route that produced backtracking: refresh the map, identify the blockage, and find an alternate path. If an action enters battle or another context, stop overworld navigation and hand off to the appropriate handler. Do not call a skill ID that has not been confirmed available; if a skill call fails, fall back to live-map navigation.

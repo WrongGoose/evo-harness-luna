@@ -1,69 +1,69 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Use the live map to plan and execute one BFS movement step toward a reachable target, then verify the resulting position before continuing. Targets on other floors or in disconnected walkable components will fail; occupied tiles such as NPCs must be treated as blocked, and a failed step should trigger replanning rather than repeating it.
+Rewritten as a conservative, live-map, one-step BFS navigator. It treats occupied object tiles as blocked, moves only when a route is found, and reports the observed post-move state. Pass x and y target coordinates.
 
-effectiveness: medium
+effectiveness: low
 """
-game = tools['get_game_state']()
+state = tools['get_game_state']()
 map_data = tools['get_map_data']()
-grid = map_data.get('grid', [])
-if not grid:
-    result = {'success': False, 'reason': 'live map grid unavailable'}
+
+def xy(value):
+    if isinstance(value, dict):
+        if 'x' in value and 'y' in value:
+            return (int(value['x']), int(value['y']))
+        if 'position' in value:
+            return xy(value['position'])
+    if isinstance(value, (list, tuple)) and len(value) >= 2:
+        return (int(value[0]), int(value[1]))
+    return None
+
+start = xy(state.get('player_position')) or xy(map_data.get('player'))
+target = (int(args['x']), int(args['y']))
+grid = map_data.get('grid') or []
+if not start or not grid:
+    result = {'success': False, 'error': 'Missing player position or live grid; no movement attempted.'}
 else:
-    def xy(value):
-        if isinstance(value, dict):
-            if 'x' in value and 'y' in value:
-                return int(value['x']), int(value['y'])
-            if 'x' in value and 'z' in value:
-                return int(value['x']), int(value['z'])
-        if isinstance(value, (list, tuple)) and len(value) >= 2:
-            return int(value[0]), int(value[1])
-        return None
+    rows = [row if isinstance(row, str) else ''.join(row) for row in grid]
+    height = len(rows)
+    width = max((len(row) for row in rows), default=0)
+    # These are the known floor, door/warp, and player markers. Unknown symbols
+    # are deliberately not assumed traversable.
+    passable = set('.DIW@P')
+    occupied = set()
+    for obj in map_data.get('objects', []) or []:
+        p = xy(obj)
+        if p is None and isinstance(obj, dict):
+            p = xy(obj.get('coords')) or xy(obj.get('position'))
+        if p is not None and p != start and p != target:
+            occupied.add(p)
 
-    start = xy(game.get('player_position')) or xy(map_data.get('player'))
-    target = xy(args.get('target'))
-    if target is None and args.get('x') is not None and args.get('y') is not None:
-        target = (int(args['x']), int(args['y']))
-    if target is None:
-        import re
-        text = str(args.get('reasoning', ''))
-        match = re.search(r'(?:target|waypoint)[^\n]{0,120}?\((\d+)\s*,\s*(\d+)\)', text, re.I)
-        if match:
-            target = (int(match.group(1)), int(match.group(2)))
+    def walkable(p):
+        x, y = p
+        if x < 0 or y < 0 or y >= height or x >= len(rows[y]) or p in occupied:
+            return False
+        return rows[y][x] in passable or p == start or p == target
 
-    height = len(grid)
-    width = max((len(row) for row in grid), default=0)
-    if start is None:
-        result = {'success': False, 'reason': 'player position unavailable from live state and map'}
-    elif target is None:
-        result = {'success': False, 'reason': 'target unavailable; provide args target=[x,y] or x and y'}
+    from collections import deque
+    queue = deque([start])
+    previous = {start: None}
+    directions = [((0, -1), 'UP'), ((1, 0), 'RIGHT'), ((0, 1), 'DOWN'), ((-1, 0), 'LEFT')]
+    while queue and target not in previous:
+        x, y = queue.popleft()
+        for (dx, dy), button in directions:
+            nxt = (x + dx, y + dy)
+            if nxt not in previous and walkable(nxt):
+                previous[nxt] = ((x, y), button)
+                queue.append(nxt)
+
+    if target not in previous:
+        result = {'success': False, 'error': 'No path found on the conservative live grid; no movement attempted.', 'start': list(start), 'target': list(target)}
+    elif target == start:
+        result = {'success': True, 'start': list(start), 'target': list(target), 'reason': 'Already at target; no movement attempted.'}
     else:
-        def walkable(x, y):
-            return 0 <= y < height and 0 <= x < len(grid[y]) and grid[y][x] not in '# '
-
-        from collections import deque
-        queue = deque([start])
-        prev = {start: None}
-        directions = [((0, -1), 'UP'), ((1, 0), 'RIGHT'), ((0, 1), 'DOWN'), ((-1, 0), 'LEFT')]
-        while queue:
-            x, y = queue.popleft()
-            for (dx, dy), button in directions:
-                nxt = (x + dx, y + dy)
-                if nxt not in prev and walkable(*nxt):
-                    prev[nxt] = ((x, y), button)
-                    queue.append(nxt)
-
-        if target not in prev:
-            nearby = sorted((p for p in prev if p != start), key=lambda p: (abs(p[0] - target[0]) + abs(p[1] - target[1]), p[1], p[0]))[:8]
-            result = {'success': False, 'reason': 'target is outside the current walkable component; replan to a reachable tile or verify the map/warp', 'start': list(start), 'target': list(target), 'location': game.get('location'), 'nearby_reachable': [list(p) for p in nearby]}
-        elif target == start:
-            result = {'success': True, 'reason': 'already at target', 'position': {'x': start[0], 'y': start[1]}, 'target': list(target), 'location': game.get('location')}
-        else:
-            step = target
-            while prev[step][0] != start:
-                step = prev[step][0]
-            button = prev[step][1]
-            action = tools['press_buttons'](buttons=[button], reasoning=f'BFS one-step navigation from {start} toward reachable target {target}')
-            after = tools['get_game_state']()
-            position = xy(after.get('player_position'))
-            result = {'success': position is None or position == step, 'button': button, 'start': list(start), 'planned_step': list(step), 'position': {'x': position[0], 'y': position[1]} if position else None, 'target': list(target), 'location': after.get('location'), 'reason': 'one BFS step attempted; inspect live state before continuing'}
+        node = target
+        while previous[node][0] != start:
+            node = previous[node][0]
+        button = previous[node][1]
+        tools['press_buttons'](buttons=[button], reasoning='Take one BFS step on the live map; occupied object tiles are blocked. Inspect state before continuing.')
+        after = tools['get_game_state']()
+        result = {'success': True, 'button': button, 'start': list(start), 'planned_step': list(node), 'target': list(target), 'observed_position': after.get('player_position'), 'location': after.get('location'), 'reason': 'One step attempted; verify observed position and live map before continuing.'}
