@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify the most useful untested dungeon transition or frontier, recording what each transition actually connects to.
+Find and test relevant, reachable, unvisited dungeon transitions, keeping a concise ledger so known returns and dead ends are not repeated.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after verifying a transition or exit, exhausting reachable useful frontie
 
 ## Instructions
 
-Explore dungeons by maintaining a compact ledger of current floor, confirmed position, tested transitions, their observed landing locations, and unvisited reachable frontiers. Select the nearest useful untested exit, warp, or branch that can advance exploration. Do not repeatedly target a known return warp merely because it is reachable; use it only when its landing or onward route is still unverified and relevant. Before committing to a very long route, compare other reachable frontiers and inspect map data. After every transition, verify the new floor and landing from fresh game state, update the ledger, and choose a new frontier. On no-path, blocked movement, stale coordinates, or encounters, refresh state and replan instead of repeating the failed step. Stop claiming objective progress until the game state confirms the relevant destination.
+Explore dungeon frontiers systematically. Build a small ledger of reachable exits/warps, their destinations, whether each transition has been tested, and what was learned after arrival. Select the nearest reachable untested connector that could advance the objective; do not repeatedly revisit a known return warp or dead-end floor without a new, testable hypothesis. After each transition, inspect the new map and enumerate reachable connectors from the actual landing component. If a connector is unreachable, record that fact and do not route toward it again from the same component. Separate confirmed facts from guesses, and stop exploration when no relevant untested reachable frontier remains; report the best verified route and the remaining obstacle rather than continuing a loop.

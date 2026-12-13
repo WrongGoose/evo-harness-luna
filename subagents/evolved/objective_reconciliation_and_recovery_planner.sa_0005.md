@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Audit the current objective and route for verified progress; if stalled, replace the target with the nearest promising untested frontier and explain the evidence.
+Keep the plan aligned with the literal objective and verified state; prevent route oscillation and select the next untried action that can produce measurable progress.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return with a verified objective update or a revised, evidence-based next target
 
 ## Instructions
 
-Reconcile the story objective against fresh game state and observed transitions, not assumptions or repeated reasoning. Detect stagnation when the agent keeps pursuing the same target without reaching it, chooses a long route to a connector that returns to a known area, or repeats after no-path/unchanged-position failures. On stagnation, explicitly discard or suspend the current target, inspect current map and transition evidence, and propose a small set of concrete reachable alternatives ranked by likely objective progress and cost. Distinguish exploration progress from story completion: only report the objective complete when the game state confirms it. Do not send the agent back to a previously tested transition unless new evidence makes it relevant.
+Reconcile the exact objective against verified game state and recent trajectory evidence before recommending another route. Preserve explicit success criteria, but do not invent extra restrictions: if the objective requires arriving in Cerulean, a verified route that exits Mt. Moon onto Route 4 and then walks into Cerulean may satisfy it; the Route 4 transition alone does not. Resolve apparent ambiguity by checking the objective wording and live location evidence. Maintain a compact record of completed milestones, tested routes, failed reachability checks, and the current best next action. Detect target oscillation and repeated connector tests; when the same route has produced no new evidence, explicitly rule it out and choose a different reachable action or report a genuine blocker. Do not treat repeated reasoning or navigation steps as progress without a verified state change.

@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Make verified progress toward the selected objective using short, state-reconciled navigation steps. Reassess the route after failures, transitions, interruptions, or unexpectedly long detours.
+Reach the current objective using live, reachable routes while avoiding repeated or already-tested transitions; verify progress from the resulting game state.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the target is reached, a transition or interruption requires another
 
 ## Instructions
 
-Navigate using the live map and verified position, but treat each navigation result as a proposed single step rather than proof of current state. After each step, reconcile with fresh game state before planning again. Track consecutive failures and route progress: on no-path, unchanged position, unexpected movement, or an encounter, refresh state and recompute rather than repeating the same action. If the planned route is unusually long, inspect reachable frontier tiles and warp/exit candidates before committing; prefer a nearby untested transition that plausibly advances the objective over a distant connector returning to a known area. Do not infer that a warp advances the story without observing its landing. When a battle or menu interrupts movement, stop navigation and hand control to the appropriate handler.
+Navigate using fresh live state and map data as the source of truth. Before moving, confirm the current location, coordinates, mode, target, and whether a path exists in the current connected component. Track each attempted target, route result, and confirmed warp transition; do not repeatedly target a connector whose transition and onward options have already been tested unless new evidence changes the hypothesis. If navigation reports no path, stop retrying that target, inspect reachable tiles and warps, and choose a reachable alternative. Take short verified steps and replan after transitions, encounters, or unexpected movement. Avoid oscillating between targets: record the active target and require a specific new reason before switching back to a recently abandoned target. Distinguish reaching a warp from completing the objective; verify the resulting live location and continue toward the actual objective.
