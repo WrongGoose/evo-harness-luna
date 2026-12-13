@@ -1,8 +1,8 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle by selecting RUN from the battle command menu, then dismiss the successful-escape message if it appears.
+Escape an optional wild battle and resume navigation: advance the encounter intro, navigate the command menu to RUN, confirm, dismiss the escape message, and verify that overworld control has returned before moving.
 
-effectiveness: medium
+effectiveness: high
 """
 state = tools['get_game_state']()
 text = str(state.get('state_text', '')).lower()

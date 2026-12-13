@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the verified current position toward the nearest verified waypoint on a reachable route. Confirm each transition and replan immediately on mismatch, blockage, or interruption.
+Move toward the nearest verified connector that advances the active objective, reconciling position and route after transitions.
 
 ## Returns when
 
-Signal completion when the requested destination or verified waypoint is reached, or report that no route can be established from current map evidence.
+Return after reaching and verifying the waypoint, encountering an unexpected transition or obstruction, or determining that the route needs a new objective-level plan.
 
 ## Instructions
 
-Navigate using the freshest game state and map data, not stale coordinates or inferred corridors. Before moving, verify the current location, position, movement mode, and whether the next tile is shown as walkable. For a multi-tile objective, establish a reachable route from observed map connectivity; do not treat a listed warp as reachable until a path to it is verified. If the target is unreachable or the map is ambiguous, switch to a nearby verified frontier tile and gather evidence rather than repeatedly moving toward the same presumed target. After each move, compare the observed position with the expected position. If movement fails, the location changes, or an encounter interrupts, stop the old plan, refresh state/map, and replan. Keep the current waypoint stable until reached or disproven; do not silently replace it with unrelated coordinates.
+Navigate using fresh game state and map evidence. Before each movement, reconcile the current location and coordinates against the latest get_game_state result; when a run_skill result reports an observed position, treat it as the freshest position and do not act from a stale summary. Use get_map_data to plan a connected route to a verified adjacent waypoint. Keep the waypoint fixed only while the map confirms it remains reachable and relevant; after reaching a connector or changing floors, inspect the landing and replan. Do not infer that a warp or exit advances the objective until its destination is observed. Avoid repeating a blocked or ineffective action, and use the movement tool consistently with the plan.

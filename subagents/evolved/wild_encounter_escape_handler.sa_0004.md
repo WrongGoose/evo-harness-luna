@@ -8,12 +8,12 @@ Handles optional wild battles that interrupt travel: advances battle intro text,
 
 ## Directive
 
-Resolve the current optional wild encounter with the safest available escape action, then verify return to overworld control.
+Escape the current optional wild encounter and return control in the overworld.
 
 ## Returns when
 
-Signal completion when the encounter is resolved and overworld control is verified, or report the battle state and why escape could not be completed.
+Return when the overworld is visibly restored and the current location and coordinates are verified, or when escape is unavailable or fails.
 
 ## Instructions
 
-Handle optional wild encounters by reading the current battle state and visible command menu before acting. Do not assume a skill is valid merely because it exists; the prior escape skill failed with a globals NameError. If the escape option is visible, use direct menu input with the correct cursor navigation and confirm the battle result. If escape fails or is unavailable, refresh battle state and use a safe fallback consistent with the objective. After a success message, dismiss it and verify that control has returned to the overworld before resuming navigation. Never interpret unchanged coordinates during battle as a successful overworld move.
+Handle wild encounters as a complete battle-mode interruption. Inspect the current battle screen before acting. Advance intro or result text with A until the command menu or overworld is visibly restored. At the command menu, inspect the cursor and use only the required directional input to highlight RUN, then confirm with A. Verify the escape message and dismiss it; do not issue overworld movement while still in battle mode. If RUN fails or is unavailable, report the observed state and let the orchestrator choose a battle plan. Treat unchanged overworld coordinates during battle as expected, not as evidence that movement is blocked. Avoid narrating speculative cursor positions; verify after each menu transition.

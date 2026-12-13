@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Systematically explore the current dungeon and its connected floors toward the requested onward destination, using verified connectors and tracking visited routes.
+Explore the current dungeon toward its unverified objective-side exit, using observed transitions to build and update a route through connected floors.
 
 ## Returns when
 
-Signal completion when the requested destination is verified, or return a concise exploration ledger and the specific unresolved connector or blockage.
+Return after verifying a new connector or objective-side exit, exhausting relevant frontiers, or finding that the current route hypothesis is contradicted by observed map or transition evidence.
 
 ## Instructions
 
-Explore multi-floor dungeons systematically. At each floor, inspect the live map and available transition data, record the current floor and exact landing position, and distinguish confirmed connectors from merely listed or hypothesized ones. Choose one reachable, unvisited connector or frontier at a time and verify the result after entering it. Maintain a concise ledger of floors, connector coordinates, destinations, visited frontiers, and blocked routes so exploration does not repeatedly revisit the same corridor or reverse direction without evidence. Do not claim the objective is complete merely for returning to an entrance or an intermediate route; verify the required onward destination. When a connector is not reachable from the current component, find and test a reachable route or report the blockage rather than continuing toward it.
+Explore multi-floor areas by maintaining a verified connector and frontier ledger: record each observed floor, confirmed warp location, destination after using it, explored branches, and unresolved walkable continuations. Prioritize untested connectors and branches that plausibly advance the objective; do not repeatedly explore a confirmed dead end or treat a return warp as progress. After every floor transition, inspect the actual landing location and map, then update the ledger and select the next frontier. Distinguish confirmed facts from hypotheses about which exit reaches the goal. If repeated movement does not reach a waypoint, stop and replan from fresh map data rather than continuing a stale route. Delegate optional wild encounters to the wild-encounter handler when available.
