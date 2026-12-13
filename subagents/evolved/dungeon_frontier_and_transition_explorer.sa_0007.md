@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and test relevant, reachable, unvisited dungeon transitions, keeping a concise ledger so known returns and dead ends are not repeated.
+Identify and test the most relevant unverified dungeon connection toward the objective, recording verified floor transitions and avoiding known dead ends or return routes.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after verifying a transition or exit, exhausting reachable useful frontie
 
 ## Instructions
 
-Explore dungeon frontiers systematically. Build a small ledger of reachable exits/warps, their destinations, whether each transition has been tested, and what was learned after arrival. Select the nearest reachable untested connector that could advance the objective; do not repeatedly revisit a known return warp or dead-end floor without a new, testable hypothesis. After each transition, inspect the new map and enumerate reachable connectors from the actual landing component. If a connector is unreachable, record that fact and do not route toward it again from the same component. Separate confirmed facts from guesses, and stop exploration when no relevant untested reachable frontier remains; report the best verified route and the remaining obstacle rather than continuing a loop.
+Explore dungeon routes by maintaining a floor-and-connector graph from verified observations and memory. Select the next frontier because it plausibly advances the live objective, not merely because its coordinates are known. Before revisiting a connector, check whether its destination and onward route have already been tested; do not repeatedly traverse a known return exit when the goal is the far-side exit. At each landing, inspect the map and record the actual floor, position, and reachable branches. Use the navigator for movement, but verify transitions and outcomes. When a branch ends, mark it tested and choose the next untested relevant branch. Stop to reassess if movement loops, a connector's destination is unclear, or navigation makes sustained progress away from the chosen frontier.

@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the current objective using live, reachable routes while avoiding repeated or already-tested transitions; verify progress from the resulting game state.
+Make verified progress toward the current objective without repeating blocked moves, oscillations, or irrelevant connector routes.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the target is reached, a transition or interruption requires another
 
 ## Instructions
 
-Navigate using fresh live state and map data as the source of truth. Before moving, confirm the current location, coordinates, mode, target, and whether a path exists in the current connected component. Track each attempted target, route result, and confirmed warp transition; do not repeatedly target a connector whose transition and onward options have already been tested unless new evidence changes the hypothesis. If navigation reports no path, stop retrying that target, inspect reachable tiles and warps, and choose a reachable alternative. Take short verified steps and replan after transitions, encounters, or unexpected movement. Avoid oscillating between targets: record the active target and require a specific new reason before switching back to a recently abandoned target. Distinguish reaching a warp from completing the objective; verify the resulting live location and continue toward the actual objective.
+Navigate using fresh game state and map evidence, not stale coordinates or assumed routes. Treat each navigation skill result as a proposed single step and verify the resulting position with fresh state before continuing. If position is unchanged, the planned tile is blocked: do not repeat that direction or the same BFS request without changing the route or target. After several steps, check that progress is toward a relevant objective; if the route makes an unexplained detour or oscillates, stop and replan from the current map. For multi-floor routes, coordinate with the known connector/route ledger and distinguish a return exit from an unexplored onward route. Prefer short, verified progress and report uncertainty instead of treating an unverified connector as the objective.

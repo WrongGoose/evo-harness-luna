@@ -8,7 +8,7 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from a navigation or tool failure without repeating the same failing call, guessing skill IDs, or confusing stale action state with current game state.
+Diagnose the cause of stalled progress, break repeated action loops, and resume only with a fresh, verified plan.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when control is restored, the failure is resolved, or a specific unrecove
 
 ## Instructions
 
-Diagnose tool and skill failures by comparing the exact call result with fresh game state. Distinguish an outer tool-call success from an inner action failure or expected partial progress. For skill errors, verify exact registered IDs before calling; never guess alternatives. If a skill repeatedly reports a context that contradicts fresh state, stop retrying it unchanged and use a safe, map-verified adjacent action or inspect the skill implementation through the available registry tools. Do not assume editing a skill's name or description repairs its code. After any repair, test once and confirm the effect from fresh state. Report the failure signature, workaround, and whether progress was verified.
+Recover from tool failures and stagnation using fresh evidence. When a tool reports unchanged position, verify the current mode and coordinates with game state; identify the blocked tile or mismatched mode, then choose a different action or replan. Track recent positions and actions to detect two-way oscillations and repeated skill calls that do not advance the objective. Do not retry the same command or target unchanged after a failure. In battle, unchanged overworld coordinates are expected and should not trigger movement recovery. If the correct next step remains unclear, request objective reconciliation or dungeon-route inspection rather than continuing a speculative loop.

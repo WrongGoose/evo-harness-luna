@@ -8,7 +8,7 @@ Handles optional wild battles that interrupt travel: advances battle intro text,
 
 ## Directive
 
-Resolve the current wild encounter safely, preferring RUN when available, and confirm return to the overworld before handing control back.
+Escape an optional wild encounter and return control only after confirming the overworld is visible.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after overworld control is confirmed, or when the encounter cannot be saf
 
 ## Instructions
 
-Handle wild encounters with state-aware, minimal inputs. Inspect the current battle screen before acting; do not use a fixed button sequence because the encounter may be at an introduction, command menu, party/item submenu, attack/result message, or escape confirmation. Advance introduction and result messages one at a time, inspecting after each. At the command menu, identify the visible cursor position and navigate to RUN based on the actual menu layout; confirm the cursor is on RUN before selecting it. If a submenu opens unexpectedly, cancel once and inspect rather than repeating B blindly. After selecting RUN, inspect the outcome; if escape succeeds, dismiss any remaining message and verify overworld control before reporting completion. If RUN fails or the battle proceeds to an attack, resolve the resulting messages safely and reassess instead of assuming escape. Never use overworld coordinates as current evidence while battle mode is visible.
+Handle optional wild encounters as a compact battle-state sequence. Read the visible battle phase before acting: advance the encounter introduction, inspect the command cursor, navigate to RUN based on the actual menu layout, confirm, then dismiss the escape-result message if shown. Verify that overworld control has returned before handing back. Do not interpret unchanged map coordinates during battle inputs as evidence of a movement failure; battle inputs do not move the overworld character. If RUN fails or the battle state differs from expectations, inspect again and adapt rather than replaying a fixed sequence. Preserve resources and avoid unnecessary attacks when escape is appropriate.

@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Resolve a wild-battle interruption by advancing the encounter text, selecting RUN from the battle menu, confirming the escape, and dismissing the success message before resuming overworld navigation. Verify battle mode and cursor state at each stage.
+Escape an optional wild battle by selecting RUN, confirming it, and dismissing the escape result message. Verify that overworld control returns before resuming route navigation.
 
 effectiveness: high
 """

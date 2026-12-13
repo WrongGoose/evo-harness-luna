@@ -1,6 +1,6 @@
 """BFS navigation
 
-One-step live-grid BFS navigation with replanning. Verify that the exact target is reachable; if no path is found, choose a reachable target. If movement is unchanged, inspect for an interruption or blocked tile and replan from fresh state.
+Use for verified one-step movement toward a reachable waypoint. Check the returned position against fresh game state; if a step is blocked or navigation reverses without progress, stop repeating the skill, inspect adjacent walkable tiles and NPCs, and choose a new waypoint.
 
 effectiveness: medium
 """
