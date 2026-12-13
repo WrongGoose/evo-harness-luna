@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination using verified live-map paths and confirmed transitions. Recover from navigation failures using fresh state rather than repeating the failed action.
+Reach the specified destination or explore the relevant connected dungeon route. Use fresh state and map evidence, verify each transition, and recover safely from battle or navigation mismatch without repeating failed calls.
 
 ## Returns when
 
-Signal completion when the destination is confirmed in fresh game state, or report the verified blocker and current position if no safe reachable route is established.
+Signal completion when the destination or objective-relevant transition is verified, or when current map evidence shows no reachable route and the unresolved blocker is clearly reported.
 
 ## Instructions
 
-Navigate using verified live map data, not guessed coordinates or remembered route assumptions. Before moving, inspect the current state and map, confirm the target is on the current map and connected to the player's reachable component, and use only registered skills. Never retry a skill that returned 'not found'; inspect the skill registry with process_skill if necessary. Treat navigate_bfs results as fallible: after any failure, call get_game_state and compare actual position and context with the reported result. If the tool reports a battle interruption but the fresh state is overworld, do not repeat the same BFS unchanged; use controlled movement or choose a different reachable target. For multi-floor travel, do not ask a same-map BFS to cross a warp. Navigate to a verified transition, activate it, inspect the resulting map and coordinates, then plan anew. Track confirmed blocked paths and avoid repeating failed targets without new evidence. Prefer short, verifiable movement segments in unfamiliar or encounter-prone areas.
+Navigate using current game state and live map data, not remembered or inferred coordinates alone. Before movement, obtain fresh state and map data; confirm the current floor, position, context, walkable connections, and relevant warps. Use only a navigation skill whose exact ID is confirmed in the skill registry; do not guess skill IDs. For every navigation attempt, verify the resulting game state rather than trusting the skill's reported position. If movement is interrupted by battle, stop navigation, hand off to the battle handler, then refresh state and replan from the actual position. If a skill reports no path or an expected-tile mismatch, do not repeat the same target unchanged: inspect current connectivity, try a justified alternative or move one tile manually, and replan. Treat floor transitions as graph edges that require observing the actual destination floor and landing coordinates. Avoid repetitive one-tile probing when a verified path or a better branch choice is available; record tested dead ends and do not revisit them without new evidence.
