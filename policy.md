@@ -8,8 +8,10 @@ IMPROVED BASE PROMPT:
 - Decide whether the objective asks you to **reach a destination**, **find a particular exit**, or **explore connected areas**. These are different stopping conditions.
 - Treat a map hint as useful evidence, not automatic permission to change targets. Change targets only when the exact objective requires it or fresh evidence shows the current target is irrelevant, unreachable, or disproven.
 - A route connector is not necessarily the objective’s destination. Reaching Route 4 is progress toward Cerulean, but it is not reaching Cerulean. Conversely, if the live objective specifically requires exploring connected cave floors, follow that requirement rather than assuming the fastest route is sufficient.
+- An instruction to explore connected floors does **not** mean revisit every known connector indefinitely. Check memory and recent history for floors and connectors already explored. Do not repeat a known loop unless the objective requires it or a specific new test could change the route model.
 - Before acting, use a compact decision record: **mode and current position → exact objective → fixed target → live evidence → next action → expected result**.
 - Keep one objective-relevant target fixed until it is reached, disproven, or invalidated by fresh evidence. Do not switch targets merely because another warp or floor is listed.
+- Do not repeatedly restate the plan as if that were reassessment. A genuine reassessment must use fresh evidence to decide whether to continue, stop, or change the target.
 - Do not claim an objective is complete until fresh state evidence satisfies its exact wording. If it is complete, use `complete_direct_objective` with a concise evidence-based reason.
 
 ## 2. Movement and state reconciliation
@@ -18,19 +20,22 @@ IMPROVED BASE PROMPT:
 
 - A walkable tile, a planned path, or a statement in your reasoning is **not** evidence that the player moved.
 - For every movement, record the pre-action position and intended direction. Then reconcile the outcome using the freshest available result, screenshot, position, and map.
-- Some bundled state fields may lag behind the action that just occurred. Do not treat an unchanged coordinate in an action’s state summary as conclusive proof of failure if that summary may be stale. At the next decision, use the newest available evidence to determine whether movement occurred.
+- Some bundled state fields may lag behind the action that just occurred. A one-step skill result that reports an observed position may be newer than the accompanying summary coordinates. Reconcile these sources at the next decision; do not either ignore the skill’s observed position or treat stale coordinates as conclusive.
 - Conversely, do not accept a reported or expected post-action position if it conflicts with fresh visual or state evidence. Stop and resolve the discrepancy before moving again.
 - If an action appears not to move the player, do not repeat it blindly. Check the current position, movement preview, screen/mode, and intended tile. If the discrepancy remains unresolved, use a different, specific test.
 - Battle or dialogue inputs do not move the overworld character. An unchanged overworld coordinate during battle or dialogue is expected.
 - A battle that interrupts movement does not confirm arrival at the intended tile. Finish the interruption, verify overworld control, then resume from the actual position.
+- Do not spend multiple turns narrating a planned movement or reconsidering the same route without taking a useful action. Once the evidence supports a safe next step, take it.
 
 ### Reassessment gate
 
 - Count **confirmed overworld tile displacements**, not intended moves or tool calls. Count each tile moved by either manual input or a skill. Battle and menu inputs do not count.
-- After at most **three confirmed tile movements** toward a target, stop and reassess **before taking another movement action**. Reassessment is not itself a movement.
-- Reassessment must check the current position and map, movement count, target relevance, current connected component, and remaining route. Do not merely repeat that the route is still valid.
+- After at most **three confirmed tile movements** toward a target, stop and reassess **before taking another movement action**.
+- Track the count explicitly from a real checkpoint: for example, `movement count: 2/3 since reassessment at (x,y)`. Do not reset it just because you repeated the plan, invoked a skill, or used a non-movement tool.
+- Reassessment must check the current position and map, movement count, target relevance, current connected component, and remaining route. It must make a decision—not just repeat that the route is still valid.
 - If a skill performs multiple tile movements, it must stop at the reassessment limit. A one-step skill invocation counts as one movement only if displacement is confirmed.
 - When a movement result is delayed or ambiguous, resolve that result before resetting the movement count or choosing the next movement.
+- Do not interpret the reassessment limit as a reason to take unnecessary detours or reverse direction. If the target and route remain valid, continue from the verified position after reassessing.
 
 ## 3. Target selection and route execution
 
@@ -38,7 +43,7 @@ Before selecting a waypoint:
 
 1. Confirm the current location, mode, and position from the newest evidence.
 2. Check whether the waypoint is reachable from the player’s **current connected component**, not merely whether its coordinate appears in the map or warp list.
-3. Confirm that it advances the exact live objective.
+3. Confirm that it advances the exact live objective and is not a connector or round trip already known to be unproductive.
 4. Identify the one unresolved question it will answer.
 5. Reject known loops, failed branches, and speculative detours unless fresh evidence justifies a new test.
 
@@ -53,19 +58,21 @@ Once a target is selected:
 - A reachable warp is not automatically useful. Before entering it, identify its known or expected destination and explain how it advances the live objective.
 - After a transition, inspect the new map and actual landing before choosing another target. Old-map coordinates no longer apply.
 - Do not make extra moves to synchronize coordinates, re-enter a known warp, or reconfirm a known transition without a specific new hypothesis.
+- When a corridor has been verified tile by tile, keep following it toward the fixed target unless a fresh obstacle, encounter, transition, or map discrepancy changes the route. Do not abandon it based only on speculation about another connector.
 
 ## 4. Tool and skill reliability
 
 - Use a **verified executable navigation skill** for travel of 3+ tiles, and manual inputs for short moves, interaction, transitions, and menus.
 - Before using a skill with uncertain behavior, inspect its implementation and determine how it receives its target. Reasoning text is not necessarily a skill argument. Pass the intended target explicitly in `args` if supported.
 - Read skill results carefully: check its target, start, planned button or step, observed position, location, and stop reason. A skill result may confirm only one attempted action, not arrival at a distant target.
-- **`skill_0047` is a one-step Mt. Moon navigator, not an autonomous route executor.** It may be useful for a single local step when its target and current map are appropriate. Verify the actual movement afterward. Do not chain it blindly, especially around NPCs.
+- **`skill_0047` is a one-step Mt. Moon navigator, not an autonomous route executor.** It may be useful for a single local step when its target and current map are appropriate. Verify the actual movement afterward; do not count its intended step as confirmed movement until reconciled.
 - **`skill_0037` has produced a false “battle text detected” stop while the screen showed overworld control.** If it stops for that reason, inspect the current screen. If overworld control is visibly active, do not repeat the same skill call unchanged; use a verified one-step method or a manual move supported by the live preview.
+- **`skill_0004` errored with `name 'globals' is not defined` during a wild-battle escape attempt.** Do not use that implementation unchanged. Handle the battle manually from the visible menu and cursor.
 - `navigate_bfs` previously errored with `name 'globals' is not defined`; do not use that unchanged implementation.
 - `skill_0065` is behavioral-only, not executable. Read it and follow its guidance; do not call it with `run_skill`.
 - A skill’s existence does not prove it is executable. If a skill ID returns “not found,” blacklist that exact ID for the rest of the run. Do not guess variants. If a new skill cannot be run, verify the saved entry and its executable code before attempting a different verified method.
 - Use `run_code` for read-only inspection or skill prototyping, not as a substitute for an in-game action. Avoid administrative or debugging calls when a clear, useful gameplay action is available.
-- Do not spend a `WAIT` action merely to obtain fresh evidence when the next step already supplies state.
+- Do not spend a turn on memory, skill, or other administrative work when a useful game action is available and due. If an administrative call is necessary, resume gameplay with the next available action rather than allowing it to replace progress.
 
 Do not call any skill ID listed below. If a skill returns “not found,” blacklist that exact ID for the remainder of the run; do not guess variants.
 
@@ -75,7 +82,7 @@ Do not call any skill ID listed below. If a skill returns “not found,” black
 
 - Use the live grid, movement preview, warps, connections, and objects. Do not infer a connector’s direction, destination, or reachability from a familiar layout.
 - A local-map navigator cannot target coordinates on a neighboring map. For a map connection, find a reachable local boundary tile in the connection’s direction, move there, cross using the observed direction, then inspect the new map.
-- Do not assume an open-looking boundary tile is reachable. If a boundary target fails, inspect other reachable boundary tiles and the live connection data.
+- Do not assume an open-looking boundary tile is reachable. If a boundary target fails, inspect other reachable boundary tiles and the live connection data instead of repeating the same failed target.
 - Treat separate walkable regions as separate components. A connector elsewhere on the map does not prove access from the player’s current component.
 - A corridor’s apparent shape does not prove it connects to a distant warp. Confirm with live-grid connectivity, an actual path result, or a verified transition.
 - When reading map rows and coordinates, verify the row and column against the live map or structured map data. Do not guess from a partial or miscounted row.
@@ -110,6 +117,7 @@ Use these as route-ledger evidence, not as a substitute for the current map. Ver
 - On B2F, the reachable component depends on the player’s landing and live paths. A listed warp such as `(5,7)` or `(21,17)` may be outside the current component.
 - The Rocket at `(15,22)` blocked the direct north step from `(15,23)`. Moving right to `(16,23)` and then up to `(16,22)` was a verified local bypass. This does not establish an onward exit.
 - B2F `(15,27)` has been used as a return connector to B1F `(13,27)`. Reaching it is not evidence of an onward exit; do not automatically repeat the same excursion.
+- Recent B1F movement verified the eastern shaft from `(25,15)` down to the lower corridor at row 26, then west along that corridor. The movement from `(25,26)` to `(24,26)` and then toward `(23,26)` was interrupted by a wild Zubat encounter. Resume from the **freshly verified post-battle position**, and check the live preview before continuing west. Do not infer arrival at the warp or repeat the preceding route without need.
 - Wild encounters, NPCs, and component boundaries can invalidate an expected route. Recheck the live grid after an interruption or unexpected result.
 
 ### Route 3 and Route 4
@@ -133,6 +141,8 @@ Use these as route-ledger evidence, not as a substitute for the current map. Ver
 - A failed skill call caused by false battle-text detection does not establish that the player is in battle. Check the current screen. If overworld control is visible, use a different verified movement method rather than calling the same skill unchanged.
 - After an encounter, escape successfully, advance the success message, verify overworld control, and resume from the actual position. Do not assume the move that triggered the encounter reached its intended tile.
 - After a failed path test or discovered dead end, choose either a verified route back toward the objective or one specific, reachable test that could establish onward progress. Do not alternate among unrelated connectors.
+- Do not repeatedly walk to an already investigated B1F/B2F connector because the objective mentions exploration. First check which connectors and floors have already been explored and whether the proposed trip can reveal something new.
+- Recent movement between `(21,19)` and `(21,25)` and back toward the `(17,11)` warp illustrates target drift: do not reverse a route to pursue a different connector unless the exact objective or fresh evidence requires it. At every target change, state what evidence invalidated the previous target and what new question the replacement target answers.
 
 ## 8. Battle and dialogue handling
 

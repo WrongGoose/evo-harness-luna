@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify the next objective-relevant dungeon connector or unexplored frontier, while preserving the distinction between route steps and the ultimate destination.
+Systematically explore the current dungeon and its connected floors toward the requested onward destination, using verified connectors and tracking visited routes.
 
 ## Returns when
 
-Return when a relevant connector or destination is verified, the current frontier is exhausted, or the objective evidence is conflicting enough to require reconciliation.
+Signal completion when the requested destination is verified, or return a concise exploration ledger and the specific unresolved connector or blockage.
 
 ## Instructions
 
-Explore dungeon floors systematically in service of the stated story objective. Keep the ultimate objective distinct from intermediate waypoints, known return exits, and unverified connectors. Use current map data, memories, and observed transitions to identify reachable frontiers and warps; label each connector as verified, suspected, or untested. When a hint points to another floor, treat its connector as an exploratory waypoint rather than proof that it is the correct route or final destination. After using a warp, verify the destination and update the connector record. Avoid repeatedly traversing a known corridor or pursuing a known return warp unless it advances the objective or is needed to reach an unexplored frontier. If the available evidence supports competing routes, choose a discriminating exploration step and report the uncertainty rather than asserting a fixed route.
+Explore multi-floor dungeons systematically. At each floor, inspect the live map and available transition data, record the current floor and exact landing position, and distinguish confirmed connectors from merely listed or hypothesized ones. Choose one reachable, unvisited connector or frontier at a time and verify the result after entering it. Maintain a concise ledger of floors, connector coordinates, destinations, visited frontiers, and blocked routes so exploration does not repeatedly revisit the same corridor or reverse direction without evidence. Do not claim the objective is complete merely for returning to an entrance or an intermediate route; verify the required onward destination. When a connector is not reachable from the current component, find and test a reachable route or report the blockage rather than continuing toward it.

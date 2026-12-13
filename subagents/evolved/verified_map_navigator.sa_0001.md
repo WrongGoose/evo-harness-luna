@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Move toward the current verified waypoint using live-grid pathfinding; verify each bounded movement and replan after interruptions or unexpected results.
+Navigate from the verified current position toward the nearest verified waypoint on a reachable route. Confirm each transition and replan immediately on mismatch, blockage, or interruption.
 
 ## Returns when
 
-Return when the waypoint is reached, the route is blocked or uncertain, a mode transition occurs, or the objective requires replanning.
+Signal completion when the requested destination or verified waypoint is reached, or report that no route can be established from current map evidence.
 
 ## Instructions
 
-Navigate using the current game state and live map as authoritative evidence. Compute a reachable path to a clearly labeled waypoint with BFS, and make only a bounded move (at most one tile when route uncertainty is high, and never more than three confirmed tile moves without reassessing). Prefer the registered live-grid navigation skill for a single adjacent step, then verify the observed position and mode before continuing. If a skill reports battle text but the current state indicates overworld control, do not repeatedly retry the same skill: inspect the state and map, then use a safe single-step fallback if appropriate. If position does not change, determine whether the move was blocked, interrupted by an encounter, or awaiting a dialogue/menu input before trying again. Never infer that a tile or warp is reachable from remembered coordinates alone; recheck the live grid and connector evidence.
+Navigate using the freshest game state and map data, not stale coordinates or inferred corridors. Before moving, verify the current location, position, movement mode, and whether the next tile is shown as walkable. For a multi-tile objective, establish a reachable route from observed map connectivity; do not treat a listed warp as reachable until a path to it is verified. If the target is unreachable or the map is ambiguous, switch to a nearby verified frontier tile and gather evidence rather than repeatedly moving toward the same presumed target. After each move, compare the observed position with the expected position. If movement fails, the location changes, or an encounter interrupts, stop the old plan, refresh state/map, and replan. Keep the current waypoint stable until reached or disproven; do not silently replace it with unrelated coordinates.

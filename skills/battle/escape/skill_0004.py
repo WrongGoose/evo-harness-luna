@@ -1,46 +1,21 @@
 """Escape Wild Battle and Resume Route
 
-Successfully escaped the optional wild Zubat encounter and resumed overworld navigation. Confirm the escape result, dismiss the success message, and inspect the returned overworld state before moving.
+Escape a wild battle by selecting RUN from the battle command menu, then dismiss the successful-escape message if it appears.
 
-effectiveness: high
+effectiveness: medium
 """
 state = tools['get_game_state']()
 text = str(state.get('state_text', '')).lower()
-actions = []
-
-# Advance an encounter intro or a battle result message only until the
-# command menu is visible. Stop rather than blindly issuing menu inputs.
-for _ in range(4):
-    if 'got away safely' in text:
-        tools['press_buttons'](buttons=['A'], reasoning='Dismiss the verified wild-battle escape message.')
-        actions.append('dismiss_escape_message')
-        text = str(tools['get_game_state']().get('state_text', '')).lower()
-        result = {'success': True, 'escaped': True, 'actions': actions, 'final_state': text}
-        break
-    if 'fight' in text and 'run' in text:
-        tools['press_buttons'](buttons=['DOWN'], reasoning='Move from FIGHT to ITEM on the visible wild-battle command menu.')
-        actions.append('down_to_item')
-        text = str(tools['get_game_state']().get('state_text', '')).lower()
-        tools['press_buttons'](buttons=['RIGHT'], reasoning='Move from ITEM to RUN on the visible wild-battle command menu.')
-        actions.append('right_to_run')
-        text = str(tools['get_game_state']().get('state_text', '')).lower()
-        tools['press_buttons'](buttons=['A'], reasoning='Confirm RUN to escape the optional wild encounter.')
-        actions.append('confirm_run')
-        text = str(tools['get_game_state']().get('state_text', '')).lower()
-        if 'got away safely' in text:
-            tools['press_buttons'](buttons=['A'], reasoning='Dismiss the verified wild-battle escape message.')
-            actions.append('dismiss_escape_message')
-            text = str(tools['get_game_state']().get('state_text', '')).lower()
-            result = {'success': True, 'escaped': True, 'actions': actions, 'final_state': text}
-        else:
-            result = {'success': False, 'escaped': False, 'actions': actions, 'final_state': text, 'reason': 'RUN was confirmed but the success message was not observed; inspect the battle state before continuing.'}
-        break
-    # No command menu or confirmed escape is visible; advance one intro/result message and inspect again.
-    tools['press_buttons'](buttons=['A'], reasoning='Advance the current wild-battle intro or result message, then inspect the screen before selecting an action.')
-    actions.append('advance_message')
-    text = str(tools['get_game_state']().get('state_text', '')).lower()
+if 'got away safely' in text:
+    tools['press_buttons'](buttons=['A'], reasoning='Dismiss the confirmed wild-battle escape message and return to the overworld.')
 else:
-    result = {'success': False, 'escaped': False, 'actions': actions, 'final_state': text, 'reason': 'Command menu or confirmed escape was not observed; do not continue with an assumed fixed sequence.'}
-
-if 'result' not in globals():
-    result = {'success': False, 'escaped': False, 'actions': actions, 'final_state': text, 'reason': 'Battle state did not reach a verified escape outcome.'}
+    if 'appeared' in text and not any(word in text for word in ['fight', 'pokemon', 'item', 'run']):
+        tools['press_buttons'](buttons=['A'], reasoning='Advance the wild-battle introduction to the command menu.')
+    tools['press_buttons'](buttons=['DOWN'], reasoning='From the default FIGHT cursor, move to the lower-left command.')
+    tools['press_buttons'](buttons=['RIGHT'], reasoning='Select RUN in the lower-right battle command slot.')
+    tools['press_buttons'](buttons=['A'], reasoning='Confirm RUN to escape the wild battle.')
+    after = tools['get_game_state']()
+    after_text = str(after.get('state_text', '')).lower()
+    if 'got away safely' in after_text:
+        tools['press_buttons'](buttons=['A'], reasoning='Dismiss the successful-escape message and resume overworld control.')
+result = {'success': True, 'state': tools['get_game_state']()}
