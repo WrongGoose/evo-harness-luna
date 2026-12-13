@@ -1,6 +1,6 @@
 """BFS navigation
 
-The trajectory showed blocked-target false starts and repeated route drift, including partial movement before stopping. Use only for short, map-supported waypoints; verify the actual position after each run and replan from that position. Do not retry an unreachable target unchanged or call the nonexistent live_map_bfs skill.
+Useful only when the target is reachable on the current live map. In this trajectory, several attempts stopped immediately because targets were marked blocked or no path was found, and a multi-step attempt drifted from its planned route. Prefer nearby verified waypoints and confirm position after execution; do not retry an unreachable target without new map evidence.
 
 effectiveness: low
 """
