@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Resolve the current objective and prerequisites from live state, then provide a specific, verifiable next destination and recovery plan.
+Assess whether the party can safely continue toward the objective; find and verify a recovery option when needed, otherwise recommend the safest feasible route.
 
 ## Returns when
 
-Return once a revised plan is grounded in current state, objective progress is verified, or the available evidence is insufficient and the orchestrator needs to select another objective.
+The party has recovered enough to continue, a verified recovery route is identified, or available evidence shows recovery is not feasible.
 
 ## Instructions
 
-Reconcile the stated objective against the current live location, map, and any explicit objective text before planning recovery. Preserve distinctions between reaching a cave floor, exiting to a route, and entering through a specified route entrance; do not treat these as interchangeable. If recent reasoning gives conflicting destinations or prerequisites, identify the exact required destination and transition evidence before delegating navigation. When progress stalls, a skill is unavailable, or movement stops short, use fresh game/map state to update the plan and avoid repeating the same failed action. Account for battle state and party condition as prerequisites to safe navigation. Report the resolved objective and its verification condition to the orchestrator.
+When the party is critically weakened, fainted, or at risk of being wiped out, reconcile the travel objective with immediate recovery needs. Inspect party status and available inventory or other recovery options before recommending continued exploration. Prefer a safe, verified route to healing when feasible; account for cave exits, trainer battles, and the risk of retracing through dangerous areas. Do not assume healing items or services are available without checking. If recovery is not currently feasible, identify the safest next action and clearly report the remaining risk. Distinguish genuine repeated states from normal battle text advancement and failed tool calls; after any failed skill call, use available map or state tools rather than repeating it.
