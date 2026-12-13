@@ -1,3 +1,3 @@
 # Pewter Gym trainer battle warning and blackout recovery
 
-A solo Charmander around Lv.10–11 lost to a gym trainer’s Diglett followed by Sandshrew. The battle inventory contained only one Poké Ball, and Charmander was left with very low HP before the second opponent. After blacking out, Red returned to Pallet Town at (5,6) with Charmander restored to full HP. Avoid challenging this trainer with a weakened solo team.
+Pewter Gym trainer battle is dangerous when the party is not healed or trained. The trainer's Lv.11 Sandshrew uses Sand-Attack, causing repeated misses. In the current unresolved battle, Sandshrew is at 13/33 HP, Charmander is fainted, Pidgey is at 1/15 HP, and no usable items remain. Do not repeatedly challenge this trainer with a weakened team; after recovery, heal and level up before retrying. If Sand-Attack lowers accuracy, consider switching to reset stat changes rather than repeatedly using attacks.

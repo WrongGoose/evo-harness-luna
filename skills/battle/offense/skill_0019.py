@@ -1,6 +1,6 @@
 """Select Ember from Level 9 Charmander's Battle Menu
 
-Verified move-menu selection pattern for Charmander: when SCRATCH is highlighted and the move list is SCRATCH, GROWL, EMBER, press DOWN twice to highlight EMBER, then confirm. This was successfully used in a Route 1 wild battle.
+Select Ember from Charmander's move menu only when appropriate. This trace shows that repeated Ember use after Sand-Attack can miss, especially at critical HP; reassess accuracy drops, HP, and available alternatives before repeating the move.
 
-effectiveness: high
+effectiveness: low
 """

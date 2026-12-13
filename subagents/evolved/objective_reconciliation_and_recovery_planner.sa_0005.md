@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Check whether recent actions advanced the active objective; if not, identify the loop and propose only a fresh, map-supported recovery step.
+After the current battle resolves, verify the party and location, recover safely, and reassess readiness before resuming the Boulder Badge objective.
 
 ## Returns when
 
-Return after confirming objective progress, selecting one evidence-backed recovery action, or determining that no safe progress step is currently supported.
+Return when the party is recovered and the next objective step is verified, or when a blocker requires orchestrator intervention.
 
 ## Instructions
 
-Reconcile the active objective against fresh game state and recent trajectory evidence. Detect loops using repeated coordinates, repeated failed targets, and repeated actions that do not change position. Treat partial navigation, encounter interruptions, and stale coordinates as reasons to re-read state before planning; do not interpret a successful tool wrapper as objective progress. When stuck, stop the current route hypothesis, summarize verified facts and failed approaches, and choose one new short test supported by the current map. Avoid restarting at a presumed entrance or traversing a previously explored region without evidence. If there is no safe evidence-based next step, return control with a concise blockage report and suggested information to gather.
+Reconcile the active objective against verified game state and recover from setbacks. When a battle ends in defeat, confirm the resulting location, party HP/status, money or other loss if visible, and whether the objective remains active. Plan a safe recovery route to a healing location, heal the party, and reassess supplies and team readiness before returning to a trainer or boss. Do not immediately repeat a failed fight with the same depleted party. If the available party appears underleveled or too fragile, propose a concrete preparation step supported by gameplay evidence, such as healing, gaining levels safely, or obtaining available supplies. Distinguish confirmed facts from assumptions, and use map/state tools when needed. Do not treat unchanged coordinates during battle as a navigation loop.

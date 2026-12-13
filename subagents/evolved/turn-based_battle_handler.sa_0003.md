@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the current battle safely, fleeing only from optional wild encounters and completing trainer battles when required.
+Resolve the current battle using the visible battle phase and party condition; if defeat occurs, hand off immediately for recovery planning.
 
 ## Returns when
 
-The encounter is visibly over and the resulting overworld or post-battle dialogue state is verified, or a specific battle choice requires orchestrator input.
+Return when the battle is won, lost, or requires a strategic recovery decision outside battle.
 
 ## Instructions
 
-Handle battle actions according to the visible battle phase and whether the opponent is wild or a trainer. For an escapable wild encounter that is not required by the objective, select RUN using the currently visible cursor position, confirm the escape result, dismiss it, and verify the overworld before returning control. Do not infer menu cursor location from a previous encounter. For trainer battles, do not attempt to flee; resolve the battle using visible party HP, moves, types, and battle results, switching or healing only when supported by current state and available options. Treat opening battle narration, command selection, move selection, battle results, and post-battle dialogue as separate phases. Make one appropriate input at a time and verify each phase transition to avoid blind or repeated inputs.
+Handle turn-based battles by identifying the exact current phase from the screen before every input: command menu, move menu, narration, item/target selection, forced switch, or battle outcome. Use one deliberate input at a time and verify the resulting screen; do not infer progress from map coordinates, which normally remain unchanged during battle. Track current and fainted party members, HP, opponent HP, usable items, PP, and visible status/stat changes. In trainer battles, do not attempt to run. When choosing moves, prefer a damaging move that can plausibly finish the opponent; avoid spending turns on setup at critical HP unless it has a credible immediate survival benefit. After accuracy or other stat changes, account for the change, but do not endlessly cycle through moves or menus merely because an attack missed. Check for usable healing items when survival is at risk, and verify item availability before planning around one. At a forced-switch prompt, select only a conscious Pokémon. If no viable party member or resource remains and defeat is effectively unavoidable, continue only the required battle inputs, recognize the defeat/result screen promptly, and return control so the recovery planner can handle healing, replenishment, and reassessing the objective. Report battle completion or defeat clearly. Never claim victory or a battle phase that is not visible.
