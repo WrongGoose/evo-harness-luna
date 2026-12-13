@@ -1,6 +1,6 @@
 """BFS navigation
 
-Navigate to a walkable coordinate on the current map using BFS and live map data. Use short, map-supported waypoints in maze-like areas; after a failed or interrupted run, inspect the fresh position and map before choosing another target. Do not repeat a no-path target without new evidence, and do not assume a planned route completed merely because movement began.
+Navigate to a walkable coordinate on the current map using BFS and live map data. A run may stop partway when movement is blocked, an NPC intervenes, or a wild encounter begins; inspect the resulting state and replan from the actual current position. Do not infer that a target is unreachable solely from a partial run.
 
 effectiveness: medium
 """

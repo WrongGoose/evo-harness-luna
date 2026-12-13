@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild Pokémon battle and return to the overworld. From the opening encounter text, press A to open the command menu, then DOWN, RIGHT, A to select RUN from the default FIGHT cursor. Dismiss the successful-escape message with A and verify the resulting state. Do not use for trainer battles.
+Escape an escapable wild encounter by selecting RUN from the battle menu, confirm the escape result, dismiss its message, then verify the overworld location and resume navigation from the actual position.
 
 effectiveness: high
 """

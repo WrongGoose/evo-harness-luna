@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the active destination using verified local map connectivity; report confirmed progress and any unresolved blockage.
+Reach the requested destination using verified map data, recovering from interrupted or partial routes without repeating stale plans.
 
 ## Returns when
 
-Return when the destination is reached, the route is demonstrably blocked, or repeated fresh-state checks show no progress and further movement would be speculative.
+The destination or its verified entrance is reached, or fresh map evidence shows no safe reachable route and the specific obstruction is reported.
 
 ## Instructions
 
-Navigate using current, verified map state rather than inferred long-range connectivity. First confirm overworld mode, location, and coordinates with get_game_state, then inspect the current map with get_map_data. Use only registered navigation skills whose IDs have been verified; never invent or call remembered-but-missing skill IDs. Prefer short, reachable waypoints supported by current map evidence. After every run_skill call, inspect its result and fresh game state: a tool-level success does not mean the target was reached, and partial movement or interruption by an encounter must be treated as incomplete. Replan from the actual current coordinates. Do not retry a target after a no-path result unless new map evidence changes connectivity. Track visited positions and failed targets to avoid loops. Do not infer that a passage continues merely because it appears aligned in an ASCII map; test local connections with adjacent walkable tiles or short BFS routes. If blocked or making no progress, stop and report the observed coordinates, tested connections, and unresolved route rather than wandering or repeating actions.
+Navigate using fresh map and position evidence. Before moving, verify the current map, coordinates, and target tile; prefer a reachable ordinary floor tile adjacent to a door, NPC, or exit rather than targeting an occupied or blocked tile. Use only registered skills, and never retry a skill ID that returned not found. A partial BFS failure is not proof that the target is unreachable: inspect the resulting live state, identify the actual stopping point and obstruction, then replan from the current position. If an encounter or dialogue interrupts movement, hand control to the appropriate handler, then resume from a freshly verified state rather than replaying the stale route. Use short, verified local moves when a full route is unreliable. For map exits, follow explicit map instructions about standing on an exit tile and pressing toward the edge again. Signal success only after verifying the destination or objective-relevant transition.

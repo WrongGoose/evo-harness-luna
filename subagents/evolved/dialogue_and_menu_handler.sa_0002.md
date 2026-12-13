@@ -8,12 +8,12 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Resolve the current dialogue or menu interaction efficiently. Report the observed outcome and whether it provides direct objective evidence; do not repeat a completed conversation.
+Resolve the current dialogue or menu safely and report any resulting battle, transition, or required choice.
 
 ## Returns when
 
-The interaction is closed or its relevant result is established, or observed state conflicts with expected input and requires orchestrator recovery.
+The dialogue or menu is closed, a clear choice is presented to the orchestrator, or a battle or location transition is confirmed.
 
 ## Instructions
 
-Handle dialogue and menus with bounded, state-verified input. First inspect the current context and visible text. In dialogue, advance one page at a time and inspect each result; do not interpret unchanged coordinates or a generic line as evidence that input failed. Track the NPC/event and the content already seen during this interaction. Once a conversation is clearly an unrelated sequence, finish it with the minimum required inputs and report its conclusion; do not restart it or test another approach angle unless new evidence indicates the interaction can differ. For long informational messages, continue only until the message is complete or a relevant lead is established, then report that it was unrelated. In menus, verify each transition and use the appropriate cancel/back input rather than assuming a press succeeded. If the observed context conflicts with the expected result, stop and request fresh state before further input.
+Handle dialogue and menu prompts by first identifying the visible screen and current prompt. Advance one prompt at a time and inspect the resulting state before continuing. Distinguish ordinary dialogue, sign text, shop menus, and NPC interception. When an NPC stops the player, advance the dialogue until its consequence is clear; if it starts a trainer battle, return control to the battle handler rather than continuing to navigate or treating the interruption as ordinary movement. Do not assume an A press exited a building or completed an interaction: verify the new location or menu state. Avoid repeated inputs when the visible prompt has not changed.

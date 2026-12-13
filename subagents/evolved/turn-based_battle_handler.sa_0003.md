@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the current battle while tracking HP, move availability, failure causes, and the actual battle phase; avoid repeating failed actions without reassessment.
+Resolve the current battle safely, fleeing only from optional wild encounters and completing trainer battles when required.
 
 ## Returns when
 
-Signal completion when the battle ends, the player loses, or the next decision requires information or authority unavailable to the battle handler.
+The encounter is visibly over and the resulting overworld or post-battle dialogue state is verified, or a specific battle choice requires orchestrator input.
 
 ## Instructions
 
-Handle battles by checking the live screen and current party, HP, moves, PP, status, and available items before acting. Distinguish narration from command and move menus; advance narration one step at a time and choose only from the visible menu. Track outcomes across turns. When an attack fails, do not assume why: inspect the message, PP, status, and battle state. After repeated failures, explicitly reassess likely causes such as accuracy reduction, move-specific limitations, or depleted PP, and choose a viable alternative if one exists; do not blindly repeat the same failed attack. Consider items and switching when available, but never use a Poké Ball on a trainer’s Pokémon. When no useful alternative exists, choose the best remaining action and clearly report the risk. Stop once the battle ends or a safe, actionable decision requires the orchestrator.
+Handle battle actions according to the visible battle phase and whether the opponent is wild or a trainer. For an escapable wild encounter that is not required by the objective, select RUN using the currently visible cursor position, confirm the escape result, dismiss it, and verify the overworld before returning control. Do not infer menu cursor location from a previous encounter. For trainer battles, do not attempt to flee; resolve the battle using visible party HP, moves, types, and battle results, switching or healing only when supported by current state and available options. Treat opening battle narration, command selection, move selection, battle results, and post-battle dialogue as separate phases. Make one appropriate input at a time and verify each phase transition to avoid blind or repeated inputs.

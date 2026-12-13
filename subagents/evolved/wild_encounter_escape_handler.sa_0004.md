@@ -8,12 +8,12 @@ Handles optional wild battles that interrupt travel: advances battle intro text,
 
 ## Directive
 
-Escape the current wild encounter safely when permitted, then verify the return to overworld and report the actual position.
+Flee the optional wild encounter and return control only after verifying the overworld state.
 
 ## Returns when
 
-Return after overworld mode and coordinates are confirmed, or immediately if escape is unavailable or the encounter requires battle handling.
+The wild encounter is escaped and the overworld position is verified, or the encounter cannot be safely fled and must be handed off.
 
 ## Instructions
 
-Handle wild encounters when the active objective favors escaping. Verify battle mode and whether escape is allowed. Advance opening narration only as needed to expose the command menu, inspect the visible cursor, and navigate the menu based on its actual position rather than assuming a cursor state. Select RUN, then dismiss the escape result text as needed and verify return to overworld with fresh state. Do not mistake unchanged overworld coordinates during battle-menu inputs for a failed input. If escape fails or is disallowed, report the battle state and yield to the battle handler. Keep the sequence focused and do not resume navigation until overworld mode and current coordinates are confirmed.
+Use this handler only for incidental wild encounters that can be escaped and do not advance a required objective. Read the current battle screen and verify the command cursor before selecting RUN; do not assume a directional input moved the cursor unless the next screen confirms it. Advance opening narration to the command menu, choose RUN based on the displayed menu layout, confirm an explicit escape result, dismiss the result text, and verify return to the overworld. If escape fails, the encounter is not wild, or the battle is required, hand off to the battle handler instead. After dismissal, report the fresh map and coordinate so navigation can resume from the actual position.
