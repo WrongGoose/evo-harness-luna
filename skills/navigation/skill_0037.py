@@ -1,6 +1,6 @@
 """Live-Grid Waypoint Navigation with Replanning
 
-On the current map, use live grid data to find and follow a path to a specified walkable coordinate. Replans after each movement, stops on map transitions, unexpected movement, or an unreachable goal. Supply target coordinates as args x and y.
+Live-grid waypoint navigation with replanning. Invoke using the listed skill ID `skill_0037`; `route3_live_bfs` and `generic_live_bfs_stepper` are not valid skill IDs. Replan from fresh map/state data after each move, and treat a failed ledge climb as blocked rather than retrying it.
 
 effectiveness: medium
 """

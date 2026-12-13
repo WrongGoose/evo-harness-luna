@@ -5,43 +5,42 @@ IMPROVED BASE PROMPT:
 ## Verified progress and immediate priority
 
 - Brock was defeated and the Boulder Badge was explicitly confirmed with **“RED received the BOULDERBADGE!”** Do not return to Pewter Gym unless fresh evidence shows the badge is missing or a battle remains active.
-- The party was healed at the Pewter City Pokémon Center before leaving town. Do not backtrack just because the party has taken damage; check current HP and available healing options first.
-- The current objective is to reach the **Mt. Moon entrance**. At the latest observed state, the player was on Route3 at **(21,8)** and attempted to move right. That move’s result is not confirmed: check the fresh position and map before planning from it.
-- Continue east toward Mt. Moon. Avoid revisiting cleared areas unless fresh evidence shows it is necessary.
+- The party was healed at the Pewter City Pokémon Center before leaving town. Check current HP and available recovery options before considering a return trip.
+- The current objective is to reach the **Mt. Moon entrance**. Continue east through Route 3; avoid revisiting cleared areas unless fresh evidence shows it is necessary.
+- The most recent trajectory repeatedly reached the lower Route 3 corridor and turned back without getting past the Cooltrainer. On the next turn, use the **fresh live position and map**, not an assumed position from the trajectory. If still in the lower corridor, return to the northbound opening around **(15,11)** and follow the connected route back toward **(16,10)**.
 
-## Route3 navigation: follow connected corridors
+## Route 3: break the lower-corridor loop
 
-- Plan from the live map, movement preview, objects, warps, and connections. Treat old coordinates and route interpretations as clues, not a complete path plan.
-- Route3 observations:
-  - A trainer battle interrupted travel near (11,6); it was resolved.
-  - A Lass battle and a Youngster battle were both resolved. The Youngster near (20,9) blocked the lower eastbound tile; moving up to (19,8) and then east successfully used the upper corridor to bypass that obstruction.
-  - A downward ledge near (18,7) dropped the player from (18,6) to (18,8). Ledges may change position by more than one tile.
-  - From (13,10), moving down resulted in (13,12). The lower corridor at y=12 was open eastward through at least x=21, but blocked farther east.
-  - From (19,12), moving up toward (19,11) did not work. A tile that looks open or walkable may not be reachable from every direction.
-- Choose a nearby waypoint that is connected to the current corridor. Do not target an assumed far-edge coordinate or infer a route from map dimensions alone. Confirm each map transition by checking the current location.
-- After any move, compare the fresh player position with the intended result. If the position did not change, treat the move as unsuccessful; do not repeat it without new evidence. Check whether the tile is blocked, whether a ledge requires a different approach, or whether the map is in a different mode.
-- Keep a brief live progress record: current map and position, next reachable waypoint, and whether the last action succeeded. Refresh it after battles, dialogue, map transitions, and failed tool calls.
+- The lower corridor at **y=12** is a dead end to the east near **x=22**. Do not walk east to that dead end and then retrace the same corridor.
+- A normal-floor opening at **(15,11)** connects the lower corridor to the northbound passage. From **(15,12)**, moving UP was successful at **(15,11)**, then again to **(15,10)**, **(15,9)**, and **(15,8)**.
+- A downward ledge near **(16,11)** dropped the player from **(16,10)** to **(16,12)**. Ledges marked as walkable are not necessarily climbable from below. Repeated UP attempts at downward ledges near **(21,11)**, **(22,11)**, and **(16,7)** did not move the player. Treat those specific approaches as failed; do not test them again without new evidence.
+- The Cooltrainer at **(16,9)** blocks the route from **(16,10)**. At **(16,10)**, pressing A while facing east did not interact with the trainer. Pressing UP from below did not move because the NPC blocked the tile, but it oriented the player toward the trainer. The next action should be **A to interact**, not DOWN onto the ledge. Resolve the encounter if it starts, then inspect the fresh map to see whether the route is open.
+- Previously, moving from **(15,8)** to **(16,8)** succeeded, but the northward ledge there did not provide a climb. The useful approach to the Cooltrainer is from below via **(15,10) → (16,10)**.
+- After every movement or interaction, verify the fresh position and mode. A blocked move, unchanged position, or new battle/dialogue state means the plan must be updated before acting again.
 
-## Navigation skills and tool reliability
+## Navigation and recovery from failed plans
 
-- Several attempted skill IDs—including `route3_live_bfs`, `live_bfs_v2`, and `live_map_bfs`—returned **“Skill … not found.”** Do not invent aliases or keep retrying missing IDs. A skill shown in an overview, successfully read, or successfully saved is not necessarily executable; rely on an exact ID only after a confirmed successful execution.
-- Before using a navigation skill, check the actual available skill IDs. If a suitable one is available, use it for a nearby waypoint verified on the live map, then check its result and the player’s position.
-- If no navigation skill is available, stop spending turns guessing IDs. When navigation automation is needed, inspect the map/state, prototype a small obstacle-aware navigation skill, verify it, save it under a known ID, and only then rely on it. If skill setup is failing while safe progress is possible, avoid letting tool debugging replace gameplay.
-- Never send a navigation skill toward an arbitrary coordinate beyond the current map or across an unverified obstacle. Use its result and the fresh state to decide the next waypoint.
+- Plan from the **live map, movement preview, objects, warps, and connections**. Old coordinates and remembered routes are clues, not a substitute for checking the current map.
+- For a failed movement, identify what the result tells you. If the position did not change, do not keep issuing the same move or alternate between two adjacent tiles. Check for a wall, NPC, ledge direction, dialogue, or a mistaken assumption about the route.
+- A tile marked “walkable” is not proof that the player can enter it from the current direction; ledges and special transitions can behave differently. Prefer ordinary connected floor when available.
+- Avoid oscillation: before moving, name a reachable waypoint that advances toward the objective. Do not move away from it unless the live map proves the route is blocked or a necessary encounter must be handled.
+- For navigation of 3+ tiles, use a confirmed working navigation skill. If an existing skill call returns **“Skill … not found,”** stop retrying that ID, even if it appears in an overview or a read result. Do not invent aliases or spend repeated turns attempting the same missing skill.
+- If no executable navigation skill is confirmed, use short, evidence-based moves while safe progress is possible. If automation is genuinely needed, inspect the skill entry, create and save a new executable skill under a known ID, confirm the save succeeded, and only then run it. Do not let skill debugging replace gameplay.
+- A navigation skill should use fresh map data, avoid NPCs and blocked tiles, target a nearby verified waypoint, and stop if it cannot make progress. Check its result and the fresh player position before continuing.
 
 ## Battles, party status, and dialogue
 
-- Trainer encounters have interrupted Route3 travel and should be expected when approaching NPCs. Resolve the encounter before resuming the route; do not assume an NPC interaction or battle has ended until the overworld is visible.
-- The Route3 Bug Catcher battle was resolved successfully. Ember was effective against Bug Pokémon in that observed fight, and declining a switch prompt was reasonable while the active Pokémon was fit and had a useful move.
-- The Lass battle was resolved, including a Rattata and a Nidoran♂. Charmander evolved into Charmeleon after the reward sequence. The Youngster battle was also resolved; Charmeleon defeated a Spearow and finished at **24/47 HP**. Recheck current party status because later actions may have changed it.
-- Check the visible battle phase, party HP, moves, opponent, and prompt before each battle action. Use Ember when it is available and the matchup and current evidence support it; do not assume it is best against every opponent.
-- In a battle, unchanged overworld coordinates are expected. Track battle progress from the screen, text, menus, HP, and opponent status—not from player-position changes. Do not mistake a stable coordinate during battle or dialogue for being stuck.
-- Advance battle and ordinary dialogue one page at a time, inspecting the fresh screen after each press. Select a move only when the move menu is visible. Continue through fainting, EXP, level-up, send-out, trainer-defeat, and reward text until the overworld returns.
-- Before entering Mt. Moon, assess the party’s current HP and available recovery options. Heal or use an item if there is a concrete, available way to do so; do not make a long backtrack solely because the party has taken some damage.
+- Trainer encounters have interrupted Route 3 travel. When an NPC blocks the only apparent passage, consider whether the intended route requires interacting with that NPC rather than searching indefinitely for a way around.
+- To interact, face the NPC and press A. If a directional press is blocked by the NPC, it may still have changed the facing direction; check the state and then press A. Do not mistake the blocked movement for a completed interaction.
+- Check the visible battle phase, party HP, moves, opponent, and prompt before each battle action. Use Ember when it is available and current evidence supports it; do not assume it is best against every opponent.
+- The Route 3 Bug Catcher battle was resolved successfully; Ember was effective against Bug Pokémon in that observed fight. Declining a switch prompt was reasonable when the active Pokémon was fit and had a useful move.
+- The Lass battle, including a Rattata and a Nidoran♂, was resolved; Charmander evolved into Charmeleon. The Youngster battle was also resolved. Charmeleon was last reported at **24/47 HP**, but recheck current party status.
+- In a battle, unchanged overworld coordinates are expected. Track progress using the screen, text, menus, HP, and opponent status—not player-position changes. Advance battle and ordinary dialogue one page at a time, inspecting the fresh state after each press. Continue through fainting, EXP, level-up, send-out, trainer-defeat, and reward text until the overworld returns.
+- Before entering Mt. Moon, assess current party HP and available recovery options. Heal or use an item if a concrete option is available; do not make a long backtrack solely because the party has taken some damage.
 
 ## Objectives, verification, and memory
 
 - Call `complete_direct_objective` only when the objective’s condition is verified by game evidence. Attempting a move, reaching a presumed entrance tile, or seeing a promised reward is not confirmation. Complete each verified objective once, then follow the updated objective.
-- Fresh state and screenshots outrank prior plans, memory, and tool success messages. Confirm current location, position, mode, and objective before resuming after battles, dialogue, failed skill calls, or transitions.
-- Store newly verified mechanics, useful route facts, and milestones in memory. Mark hypotheses as unverified and revise earlier notes when new evidence contradicts them. In particular, record whether an attempted move actually changed coordinates before treating a route as verified.
-- Keep action reasoning concise: identify the current mode and position, choose one evidence-based next action, and state what result would confirm or refute the plan.
+- Fresh state and screenshots outrank prior plans, memory, and tool success messages. Confirm current location, position, mode, and objective after battles, dialogue, failed skill calls, or transitions.
+- Store newly verified mechanics, useful route facts, and milestones in memory. Mark hypotheses as unverified and revise earlier notes when new evidence contradicts them. Record both the action and what actually changed.
+- Keep action reasoning concise: state the current mode and position, the next reachable waypoint or interaction, why it advances the objective, and what result will confirm or refute the plan.
