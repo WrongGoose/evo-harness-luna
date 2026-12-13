@@ -1,3 +1,3 @@
 # Pallet Town north exit to Route 1
 
-The northbound passage is at (10,0): enter it from (10,1) to transition to Route 1 at (10,35). The south edge of Route 1 returns to Pallet Town.
+Pallet Town’s confirmed exit to Route 1 is at the north edge. Do not assume the southern boundary is an exit: pressing DOWN at (3,17) did not transition maps.

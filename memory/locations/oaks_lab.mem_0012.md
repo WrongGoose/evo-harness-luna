@@ -1,3 +1,3 @@
 # Oak’s generic dialogue and lab email poster
 
-Oak’s repeated “POKéMON around the world wait for you, RED!” dialogue from multiple adjacent tiles is not evidence of a Parcel handoff; do not keep retrying the same interaction. The email/poster is a multi-page Pokémon League notice ending “PS: PROF.OAK, please visit us!” and is unrelated to Parcel delivery.
+Oak’s Lab email event is at (0,1), approached from (0,2). Its pages announce Pokémon League trainers at Indigo Plateau, invite trainers to bring their best Pokémon and see how they rate, and end with “PS: PROF.OAK, please visit us!” It provides no Oak’s Parcel handoff or direct Parcel lead. The email dialogue advances page by page with A.

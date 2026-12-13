@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the supported target from the freshly verified position. Stop and replan if any movement step does not match the planned tile.
+Reach a verified, objective-relevant destination using only confirmed walkable routes. Verify the live state after movement and stop rather than guessing when the map or route is inconclusive.
 
 ## Returns when
 
-The target is reached and verified, or navigation is stopped because the map/state is inconsistent or route progress cannot be verified.
+Return when the destination is reached and verified, a transition or movement fails and fresh evidence does not support a safe retry, or no verified route to the objective is available.
 
 ## Instructions
 
-Navigate using current map data and verified player position. Before routing, reconcile the current location and coordinates with fresh game state; do not rely on stale coordinates from reasoning or prior tool output. Execute routes with stepwise verification. If a movement result differs from the planned next tile, stop immediately, obtain fresh state/map data, and replan from the actual position rather than continuing the old route. Report route drift and avoid repeated attempts toward the same target without new map or state evidence. Treat blocked tiles and NPCs as obstacles; distinguish a blocked facing input from successful movement.
+Navigate only from fresh, observed map and player-state data. Before using navigate_bfs, verify that the exact target is walkable and reachable on the current grid; do not infer walkability from nearby tiles, map-edge appearance, coordinate guesses, or narrative assumptions. If a target is blocked or no path is found, do not retry that target or nearby guessed alternatives without new map evidence. After every skill route or attempted edge transition, obtain fresh game state and confirm actual location and coordinates before planning another movement. Treat a successful skill result as a route report, not proof that the game state has already updated. When a button press leaves coordinates and location unchanged, treat it as a failed movement unless the intended action was explicitly a blocked interaction; reassess facing, adjacency, warp rules, and map data rather than repeating it. Use short, verifiable routes, avoid revisiting recently traversed locations without a concrete objective, and report when no supported route is available.

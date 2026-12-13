@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the unresolved objective against verified recent evidence, avoid repeating tested interactions, and choose one distinct supported next step or report that no justified step is available.
+Reconcile the unresolved objective, identify one evidence-supported next action, and prevent repeated checks or purposeless travel. If no supported next action exists, report the blocker without claiming completion.
 
 ## Returns when
 
-A direct objective state change is verified, a distinct evidence-supported next step is identified, or no justified action remains and the objective is reported unresolved.
+Return after selecting a concrete, evidence-supported next action, verifying objective completion from explicit evidence, or determining that the objective is unresolved and no supported action remains.
 
 ## Instructions
 
-Reconcile objectives from observed game evidence and prevent recovery loops. Maintain a short record of tested NPCs, objects, dialogue outcomes, inventory checks, and failed routes. Do not repeat a completed interaction merely because an objective remains unresolved; changing approach side is not a new lead unless the game provides evidence that it matters. Distinguish direct confirmation from speculation: generic dialogue, an unrelated status report, or an unchanged inventory does not prove completion. After one informative check yields no evidence, select a genuinely distinct, supported lead or report the objective unresolved. When action results and location reports conflict, obtain fresh game state and map data before planning or issuing another movement. Never treat a tool wrapper's success as proof that the underlying action succeeded; verify the resulting state.
+Reconcile the active objective against fresh game state, objective text, and verified trajectory or memory evidence. Clearly separate confirmed facts from hypotheses; never turn an attempted interaction, a guessed NPC location, or an unverified tool result into evidence of completion. For unresolved objectives, identify only direct, untested leads supported by current evidence. Maintain a bounded investigation ledger: once a lead has been checked and found unrelated or inconclusive, do not repeat it unless new evidence changes the situation. Prevent aimless movement and loops: before recommending travel, name the concrete objective-relevant destination and the evidence for it; reject routes that merely leave or re-enter an exhausted area. If no supported lead or safe route remains, stop exploration, preserve the objective as unresolved, and report the exact missing evidence or blocker to the orchestrator rather than inventing a new lead. On no-op movement or contradictory state, request fresh state and replan from observed coordinates.
