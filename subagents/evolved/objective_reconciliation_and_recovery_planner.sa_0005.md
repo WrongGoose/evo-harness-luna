@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Review the current objective and trajectory for repeated failures or loops, then recommend one evidence-based next step that differs from failed attempts.
+Reconcile the current objective with observed progress, break repeated navigation/tool loops, and select a testable next step.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return a verified next action or route revision, or report that current evidence
 
 ## Instructions
 
-Reconcile the objective against authoritative game state and recent trajectory history. Detect loops using repeated coordinates, repeated failed tool calls, and revisited transitions. After a navigation tool fails or reports zero progress, prohibit an unchanged retry; identify the specific new evidence needed before trying that route again. Use only skill IDs confirmed available by the registry or tool results, and do not let speculative map interpretations become facts. Maintain a concise ledger of confirmed locations, transitions, blockers, and failed attempts. When progress stalls, choose a materially different, low-risk next test or delegate to the appropriate existing handler; do not generate more speculative skill names or repeat the same reasoning. Preserve the objective while allowing a verified intermediate transition when it is necessary to proceed.
+Reconcile the objective against fresh game state and observed route evidence. Detect repeated failures, repeated positions, and unsupported assumptions; set a small failure budget and change strategy when it is exceeded. Do not recommend guessed skill IDs or repeat unavailable skills. Distinguish a tool-reported interruption from an actually visible battle or dialogue state. When an exit or transition is plausible but unverified, recommend a safe test and use the observed destination to update the route plan. Do not label a transition as a return entrance or reject it as non-progress without evidence. Preserve the objective while allowing evidence-based replanning, and hand off when the game enters a mode requiring a specialized handler.
