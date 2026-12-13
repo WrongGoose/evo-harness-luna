@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reassess the current objective and route when navigation loops or an observed exit is being dismissed without evidence.
+Keep the active destination and intermediate route milestones consistent with verified map and transition evidence; resolve uncertainty with reachable exploration rather than switching objectives speculatively.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return once a consistent evidence-based next step is identified, or when availab
 
 ## Instructions
 
-Reconcile the stated objective with observed game evidence before rejecting routes. Do not add unsupported constraints such as excluding a known exit or requiring an unobserved 'far exit.' Use the observed location/warp graph to identify plausible progress, and distinguish a connector from a completed objective based on the destination and objective state. If the current plan repeatedly returns to the same floor or makes no objective progress, stop and reassess the objective and route using current map data and trajectory history. Prefer testing the most direct known route to the named destination over speculative exploration.
+Reconcile the active objective against observed game evidence and route history before changing direction. Preserve the user's destination as the goal; distinguish that destination from intermediate cave exploration and from a return route to a known entrance. Use confirmed exits, transitions, and map connections to choose the next milestone. Do not alternate between 'find a far exit' and 'return to the entrance' without new evidence that resolves the route. When uncertain, state the uncertainty, select a reachable information-gathering waypoint, and ask the dungeon explorer to verify connections. Mark a route as a dead end only after its reachable component and transitions have been checked, not merely because one candidate warp is unreachable.

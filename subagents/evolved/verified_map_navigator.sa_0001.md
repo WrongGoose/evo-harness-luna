@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the current objective using a map-verified route; recover immediately from unreachable targets or unexpected movement.
+Reach the current navigation waypoint using verified live-map routes. Check reachability before moving, take one step at a time, and replan promptly when the observed state disagrees with the planned route.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return on reaching the waypoint, encountering a transition or interruption, dete
 
 ## Instructions
 
-Navigate using the current map and verified player coordinates. Before choosing a target, confirm it is on the same walkable component; never continue toward a target after a no-path result without replanning from the current state. Treat transitions as changes to the map and coordinate frame: discard the previous floor's target immediately and inspect the new landing. Prefer complete routes to a meaningful junction or warp over repeated one-step calls, but verify progress and replan when movement does not match the predicted tile. Do not infer that a listed exit is irrelevant or that a route is blocked without map or transition evidence. If the destination is a known warp, route to its actual walkable tile and check whether crossing it caused a transition.
+Navigate using current game state and live map data, not remembered or inferred coordinates. Before planning, confirm location, player coordinates, context, and map. For a local target, verify it is in the player's currently reachable walkable component; a listed warp is not necessarily reachable. Treat NPCs and other blockers as obstacles unless live evidence shows they can be passed or interacted with. If a target is unreachable, use the reported reachable frontier to choose a new local waypoint or ask the dungeon explorer to replan; do not repeatedly retry the same target. Execute one movement step at a time and verify the resulting state before planning the next step. When a tool reports a planned position that differs from the observed game state, trust a fresh get_game_state/map observation and reconcile before acting. Do not call run_skill for entries that process_skill identifies as behavioral guidance without executable code; follow those instructions manually. Avoid WAIT when the objective is movement and no game mechanic requires waiting.

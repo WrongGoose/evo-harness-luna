@@ -1,8 +1,8 @@
 """Escape Wild Battle and Resume Route
 
-Escape an optional wild battle by advancing to and inspecting the command menu, selecting RUN from the visible menu, and dismissing the confirmed escape message. Do not assume a fixed button sequence succeeded; verify the result before resuming overworld navigation.
+Successfully escaped the optional wild Zubat encounter and resumed overworld navigation. Confirm the escape result, dismiss the success message, and inspect the returned overworld state before moving.
 
-effectiveness: medium
+effectiveness: high
 """
 state = tools['get_game_state']()
 text = str(state.get('state_text', '')).lower()

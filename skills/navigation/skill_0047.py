@@ -1,8 +1,8 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Take one BFS-planned step toward a reachable target on the live Mt. Moon map. Validate the target against the current connected component; if unreachable, do not move and report nearby reachable tiles for replanning. Recheck the map after floor transitions.
+Use the live map to plan and execute one BFS movement step toward a reachable target, then verify the resulting position before continuing. Targets on other floors or in disconnected walkable components will fail; occupied tiles such as NPCs must be treated as blocked, and a failed step should trigger replanning rather than repeating it.
 
-effectiveness: high
+effectiveness: medium
 """
 game = tools['get_game_state']()
 map_data = tools['get_map_data']()

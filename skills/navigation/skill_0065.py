@@ -1,6 +1,6 @@
 """Live-Grid BFS Warp Reachability Audit
 
-Read the current map and player position, compute the reachable component with BFS, and report reachable warp coordinates. Pass target_x and target_y to plan a route to a specific tile. Movement is opt-in via execute=true and performs at most one verified-path step.
+Behavioral-only live-grid reachability audit; this skill has no executable code and must not be invoked with run_skill. Read its guidance and manually compare the current walkable component with the intended warp before selecting a target.
 
-effectiveness: medium
+effectiveness: low
 """

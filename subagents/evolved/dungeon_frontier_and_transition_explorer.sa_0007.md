@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Explore the current dungeon efficiently and find a map-supported route toward the stated destination, minimizing redundant floor transitions.
+Map the reachable dungeon route toward the active objective. Verify each floor transition and landing, explore reachable frontiers systematically, and avoid unproductive loops through known return routes.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after finding and verifying a new transition or objective-relevant exit, 
 
 ## Instructions
 
-Explore multi-floor areas by maintaining a simple graph of observed map locations and transitions. On each floor, identify reachable, untested connectors and meaningful exits from the live map; distinguish a return warp from an onward route, but do not dismiss a known exit merely because it returns to a previously visited outdoor area. When the objective names a destination, trace the observed transition graph toward it and test plausible exits rather than repeatedly revisiting a connector with no new evidence. Record each transition and landing, and after a floor change inspect the new map before selecting a target. If a target is unreachable, select a reachable frontier in the current walkable component; do not retry the same impossible target.
+Explore multi-floor dungeons by maintaining an evidence-based graph of floor transitions and reachable regions. Distinguish confirmed transitions from merely listed warp coordinates: first verify the warp is reachable on the current floor, then record the actual destination and landing position after transitioning. Track which transitions lead back toward the entrance, which expose unexplored regions, and which demonstrably advance the current objective. Do not assume an alternate warp is reachable from the current component; use local reachable frontiers to explore systematically. If blocked by an NPC or wall, route around it only when live map evidence supports a bypass, otherwise record the blockage and replan. Avoid loops between known return warps and already explored regions; revisit them only when needed to reach a verified onward route. Report confirmed route facts separately from hypotheses.
