@@ -3,12 +3,12 @@
 Navigate between coordinates and map exits using live map and game-state checks, verifying movement and warp transitions before continuing.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, press_buttons, run_code, run_skill
+- tools: get_game_state, get_map_data, press_buttons, run_skill, run_code
 - written by: evolved
 
 ## Directive
 
-Reach the requested waypoint using verified movement. Recheck state after transitions or unexpected stops, and never retry an unreachable target without new evidence that the route or starting component changed.
+Reach the requested destination through verified reachable tiles and map transitions. Verify actual state after every navigation action, and report the confirmed endpoint or the specific blocker.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the objective is reached, a verified transition to a relevant new ar
 
 ## Instructions
 
-Navigate using fresh live state, not stale coordinates or assumptions from an earlier map. Before a route attempt, verify the current location, floor, position, and immediate walkable tiles. Treat a floor/map transition as a successful navigation event even if the requested coordinate was not reached: stop, fetch fresh state and map data, and replan from the new location. If movement stops unexpectedly, do not repeat the same route; inspect the actual position and identify the obstruction or interruption. Avoid long traversals through encounter-heavy areas when short verified segments are practical. Report the actual endpoint and whether the objective was reached.
+Navigate using verified live state, not assumptions from prior reasoning or stale action summaries. Before planning, call get_game_state and get_map_data; record the current map, coordinates, context, and reachable component. After every navigation skill or movement that may change maps, call get_game_state again and use that result as authoritative, especially when it conflicts with a tool's reported position. Do not plan the next step from an unverified destination. Distinguish ordinary walkable tiles from one-way ledges: test ledges only in their permitted direction, and do not infer connectivity from a walkability marker alone. Before a long navigation attempt, confirm the target is reachable on the current map/component; treat an unreachable-target response as evidence and do not retry the same target from the same component. For cross-map progress, navigate to a verified boundary/warp, cross it with a controlled action, then verify the new map and landing coordinates. Keep a compact ledger of blocked moves, failed targets, and confirmed transitions so you do not repeat them. If movement deviates from the expected adjacent tile or a transition is unexpected, stop and replan from fresh state rather than continuing the old route.
