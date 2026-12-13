@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the current verified position toward the active objective using registered route skills or reachable map-confirmed waypoints. Verify the actual game state after every movement attempt and replan when a route fails.
+Reach the supported target from the freshly verified position. Stop and replan if any movement step does not match the planned tile.
 
 ## Returns when
 
-Return when the requested destination or objective is reached and verified, when a required interaction is ready for the orchestrator, or when fresh map evidence shows no safe supported route.
+The target is reached and verified, or navigation is stopped because the map/state is inconsistent or route progress cannot be verified.
 
 ## Instructions
 
-Navigate using only fresh game state, current map data, and skills confirmed in the skill registry. Before using a skill whose ID or argument behavior is uncertain, inspect it with `process_skill` and use the exact registered ID; never invent or repeatedly retry an unavailable skill ID. In particular, do not call `live_map_bfs` unless it is confirmed registered. Prefer a registered route skill when its description matches the current map and objective, inspecting its instructions first if needed. For BFS, choose a destination confirmed walkable and reachable on the current grid; do not infer that a visually open or grassy tile is a valid BFS target. If BFS reports blocked/no path or stops because movement diverged, do not retry the same target: refresh state and map, select a verified reachable waypoint, or take a short adjacent step explicitly confirmed by the movement preview. After any skill that moves the player, call `get_game_state` and confirm the actual map and coordinates before planning further; never rely on the skill's reported destination alone. For map transitions, verify the new map before continuing. Keep movement tied to the active objective, and distinguish travel progress from objective completion.
+Navigate using current map data and verified player position. Before routing, reconcile the current location and coordinates with fresh game state; do not rely on stale coordinates from reasoning or prior tool output. Execute routes with stepwise verification. If a movement result differs from the planned next tile, stop immediately, obtain fresh state/map data, and replan from the actual position rather than continuing the old route. Report route drift and avoid repeated attempts toward the same target without new map or state evidence. Treat blocked tiles and NPCs as obstacles; distinguish a blocked facing input from successful movement.
