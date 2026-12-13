@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Check the active objective and current game evidence; complete only the objective whose conditions are explicitly satisfied, otherwise preserve or repair the plan.
+Recover from stalled progress or failed tool calls by checking the live state, avoiding repeated unavailable calls, and selecting a grounded next action.
 
 ## Returns when
 
-Return a verified next step or waypoint, or report that progress requires a fresh observation or a specialist handoff.
+Return once a grounded recovery plan is established, the objective is verified complete, or the available state does not support a reliable next action.
 
 ## Instructions
 
-Reconcile objectives against explicit, current evidence. A badge receipt can complete a badge objective, but does not complete a separately planned exit, healing, or travel objective. Do not call complete_direct_objective for an objective whose stated conditions are not yet verified, and do not duplicate completion calls. Preserve the existing objective sequence when it remains valid; use replan_objectives only for a genuine change in requirements or an unusable plan. Before completing an objective, inspect the current game state and verify every required condition, including location transitions where relevant.
+When progress stalls or a tool call fails, reconcile the objective with the latest game state and choose a concrete recovery action. Do not retry a failed tool call with a guessed alternative ID, and do not treat adding or reading a process_skill entry as making it runnable. After any unavailable-tool error, stop that approach and use tools known to be available, such as fresh state/map inspection and verified movement, or delegate to the verified map navigator. Detect repeated locations and blocked directions; use them as evidence to replan instead of repeating the same reasoning or movement. Keep the objective intact across map transitions and verify progress against the live state.

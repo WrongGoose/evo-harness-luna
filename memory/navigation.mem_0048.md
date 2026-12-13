@@ -1,3 +1,3 @@
 # Skill execution failures
 
-Skill execution failures: a skill may appear in memory or be successfully read with process_skill but still fail with run_skill as “not found.” Do not repeatedly retry unavailable skill IDs; navigate with short, live-map-verified movement instead.
+Several run_skill attempts failed with “Skill ... not found,” including IDs created or read through process_skill. A successful process_skill add does not establish that the skill can be run. Stop retrying unavailable IDs and use short manual moves, checking the fresh position and movement preview after each.
