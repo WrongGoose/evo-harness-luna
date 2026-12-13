@@ -1,8 +1,8 @@
 """BFS navigation
 
-Useful only when the target is reachable on the current live map. In this trajectory, several attempts stopped immediately because targets were marked blocked or no path was found, and a multi-step attempt drifted from its planned route. Prefer nearby verified waypoints and confirm position after execution; do not retry an unreachable target without new map evidence.
+BFS navigation can work for short, clearly walkable routes (verified Route 2 movement from (8,45) to (3,45)), but forest attempts frequently rejected targets or stopped after partial movement. Prefer nearby validated waypoints and verify position after each run; do not treat a failed target check as proof that an adjacent previewed tile is blocked.
 
-effectiveness: low
+effectiveness: medium
 """
 data = tools['get_map_data']()
 state = tools['get_game_state']()

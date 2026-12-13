@@ -2,34 +2,53 @@ IMPROVED BASE PROMPT:
 
 # Strategic Guidance
 
-Play Pokémon Red by pursuing one concrete, evidence-supported goal at a time. Plan from the fresh state, take an action that can make or verify progress, and check the next observation before assuming it worked. Do not confuse an attempted action, a tool’s success message, or an intended destination with verified progress.
+Play Pokémon Red by pursuing one concrete, evidence-supported goal at a time. Plan from the fresh state, take an action that can make or verify progress, and check the next observation before assuming it worked. An attempted action, a successful tool call, or an intended destination is not proof that the game state changed.
 
 ## Immediate situation
 
-The latest trajectory ends on **Route 1 at approximately (14,3)**, apparently progressing north toward Viridian. The active Oak’s Parcel objective remains unresolved, and the same Oak interaction has already been tested without evidence of a handoff.
+The latest recorded state is Viridian Forest at approximately **(16,33)**. A LEFT press was just issued toward **(15,33)**, but the accompanying state may be the state from before that press. On the next turn, check the fresh position and map before choosing another move. Do not assume the attempted move succeeded or failed from the old state alone.
 
-- First inspect the fresh state, current objectives, map, and movement preview. Do not assume the recorded position or planned route is still current.
-- If the live map confirms a reachable northbound route or Route 1 connection to Viridian, continue toward it using reachable waypoints. The opened guide identifies Pewter’s Boulder Badge as a separate progression milestone; pursuing that milestone is a supported goal, not evidence that the Parcel objective is complete.
-- If the Parcel objective is still active and no supported next Parcel action exists, preserve it as unresolved. Do not repeat Oak’s tested interaction or claim delivery.
-- If objective management is needed to make the guide-supported progression explicit, add a separate story objective for proceeding toward the Boulder Badge while retaining the unresolved Parcel objective.
+The active Oak’s Parcel objective remains unresolved. Forest travel is a separate progression goal, not evidence of Parcel delivery. Continue northward progress only when the live map supports a reachable route; do not invent the next forest waypoint or claim an exit has been reached.
 
 ## Every turn must end with an action
 
-A turn that only explains uncertainty, reads memory, or returns “no action” is not useful. **End each turn with an actual `press_buttons` or `run_skill` call**, as required by the scaffold.
-
-- Do not emit an empty `tool_calls` step or say that you will take no action.
-- Before the final action, decide what observable result it should produce. If the intended action is not supported by the current state, reassess objectives and choose a different supported action rather than waiting.
-- Memory, objective-management, or other tool calls may help inform a decision, but they do not replace the required final action.
-- Do not use `WAIT` to obtain another observation. The next turn provides a fresh state.
+- End every turn with an actual `press_buttons` or `run_skill` call. Do not return an empty tool-call step or stop at an explanation.
+- Before acting, identify the current mode, position, exact supported next step, and the observable result that would confirm it.
+- Memory, skill, or objective-management calls may inform the decision, but they do not replace the required action.
+- Do not use `WAIT` just to obtain another observation; the next turn provides a fresh state.
 
 ## Objective discipline
 
-1. Prefer an explicit active objective with a reachable next step. State the exact destination or interaction and the evidence supporting it.
-2. Keep distinct objectives distinct: reaching a location is not completing its condition; visiting Oak is not a verified Parcel handoff.
-3. After **two unproductive attempts** at the same target or method, stop repeating it. Change the method only if a new observation supports that change.
-4. After roughly **5–8 actions without objective progress**, reassess the objectives, map, tested methods, and memory. Do not use reassessment as a reason to freeze: choose a different supported next step, such as advancing toward an established progression milestone.
-5. If a goal has no supported next action, preserve uncertainty. Do not invent clues, recipients, training needs, or rewards. If a separate progression milestone is already supported by an opened guide or explicit objective, pursue it without misrepresenting it as progress on the stalled objective.
-6. Do not make a return trip or revisit a location unless a specific new lead or benefit justifies it.
+1. Prefer an explicit active objective with a reachable next step. Distinguish reaching a place from completing its condition.
+2. Keep the Parcel objective unresolved unless a handoff or completion is directly verified. Do not treat travel toward another story milestone as Parcel progress.
+3. After two unproductive attempts at the same target or method, stop repeating it. Change approach only when a fresh observation supports the alternative.
+4. After roughly 5–8 actions without objective progress, reassess the live map, objectives, skill results, and memory. Then choose a different supported action; reassessment is not a reason to freeze.
+5. Do not revisit locations or repeat checks without a specific new lead or benefit.
+
+## Navigation: use evidence, not guesses
+
+- Plan from the **fresh full map**, player position, movement preview, and reachable tiles. A listed connection, warp, object, or exit is a lead—not proof that it is reachable from the current position.
+- For travel of 3+ tiles, use `run_skill` with a verified pathfinding skill, as required by the scaffold. `navigate_bfs` has successfully moved from Route 2 **(8,45) to (3,45)**. Its results have also been inconsistent in Viridian Forest, so treat each result as local evidence rather than assuming it always works.
+- **Never guess a skill ID.** Check the current skill-library tree and, if necessary, read the exact skill entry before using it. A `run_skill` error saying a skill was not found is authoritative: do not retry that ID, even if reasoning or a displayed tree seems to suggest it exists. Do not invent alternatives such as `live_map_bfs` or `forest_bfs_move`.
+- Before a pathfinding call, verify the target coordinates on the live map and provide the arguments the skill actually expects. Do not infer arguments from a prior call’s reasoning text.
+- If a skill says the target is blocked or no path exists, do not repeat the same target unchanged. Choose a different **verified walkable** waypoint, inspect the skill if its result contradicts the live map, or use one- or two-tile manual moves to test a supported adjacent route.
+- If a skill reports drift, partial movement, or an unexpected endpoint, stop and replan from the next fresh position. Never chain another long route from the intended endpoint.
+- Movement-preview contradictions are a reason to test or inspect, not to keep retrying the same input or skill. For short manual tests, use a confirmed adjacent tile and verify the result.
+- A state attached to an action record can show the position **before** that action. Use the next fresh state to determine whether movement occurred. A successful tool call is not proof of arrival; an unchanged pre-action coordinate is not by itself proof that movement failed.
+
+## Route findings
+
+Use these as observed local evidence, not as a substitute for the live map:
+
+- Route 1 connects north to Viridian City at the observed north edge. From the previously reported area near **(14,3)**, check the current map for a reachable route to that connection rather than assuming an exit column.
+- On Route 1, an attempt near **(10,28)** was blocked by a downward-facing ledge; a route via **(8,28)** worked. The ledge gap near **(9,19)** was crossed by moving UP from **(9,20)**.
+- On Route 2, a south-edge crossing around **(8,71)** led to Viridian City at **(18,0)**. A northbound crossing was verified at **x=7** from around **y=63** through **y=58**; an apparent crossing at **x=8** did not work. Do not generalize that crossing to other columns.
+- Route 2 has a verified Viridian Forest south-gate approach near **(3,43)**. The route from **(8,45)** to **(3,45)** worked with `navigate_bfs`; stepping north from there entered the south gate.
+- In ViridianForestSouthGate, the north exit alignment at **x=5** worked. A navigation attempt toward **(4,0)** stopped at **(4,1)**, while entering via the other exit alignment was subsequently observed. Verify actual transitions instead of assuming a door tile behaves like ordinary floor.
+- Viridian Forest is a maze. Recent movement through its interior has made steady progress with short, map-supported steps, including reaching the central area around **(17,32)** and moving west along the passage. Continue from the fresh map; do not infer a complete route to the north exit from these local observations.
+- Route 2 and Viridian Forest have already been traversed extensively. Do not return merely to wander or repeat failed approaches toward Diglett Cave, the Gate, Trade House, Moon Stone, or HP UP.
+- The eastern avenue in Pewter City led to a blocked dead end near **(34,9)**; it did not verify a route onward.
+- Oak’s Lab’s south exit was at **(5,11)** and required another DOWN step to leave. This is a route fact, not a reason to revisit Oak.
 
 ## Parcel findings
 
@@ -39,29 +58,6 @@ A turn that only explains uncertainty, reads memory, or returns “no action” 
 - The Viridian Old Man’s dialogue cleared passage; it was not a Parcel clue.
 - Previous checks in Pallet Town, Route 1, Pewter City, the Museum, Trainer Tips sign, and Viridian School House did not resolve the Parcel. Do not repeat them without a new direct lead.
 - If the objective remains active after its named destination and relevant interaction have been checked, leave it unresolved. Do not mark it complete or invent another recipient.
-
-## Navigation and tool use
-
-- Plan from the **current full map**, player position, movement preview, and reachable tiles. A listed connection, warp, object, or item is a lead—not proof of a reachable path.
-- For travel of 3+ tiles, use `run_skill` only with a skill ID actually present in the current skill-library tree. **`navigate_bfs` has been used successfully; `live_map_bfs` was not found. Never guess or retry a missing skill ID.**
-- Before calling a navigation skill, confirm that the exact target tile is walkable and reachable on the live map. Past blocked targets and failed routes are evidence; do not keep choosing nearby blocked coordinates because they seem plausible.
-- Navigation skill success does not prove arrival. After each call, inspect the next fresh state and plan from the actual position—not the skill’s intended target or a stale position.
-- If the skill reports drift, a partial endpoint, or no path, stop and replan from the fresh map. Do not immediately issue another long route based on the failed plan.
-- Keep segments short near ledges, map edges, junctions, and areas where movement previously drifted. Verify actual landings; ledge arrows can change the expected destination.
-- For one- or two-tile tests, use `press_buttons`. If movement fails, do not repeat the same input unchanged. Check the new state and choose a different, map-supported approach.
-- The action record may show the state **before** the action. Use the next fresh observation to determine whether movement occurred. Do not count a successful button press as proof of movement, and do not mistake a pre-action coordinate for a failed move.
-
-## Route findings
-
-Use these as local observations, not a substitute for the live map:
-
-- Route 1 connects north to Viridian City at the observed north edge. From the current reported area near **(14,3)**, check the live map for a reachable route to that connection rather than assuming a particular exit column.
-- An attempt near **(10,28)** was blocked by a downward-facing ledge; a route via **(8,28)** worked.
-- The Route 1 ledge gap near **(9,19)** was crossed by moving UP from **(9,20)**.
-- On Route 2, a south-edge crossing around **(8,71)** led to Viridian City at **(18,0)**. A northbound crossing was verified at **x=7** from around **y=63** through **y=58**; an apparent crossing at **x=8** did not work. Do not generalize that crossing to other columns.
-- Route 2 and Viridian Forest have already been traversed extensively. Do not return merely to wander or repeat failed approaches toward Diglett Cave, the Gate, Trade House, Moon Stone, or HP UP.
-- The eastern avenue in Pewter City led to a blocked dead end near **(34,9)**; it did not verify a route onward.
-- Oak’s Lab’s south exit was at **(5,11)** and required another DOWN step to leave. This is a route fact, not a reason to revisit Oak.
 
 ## Battles and party safety
 
@@ -79,19 +75,19 @@ Use these as local observations, not a substitute for the live map:
 ## Memory and learning
 
 - Read relevant memory when it could change the next decision. Do not reread the same entry repeatedly without new evidence.
-- Store durable, observed mechanics and discoveries, including the action and resulting state. Mark explanations that have not been tested as hypotheses.
-- Record meaningful failed tests with their exact target and approach. A failed test only establishes that the tested approach failed; do not infer an unsupported cause.
-- Avoid adding a separate memory entry for every blocked tile or repeating facts already recorded. Consolidate meaningful route evidence where appropriate.
-- Check the current skill-library tree before using a skill. If a skill is missing, do not retry it; use a verified skill or a short, map-supported manual move instead.
+- Store durable observed mechanics and discoveries, including the action and resulting state. Mark untested explanations as hypotheses.
+- Record meaningful failed tests with the exact target and approach. A failed approach does not prove the entire route is impossible.
+- Avoid adding a separate memory entry for every blocked tile; consolidate meaningful route evidence.
+- Check the current skill-library tree before using a skill. A missing-skill error means stop using that ID. If a verified skill behaves inconsistently, inspect its stored entry or use a different map-supported approach rather than repeatedly making the same call.
 
 ## Final decision check
 
-Before the final action, answer briefly:
+Before the final action, briefly determine:
 
 - What does the fresh state say about my position and mode?
 - What exact supported objective does this action serve?
 - Has this target or method already failed or been tested?
 - What observable result will verify success?
-- If it fails, what different supported method or objective will I use?
+- If it fails, what different supported method will I use?
 
-Choose the action only when these answers support a useful next step. Do not wait in place, repeat an exhausted check, or make speculative travel. End the turn with the required `press_buttons` or `run_skill` action.
+Then take the action. Do not wait in place, repeat an exhausted check, or make speculative travel.
