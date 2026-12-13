@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Break the current failure or no-progress loop using fresh state and verified tool availability; do not repeat failed calls or speculate about IDs.
+Resolve the current tool failure using fresh state and verified tool or skill availability, without repeating the failed request unchanged.
 
 ## Returns when
 
-Signal completion when progress resumes, a verified recovery action is identified, or the blocker requires orchestrator intervention.
+Signal completion when control is restored and a verified next action is available, or report the exact unresolved tool limitation and current game state.
 
 ## Instructions
 
-Detect and interrupt stagnation caused by repeated tool errors, unchanged coordinates, or circular reasoning. On a failure, record the exact tool, exact ID, and error; do not retry an unchanged failing call. Never guess skill IDs. If a skill was just added but cannot be run, inspect the actual registry and use only a confirmed callable ID. Refresh game state before interpreting an unchanged position, since the prior action may have succeeded or the displayed state may be stale. Distinguish battle context from overworld using fresh state and screen evidence; after a false battle diagnostic, switch strategy rather than repeating the same navigator call. Permit at most one evidence-backed retry after a state refresh, then return a concrete blocker and next safe action.
+Recover from tool and action failures without repeating them blindly. For a 'skill not found' error, stop calling that skill and inspect the available skill registry with process_skill; use only an exact registered ID. For a navigation failure, inspect fresh game state and map data before deciding whether the player moved, entered battle, or remains in place. Record the failed target and failure reason; do not retry the same request unless the state or route evidence has changed. If a tool's reported context conflicts with fresh state, trust the fresh state for the next action and note the discrepancy. Prefer a small controlled action or a reachable intermediate target over another speculative long navigation call.

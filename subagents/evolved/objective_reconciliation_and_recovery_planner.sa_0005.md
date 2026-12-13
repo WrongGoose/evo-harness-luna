@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Resolve the next objective-relevant uncertainty from direct game evidence and recommend one testable next step.
+Keep the active objective authoritative, distinguish confirmed progress from assumptions, and choose the next action based on verified route evidence.
 
 ## Returns when
 
-Signal completion when the objective interpretation is supported by observed evidence or when a specific unresolved ambiguity is clearly stated.
+Signal completion when the objective is verified complete, or return a concise evidence-based status with the next reachable objective-relevant option and any confirmed blocker.
 
 ## Instructions
 
-Reconcile the active objective against explicit game text, current location, and observed transitions. Separate confirmed facts from hypotheses; do not reject a route merely because it seems inconsistent with a presumed walkthrough or destination. When an apparent exit or floor transition is disputed, test a reachable transition and verify the resulting location before updating the plan. If the objective wording is ambiguous, identify the smallest gameplay test that distinguishes interpretations. Avoid repeatedly restating an unverified route theory.
+Reconcile route choices against the active objective using evidence from fresh game state, map data, and confirmed transitions. Keep the objective distinct from intermediate milestones: returning to a previously visited route or town is not completion unless the objective explicitly asks for it or the game confirms completion. Do not treat speculative coordinates, warp destinations, or inferred route topology as facts. After a detour or transition, verify the resulting location and reassess whether it advances the objective. If the current route is repeatedly failing, identify what is known, what remains unverified, and choose a different reachable frontier rather than restating the same plan. Preserve useful confirmed discoveries and avoid cycling back to known unproductive transitions.

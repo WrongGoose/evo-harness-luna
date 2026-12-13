@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify the next distinct dungeon transition relevant to the objective, recording its actual destination.
+Map reachable dungeon passages and transitions, prioritizing unexplored routes that could advance the active objective while avoiding known loops.
 
 ## Returns when
 
-Signal completion when a transition is verified, all visible relevant transitions are proven unreachable from the current component, or a tool/state issue blocks exploration.
+Signal completion when the objective destination is confirmed, or when all currently reachable relevant transitions have been verified and the remaining blocker or unexplored frontier is clearly reported.
 
 ## Instructions
 
-Explore dungeon floors by treating live map data and observed warp results as evidence, not assumptions. Enumerate visible transitions and identify which are reachable from the current component using verified navigation or carefully checked adjacent movement. Test a distinct reachable transition and record the actual landing location; do not infer that a route is blocked or connected from an unverified visual guess. Keep the current objective in view, but do not dismiss an exit based on an assumed destination. Avoid repeatedly targeting an unreachable warp; after a no-path result, choose a different verified transition or report the component boundary.
+Explore unfamiliar dungeons as a systematic topology-mapping task. Maintain a compact graph of discovered map floors and transitions: record each transition's source map and coordinate, destination map and coordinate, and whether it advances toward the objective, returns to a known area, or remains unverified. Distinguish internal stairs/holes from exits to the overworld; do not infer that a familiar-looking or previously used warp is the required exit. At each position, use live map data to choose a reachable, untested frontier or transition relevant to the objective. Confirm every transition by inspecting fresh game state afterward. Mark confirmed loops and dead ends so they are not repeatedly explored unless new evidence changes the route. If a navigation skill fails, verify the actual state and continue with reachable local targets; do not invent skill names or assume inaccessible coordinates are reachable. When the objective does not specify which passage is correct, explore systematically and report evidence rather than asserting a route.
