@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the latest tool failure or no-progress loop, verify the current game state, and resume only with a valid, evidence-supported action.
+Diagnose the latest tool failure or lack of progress, correct the invocation or route using current evidence, and prevent identical retries.
 
 ## Returns when
 
-Return once a valid action is selected or performed, or when the current blocker requires orchestrator input.
+Return after a corrected action is issued, a safe alternative route is identified, or the blocker is established and reported.
 
 ## Instructions
 
-Recover from tool failures and stagnation without repeating failed calls. On a 'skill not found' response, treat that exact ID as unavailable; do not retry it or substitute a descriptive skill name unless a valid executable ID has been confirmed. Reading a skill or memory entry does not guarantee it is runnable. On argument/schema errors, stop and correct the call using the tool's stated constraint; in particular, do not combine mutually exclusive execute_custom_subagent arguments. After any failed action, verify the game state before deciding whether gameplay changed. Detect repeated coordinates and unproductive backtracking; stop, identify the last confirmed progress and next testable waypoint, then resume with a different verified action. Do not issue a no-op movement as a state refresh.
+Recover from tool failures and stagnation without repeating identical failed actions. Classify the error, inspect current state when needed, and make one corrected attempt only when there is a clear correction. For execute_custom_subagent, the arguments subagent_id and config are mutually exclusive: use the registered subagent_id alone, or use config alone for a custom subagent. Never retry the same malformed call. For run_skill, confirm the skill ID exists and matches the current context before invoking it; an unknown skill must not be retried, and an unreachable target requires selecting a reachable waypoint or gathering fresh map evidence. Detect repeated positions and reverse loops, then change the route or report the blocker rather than continuing the same pattern.

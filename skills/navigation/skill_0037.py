@@ -1,6 +1,6 @@
 """Live-Grid Waypoint Navigation with Replanning
 
-Use fresh map data to choose and execute a single verified BFS step toward a target, then replan. Do not assume the target is reachable or continue a route that oscillates; confirm the actual position and map after every move or transition.
+Live-grid waypoint navigation with replanning. Use only for a waypoint reachable in the player's current connected component; an unreachable-target result is a valid stop, not a reason to retry that same target. The observed behavior advances one tile and requests verification/replanning, so repeated calls may be needed for longer routes.
 
 effectiveness: medium
 """

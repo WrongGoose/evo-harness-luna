@@ -1,6 +1,6 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Use live-map BFS to choose and execute exactly one Mt. Moon movement step toward a supplied waypoint. Treat the skill's observed_position and fresh game state as authoritative, verify after every step, and stop to replan if a battle or warp interrupts movement.
+Mt. Moon live-map BFS step navigator. Successfully advanced north through MtMoon1f one verified tile at a time toward a waypoint; recheck position and map after each call.
 
 effectiveness: high
 """

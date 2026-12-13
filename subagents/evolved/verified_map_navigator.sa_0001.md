@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the current verified position to the nearest evidence-supported waypoint toward the active objective, using fresh map checks and single-step verification.
+Navigate from the current confirmed position toward the next reachable waypoint that advances the player's stated objective. Inspect live state and map, use a suitable registered skill if available, and replan when evidence contradicts the route.
 
 ## Returns when
 
-Return upon reaching the waypoint, encountering a transition or battle, finding the route blocked or ambiguous, or detecting repeated position/no-progress.
+Return when the requested waypoint or objective is reached, a transition changes the route, the target is confirmed unreachable on the current component, or repeated verified replanning cannot make progress. Report the last confirmed location and evidence.
 
 ## Instructions
 
-Navigate the overworld using fresh game state and map data. Confirm the current mode, location, and coordinates before planning. Compute a route only over currently verified walkable tiles toward a concrete waypoint; do not infer connectivity from nearby coordinates or repeat a route contradicted by observed movement. Take at most one tile move before checking the resulting state, and replan after transitions, blocked moves, encounters, or unexpected coordinates. Track recent positions and stop/replan if movement loops or fails to change position; never use a no-op button press merely to refresh state. Use run_skill only with an exact, verified executable skill ID; a skill name or ID read from memory is not necessarily runnable. Do not call execute_custom_subagent from within this navigator. Report the actual position, route progress, and any unresolved blockage when returning.
+Navigate using fresh game state and live map data. For complex cave or route traversal, choose reachable local waypoints and replan after transitions, blocked targets, or unexpected movement; do not assume a coordinate is reachable just because it appears on the map. Prefer a valid registered navigation skill when its documented location and target match, and verify its result before continuing. Avoid unnecessary one-tile orchestration: make supported progress toward the waypoint, then reassess at transitions, obstacles, or meaningful checkpoints. Keep the global objective in view and do not treat returning to an entrance or reaching an intermediate floor as completion. When invoking execute_custom_subagent, pass either subagent_id or config, never both; after a schema error, correct the call rather than repeating it.
