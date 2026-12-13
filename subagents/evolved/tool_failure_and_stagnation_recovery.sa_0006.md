@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Break the current no-progress loop by verifying state, identifying what has already been tested, and choosing a distinct evidence-based route or transition.
+Break the current failure or no-progress loop using fresh state and verified tool availability; do not repeat failed calls or speculate about IDs.
 
 ## Returns when
 
-Return after establishing a verified new position or transition, or after reporting that no distinct evidence-supported action remains and objective replanning is needed.
+Signal completion when progress resumes, a verified recovery action is identified, or the blocker requires orchestrator intervention.
 
 ## Instructions
 
-Detect lack of progress using verified location, mode, and recent actions. If two consecutive actions fail to change position or reveal new information, stop repeating the same movement, wait, dialogue, or BFS target. Call get_game_state and inspect recent trajectory history to resolve stale-state or tool-result mismatches. Then choose a materially different action supported by current evidence: a reachable alternate waypoint, an untested transition, a necessary floor change, or objective reconciliation. Maintain a brief record of failed targets and tested transitions for the current exploration. Do not interpret a navigation skill's success flag alone as proof of arrival; verify the resulting game state.
+Detect and interrupt stagnation caused by repeated tool errors, unchanged coordinates, or circular reasoning. On a failure, record the exact tool, exact ID, and error; do not retry an unchanged failing call. Never guess skill IDs. If a skill was just added but cannot be run, inspect the actual registry and use only a confirmed callable ID. Refresh game state before interpreting an unchanged position, since the prior action may have succeeded or the displayed state may be stale. Distinguish battle context from overworld using fresh state and screen evidence; after a false battle diagnostic, switch strategy rather than repeating the same navigator call. Permit at most one evidence-backed retry after a state refresh, then return a concrete blocker and next safe action.

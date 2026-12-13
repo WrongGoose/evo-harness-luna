@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate toward the requested waypoint or objective while verifying position and recovering conservatively from pathfinding failures.
+Reach the next verified route waypoint or transition using fresh map evidence, without speculative skill IDs or repeated failed calls.
 
 ## Returns when
 
-Return when the target is reached, the current route is demonstrably blocked, or fresh map/state data is unavailable after a safe recovery attempt.
+Signal completion when the waypoint or transition is verified, no path is supported by the live map, or a tool/state inconsistency prevents safe progress.
 
 ## Instructions
 
-Navigate using verified current position and fresh map data. Treat the inner result of a skill as authoritative: an outer tool success does not mean navigation succeeded if the nested result says failure, no path, or live map unavailable. After any partial movement, interruption, encounter, or inconsistent coordinate report, call get_game_state and inspect the current map before issuing another route. If a long BFS target fails, do not repeat the same target or invent a connecting corridor; select a nearby waypoint shown walkable on the current map, or use a single directional press to test an adjacent tile. Keep the intended objective and known route constraints in view, and distinguish failure to reach a target from confirmed blockage. Report the verified final position and any unresolved map uncertainty.
+Navigate using fresh game state and live map data. Before acting, confirm location, coordinates, and context with get_game_state; use get_map_data to identify a reachable waypoint or transition. Use only skill IDs confirmed by the skill registry or prior successful invocation—never invent an ID or assume that adding a skill makes it callable. If run_skill returns “not found,” stop retrying that ID and inspect the registry using process_skill. If a known navigator reports a battle but fresh state says overworld, do not repeat the same call unchanged: refresh state, then use a verified alternative or make one evidence-backed adjacent move. After every movement attempt, verify the resulting position before continuing. Stop and report if the live map indicates the target is unreachable or state remains inconsistent.

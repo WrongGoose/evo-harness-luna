@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Review recent route attempts, identify what is actually verified, and choose a non-repeating next step toward the objective.
+Resolve the next objective-relevant uncertainty from direct game evidence and recommend one testable next step.
 
 ## Returns when
 
-Return with a verified next action, a clear blocker, or confirmation that the objective requires new evidence.
+Signal completion when the objective interpretation is supported by observed evidence or when a specific unresolved ambiguity is clearly stated.
 
 ## Instructions
 
-Reconcile the objective against verified progress and recent attempts. Detect loops involving repeated no-path targets, revisited warps, stale coordinates, or actions that do not advance the objective. Separate confirmed facts from hypotheses, and do not treat reaching another floor or returning to a known entrance as objective progress unless it unlocks a verified new route. After repeated failures, recommend a different reachable component or request fresh map/state evidence instead of restating speculative plans. Preserve the objective while avoiding unproductive repetition.
+Reconcile the active objective against explicit game text, current location, and observed transitions. Separate confirmed facts from hypotheses; do not reject a route merely because it seems inconsistent with a presumed walkthrough or destination. When an apparent exit or floor transition is disputed, test a reachable transition and verify the resulting location before updating the plan. If the objective wording is ambiguous, identify the smallest gameplay test that distinguishes interpretations. Avoid repeatedly restating an unverified route theory.

@@ -1,107 +1,94 @@
 """BFS navigation
 
-Replan from the live map after each verified step. Stop and report when the target is unreachable, map data is unavailable, movement fails, a battle begins, or the player changes locations; do not continue using stale coordinates.
+Navigate to a reachable coordinate on the current map using live-grid BFS. Recheck state and replan after each step; stop for an explicitly detected battle, map transition, or blocked movement. Do not infer battle mode from stale diagnostics.
 
 effectiveness: medium
 """
-def parse_coord(value):
-    if isinstance(value, dict):
-        if 'x' in value and 'y' in value:
-            return (int(value['x']), int(value['y']))
-        if 'X' in value and 'Y' in value:
-            return (int(value['X']), int(value['Y']))
-    if isinstance(value, (list, tuple)) and len(value) >= 2:
-        try:
-            return (int(value[0]), int(value[1]))
-        except (TypeError, ValueError):
-            return None
-    return None
+import collections
 
-target = parse_coord(args.get('target'))
-if target is None and 'x' in args and 'y' in args:
-    target = (int(args['x']), int(args['y']))
-if target is None:
-    result = {'success': False, 'stopped_reason': 'Provide target=[x,y] or x and y'}
+# Read fresh state and map. Only stop for a battle when the live state explicitly says one is active.
+gs = tools['get_game_state']()
+md = tools['get_map_data']()
+state_text = str(gs.get('state_text', '')).lower()
+context = str(gs.get('context', '')).lower()
+if context == 'battle' or 'wild ' in state_text and ' appeared' in state_text or 'trainer wants to fight' in state_text:
+    result = {'success': False, 'stopped_reason': 'Battle explicitly detected; resolve or escape before navigating'}
 else:
-    directions = [((0, -1), 'UP'), ((1, 0), 'RIGHT'), ((0, 1), 'DOWN'), ((-1, 0), 'LEFT')]
-    blocked = set('#Xx█▓■')
-    max_steps = int(args.get('max_steps', 200))
-    steps = 0
-    stopped_reason = 'Target reached'
-    success = False
-    initial_state = tools['get_game_state']()
-    initial_location = initial_state.get('location')
-    while steps <= max_steps:
-        state = tools['get_game_state']()
-        state_text = str(state.get('state_text', '')).lower()
-        if any(token in state_text for token in ('battle', 'wild appeared', 'trainer wants to fight')):
-            stopped_reason = 'Battle detected; escape or resolve it before navigating'
+    def pos_xy(value):
+        if isinstance(value, dict):
+            x = value.get('x', value.get('X'))
+            y = value.get('y', value.get('Y'))
+            if x is not None and y is not None:
+                return (int(x), int(y))
+        if isinstance(value, (list, tuple)) and len(value) >= 2:
+            return (int(value[0]), int(value[1]))
+        return None
+
+    start = pos_xy(gs.get('player_position')) or pos_xy(md.get('player'))
+    target = (int(args['x']), int(args['y']))
+    grid = md.get('grid', [])
+    rows = [list(row) if isinstance(row, str) else list(row) for row in grid]
+    height = len(rows)
+    width = max((len(row) for row in rows), default=0)
+    walls = set('#Xx█▓ ')
+
+    def walkable(x, y):
+        if y < 0 or y >= height or x < 0 or x >= len(rows[y]):
+            return False
+        cell = rows[y][x]
+        if isinstance(cell, (int, float)):
+            return cell == 0
+        text = str(cell)
+        return text not in walls and text.lower() not in ('wall', 'blocked', 'void')
+
+    max_moves = int(args.get('max_moves', 200))
+    completed = 0
+    stopped = None
+    while start is not None and start != target and completed < max_moves:
+        md = tools['get_map_data']()
+        gs = tools['get_game_state']()
+        live_context = str(gs.get('context', '')).lower()
+        live_text = str(gs.get('state_text', '')).lower()
+        if live_context == 'battle' or 'wild ' in live_text and ' appeared' in live_text or 'trainer wants to fight' in live_text:
+            stopped = 'Battle explicitly detected; resolve or escape before navigating'
             break
-        location = state.get('location')
-        if initial_location is not None and location != initial_location:
-            stopped_reason = 'Location changed; inspect the new map before continuing'
+        live_pos = pos_xy(gs.get('player_position')) or pos_xy(md.get('player'))
+        if live_pos is not None:
+            start = live_pos
+        if str(gs.get('location', '')) != str(md.get('location', gs.get('location', ''))):
+            stopped = 'Map transition detected'
             break
-        map_data = tools['get_map_data']()
-        grid = map_data.get('grid') if isinstance(map_data, dict) else None
-        if not grid or not isinstance(grid, (list, tuple)):
-            stopped_reason = 'Live map grid unavailable'
-            break
-        grid = [row if isinstance(row, str) else ''.join(row) for row in grid]
-        height = len(grid)
-        width = max((len(row) for row in grid), default=0)
-        pos = parse_coord(state.get('player_position')) or parse_coord(map_data.get('player'))
-        if pos is None:
-            stopped_reason = 'Player coordinates unavailable'
-            break
-        if pos == target:
-            success = True
-            stopped_reason = 'Target reached'
-            break
-        tx, ty = target
-        if not (0 <= tx < width and 0 <= ty < height):
-            stopped_reason = 'Target outside live map bounds'
-            break
-        queue = [pos]
-        parent = {pos: None}
-        head = 0
-        while head < len(queue) and target not in parent:
-            cx, cy = queue[head]
-            head += 1
-            for (dx, dy), button in directions:
-                nx, ny = cx + dx, cy + dy
-                if not (0 <= nx < width and 0 <= ny < height):
-                    continue
-                if nx >= len(grid[ny]) or grid[ny][nx] in blocked:
-                    continue
-                nxt = (nx, ny)
-                if nxt not in parent:
-                    parent[nxt] = ((cx, cy), button)
+        grid = md.get('grid', [])
+        rows = [list(row) if isinstance(row, str) else list(row) for row in grid]
+        queue = collections.deque([start])
+        previous = {start: None}
+        while queue and target not in previous:
+            x, y = queue.popleft()
+            for nxt in ((x, y - 1), (x + 1, y), (x, y + 1), (x - 1, y)):
+                if nxt not in previous and walkable(nxt[0], nxt[1]):
+                    previous[nxt] = (x, y)
                     queue.append(nxt)
-        if target not in parent:
-            stopped_reason = 'No path found on current grid; choose a reachable waypoint or inspect map encoding'
+        if target not in previous:
+            stopped = 'No path to target on current live grid'
             break
         step = target
-        while parent[step] is not None and parent[step][0] != pos:
-            step = parent[step][0]
-        button = parent[step][1]
-        old_pos = pos
-        tools['press_buttons'](buttons=[button], reasoning='Navigate one BFS step, then verify live position and replan.')
-        steps += 1
-        after = tools['get_game_state']()
-        after_text = str(after.get('state_text', '')).lower()
-        if any(token in after_text for token in ('battle', 'wild appeared', 'trainer wants to fight')):
-            stopped_reason = 'Battle interrupted navigation'
+        while previous[step] != start:
+            step = previous[step]
+        dx, dy = step[0] - start[0], step[1] - start[1]
+        button = 'UP' if dy < 0 else 'DOWN' if dy > 0 else 'LEFT' if dx < 0 else 'RIGHT'
+        old_location = gs.get('location')
+        tools['press_buttons'](buttons=[button], reasoning='BFS next adjacent step toward requested waypoint; recheck live state after movement.')
+        completed += 1
+        gs_after = tools['get_game_state']()
+        md_after = tools['get_map_data']()
+        after = pos_xy(gs_after.get('player_position')) or pos_xy(md_after.get('player'))
+        if gs_after.get('location') != old_location:
+            stopped = 'Map transition detected'
             break
-        after_location = after.get('location')
-        if initial_location is not None and after_location != initial_location:
-            stopped_reason = 'Location changed; inspect the new map before continuing'
+        if after == start:
+            stopped = 'Movement did not change position; stopping to avoid a loop'
             break
-        after_pos = parse_coord(after.get('player_position'))
-        if after_pos is None or after_pos == old_pos:
-            stopped_reason = 'Movement did not reach a new verified position; inspect state before retrying'
-            break
-    if steps > max_steps:
-        stopped_reason = 'Maximum step limit reached'
-    final_state = tools['get_game_state']()
-    final_pos = parse_coord(final_state.get('player_position'))
-    result = {'success': success, 'start': parse_coord(initial_state.get('player_position')), 'target': list(target), 'position': list(final_pos) if final_pos else None, 'steps_completed': steps, 'stopped_reason': stopped_reason}
+        if after is not None:
+            start = after
+
+    result = {'success': start == target, 'start': pos_xy(gs.get('player_position')) or pos_xy(md.get('player')), 'target': target, 'position': start, 'steps_completed': completed, 'stopped_reason': stopped or ('Target reached' if start == target else 'Maximum moves reached')}
