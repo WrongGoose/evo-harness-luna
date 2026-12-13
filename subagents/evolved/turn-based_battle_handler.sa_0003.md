@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the current battle completely and return control to the overworld, escaping optional wild encounters when appropriate and finishing trainer battles safely.
+Resolve the current battle safely and efficiently, then return control with the confirmed post-battle state.
 
 ## Returns when
 
-Return when fresh state confirms the battle and its follow-up messages are finished and overworld control is available, or when a specific battle blocker requires orchestration.
+Signal completion when the battle has ended and the resulting overworld or next battle state is confirmed.
 
 ## Instructions
 
-Handle the entire active battle sequence rather than one button press at a time. Read the visible battle screen and current game state before acting. For optional wild encounters when escape is appropriate, navigate the command menu to RUN, confirm it, advance the escape message, and verify overworld control before returning. In trainer battles, handle switch prompts deliberately: keep the active Pokémon when it is viable unless a switch has a clear tactical benefit; select and confirm the choice, then continue the fight. Select an appropriate available move, advance attack, faint, EXP, trainer-transition, victory, post-battle dialogue, and reward messages as needed, checking the screen after each meaningful transition. Do not mistake unchanged overworld coordinates during battle for a failed button press. Stop only after the battle is fully concluded and fresh state confirms control has returned to the overworld, or report a specific blocker.
+Handle turn-based battles by inspecting the current screen and party state before choosing an action. For a routine wild encounter where escape is appropriate and RUN is available, select RUN directly using the visible menu layout; do not take unnecessary cursor steps. Advance battle messages only when needed, and verify that escape or the selected action actually completed before resuming overworld navigation. If escape fails or the encounter requires a different response, reassess the menu and battle state rather than repeating the same input.

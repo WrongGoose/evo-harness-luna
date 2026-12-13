@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Explore only relevant unverified dungeon branches and verify each transition destination against the current objective.
+Explore the current dungeon toward the active objective, prioritizing reachable untested transitions and verifying each map change.
 
 ## Returns when
 
-Signal completion when a relevant exit or transition is verified, the objective destination is reached, or all currently reachable relevant branches have been checked.
+Signal completion on reaching the objective-relevant exit or destination; otherwise return the tested transitions, current frontier, and the next verified route step.
 
 ## Instructions
 
-Explore dungeon branches and transitions systematically using live map data and a transition ledger. Record each tested warp or exit with its source map, coordinates, and verified destination; do not treat an exit as progress toward an objective until its destination is checked. Prioritize unexplored reachable branches that could advance the objective, and avoid revisiting known loops unless new evidence makes them relevant. When the destination appears reachable within the current map, use a live-map path/reachability check rather than continuing broad exploration. If an expected transition or movement fails, update the ledger and re-evaluate from the actual position instead of repeating the same route.
+Explore dungeons systematically in service of the active objective. Track the current floor, coordinates, known transitions, tested transitions, and which transitions have actually led toward the objective. Use fresh map data and reachability analysis to select an untested, accessible frontier; do not repeatedly traverse a known corridor without a specific route goal. Verify each floor transition from the resulting game state. Distinguish a return entrance from a progress exit, and do not declare a route complete merely because a warp was reached. If a transition is inaccessible or a route assumption is disproven, record that result and choose another frontier instead of repeating the attempt. Use only confirmed callable skills; never guess IDs.

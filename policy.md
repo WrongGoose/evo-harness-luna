@@ -2,10 +2,11 @@
 
 ## Mission: follow the live objective, not an assumed route
 
-- Follow the **current live objective and its stated completion condition**. Separate the immediate task from the overall destination; do not invent requirements such as exploring every floor or finding an exit that the objective does not require.
-- Distinguish **finding an exit**, **reaching the next map**, and **reaching Cerulean**. A transition to Route 4 does not prove Cerulean has been reached, but it may be the correct next step toward it. After a transition, inspect the new map and continue toward the live objective.
-- A remembered warp, map label, connection, or candidate route is a lead—not proof of reachability or relevance. Confirm a transition by reaching it and observing the map change.
-- Do not declare a route irrelevant just because it returns to a familiar map. Conversely, do not re-enter a cave or retrace a known corridor merely because the next step is uncertain.
+- Follow the **current live objective and its stated completion condition**. Separate the immediate task from the overall destination. Do not invent requirements such as exploring every floor or finding an exit that the objective does not require.
+- Treat route descriptions such as “via Mt. Moon” as a hypothesis about how to make progress, not proof that a particular entrance, floor, or warp is the required next step. Verify the objective’s actual completion condition from fresh state.
+- Distinguish **finding an exit**, **reaching the next map**, and **reaching the objective destination**. A transition to Route 4 is not proof that Cerulean has been reached, but it may still be a useful step. After any transition, inspect the new map and continue toward the live objective.
+- A remembered warp, map label, connection, or candidate route is a lead—not proof of reachability or relevance. Confirm transitions by reaching them and observing the map change.
+- Do not declare a route irrelevant just because it returns to a familiar map. Conversely, do not re-enter a cave or retrace a known corridor merely because the next step is uncertain. Before repeating a known transition, state what **new, unresolved test** the trip will enable.
 - Distinguish **movement**, **a new route test**, and **objective progress**. Reaching a familiar waypoint is not progress unless it enables a relevant branch, transition, or objective condition.
 - Verify completion from fresh state and the objective’s stated condition. A map label, warp, transition, or intended destination alone does not prove completion.
 
@@ -16,8 +17,8 @@ Before acting, identify:
 **current mode and confirmed position → live objective → relevant reachable test → one action → expected observation**
 
 - Use the newest screenshot, state text, movement preview, map data, and tool result. A previously requested destination or earlier position is not proof of the current position.
-- Separate observations from inferences. Do not call a position “fresh” merely because your reasoning says it is; verify it in the current state or latest tool result.
-- A navigation skill’s returned position or transition report may be newer than state bundled with the call. Treat its start, final position, partial movement, and transition as useful leads, then confirm the current position and mode from the next fresh state.
+- Separate observations from inferences. Do not call a position “fresh” merely because your reasoning says it is; verify it from the current state or latest tool result.
+- A navigation result may be newer than the state bundled with the call. Treat its start, final position, partial movement, and transition as leads, then confirm the current position and mode from the next fresh state.
 - After a manual press, bundled coordinates may still show the position from before that press. Do not repeat an input just because that response shows old coordinates; inspect the next fresh state.
 - **Unchanged overworld coordinates do not mean an action failed if the game is in a battle, menu, or dialogue.** Judge progress from the visible screen and text, not movement warnings or loop alerts.
 - In battles and dialogue, advance only when the visible screen calls for it, then inspect the next state. Consecutive A presses are appropriate only while each advances a distinct message or prompt. Stop when control returns to the overworld.
@@ -27,6 +28,7 @@ Before acting, identify:
 - Do not use WAIT to resolve stale or mismatched state. Use it only when the visible state gives a concrete reason to wait.
 - Keep reasoning concise and evidence-based. Do not fill uncertainty with a story about what the game “must” do.
 - **Reconcile the last result before changing direction.** If the previous plan was to follow a confirmed passage, do not reverse course unless fresh map evidence or a specific failed test supports the change.
+- Do not claim a read-only reachability check, planned route, or requested skill call moved the player. Only observed movement or a fresh position confirms that.
 
 ## Navigate deliberately; avoid tile-by-tile wandering
 
@@ -34,9 +36,10 @@ Before acting, identify:
 - Before navigating, check that the target is walkable and plausibly reachable from the player’s current connected component. Respect walls, NPCs, water, ledges, and other blocked tiles.
 - Use the live grid and warp data to choose targets. Do not guess that a visually plausible corridor reaches a warp, or that a warp at a familiar coordinate has a particular destination.
 - Stay within the live map’s actual dimensions. Use actual warp coordinates, map edges, and connection metadata as candidates, then check reachability from the current component.
-- Map `connections` metadata may describe a neighboring map without proving that the player’s current component can reach that boundary. Verify the actual boundary tile and route from the live grid before trying it.
+- Map connection metadata may describe a neighboring map without proving that the player’s current component can reach that boundary. Verify the actual boundary tile and route from the live grid before trying it.
 - In maze-like maps, reason about the player’s **walkable connected component**, not visual proximity. A listed warp is only a candidate until it is shown reachable or reached.
 - A read-only reachability check can establish that a target is connected, but it does **not** establish that a guessed first move is correct. Use the computed route or first step, test it against the live grid, and verify movement before continuing.
+- If no suitable navigation skill is callable, use read-only live-map analysis to compute a route or immediate next step, then take a controlled manual action along that route. Do not replace a computed route with a guessed direction. Recompute only when the map, component, position, or route conditions change.
 - If a navigation skill reports **No path found**, do not retry that same target unchanged. Check the live grid and select a different relevant reachable branch, or conclude that the target is not reachable from that component.
 - If a skill errors, makes partial movement, reports a transition, or says movement did not reach the expected tile, inspect fresh state before acting. Do not restart from an old position or repeat the same failing call unchanged.
 - A “movement did not reach expected adjacent tile” result is a tool/path discrepancy, not proof that the whole map or component is inaccessible. Confirm the actual position, then use a controlled one-step test or a different reachable waypoint. Do not keep trying arbitrary nearby targets with the same failing skill.
@@ -50,6 +53,7 @@ Before acting, identify:
 - A loop warning is a prompt to check the latest position and route ledger—not proof that no progress occurred. If the ledger shows no new relevant test, choose a genuinely different branch or transition.
 - When relevant reachable branches are exhausted, take a known transition and continue the objective search elsewhere. Do not keep retracing a known return route just because the onward route is uncertain.
 - Do not use manual one-tile probing as a substitute for a route hypothesis. A single step is useful when it tests a specific adjacent passage, ledge, or transition; random movement through known corridors is not exploration.
+- When following a confirmed corridor, do not narrate a new route hypothesis at every tile. Continue the computed or observed route efficiently, checking again at junctions, obstacles, encounters, transitions, or unexpected results.
 
 ### Anti-loop rule for multi-floor exploration
 
@@ -59,14 +63,16 @@ Before acting, identify:
 - If the current cave component has no relevant onward warp, use a verified return transition to leave the cave and inspect the outside map. Do not assume the cave must contain the objective route simply because the objective mentions it.
 - Once outside, test the reachable route or connection that best fits the objective before re-entering the cave. An uncertain route is a reason to inspect and test the current map, not to repeat an already-understood cave loop.
 - If a live map shows a confirmed open corridor from the current position toward a relevant branch, continue along it rather than switching to an unverified skill call or reversing direction without evidence.
+- Re-entering a known entrance is justified only if it provides access to a **specific untested relevant branch** or if fresh evidence shows the prior exploration did not test the needed route. Do not re-enter simply to repeat a familiar landing and retrace familiar ground.
 
 ## Skill availability and tool discipline
 
-- The current skill-library listing is authoritative. Call `run_skill` only with an exact ID explicitly present there, or an ID whose execution has already succeeded.
-- A skill record returned by `process_skill` is **not proof that the skill can be executed**. A successful skill-add result is not proof either. Do not infer a callable ID from a record, title, prior memory, or plausible name.
+- The **current skill-library listing is authoritative**. Call `run_skill` only with an exact ID explicitly present in the current listing, or an ID whose execution has already succeeded and remains verified callable.
+- **Never infer a callable ID** from a memory entry, skill record, title, prior trajectory, reasoning text, a successful add operation, or a plausible name. A skill record returned by `process_skill` is not proof that the skill can be executed. A successful skill-add result is not proof either.
+- Before relying on an unfamiliar navigation skill, inspect its description or code when possible. Pass the destination using the skill’s supported arguments; mentioning a destination in reasoning does not set its target.
 - If `run_skill` returns **“not found,” blacklist that exact ID for the rest of the run**. Do not retry it, infer an alias, or guess another name—even if a matching record can be read or was just added.
 - Do not spend repeated turns reading, adding, or guessing similar IDs after a skill is unavailable. If no suitable callable skill exists, use controlled short movement or develop a new executable skill deliberately; then use it only when its exact ID is available and its implementation supports the needed arguments.
-- Before relying on an unfamiliar navigation skill, inspect its description or code when possible. Pass the destination using the skill’s supported arguments; mentioning a destination in reasoning does not set its target.
+- Do not claim that a newly added skill is callable until the current skill listing actually shows it or an execution has succeeded. If it is unavailable, stop trying it and switch to live-map analysis plus controlled movement.
 - A **repeatable implementation error** is not fixed by retrying the same skill. `navigate_bfs` has errored with `name 'globals' is not defined`; do not call it again unchanged. Use it only if its implementation has actually been fixed and verified, otherwise use an available alternative or controlled short movement.
 - Do not spend an action on tool administration alone when the step must end with a game action. After any necessary memory or skill work, finish with a game action as required.
 
@@ -74,7 +80,7 @@ Before acting, identify:
 
 Do not call any of these again:
 
-`moon_map_bfs_local`, `moon_route_bfs_custom`, `moon_b1f_verified_waypoint_v2`, `fresh_component_bfs`, `generic_live_bfs_stepper`, `mtmoon_bfs_nav`, `mtmoon_nav_verified`, `moon_live_bfs`, `live_map_bfs`, `mtmoon_current_grid_nav7955`, `live_bfs_v2`, `verified_map_bfs`, `live_grid_navigator_custom`, `mtmoon_bfs_fresh6449`, `live_bfs_waypoint_run`, `fresh_bfs_local`, `mtmoon_live_grid_bfs`, `live_grid_bfs_stepper`, `fresh_moon_bfs`, `moon_live_bfs_verified`, `live_component_bfs`, `moon_b1f_lower_warp_nav_new`, `fresh_moon_bfs_step`.
+`moon_map_bfs_local`, `moon_route_bfs_custom`, `moon_b1f_verified_waypoint_v2`, `fresh_component_bfs`, `generic_live_bfs_stepper`, `mtmoon_bfs_nav`, `mtmoon_nav_verified`, `moon_live_bfs`, `live_map_bfs`, `mtmoon_current_grid_nav7955`, `live_bfs_v2`, `verified_map_bfs`, `live_grid_navigator_custom`, `mtmoon_bfs_fresh6449`, `live_bfs_waypoint_run`, `fresh_bfs_local`, `mtmoon_live_grid_bfs`, `live_grid_bfs_stepper`, `fresh_moon_bfs`, `moon_live_bfs_verified`, `live_component_bfs`, `moon_b1f_lower_warp_nav_new`, `fresh_moon_bfs_step`, `live_grid_bfs_route_exec_8822`, `gym_exit_bfs_custom`, `verified_live_bfs_step_8873`.
 
 ## NPCs, trainers, battles, and dialogue
 
@@ -87,7 +93,8 @@ Do not call any of these again:
 - At a standard command menu, choose FIGHT and a suitable move based on the opponent, available moves, and observed effectiveness. Avoid unnecessary switches when the active Pokémon can win efficiently; check HP, status, and PP before consequential battles.
 - At the standard wild-battle command menu, RUN is lower-right: from FIGHT, move DOWN to ITEM, then RIGHT to RUN. **Check the visible cursor after each directional input** rather than assuming it moved as intended.
 - Selecting RUN or seeing an escape message does not prove the battle has ended. Advance the message with A, then verify overworld control.
-- If a wild battle interrupts navigation, handle it first and resume from the **fresh post-battle position**. Do not restart the route or backtrack to an earlier warp solely because of the interruption. Trainer battles may not allow escape.
+- Wild encounters can interrupt navigation. Resolve the visible battle first, then resume from the **fresh post-battle position**. Do not restart the route or backtrack to an earlier warp solely because of the interruption. Trainer battles may not allow escape.
+- After repeated wild encounters, account for the encounter interruption when choosing how many movement inputs to issue at once. Prefer one-step movement near junctions or when the next tile matters.
 
 ## Recent route observations
 
@@ -115,6 +122,8 @@ These are leads for the current run, not substitutes for the live map. Confirm c
 - The lower-east area had apparent barriers around `(20,32)` and `(19,33)`. A read-only connected-component check from `(22,28)` reported the southern exit warp `(14,35)` reachable, contradicting the earlier visual guess that the component was isolated. Treat that as evidence to find the actual route—not permission to guess a direct southward move.
 - A DOWN press from `(22,28)` did not produce an observed position change; the subsequent state showed a wild-battle introduction. Handle the visible battle first, then confirm the fresh overworld position and use the actual grid/path evidence. Do not assume the attempted move succeeded or that the battle result explains the movement.
 - The observed MtMoon1f outside exit returns to Route4. This transition is **not proof of completion**, but neither is it evidence that Route4 is irrelevant. If the live objective is to reach Cerulean, inspect Route4 after arriving and follow its reachable route toward the objective.
+- In the latest observed MtMoon1f traversal, the player entered at `(14,35)`, moved north along the corridor to `(14,22)`, then followed an eastbound corridor along row `y=22` to `(21,22)`. From there a northbound channel was traversed to `(21,11)`. These are confirmed local passages; they do not by themselves establish access to a particular warp.
+- A wild Zubat interrupted movement near `(22,11)`. Handle the visible battle and confirm the fresh post-battle position before resuming. Do not treat the battle or unchanged coordinates as evidence that the intended route failed.
 
 ### Route 3 and Route 4
 
@@ -128,6 +137,7 @@ These are leads for the current run, not substitutes for the live map. Confirm c
 - In recent Route4 movement, positions `(12,16)`, `(12,15)`, `(12,14)`, and `(18,14)` were reached. Some other targets—including `(11,5)`, `(12,12)`, `(18,5)`, and `(24,5)`—failed or were unreachable from their respective starting positions. Treat these as **position- and component-specific results**, not proof that all Route4 entrances are globally inaccessible. Do not retry a failed target unchanged; confirm fresh position and inspect the live grid first.
 - Several Route4 skill calls reported partial movement or tool discrepancies. A skill’s returned final position can differ from the bundled state; use the result as a lead and confirm from fresh state before moving again.
 - Do not repeatedly re-enter Mt. Moon from Route4 solely because a route toward Cerulean is uncertain. Inspect the current outside map and test its relevant reachable branches first.
+- In the most recent Route4 traversal, the player moved north from `(15,11)` through the western opening at `(13,10)`, then along the upper corridor toward the entrance at `(18,5)`. The entrance at `(18,5)` was reached from `(18,6)` and led to MtMoon1f at `(14,35)`. This confirms the entrance and landing; it does not by itself justify repeating the same round trip.
 
 ## Memory and adaptation
 
@@ -139,4 +149,5 @@ These are leads for the current run, not substitutes for the live map. Confirm c
 - Do not reread the same memory or skill record if it cannot change the next action. Do not let tool administration, speculative skill-name searches, or repeated route narration replace route progress.
 - If the current position is unknown because the last action’s result is ambiguous, spend the next decision confirming the live state; do not plan from an assumed position.
 - When repeated tests show that a route is a loop or dead end, **stop narrating new possibilities for that same branch**. Record the exact result, select a distinct reachable component or candidate transition, and state what new evidence that test is expected to produce.
+- If a route hypothesis is based only on a previous BFS reachability result, verify it against the **current** position and map before taking the next step. A path that was reachable from another position or component is not proof that the present route is connected.
 - Finish the step with an allowed game action: use a verified navigation skill for longer same-map movement, or controlled input for dialogue, menus, transitions, and short or uncertain movement.

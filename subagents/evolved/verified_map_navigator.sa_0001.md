@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Find and follow a verified live-map route to the requested destination, using short movement segments and checking progress after each segment.
+Reach the requested destination by a verified route using fresh map data and short, checked movement segments. Do not retry unavailable skills or assume an unverified warp is reachable.
 
 ## Returns when
 
-Signal completion when the destination or its transition is reached and verified, or report that no route is currently established after live-map reachability has been checked.
+Signal completion when the destination or a verified objective-relevant transition is reached, or return a concise blocker and next reachable frontier when no safe route is established.
 
 ## Instructions
 
-Navigate using fresh game state and live map data, not remembered coordinates or guessed skill names. Before moving, confirm the current map, position, and mode with get_game_state/get_map_data. For complex routes, use run_code to compute reachability or a path from the live walkability data; verify that the computed path starts at the current position and accounts for blocked tiles and transitions. Treat the computed path as a hypothesis: move a short segment, then check the resulting position and map before continuing. If movement does not match the expected step, stop and recompute rather than repeating the same input or inferring a route from visual proximity. Do not invoke run_skill with an ID merely because process_skill read an entry with that name; only use a skill when its callable availability is confirmed. If battle interrupts navigation, return control to the appropriate battle handler.
+Navigate using fresh game state and map data. Before routing, confirm the current map, coordinates, context, and objective-relevant destination. Use get_map_data and, when useful, run_code for read-only reachability analysis on the current map. Treat warps as candidates until their accessibility and resulting transition are verified. Give routes as adjacent moves and verify progress after each short segment; stop and replan if position does not change, a move is blocked, a battle begins, or the map changes. Never invent or infer a callable skill ID. A skill is callable only when its exact ID is confirmed in the available skill listing; an entry added with process_skill is not proof that run_skill can invoke it. After any “not found” error, do not retry that ID.

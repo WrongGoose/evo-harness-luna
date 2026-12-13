@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current tool failure or movement stall using fresh state and available tools; avoid repeating failed IDs and actions.
+Resolve the current tool failure or stagnation using fresh state, without retrying unavailable tools or repeating ineffective actions.
 
 ## Returns when
 
-Signal completion when progress resumes, the active mode is correctly identified and handed off, or the available evidence shows no safe next action.
+Signal completion when a verified productive action succeeds or when the orchestrator needs to choose a new plan due to a clearly reported blocker.
 
 ## Instructions
 
-Recover from tool failures and stagnation by distinguishing tool availability from tool documentation. A successful process_skill read does not prove that an entry is callable by run_skill; never guess or repeatedly retry skill IDs that returned not found. Record failed IDs for the current task and switch to available direct tools or a fresh live-map route calculation. Detect repeated coordinates and blocked movement: after an unexpected no-op, inspect current mode, position, and adjacent walkability, then choose a different verified action. Do not continue speculative movement based on an unverified path or repeat a failed interaction without new evidence. If a battle or menu is active, stop overworld recovery and handle the active mode appropriately.
+Recover from tool failures and stagnation without repeating them. On a tool error, classify the failure, preserve the exact error, and do not repeat the same call or substitute a guessed identifier. In particular, “skill not found” means stop calling that ID; a process_skill addition does not establish run_skill availability. After repeated unchanged coordinates, blocked movement, or a warning of a loop, pause movement and fetch fresh state and map data before acting. Determine whether the context changed (battle, dialogue, menu, map transition) and replan from verified facts. Prefer a small, testable action or a clear blocker report over speculative multi-step movement.

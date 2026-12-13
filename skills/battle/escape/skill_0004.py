@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle by advancing the intro, selecting RUN from the battle menu, confirming the escape, and dismissing the success message before resuming overworld navigation.
+Escape a wild battle and resume the route: advance the encounter message, select RUN from the battle menu, confirm the escape message, then verify overworld state before moving again. This sequence successfully escaped a Mt. Moon Zubat encounter.
 
 effectiveness: high
 """
