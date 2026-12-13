@@ -1,3 +1,3 @@
 # Lower corridor and confirmed B1F return warp
 
-MtMoonB2f lower corridor: from (25,24), follow the verified route down to (25,26), then west along y=26 to (15,26) and south onto the B1F transition at (15,27). This lands on MtMoonB1f at (13,27). Wild Geodude encounters can interrupt navigation; verify state and replan after escaping. The route onward from the B1F landing was not confirmed in this run.
+The B1F warp at (13,27) lands on B2F at (15,27), which returns to B1F rather than leading toward Cerulean. In the explored lower/eastern B2F region, row 27 connects west from around (28,27) toward (15,27). A live-grid reachability check from (28,24) found this return warp reachable but the other listed B2F warps disconnected. No Cerulean exit has been verified from this component.

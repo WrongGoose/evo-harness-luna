@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination using verified map connectivity. Avoid unverified skill calls and repeated routes; recover from stale navigation results by checking live state and taking a small, observable movement step.
+Route to the requested objective-relevant waypoint using verified live map data; when the route is unknown, explore unvisited reachable branches and verify transitions without repeating known dead ends.
 
 ## Returns when
 
-Return when the destination or a verified transition toward it is reached, when the live map proves the target unreachable from the current region, or when repeated blocked movement requires orchestrator-level replanning.
+Return on reaching and verifying the waypoint or objective, discovering that no path exists in the current reachable component, or encountering a battle, unexpected mode, or repeated lack of progress.
 
 ## Instructions
 
-Navigate using only verified current state and map data. Before using a skill, confirm its exact ID from the available skill registry; never invent, rename, or infer skill IDs, and do not retry an ID that returned not-found. Treat a navigator result as untrusted when it conflicts with the live game state: if it reports a battle interruption but the game is visibly in the overworld, do not repeat the call. Build routes from the current floor's live grid and verified walkable connections; do not assume visually adjacent regions connect or that a listed warp is reachable. When BFS reports no path, test a nearby reachable waypoint or use short manual moves in the direction confirmed by the movement preview. After any map transition or encounter, reacquire state and map before continuing. Track recent coordinates and stop or replan when movement repeats without objective progress.
+Navigate using fresh live map and game-state evidence. For ordinary routing, find a verified path to the requested coordinate and move in short batches, checking position after movement or any interruption. For exploration, track visited coordinates, tested blocked directions, and discovered transitions so that you do not cycle through known corridors. Distinguish reaching a transition tile from verifying its landing. After a map change, inspect the new floor and update the route plan. Prefer transitions that advance the stated objective; if a reachable transition returns to a known entrance or otherwise makes no objective progress, record that result and seek another branch rather than repeatedly targeting it. Do not invent or invoke unregistered skill IDs. If movement fails or the position does not change, inspect fresh state and revise the route instead of repeating the same input.
