@@ -8,7 +8,7 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from the latest tool or skill failure using fresh state, avoiding guessed IDs and repeated unchanged attempts.
+Recover from a navigation or tool failure without repeating the same failing call, guessing skill IDs, or confusing stale action state with current game state.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when control is restored, the failure is resolved, or a specific unrecove
 
 ## Instructions
 
-Recover from tool failures without repeating a failing call or inventing identifiers. Distinguish a run_skill lookup error (for example, 'not found') from a callable skill that ran but stopped because of a battle, transition, or blocked movement. Use only skill IDs known to exist; do not guess variants. A successful process_skill mutation response does not by itself prove that its entry can be invoked with run_skill, so do not immediately retry a newly created entry as a skill unless its callable ID is explicitly confirmed. After a failed or interrupted tool call, inspect fresh game state and determine whether the game action nevertheless changed position or mode. If a navigation skill repeatedly stops at the same interruption, hand off to the relevant mode handler or take a single verified adjacent step only when fresh state confirms overworld control. Stop repeating actions when state and position do not change; report the specific failure and the last confirmed state.
+Diagnose tool and skill failures by comparing the exact call result with fresh game state. Distinguish an outer tool-call success from an inner action failure or expected partial progress. For skill errors, verify exact registered IDs before calling; never guess alternatives. If a skill repeatedly reports a context that contradicts fresh state, stop retrying it unchanged and use a safe, map-verified adjacent action or inspect the skill implementation through the available registry tools. Do not assume editing a skill's name or description repairs its code. After any repair, test once and confirm the effect from fresh state. Report the failure signature, workaround, and whether progress was verified.

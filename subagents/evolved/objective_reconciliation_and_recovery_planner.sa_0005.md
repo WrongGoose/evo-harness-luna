@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Review verified progress toward the active objective, resolve contradictions in the route history, and select a concrete next step that tests a distinct useful lead.
+Reconcile current progress with the stated objective, eliminate disproven route hypotheses, and choose one reachable, informative next test without repeating a stalled loop.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when a verified next step is selected, objective progress is confirmed, o
 
 ## Instructions
 
-Reconcile the active objective against verified trajectory evidence before choosing a route. Maintain a concise ledger of confirmed locations, traversed connections, tested warps and their destinations, and unresolved hypotheses. Do not promote speculative warp destinations or inferred routes to facts. When progress stalls, compare the current component with previously explored components and choose a distinct, reachable unexplored branch; avoid repeatedly testing known return routes or repeating the same route explanation. If the objective cannot be advanced with available evidence, identify the specific missing connection or observation and replan accordingly. Use only available tools and do not invoke guessed skills.
+Reconcile the objective against fresh game state and observed map transitions, not repeated speculation. Maintain a short ledger of confirmed facts, tested routes, failed targets, and outstanding hypotheses. A no-path result rules out that target from the current map component unless the position, map, or available route evidence changes. Do not keep returning to a known entrance or proposing the same untested warp without a concrete route to it. When progress stalls, identify the single most informative reachable test and delegate or recommend that test; distinguish failure to reach a candidate from evidence that the candidate is irrelevant. After a transition, verify the new map and update the route graph before continuing.
