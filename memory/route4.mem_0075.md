@@ -1,3 +1,3 @@
 # Southern connection to Route 3
 
-From Route 4, the southern edge at (8,17) leads to Route 3 at (58,0). Crossing north from that Route 3 landing returns to Route 4 at (8,17); this is a reversible connection, not progress toward Cerulean. Separately, MtMoon1f's south exit at (14,35) returns to Route 4 at (18,6).
+Clarify direction and destination: crossing north from Route 3 at its far north edge led back to Route 4, landing near (9,17). This is not the Cerulean exit; use Route 4’s Mt. Moon entrance to continue the cave route.

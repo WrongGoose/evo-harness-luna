@@ -1,6 +1,6 @@
 """Live-Grid Waypoint Navigation with Replanning
 
-Live-grid waypoint navigation with replanning after each tile. Checks the actual game state before moving, stops on battles or map transitions, and reports stalled movement instead of relying on contradictory interruption signals.
+Live-grid waypoint navigation is useful when targets are in the same reachable component. Confirm the fresh position after each attempt and replan from that position; do not assume a reported battle interruption means no movement occurred. For disconnected ledge-separated areas, navigate to a verified nearby gap instead of retrying a long target.
 
 effectiveness: medium
 """

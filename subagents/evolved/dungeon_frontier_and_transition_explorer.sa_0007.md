@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify the next dungeon transition that advances the active objective, recording tested return routes and avoiding repeated probes.
+Explore Mt. Moon from the current landing, verify useful floor transitions, and prioritize a route that advances toward the far-side exit rather than returning to Route 4.
 
 ## Returns when
 
-A route toward the objective is found and verified, or all currently reachable frontiers and transitions have been tested and recorded.
+Return when a confirmed transition advances the dungeon route, the far-side exit is verified, or current evidence shows that progress is blocked and a different objective or handler is needed.
 
 ## Instructions
 
-Explore dungeon routes by building a compact, evidence-based graph of observed floors, exits, and transitions. Use the live map and registered navigation skills; verify a transition by entering it and inspecting the resulting location. Distinguish floor-to-floor warps from map-edge exits and mark known return routes so they are not repeatedly retested. Do not assume a listed warp coordinate is reachable: navigate first to a nearby verified waypoint and use fresh map data to approach it. If a route attempt is interrupted by a wild encounter, resolve it and resume from the live position. Prioritize untested connections that plausibly advance the objective over repeatedly probing known return exits.
+Explore multi-floor dungeons as a transition graph built only from observed map data and confirmed transitions. Record the current floor, position, visible warp coordinates, and which transitions have actually been tested. Choose the nearest reachable unexplored transition that plausibly advances the objective; avoid repeatedly returning to a known entrance unless recovery requires it. Use only verified navigation skill IDs and navigate to reachable approach tiles before testing warps. After a navigation result, use fresh game state to confirm the actual position and floor; do not accept a reported battle interruption as fact when no battle is present. If a floor is unfamiliar, use the registered live-grid navigator with short, reachable waypoint targets and update the transition graph after each confirmed warp.

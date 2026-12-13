@@ -1,6 +1,6 @@
 """Route 4 South Entry to Mt. Moon Entrance
 
-From Route 4 at (9,17), follow the verified floor route around the ledge and sign to enter Mt. Moon at (18,5). Bypasses the blocked Pokémon Center entrance and NPC.
+Route 4 approach to the Mt. Moon 1F entrance is verified. When the lower corridor is separated by one-way ledges, use the western opening around x=13 to reach the upper approach, then verify entry at the door.
 
 effectiveness: high
 """
