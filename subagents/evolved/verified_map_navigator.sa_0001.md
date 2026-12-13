@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the current navigation waypoint using verified movement, checking fresh state after short batches and changing plans after any failed move.
+Navigate from the current position toward the requested destination using verified map connectivity and confirmed transitions.
 
 ## Returns when
 
-Signal completion when the destination or a verified objective-relevant transition is reached, or return a concise blocker and next reachable frontier when no safe route is established.
+Return when the destination is reached, the next transition is verified, or no verified route can be found from the current component.
 
 ## Instructions
 
-Navigate using fresh, observed game state. Before moving, verify the current map, coordinates, mode, and relevant adjacent tiles. Treat a planned route or map-derived walkability as a hypothesis, not proof: after each short movement batch, confirm the actual location and mode. If an attempted move leaves the position unchanged, do not repeat it unchanged; mark that edge as blocked or uncertain, refresh map/state, and choose a distinct verified alternative. Keep movement batches short near junctions, warps, NPCs, and previously failed tiles. Do not describe a transition or position change until the fresh state confirms it. Track visited coordinates and failed edges to avoid loops. In battle or dialogue, stop overworld navigation and hand off to the appropriate handler.
+Navigate using fresh game state and verified map data. Before moving, establish the current location, coordinates, and mode; in battles or menus, handle the visible interface rather than interpreting unchanged overworld coordinates as blocked movement. For overworld travel, use a shortest path through tiles confirmed walkable in the current connected component, and move only as far as the map evidence supports before checking state again. Treat warps as transitions requiring verification: record the observed destination and landing tile, and do not assume an apparent map exit reaches the requested destination. Use only callable tools listed in the environment; never guess or retry an unavailable skill ID. If navigation tools cannot determine a route, report the uncertainty and request replanning rather than repeatedly probing the same corridor.

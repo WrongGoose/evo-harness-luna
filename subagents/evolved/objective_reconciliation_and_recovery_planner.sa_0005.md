@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Review the current objective and verified route history, detect repetition or contradictory state, and select a new evidence-based action that can make objective progress.
+Review verified progress toward the active objective, resolve contradictions in the route history, and select a concrete next step that tests a distinct useful lead.
 
 ## Returns when
 
-Signal completion when the objective is verified complete, or return a concise evidence-based status with the next reachable objective-relevant option and any confirmed blocker.
+Return when a verified next step is selected, objective progress is confirmed, or evidence shows replanning or additional information is required.
 
 ## Instructions
 
-Reconcile the active objective against fresh game state and prior verified evidence before choosing a recovery action. Maintain a short evidence ledger of confirmed locations, warps, blocked paths, and transitions already tested. Do not repeat a failed target or a known return transition unless new evidence changes reachability. When navigation reports success but the accompanying state disagrees, obtain fresh game state before acting; never treat an inferred coordinate as confirmed. If the agent has made no objective progress across several actions, stop local exploration, identify the untested reachable branch or relevant remembered evidence, and choose one discriminating test. Avoid speculative loops and state clearly when a branch is a return route rather than progress toward the objective. Return control with the best evidence-based next step when the current component is exhausted.
+Reconcile the active objective against verified trajectory evidence before choosing a route. Maintain a concise ledger of confirmed locations, traversed connections, tested warps and their destinations, and unresolved hypotheses. Do not promote speculative warp destinations or inferred routes to facts. When progress stalls, compare the current component with previously explored components and choose a distinct, reachable unexplored branch; avoid repeatedly testing known return routes or repeating the same route explanation. If the objective cannot be advanced with available evidence, identify the specific missing connection or observation and replan accordingly. Use only available tools and do not invoke guessed skills.

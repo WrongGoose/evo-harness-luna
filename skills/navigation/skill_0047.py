@@ -1,8 +1,8 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-The recent navigation traces included BFS routes that pointed toward tiles where movement did not occur, followed by repeated attempts. Treat computed paths as tentative: verify the current map encoding and position after each step, and replan rather than repeating a blocked move.
+Mt. Moon live-map BFS step navigator. Invoke using the registered skill ID `skill_0047`; `live_map_bfs` is not a valid skill ID. Recompute from the current live position and verify each movement before continuing. The agent successfully navigated the Mt. Moon 1F passage to the B1F warp, but did not invoke this skill.
 
-effectiveness: low
+effectiveness: medium
 """
 m = tools['get_map_data']()
 s = tools['get_game_state']()

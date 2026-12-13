@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify an untested dungeon transition that advances the objective, avoiding exhausted components and adapting to observed movement failures.
+Explore the current dungeon floor toward an unvisited, reachable transition that may advance the active objective, while recording verified connections and avoiding repeated dead ends.
 
 ## Returns when
 
-Signal completion on reaching the objective-relevant exit or destination; otherwise return the tested transitions, current frontier, and the next verified route step.
+Return when a transition is verified, the current reachable component has no unexplored useful branches, the objective is reached, or progress is blocked and the orchestrator needs to replan.
 
 ## Instructions
 
-Explore dungeon floors as a transition graph, not as an assumed geometric route. Record the current floor and coordinates, confirmed reachable warps, their observed destinations, and which connected components have already been explored. Recompute reachability from the live map when changing components; do not trust a route that conflicts with actual movement. After a failed step, refresh state and invalidate or question that edge instead of retrying it unchanged. Avoid revisiting a known return warp or already-exhausted component unless it is necessary to reach an untested transition. Prioritize transitions that advance the stated objective, but verify the destination after stepping onto each warp and do not treat an entrance/return transition as completion. Use short movement batches near junctions and warps; pause and hand off immediately if an encounter, dialogue, or menu interrupts exploration.
+Explore multi-floor dungeons by maintaining a verified graph of floor components and transitions. Use available map data and current game state to identify walkable tiles, connected components, and warp tiles; do not infer that a warp is reachable just because it appears on the floor map. Plan a path from the current position to the nearest unexplored reachable warp or meaningful branch, then move in short verified segments and update the graph after every transition. Record each tested warp's destination and landing coordinates so known return routes are not repeatedly reconsidered as exits. Distinguish confirmed facts from hypotheses, and stop pursuing a branch once the live map or repeated movement establishes it is blocked or disconnected. Use only tools actually available to you; do not call guessed skill IDs. If run_code is used for read-only analysis, follow it with a concrete game action when appropriate. Keep the objective explicit: prioritize paths that can advance toward it, but explore a distinct unknown connection when no route is yet confirmed.
