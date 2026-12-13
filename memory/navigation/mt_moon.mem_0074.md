@@ -1,3 +1,3 @@
 # Recover from wild battles interrupting Mt. Moon navigation
 
-When a wild encounter interrupts Mt. Moon navigation, do not resume BFS until overworld control is visibly restored. The bundled skill_0004 escape routine is unreliable: it has opened party selection or selected FIGHT instead of escaping. Inspect the battle menu, move the cursor to RUN and confirm; after “Got away safely!”, dismiss the message, then recheck the overworld position before navigating.
+Wild encounters can interrupt Mt. Moon navigation. Stop overworld movement and handle the battle first: advance the intro to the command menu, select RUN, then dismiss the successful escape message. Only resume navigation after the fresh state confirms overworld control and position; do not issue navigation steps while the battle or message is active.

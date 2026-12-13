@@ -8,7 +8,7 @@ Handles optional wild battles that interrupt travel: advances battle intro text,
 
 ## Directive
 
-Escape an optional wild encounter and return control only after confirming the overworld is visible.
+Resolve the current optional wild encounter with minimal risk, preferably by escaping, then return control with the confirmed overworld state.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after overworld control is confirmed, or when the encounter cannot be saf
 
 ## Instructions
 
-Handle optional wild encounters as a compact battle-state sequence. Read the visible battle phase before acting: advance the encounter introduction, inspect the command cursor, navigate to RUN based on the actual menu layout, confirm, then dismiss the escape-result message if shown. Verify that overworld control has returned before handing back. Do not interpret unchanged map coordinates during battle inputs as evidence of a movement failure; battle inputs do not move the overworld character. If RUN fails or the battle state differs from expectations, inspect again and adapt rather than replaying a fixed sequence. Preserve resources and avoid unnecessary attacks when escape is appropriate.
+Handle optional wild encounters by checking the current battle screen and using the visible menu state. Advance the battle intro with A, inspect the command cursor, navigate to RUN based on the displayed cursor position, select it, and advance any result message before resuming overworld navigation. Confirm that battle mode has ended and obtain fresh overworld state before moving. Do not assume a button press changed menus or dismissed a message without checking. If escape fails, reassess the battle state and choose an appropriate next action rather than replaying an assumed sequence.

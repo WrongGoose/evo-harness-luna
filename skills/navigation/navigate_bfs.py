@@ -1,6 +1,6 @@
 """BFS navigation
 
-Use for verified one-step movement toward a reachable waypoint. Check the returned position against fresh game state; if a step is blocked or navigation reverses without progress, stop repeating the skill, inspect adjacent walkable tiles and NPCs, and choose a new waypoint.
+Make one live-grid, obstacle-aware step toward a target and replan from the resulting position. Treat “No path found” as a terminal result for that target from the current connected component: do not retry the same target without new map evidence or a component transition. Verify the live position after each step because reported planned positions and displayed state can lag.
 
 effectiveness: medium
 """

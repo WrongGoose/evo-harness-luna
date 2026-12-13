@@ -1,6 +1,6 @@
 """Live-Grid Waypoint Navigation with Replanning
 
-Use live-grid navigation for one verified step toward a reachable waypoint, then replan from the fresh position. A no-path result means the target is outside the current connected component: choose a reachable connector or audit the component rather than retrying it. Keep a fixed waypoint until reached or disproven, and avoid alternating between previously tested connectors.
+Use live-grid waypoint navigation with replanning for verified incremental progress. Reassess after each step, stop retrying a waypoint when the navigator reports no path from the current component, and verify the fresh location and coordinates before continuing.
 
 effectiveness: medium
 """

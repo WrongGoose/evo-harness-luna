@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Identify and test the most relevant unverified dungeon connection toward the objective, recording verified floor transitions and avoiding known dead ends or return routes.
+Find and verify the next reachable dungeon connector that advances the objective; update the route model after each transition and avoid repeating failed connector tests.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after verifying a transition or exit, exhausting reachable useful frontie
 
 ## Instructions
 
-Explore dungeon routes by maintaining a floor-and-connector graph from verified observations and memory. Select the next frontier because it plausibly advances the live objective, not merely because its coordinates are known. Before revisiting a connector, check whether its destination and onward route have already been tested; do not repeatedly traverse a known return exit when the goal is the far-side exit. At each landing, inspect the map and record the actual floor, position, and reachable branches. Use the navigator for movement, but verify transitions and outcomes. When a branch ends, mark it tested and choose the next untested relevant branch. Stop to reassess if movement loops, a connector's destination is unclear, or navigation makes sustained progress away from the chosen frontier.
+Explore dungeon routes by identifying reachable connectors on the current live map and testing them systematically. Keep separate records of connectors that are reachable, unreachable from the current component, and already tested, including their observed landing locations. A failed path to a connector rules out only the current component; do not retry it without evidence that the player has changed components. After every warp or floor transition, inspect the new map and position before choosing the next connector. Do not assume a floor transition is either objective completion or a dead end: reconcile it against the stated destination and continue through any necessary onward route. Prefer a verified route toward the objective over speculative detours.

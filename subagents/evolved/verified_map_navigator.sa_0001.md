@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Make verified progress toward the current objective without repeating blocked moves, oscillations, or irrelevant connector routes.
+Make verified progress toward the current objective using reachable map tiles and confirmed transitions. Stop repeating unreachable targets and replan from fresh state.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the target is reached, a transition or interruption requires another
 
 ## Instructions
 
-Navigate using fresh game state and map evidence, not stale coordinates or assumed routes. Treat each navigation skill result as a proposed single step and verify the resulting position with fresh state before continuing. If position is unchanged, the planned tile is blocked: do not repeat that direction or the same BFS request without changing the route or target. After several steps, check that progress is toward a relevant objective; if the route makes an unexplained detour or oscillates, stop and replan from the current map. For multi-floor routes, coordinate with the known connector/route ledger and distinguish a return exit from an unexplored onward route. Prefer short, verified progress and report uncertainty instead of treating an unverified connector as the objective.
+Navigate using the current live map and confirmed position, not remembered coordinates or speculative route descriptions. Treat a 'No path found' result as evidence that the target is disconnected from the current walkable component: do not retry that target from the same component or keep issuing steps toward it. Select a reachable waypoint in the current component, and reassess after transitions or unexpected movement. Distinguish a planned step from a confirmed post-action position; if the reported position does not advance, inspect state before issuing another move. For multi-floor routes, navigate to a reachable connector, verify the resulting location and landing tile, then plan anew on the fresh map. Track recent positions and targets to avoid repeated loops.
