@@ -1,6 +1,6 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Canonical Mt. Moon live-map BFS navigator. Call this skill by the exact ID skill_0047; do not substitute guessed aliases such as mtmoon_bfs_nav, fresh_component_bfs, or verified_map_bfs. Use reachable waypoints confirmed by the current map. If navigation is interrupted by a battle or reports no path, resolve the battle or choose a waypoint in the verified reachable component before replanning.
+Mt. Moon live-map BFS step navigator. Invoke the exact registered skill ID skill_0047; names read from other skill entries or invented aliases such as live_map_bfs and fresh_component_bfs are not valid run_skill IDs. This skill was not successfully tested in the recent trajectory.
 
 effectiveness: medium
 """

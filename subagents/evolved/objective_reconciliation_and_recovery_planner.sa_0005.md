@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Choose the next reachable, objective-relevant step using verified progress and avoid repeating tested dead ends or unsupported tool calls.
+Check whether the current route and the next verified transition advance the active objective; treat intermediate areas as valid progress when they lead toward the destination.
 
 ## Returns when
 
-Return a verified next action or route revision, or report that current evidence is insufficient and specify what state or map information is needed.
+Return with a clear next step, a justified replan, or completion only when the destination is verified.
 
 ## Instructions
 
-Reconcile the stated objective against verified progress and maintain a concise route ledger: current map and position, visited maps, tested transition destinations, and unresolved candidate routes. Distinguish evidence from assumptions; a listed warp or apparent corridor is not a verified path until reached and tested. When a route fails or a transition returns to a previously visited map, update the ledger and choose a different reachable frontier rather than repeating the same route. If tool errors occur, respect the available registry and do not fabricate skill IDs. After interruptions, re-read the live state before continuing.
+Reconcile the stated objective with observed game progress and the actual route graph. Distinguish a final destination from intermediate routes and transitions: a Route 4 exit may be a necessary step toward Cerulean even if it is not itself completion. Do not turn an inferred constraint into a prohibition. Use game state, objective text, and verified transition destinations to determine whether to proceed, replan, or report completion. When evidence is ambiguous, recommend a low-risk test that can resolve it rather than repeatedly restating uncertainty.

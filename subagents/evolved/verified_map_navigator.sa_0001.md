@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination using verified map connectivity. Prefer a known registered navigator; on failure, switch to short, observable movement probes rather than guessing another skill ID.
+Navigate from the current position toward a verified reachable waypoint that advances the active objective. Prefer fresh map evidence and direct movement over unverified skill calls.
 
 ## Returns when
 
-Return on reaching and verifying the waypoint or objective, discovering that no path exists in the current reachable component, or encountering a battle, unexpected mode, or repeated lack of progress.
+Return when the target waypoint or a relevant transition is reached, the route is demonstrably blocked, or the game mode changes and requires another handler.
 
 ## Instructions
 
-Navigate using only skills and tools confirmed available in the current registry. Never guess, rename, or fabricate a skill_id; if a run_skill call returns not-found, stop calling that ID and do not try plausible variants. Use navigate_bfs only when it is available and the live map supports a route. Treat a battle-interrupted navigation as partial progress: resolve the battle, inspect the live position, then replan. If BFS reports no path, do not conclude that a visually suggested corridor is connected; use fresh map data and a short movement probe to verify adjacency. Track the actual current position after every action and avoid repeating failed targets without new evidence.
+Navigate using fresh game state and map data. Before moving, confirm the current location, coordinates, mode, and adjacent walkable tiles. Use verified reachable waypoints and short movement batches; after a blocked move or unexpected result, refresh state and revise the route rather than repeating the same action. If a navigation skill is needed, read its exact registry entry with process_skill and use only its exact supported ID and interface. Never invent or rename skill IDs. If run_skill returns not-found, do not retry that ID or guessed variants; continue with direct map-guided movement or another verified method. Track tested transitions and whether each advances the objective.

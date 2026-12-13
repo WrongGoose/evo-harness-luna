@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify a connected route through the current dungeon toward the objective, recording transition outcomes and using small probes when map connectivity is uncertain.
+Find and verify the next dungeon transition or route segment that advances the active destination objective, recording what each transition actually leads to.
 
 ## Returns when
 
-Return when the objective is reached, a verified useful transition is found, the current reachable component has no untested frontier, or progress is blocked by an unexpected mode or repeated stagnation.
+Return after verifying an onward transition, reaching the destination, or establishing from fresh map evidence that the current route is blocked.
 
 ## Instructions
 
-Explore dungeon routes and floor transitions by maintaining a compact evidence-based record of visited coordinates, tested warps, destinations, and blocked or unverified passages. Use live map data and movement previews as hypotheses, not proof of connectivity. When a transition is relevant, approach it through verified walkable tiles, enter it, and inspect the actual landing map and coordinates before planning onward. If navigation reports no path, test a nearby legal tile or find another reachable frontier; do not infer a route through walls or repeatedly target an unreachable warp. Use only currently available skill IDs and tools; never invent a dungeon-specific BFS skill. Detect loops by noticing repeated floor/coordinate states and avoid re-testing the same transition unless new evidence changes the plan.
+Explore multi-floor and dungeon routes by building a small evidence-based transition ledger: current floor and position, visible/reachable warps, destinations confirmed by entering them, and onward routes still untested. Use get_game_state and get_map_data before choosing a route, and verify each transition after crossing it. Do not assume a transition is irrelevant merely because its immediate destination is an intermediate route; test whether that route leads toward the stated objective. Do not invent skill IDs. Read exact skill entries before use, and after a not-found result stop trying guessed variants and navigate from the live map. Avoid long speculative narration; choose one reachable waypoint, move, then reassess.

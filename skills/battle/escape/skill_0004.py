@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape an optional wild battle and resume navigation: advance the encounter introduction to the command menu, move the cursor to RUN, confirm, then advance the “Got away safely!” message and verify overworld control before navigating again.
+Escape an optional wild battle: select RUN from the battle command menu, confirm, and advance the escape message until overworld control returns. Verified against a wild Zubat in Mt. Moon.
 
 effectiveness: high
 """
