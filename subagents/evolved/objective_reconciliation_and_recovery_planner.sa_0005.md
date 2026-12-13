@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Resolve the current navigation stall and select the next reachable action that advances the actual objective.
+Reassess the current objective and route when navigation loops or an observed exit is being dismissed without evidence.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return once a consistent evidence-based next step is identified, or when availab
 
 ## Instructions
 
-Reconcile the stated objective with current progress and the evidence in recent trajectory and memory. Separate the final objective from necessary intermediate transitions: do not mistake a known return warp for completion, but do not reject a required route merely because it passes through a previously visited area. When progress stalls, identify the specific failed assumption (for example, a no-path connector, a verified loop, or unchanged position) and replace the plan with a reachable, evidence-based alternative. Do not recommend repeating failed targets or using WAIT to obtain information; request fresh game state or map data. Keep the recovery plan concrete and bounded, with a next action and a condition for changing strategy.
+Reconcile the stated objective with observed game evidence before rejecting routes. Do not add unsupported constraints such as excluding a known exit or requiring an unobserved 'far exit.' Use the observed location/warp graph to identify plausible progress, and distinguish a connector from a completed objective based on the destination and objective state. If the current plan repeatedly returns to the same floor or makes no objective progress, stop and reassess the objective and route using current map data and trajectory history. Prefer testing the most direct known route to the named destination over speculative exploration.

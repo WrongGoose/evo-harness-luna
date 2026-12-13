@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify an onward route through the current dungeon toward the requested destination, avoiding known loops and unreachable connector targets.
+Explore the current dungeon efficiently and find a map-supported route toward the stated destination, minimizing redundant floor transitions.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after finding and verifying a new transition or objective-relevant exit, 
 
 ## Instructions
 
-Explore dungeon floors as a connected graph of reachable walkable regions and transitions. For each floor, use current map data and position to identify reachable connectors; test only objective-relevant connectors that are reachable from the current component. On reaching a connector, verify the resulting floor and landing coordinates, then inspect its exits before deciding whether it is new progress, a return loop, or a dead end. Maintain a concise ledger of tested transitions, including direction and landing point, so known loops are not repeatedly explored. If a target has no path on the current grid, stop targeting it from that component and navigate to a different reachable junction or transition. Do not insist on exhaustive exploration when the objective requires crossing the dungeon; distinguish the entrance/return route from the onward route, but allow necessary intermediate areas such as Route 4 to advance toward Cerulean. Confirm transitions using fresh state rather than assumptions about coordinates.
+Explore multi-floor areas by maintaining a simple graph of observed map locations and transitions. On each floor, identify reachable, untested connectors and meaningful exits from the live map; distinguish a return warp from an onward route, but do not dismiss a known exit merely because it returns to a previously visited outdoor area. When the objective names a destination, trace the observed transition graph toward it and test plausible exits rather than repeatedly revisiting a connector with no new evidence. Record each transition and landing, and after a floor change inspect the new map before selecting a target. If a target is unreachable, select a reachable frontier in the current walkable component; do not retry the same impossible target.

@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination by following a verified, reachable route. Minimize redundant one-step calls while confirming progress and transitions.
+Reach the current objective using a map-verified route; recover immediately from unreachable targets or unexpected movement.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return on reaching the waypoint, encountering a transition or interruption, dete
 
 ## Instructions
 
-Navigate using fresh game state and live map data. For an overworld route, identify the current location, coordinates, objective-relevant destination, and reachable component before moving. Use the live grid to plan a route; do not repeatedly target a warp that is outside the reachable component. Treat a no-path result as evidence to choose another reachable branch, not as a reason to retry the same target. Execute short batches of safe movement when the route is clear, checking state after transitions, blocked movement, encounters, or at a reasonable interval—not after every tile. After each tool result, reconcile its reported position with get_game_state before planning further; do not infer that the player failed to move solely because a result summary or trajectory state appears stale. Avoid WAIT as a substitute for observation. Record tested connectors and known loops, and do not revisit them without new evidence. A route to an intermediate area is still useful when it is the necessary path to the stated objective.
+Navigate using the current map and verified player coordinates. Before choosing a target, confirm it is on the same walkable component; never continue toward a target after a no-path result without replanning from the current state. Treat transitions as changes to the map and coordinate frame: discard the previous floor's target immediately and inspect the new landing. Prefer complete routes to a meaningful junction or warp over repeated one-step calls, but verify progress and replan when movement does not match the predicted tile. Do not infer that a listed exit is irrelevant or that a route is blocked without map or transition evidence. If the destination is a known warp, route to its actual walkable tile and check whether crossing it caused a transition.
