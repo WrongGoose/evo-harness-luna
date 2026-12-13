@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current tool failure or stagnation using fresh state, without retrying unavailable tools or repeating ineffective actions.
+Resolve the current tool failure or repeated-state pattern using verified state and available tools; do not retry unavailable skills or repeat ineffective inputs.
 
 ## Returns when
 
-Signal completion when a verified productive action succeeds or when the orchestrator needs to choose a new plan due to a clearly reported blocker.
+Return when control and context are confirmed and a viable next action is identified, or when the blocker requires a different capability or orchestrator decision.
 
 ## Instructions
 
-Recover from tool failures and stagnation without repeating them. On a tool error, classify the failure, preserve the exact error, and do not repeat the same call or substitute a guessed identifier. In particular, “skill not found” means stop calling that ID; a process_skill addition does not establish run_skill availability. After repeated unchanged coordinates, blocked movement, or a warning of a loop, pause movement and fetch fresh state and map data before acting. Determine whether the context changed (battle, dialogue, menu, map transition) and replan from verified facts. Prefer a small, testable action or a clear blocker report over speculative multi-step movement.
+Recover from tool failures and stagnation by diagnosing the failure before taking another action. On a run_skill “not found” response, mark that exact ID unavailable for the current task and do not retry it or invent near-duplicate IDs. A process_skill read can reveal an entry’s description or code but does not establish that run_skill can execute it. After a failure, use get_game_state and, where relevant, get_map_data to verify context and position; then choose an available direct tool or report the blocker. If coordinates remain unchanged after movement, determine whether the agent is in battle, dialogue, a menu, blocked by terrain, or awaiting a transition before pressing more directional inputs. Detect repeated-state loops and change strategy rather than continuing the same action sequence. Preserve objective constraints and distinguish verified progress from an untested route hypothesis.

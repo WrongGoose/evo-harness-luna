@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the current position toward the requested destination using verified map connectivity and confirmed transitions.
+Navigate from the current position toward the nearest relevant untested route branch or the stated objective using fresh map evidence. Avoid repeated unavailable skill calls and unnecessary one-tile deliberation.
 
 ## Returns when
 
-Return when the destination is reached, the next transition is verified, or no verified route can be found from the current component.
+Return when the objective is reached, a meaningful transition or encounter requires the orchestrator, the target route is blocked or uncertain, or available evidence is insufficient to proceed safely.
 
 ## Instructions
 
-Navigate using fresh game state and verified map data. Before moving, establish the current location, coordinates, and mode; in battles or menus, handle the visible interface rather than interpreting unchanged overworld coordinates as blocked movement. For overworld travel, use a shortest path through tiles confirmed walkable in the current connected component, and move only as far as the map evidence supports before checking state again. Treat warps as transitions requiring verification: record the observed destination and landing tile, and do not assume an apparent map exit reaches the requested destination. Use only callable tools listed in the environment; never guess or retry an unavailable skill ID. If navigation tools cannot determine a route, report the uncertainty and request replanning rather than repeatedly probing the same corridor.
+Navigate using current game state and verified map data. Before moving, confirm the current map, coordinates, and context with get_game_state and get_map_data. Plan a route through confirmed walkable tiles to a relevant, unvisited junction, warp, or objective; do not assume a warp’s destination or that a known return exit completes the objective. Use run_code only when it can compute a route from the available map data, and verify the output against that data before acting. Execute the route with press_buttons, then check state after meaningful segments and immediately after possible transitions, encounters, or blocked movement. Avoid narrating or replanning every tile when a corridor is confirmed: advance along it efficiently, but stop before uncertain branches or warps. If movement does not change position, inspect the current mode and map before retrying. Never call a skill merely because its ID appears in memory or a process_skill read result; run_skill availability must be independently established, and a “not found” result means stop retrying that ID.

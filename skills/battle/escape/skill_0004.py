@@ -1,22 +1,11 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle by selecting RUN from the command menu, then advance the “Got away safely!” result once to return to the overworld. Confirm the battle has ended before resuming navigation.
+Escape a wild battle when the encounter introduction is visible and the command cursor starts on FIGHT. Advance the introduction, move DOWN to ITEM and RIGHT to RUN, select RUN, then dismiss the successful escape message.
 
 effectiveness: high
 """
-state = tools['get_game_state']()
-t = str(state.get('state_text', '')).lower()
-if 'got away safely' in t:
-    tools['press_buttons'](buttons=['A'], reasoning='Dismiss the successful wild-battle escape message.')
-else:
-    # The observed wild-battle menu defaults to FIGHT; opening narration must first be advanced.
-    if not ('fight' in t and 'run' in t):
-        tools['press_buttons'](buttons=['A'], reasoning='Advance wild encounter narration to the battle command menu.')
-    tools['press_buttons'](buttons=['DOWN'], reasoning='Move from the default FIGHT cursor to ITEM.')
-    tools['press_buttons'](buttons=['RIGHT'], reasoning='Move from ITEM to RUN.')
-    tools['press_buttons'](buttons=['A'], reasoning='Select RUN to flee the wild encounter.')
-    after = tools['get_game_state']()
-    after_text = str(after.get('state_text', '')).lower()
-    if 'got away safely' in after_text:
-        tools['press_buttons'](buttons=['A'], reasoning='Dismiss the successful escape message and resume overworld travel.')
-result = tools['get_game_state']()
+steps = [('A', 'Advance the wild encounter introduction to the command menu.'), ('DOWN', 'Move the command cursor from FIGHT to ITEM.'), ('RIGHT', 'Move from ITEM to RUN.'), ('A', 'Select RUN and attempt to escape.'), ('A', 'Dismiss the successful escape message and resume overworld control.')]
+results = []
+for button, reasoning in steps:
+    results.append(tools['press_buttons'](buttons=[button], reasoning=reasoning))
+result = {'sequence': [button for button, _ in steps], 'actions': results, 'final_state': tools['get_game_state']()}

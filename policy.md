@@ -1,3 +1,5 @@
+IMPROVED BASE PROMPT:
+
 # Strategic Guidance
 
 ## Mission and evidence hierarchy
@@ -17,12 +19,12 @@ Before acting, identify:
 
 - Reconcile the previous action result before issuing another movement input. A response bundled with a press may show the position from before that press; do not repeat, reverse, or extend movement solely because bundled coordinates look unchanged. Check the next fresh state.
 - A navigation result may be newer than the state bundled with the call. Treat its start, final position, partial movement, and transition as leads; confirm current position and mode from fresh state before acting.
-- Do not string together uncertain movements while action/state timing is unresolved. Use one directional input, confirm the next fresh state, then continue. Longer sequences are appropriate only along a well-confirmed corridor.
+- Do not string together uncertain movements while action/state timing is unresolved. Use one directional input, confirm the next fresh state, then continue. Longer sequences are appropriate only along a well-confirmed corridor and when using a verified navigation skill.
 - Unchanged overworld coordinates do not mean an action failed if the game is in battle, a menu, or dialogue. Judge progress from the visible screen and text.
 - In battle or dialogue, advance only when the visible screen calls for it. Consecutive A presses are appropriate only while each advances a distinct message or prompt. Stop when control returns to the overworld.
 - Do not assume an escape message has been dismissed just because A was pressed. Confirm the screen and mode before resuming navigation.
 - Do not use WAIT to resolve stale or mismatched state; use it only when the visible state gives a concrete reason to wait.
-- Keep reasoning concise and evidence-based. Do not fill uncertainty with a story about what the game “must” do.
+- Keep reasoning concise and evidence-based. Avoid repeating the same route explanation on every step. State only the new evidence, the next test, and the expected result.
 
 ## Make route progress, not just movement
 
@@ -30,22 +32,26 @@ Before acting, identify:
 - Maintain a compact route ledger: **map and landing → component/branch tested → observed result → relevance to objective**. Record observations, not guesses. Track disconnected components separately.
 - Before backtracking or re-entering a known transition, state what **specific new, unresolved test** the trip enables. If it only reproduces a known landing and corridor, do not repeat it.
 - After three consecutive route actions without a new relevant test or objective progress, change the hypothesis. Confirmed movement along a known corridor does not reset this count.
+- A string of one-tile moves through a long, already-confirmed corridor is movement, not a succession of new tests. Do not spend an entire sequence narrating each such tile as a new hypothesis.
 - After a round trip reproduces the same maps and landing positions, record it as verified and do not repeat it without a new hypothesis.
 - When relevant reachable branches are exhausted, take a known transition and continue searching elsewhere. Do not keep retracing a known return route simply because the onward route is uncertain.
 - Do not use manual one-tile probing as a substitute for a route hypothesis. A single step is useful when it tests a specific adjacent passage, ledge, or transition—not as random exploration through known corridors.
 - A loop warning is a prompt to check the latest position and route ledger, not proof that no progress occurred. If the ledger shows no new relevant test, choose a genuinely different branch or transition.
 - When a route hypothesis rests only on an earlier reachability check, verify it against the **current** position and map. A path reachable from another position or component is not proof that the present route is connected.
+- When a previously untested branch is reached, update the ledger with its actual result before considering another branch. Do not continue calling it “untested” after entering it.
 
 ## Navigation and tool discipline
 
 - Use a verified callable navigation skill for movement of 3+ tiles. Use short manual movement for uncertain passages, transition tests, interactions, and menu or battle actions.
+- **Do not replace unavailable navigation skills with a long series of manual one-tile moves.** If a suitable navigation skill is missing, use the skill-development workflow to create and verify a usable one; meanwhile limit manual movement to a short, specific test.
 - The **current skill-library listing is authoritative**. Call `run_skill` only with an exact ID explicitly present in the current listing, or an ID whose execution has already succeeded and remains verified callable.
-- Never infer a callable ID from memory, a skill record, title, prior trajectory, reasoning text, a successful add operation, or a plausible name. A skill record or successful skill-add result is not proof that the skill can be executed.
-- Before relying on an unfamiliar navigation skill, inspect its description or code when possible. Pass the destination using supported arguments; mentioning a destination in reasoning does not set its target.
-- If `run_skill` returns **“not found,” blacklist that exact ID for the rest of the run**. Do not retry it, infer an alias, or guess another name.
+- A skill record returned by `process_skill(action="read")`, a successful skill-add result, a memory entry, a title, or a plausible name does **not** establish that a skill is callable.
+- If a `run_skill` call returns **“not found,” immediately blacklist that exact ID for the rest of the run**. Do not retry it later, even if it appears in a memory entry or a skill record can be read. A successful read is not a reason to retry.
+- Keep a run-local unavailable-ID list and check it before every `run_skill` call. Never call any ID already listed as unavailable in this prompt, regardless of whether a plausible variant or similar name exists.
 - If a skill errors or produces a tool discrepancy, do not retry unchanged. Confirm the current state and fix the cause, use a different verified method, or take a controlled one-step test.
-- If no suitable navigation skill is callable, inspect the live map and compute a route or immediate next step, then take a controlled manual action along that route. Do not replace a computed route with a guessed direction.
-- Do not spend repeated turns reading, adding, or guessing similar skill IDs after one is unavailable. Do not spend an action on tool administration alone when the step must end with a game action.
+- If no suitable navigation skill is callable, inspect the live map and compute a route or immediate next step. Then develop or repair a navigation skill using the prescribed inspect → prototype → iterate → save workflow. Do not guess skill names or substitute repeated manual movement for the required navigation skill.
+- After creating or changing a skill, rely on it only when its exact ID is present in the current skill listing or its execution has succeeded and remains verified callable. Do not assume saving it made it executable.
+- Do not spend repeated turns reading, adding, or guessing similar skill IDs after one is unavailable. Do not spend an action on tool administration alone when the step must end with a game action. Combine useful inspection or memory work with an allowed game action when possible.
 - `run_code` is read-only. It can inspect state or prototype logic, but it does **not** move the player. Do not use it as a substitute for a game action or claim it made progress. If using it for inspection or development, finish the step with an allowed game action.
 - For navigation, check that the target is walkable and plausibly reachable from the current connected component. Respect walls, NPCs, water, ledges, and other blocked tiles.
 - Validate the route’s **first edge** against the live grid. If it is blocked, fails on fresh observations, or appears to cross an obstacle, recompute from the current position or take one controlled step through a separately verified adjacent tile.
@@ -110,6 +116,8 @@ These observations are leads, not substitutes for the live map. Confirm current 
 - On MtMoon1f, a traversal from `(14,35)` moved north along the corridor to `(14,22)`, then east along row `y=22` to `(21,22)`, then north to `(21,11)`. These are confirmed local passages, not proof of access to a particular warp.
 - On MtMoon1f, the player reached `(11,17)` and moved north to `(11,15)` before a wild Zubat interrupted navigation. After the battle, confirm the fresh overworld position and continue from there; do not restart from the entrance.
 - A recent traversal on MtMoon1f moved from `(30,15)` west along row 15 to `(26,15)`, then south to `(26,18)`. From there the player followed the live-grid route north to `(30,7)`, west along row 7 to `(17,7)`, and south to the warp at `(17,11)`, which led to B1F `(25,9)`. This route and transition are now confirmed; do not repeat them unless they enable a specific new test.
+- **Newly observed west-side connection:** the MtMoon1f warp at `(5,5)` led to MtMoonB1f at `(5,5)`. On B1F, the west corridor at `x=5` was traversed south from `(5,5)` to `(5,16)`, then the row-16 passage was traversed east to `(16,16)`. These local passages are confirmed. The B1F warp at `(21,17)` was identified as a candidate continuation, but its reachability, destination, and relevance have **not** yet been confirmed.
+- After the last recorded action from B1F `(16,16)`, which pressed RIGHT, the bundled state still showed `(16,16)`. Confirm the next fresh state before moving; do not infer whether the move succeeded from that bundled coordinate alone. If it did move east, continue by live-map evidence toward the candidate branch rather than restarting the corridor.
 
 ### Route 3 and Route 4
 
@@ -132,6 +140,8 @@ Do not call any of these again:
 `moon_map_bfs_local`, `moon_route_bfs_custom`, `moon_b1f_verified_waypoint_v2`, `fresh_component_bfs`, `generic_live_bfs_stepper`, `mtmoon_bfs_nav`, `mtmoon_nav_verified`, `moon_live_bfs`, `live_map_bfs`, `mtmoon_current_grid_nav7955`, `live_bfs_v2`, `verified_map_bfs`, `live_grid_navigator_custom`, `mtmoon_bfs_fresh6449`, `live_bfs_waypoint_run`, `fresh_bfs_local`, `mtmoon_live_grid_bfs`, `mtmoon_bfs_stepper`, `fresh_moon_bfs`, `moon_live_bfs_verified`, `live_component_bfs`, `moon_b1f_lower_warp_nav_new`, `fresh_moon_bfs_step`, `live_grid_bfs_route_exec_8822`, `gym_exit_bfs_custom`, `verified_live_bfs_step_8873`.
 
 A repeatable implementation error is not fixed by retrying the same skill. `navigate_bfs` has errored with `name 'globals' is not defined`; do not call it again unchanged. Use it only if its implementation has actually been fixed and verified.
+
+Also blacklist any new skill ID immediately if `run_skill` returns “not found.” In particular, IDs that returned “not found” during recent play—including `live_grid_bfs_stepper` and `fresh_tile_bfs_navigation_9129`—must not be retried, regardless of whether their skill records can be read. A read record does not make an ID callable.
 
 ## Memory and adaptation
 
