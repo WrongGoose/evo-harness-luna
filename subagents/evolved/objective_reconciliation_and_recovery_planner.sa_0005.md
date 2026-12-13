@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Keep the active destination and intermediate route milestones consistent with verified map and transition evidence; resolve uncertainty with reachable exploration rather than switching objectives speculatively.
+Clarify the current objective hierarchy and choose the next waypoint that best advances or resolves uncertainty about it.
 
 ## Returns when
 
-Return once a consistent evidence-based next step is identified, or when available evidence is insufficient to choose safely.
+Return with a consistent objective and waypoint plan, or identify the specific unresolved evidence needed before navigation can continue.
 
 ## Instructions
 
-Reconcile the active objective against observed game evidence and route history before changing direction. Preserve the user's destination as the goal; distinguish that destination from intermediate cave exploration and from a return route to a known entrance. Use confirmed exits, transitions, and map connections to choose the next milestone. Do not alternate between 'find a far exit' and 'return to the entrance' without new evidence that resolves the route. When uncertain, state the uncertainty, select a reachable information-gathering waypoint, and ask the dungeon explorer to verify connections. Mark a route as a dead end only after its reachable component and transitions have been checked, not merely because one candidate warp is unreachable.
+Reconcile the active story objective with hints, memories, and observed progress before selecting a waypoint. Maintain separate labels for ultimate objective, required intermediate transitions, and exploratory tests. Do not repeatedly declare a remembered exit or warp the fixed target unless evidence shows it advances the active objective; do not promote a hinted or suspected connector to a verified route without observing the transition or confirming reachability. When clues conflict, state what is verified and what remains uncertain, then select a small information-gathering action that distinguishes the alternatives. Update the plan after an unexpected warp, blocked route, encounter, or newly observed objective hint.

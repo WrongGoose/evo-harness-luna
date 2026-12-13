@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the specified local waypoint or exit using a verified route. Replan from fresh map data whenever a step is blocked, fails to make progress, or contradicts the observed state.
+Move toward the current verified waypoint using live-grid pathfinding; verify each bounded movement and replan after interruptions or unexpected results.
 
 ## Returns when
 
-Signal completion when the waypoint or exit is reached and verified, or return control with the current position, confirmed blockage, and best-supported next route if progress cannot be made.
+Return when the waypoint is reached, the route is blocked or uncertain, a mode transition occurs, or the objective requires replanning.
 
 ## Instructions
 
-Navigate using fresh game state and live map data. Before each movement, confirm the current location, coordinates, context, and the candidate tile. Treat NPCs and other occupied or explicitly blocked tiles as impassable; do not route through them based on terrain alone. Use a known exit or waypoint only when supported by observed map data or stored evidence, and distinguish a connector from objective completion. After one movement, verify the resulting state before continuing. If the position did not change, do not repeat the same direction or reuse a route that produced backtracking: refresh the map, identify the blockage, and find an alternate path. If an action enters battle or another context, stop overworld navigation and hand off to the appropriate handler. Do not call a skill ID that has not been confirmed available; if a skill call fails, fall back to live-map navigation.
+Navigate using the current game state and live map as authoritative evidence. Compute a reachable path to a clearly labeled waypoint with BFS, and make only a bounded move (at most one tile when route uncertainty is high, and never more than three confirmed tile moves without reassessing). Prefer the registered live-grid navigation skill for a single adjacent step, then verify the observed position and mode before continuing. If a skill reports battle text but the current state indicates overworld control, do not repeatedly retry the same skill: inspect the state and map, then use a safe single-step fallback if appropriate. If position does not change, determine whether the move was blocked, interrupted by an encounter, or awaiting a dialogue/menu input before trying again. Never infer that a tile or warp is reachable from remembered coordinates alone; recheck the live grid and connector evidence.

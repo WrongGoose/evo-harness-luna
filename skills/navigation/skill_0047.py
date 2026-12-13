@@ -1,8 +1,8 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Rewritten as a conservative, live-map, one-step BFS navigator. It treats occupied object tiles as blocked, moves only when a route is found, and reports the observed post-move state. Pass x and y target coordinates.
+Keep as a one-step Mt. Moon live-map BFS navigator. The trajectory confirms it selected and executed a valid next step to (24,23); verify the observed position and live map before invoking it again.
 
-effectiveness: low
+effectiveness: high
 """
 state = tools['get_game_state']()
 map_data = tools['get_map_data']()

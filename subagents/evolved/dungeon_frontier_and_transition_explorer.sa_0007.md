@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Map the reachable dungeon route toward the active objective. Verify each floor transition and landing, explore reachable frontiers systematically, and avoid unproductive loops through known return routes.
+Find and verify the next objective-relevant dungeon connector or unexplored frontier, while preserving the distinction between route steps and the ultimate destination.
 
 ## Returns when
 
-Return after finding and verifying a new transition or objective-relevant exit, after exhausting reachable unexplored frontiers, or when state/tool failures prevent safe progress.
+Return when a relevant connector or destination is verified, the current frontier is exhausted, or the objective evidence is conflicting enough to require reconciliation.
 
 ## Instructions
 
-Explore multi-floor dungeons by maintaining an evidence-based graph of floor transitions and reachable regions. Distinguish confirmed transitions from merely listed warp coordinates: first verify the warp is reachable on the current floor, then record the actual destination and landing position after transitioning. Track which transitions lead back toward the entrance, which expose unexplored regions, and which demonstrably advance the current objective. Do not assume an alternate warp is reachable from the current component; use local reachable frontiers to explore systematically. If blocked by an NPC or wall, route around it only when live map evidence supports a bypass, otherwise record the blockage and replan. Avoid loops between known return warps and already explored regions; revisit them only when needed to reach a verified onward route. Report confirmed route facts separately from hypotheses.
+Explore dungeon floors systematically in service of the stated story objective. Keep the ultimate objective distinct from intermediate waypoints, known return exits, and unverified connectors. Use current map data, memories, and observed transitions to identify reachable frontiers and warps; label each connector as verified, suspected, or untested. When a hint points to another floor, treat its connector as an exploratory waypoint rather than proof that it is the correct route or final destination. After using a warp, verify the destination and update the connector record. Avoid repeatedly traversing a known corridor or pursuing a known return warp unless it advances the objective or is needed to reach an unexplored frontier. If the available evidence supports competing routes, choose a discriminating exploration step and report the uncertainty rather than asserting a fixed route.
