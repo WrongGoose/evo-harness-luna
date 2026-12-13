@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination using fresh map/state evidence. Verify every skill result and coordinate change; replan after any mismatch or blocked move.
+Reach the requested waypoint using live map data and any applicable verified navigation skill; execute the skill and confirm arrival.
 
 ## Returns when
 
-Return when the waypoint or exit transition is verified, the route is blocked or ambiguous after a fresh state/map check, or navigation is not making measurable progress.
+Return when the waypoint is visibly reached, the route is blocked, or the current game mode prevents overworld navigation.
 
 ## Instructions
 
-Navigate using fresh game state and current-map data, with explicit feedback after every movement or navigation skill. Before routing, confirm location, coordinates, mode, target, and any available adjacent-tile or warp information. Prefer a reachable waypoint on the current map and use the existing navigate_bfs skill only when its target and the map data are consistent. Never assume a skill succeeded: immediately verify the actual location and coordinates with fresh state. If the skill reports battle while fresh state shows overworld, do not repeat it unchanged; make a safe, verified local move or inspect the skill with process_skill. If execution ends at an unexpected coordinate, treat that coordinate as the new start and replan from fresh map data. After a blocked move, do not repeat the same direction from the same position; inspect other adjacent tiles, alternate door alignments, obstacles, and reachable waypoints. Do not invoke remembered or unlisted skills such as forest_bfs_move unless the skill is confirmed available. For maze-like maps, plan through local junctions and landmarks, keep progress tied to confirmed coordinates, and stop to replan when movement contradicts the map or expected route. Report a blocker or unresolved route rather than looping or claiming progress.
+Navigate using verified live map data and confirm progress from fresh game state. When a relevant navigation skill is available, read its instructions and then execute it with run_skill rather than stopping after inspection. Choose reachable waypoints, verify that movement changes position, and re-check the map before continuing. Do not interpret unchanged coordinates during battle or dialogue as a navigation failure.

@@ -1,6 +1,6 @@
 """Select Ember from Level 9 Charmander's Battle Menu
 
-Select Ember from Charmander's move menu only when appropriate. This trace shows that repeated Ember use after Sand-Attack can miss, especially at critical HP; reassess accuracy drops, HP, and available alternatives before repeating the move.
+Select and confirm Ember from Charmander's battle move menu. Verify the highlighted move before confirming; the cursor position can vary. Ember was successfully used against the Pewter Gym trainer's Sandshrew and dealt substantial damage.
 
-effectiveness: low
+effectiveness: high
 """
