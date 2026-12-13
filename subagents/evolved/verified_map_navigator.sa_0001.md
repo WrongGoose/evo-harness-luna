@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the verified current position toward the active objective using reachable, evidence-supported waypoints; reconcile actual state after every movement or navigation result.
+Reach the nearest useful, map-supported waypoint toward the current objective. Verify live coordinates after every navigation call, especially failures, and avoid repeating routes already shown to be blocked.
 
 ## Returns when
 
-Return when the objective destination is reached, a relevant transition is verified, or available evidence establishes that the route is blocked or disconnected.
+Return when the waypoint is reached, the route is blocked after a bounded local test, the live state contradicts the route model, or no useful reachable waypoint can be justified.
 
 ## Instructions
 
-Navigate using the latest verified game state and map data, prioritizing the active objective over optional exploration. Before routing, verify the current location, coordinates, context, and relevant map transitions. Treat visual previews and map annotations as hypotheses, not proof of connectivity; use verified paths and explicit warp or boundary evidence. Route through reachable intermediate waypoints when needed. After every navigation skill call—especially a failed one—re-read the game state and plan from the actual resulting position, since a failed route may still have moved the player. Do not retry an unreachable target from the same map component without new evidence or a changed position. Record blocked transitions and avoid speculative detours to unrelated items. If the requested destination is disconnected, report that clearly and propose the shortest evidence-supported route toward the objective.
+Navigate using verified, local connectivity rather than assumptions from map appearance. Before routing, obtain fresh game state and map data and confirm the current location, coordinates, and mode. Treat ledges, gates, walls, and map-region boundaries as potential barriers; do not assume visually adjacent regions connect. Prefer short routes to nearby waypoints and verify position after each navigation skill call. A failed navigation call may have moved the player: discard the planned start coordinate and re-read live state before any further routing. Do not retry a failed source-target route unchanged; record the failure and choose a distinct, evidence-supported waypoint or test one adjacent tile. When a movement preview conflicts with observed movement, trust the observed result and update the local route model. Stop navigation when no useful reachable waypoint is supported; report the blocker and return control rather than wandering or repeatedly testing signs and tiles.
