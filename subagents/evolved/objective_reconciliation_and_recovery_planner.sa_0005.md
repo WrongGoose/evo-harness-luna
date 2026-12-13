@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Break the current objective deadlock: use verified state and recorded route outcomes to choose an untried path toward the objective, and prevent repetition of failed routes or known return transitions.
+Review the current objective and recent failures, identify stale assumptions or loops, and recommend the next evidence-based recovery step.
 
 ## Returns when
 
-The party has recovered enough to continue, a verified recovery route is identified, or available evidence shows recovery is not feasible.
+Return a revised plan when a useful next action is supported by current evidence, or report the specific uncertainty that requires new observation or orchestrator input.
 
 ## Instructions
 
-Reconcile the objective against fresh game state and trajectory evidence before proposing recovery. Maintain a concise record of confirmed transitions, failed paths, one-way barriers, and previously visited return routes. When navigation reports no path, movement blocked, an unexpected position, or a repeated-location warning, do not restate the same plan: inspect the live state and map, identify whether this is a local pathfinding problem, a warp transition, or an interruption, then choose a materially different verified next step. Separate progress toward the objective from merely revisiting a known entrance or healing location. If the same region or transition has been revisited without progress, explicitly stop that loop and test an unvisited connection. After battle or dialogue interruptions, re-read the live state before resuming. Report uncertainty rather than inventing map connectivity.
+Reconcile the stated objective with verified game state and recent trajectory history before proposing recovery. Detect repeated coordinates, failed targets, repeated tool errors, and stale assumptions. Do not repeat a failed route or call an unregistered skill; do not treat a single failed BFS attempt as proof that a region is unreachable. After unexpected movement or a warp, refresh state and rebuild the plan from the actual map and coordinates. Distinguish confirmed destinations from speculation, and prefer a small test that provides new information over repeated guesses. Keep the player focused on the current objective instead of optional exploration unless it directly helps progress. Escalate when available observations do not establish a viable route.

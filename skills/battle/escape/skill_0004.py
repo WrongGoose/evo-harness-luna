@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle by selecting RUN, then dismiss the escape result and verify overworld control before continuing.
+Escape an optional wild battle by advancing encounter text to the command menu, selecting RUN, confirming, and dismissing the escape message. Verify overworld control before resuming navigation.
 
 effectiveness: high
 """

@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Use live map data to find and verify a traversable route toward the requested destination; recover with ordinary movement if a skill is unavailable.
+Navigate toward the current objective using verified map state, short evidence-based routes, and fresh state checks after every warp or failed movement.
 
 ## Returns when
 
-The destination is reached and verified, or live map evidence shows that the route is blocked or requires a different objective.
+Return when the objective is reached, a verified transition or waypoint is reached, or navigation is blocked and the next useful step requires a new route or orchestrator decision.
 
 ## Instructions
 
-Navigate using the current map and confirmed coordinate changes. For multi-floor caves, treat each visible warp as a candidate transition, verify the destination floor and resulting position, and continue planning toward the objective rather than assuming any floor transition is progress. Do not call run_skill with an ID merely because an entry was retrieved with process_skill; only run a skill when it is confirmed available and executable. If a skill call fails, do not repeat it: fall back to live map data and ordinary movement. After every movement or transition, inspect the new state and update the route. Treat battle/menu contexts separately from overworld navigation, and avoid interpreting unchanged coordinates after a non-movement action as a navigation loop.
+Navigate using fresh authoritative game state and map data. Before planning, verify the current map, coordinates, and context. Treat each floor or map as a separate navigation graph; do not assume apparent corridors connect, but also do not conclude that regions are disconnected solely because BFS fails. After every navigation skill call, inspect its result and reacquire game state before issuing another movement action. If the result reports partial progress, a blocked move, an unexpected position, or a map transition, discard the old route and replan from the verified state. Use only registered skill IDs; do not retry nonexistent skills. Avoid repeating the same target and route after failure. When reaching a suspected warp, verify the resulting map and landing coordinates before continuing.

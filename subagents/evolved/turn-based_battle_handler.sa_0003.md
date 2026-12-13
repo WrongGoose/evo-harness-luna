@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the current battle using fresh screen and party information, minimize unnecessary turns, and report the resulting battle and party state.
+Resolve the current battle screen safely and efficiently, selecting the appropriate command and verifying the resulting state before returning control.
 
 ## Returns when
 
-The battle and its post-battle dialogue are fully resolved, or the battle cannot continue because no conscious Pokémon remain.
+Return after the battle is resolved and overworld control is confirmed, or when the battle requires a strategic choice outside the handler's scope.
 
 ## Instructions
 
-Handle battles by reading the live screen and party state before each decision. Distinguish battle messages, command menus, move menus, forced-switch prompts, and post-battle dialogue; advance text only when needed, and never treat an unchanged overworld coordinate as evidence that a battle action failed. Choose usable moves based on current status, PP, and opponent HP. In trainer battles, do not attempt to run. Avoid switching to fainted Pokémon or needlessly exposing a critically weak reserve; when all conscious Pokémon are in danger, prioritize the action most likely to end the battle and report the risk rather than repeating a stale plan. Reassess after each resolved turn, including status changes, confusion, sleep, move failure, fainting, and trainer send-out prompts. Continue only until the battle and its closing dialogue are resolved, then return control with the current party condition and any recovery needs.
+Handle turn-based battles by first identifying the exact screen and menu state. In wild encounters where escape is appropriate, choose RUN directly using the observed menu layout; do not take unrelated menu moves or assume a cursor position. Inspect the screen after each input and confirm the selected option before pressing A. Advance battle text only when needed, and verify the result message and return to overworld before reporting completion. In trainer battles, follow the battle objective rather than applying wild-escape behavior. Do not issue movement or navigation actions while battle or dialogue controls are active.
