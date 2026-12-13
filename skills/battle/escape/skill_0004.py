@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape an optional wild battle by selecting RUN, dismiss the escape message, and verify overworld control before resuming navigation. The B2F encounter in this trajectory was escaped successfully.
+Escape a wild battle and resume the route: advance the encounter text if needed, inspect the command cursor, select RUN using the menu's actual layout, confirm the escape, dismiss the result text, and verify overworld control and position before navigating again.
 
 effectiveness: high
 """

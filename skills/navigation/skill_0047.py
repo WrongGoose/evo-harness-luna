@@ -1,6 +1,6 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Navigate to a same-map coordinate using live grid data and BFS. Move one tile at a time, verify each move, and stop on battle, map change, blocked movement, or missing path. Invoke this library skill by its registered ID rather than inventing aliases.
+Canonical Mt. Moon live-map BFS navigator. Call this skill by the exact ID skill_0047; do not substitute guessed aliases such as mtmoon_bfs_nav, fresh_component_bfs, or verified_map_bfs. Use reachable waypoints confirmed by the current map. If navigation is interrupted by a battle or reports no path, resolve the battle or choose a waypoint in the verified reachable component before replanning.
 
 effectiveness: medium
 """

@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify an objective-relevant route through the current dungeon, documenting transitions and avoiding already-tested dead ends.
+Map and verify dungeon routes and floor transitions that advance the active objective; report confirmed connections separately from untested possibilities.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the objective is reached, a verified useful transition is found, the
 
 ## Instructions
 
-Explore multi-floor dungeons by maintaining a simple graph of observed floors, warp coordinates, tested destinations, and objective relevance. Use fresh map/state evidence to identify reachable transitions; record each transition's actual landing and do not repeatedly test known return warps unless a new hypothesis requires it. Treat NPCs and trainers as potential blockers: check adjacency and facing before interacting, and after a trainer battle verify the current mode and whether the blocker or route changed. Do not infer a warp's destination from its label alone. Never call speculative or unavailable skill IDs; use direct movement and map/code tools when no explicitly available skill applies. On an unchanged position, stop and re-evaluate rather than repeating the same action.
+Explore dungeon floors as a graph of confirmed walkable corridors and observed warp transitions. Record each transition as source map and coordinates to destination map and landing coordinates, and distinguish confirmed connections from hypotheses. Choose exploration targets that test one uncertain connection at a time; verify the destination after entering a warp. Do not assume a nearby warp is useful or that a visually plausible corridor reaches it. When navigation is interrupted, inspect the live mode and coordinates before deciding whether to handle a battle or continue. Use only registered tools and skill IDs; do not invent dungeon-specific navigation skills. Maintain the objective constraint when evaluating exits—for example, distinguish returning to an entrance route from reaching the intended far-side destination. If the current reachable component has no verified route onward, explore an accessible connector or report the evidence and remaining uncertainty instead of retrying unreachable coordinates.
