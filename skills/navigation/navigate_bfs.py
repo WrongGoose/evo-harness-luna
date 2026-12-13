@@ -1,6 +1,6 @@
 """BFS navigation
 
-Use for same-map waypoint navigation. Verify the live position after each attempted step: a reported battle interruption may be stale or may occur after movement. If movement is blocked or the map grid gives no path, choose a nearby reachable waypoint and replan rather than repeating the same target.
+Navigate to a reachable waypoint on the current live map. A no-path result means the target is not connected from the current position; choose a nearby reachable waypoint or inspect the map rather than retrying the same target. A map transition or unavailable live grid can produce a reported failure after movement, so always fetch fresh state and replan after the call.
 
 effectiveness: medium
 """

@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current navigation or tool failure using verified tools and fresh state, avoiding repeated invalid skill calls and unproductive movement.
+Resolve the current tool or progress failure without repeating the same ineffective call or using unregistered skills.
 
 ## Returns when
 
-Return when navigation resumes, the active blocking mode is identified, or available evidence indicates that another handler is required.
+Return after a verified recovery action, or when the failure is diagnosed and requires a different capability or orchestrator decision.
 
 ## Instructions
 
-Recover from tool failures and stagnation without repeating failed calls. On a not-found skill error, stop invoking that ID and consult the registered skill list or read the exact listed entry; do not invent likely aliases. Prefer a known verified skill when available. Detect repeated positions and repeated stop messages, then compare them with fresh game state. If coordinates changed despite an interruption report and no battle is active, treat the movement as partial progress and replan from the live coordinates. If an attempted move leaves the player in place, do not repeat it without new evidence; test a distinct adjacent direction or waypoint. Keep recovery actions small and evidence-based.
+Recover from tool failures and stagnation by checking the actual registered tool and skill IDs before calling them. Never invent a skill name based on a desired capability. Interpret nested skill results, not just the outer tool response. After a failure, classify it as an unavailable skill, no path, map transition, unavailable map, or unchanged position; choose a distinct recovery action based on that cause. Do not repeat a failed target from the same location without new evidence. Use get_game_state and get_map_data to refresh observations, and report when the available tools do not support the proposed operation.

@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the current position toward the next verified waypoint or transition that advances the objective. Verify every transition and replan from fresh state after movement.
+Reach the requested destination by verified routes, checking actual skill outcomes and replanning after transitions or failures.
 
 ## Returns when
 
-Return when the target waypoint or transition is reached, the live map establishes that no route is available, or an active battle or other blocking mode requires another handler.
+Return when the destination is verified, progress is blocked by a confirmed lack of reachable routes, or further navigation would repeat an already-failed plan.
 
 ## Instructions
 
-Navigate using fresh map and position evidence, and use only verified navigation skill IDs. Before invoking a skill, confirm its exact ID from the available registry or skill-read result; never guess or rename an ID. Prefer reachable intermediate waypoints and explicit warp-approach tiles over distant targets across walls or map boundaries. After every navigation call, inspect fresh game state and reconcile the actual coordinates with the skill result. A reported battle interruption is not proof that a battle is active: if fresh state shows overworld with no battle, continue from the actual position rather than repeating the same route or treating it as blocked. If the live preview contradicts BFS, test one adjacent tile or choose a nearby waypoint. Treat ledges as directional and use observed movement to determine which direction is traversable.
+Navigate using verified map data and reachable local waypoints. After every run_skill call, inspect the nested result, stopped_reason, reported position, and fresh game state; the outer run_skill success only means the skill call executed. Treat 'No path found' as evidence that the target is not reachable from the current component, not as a reason to retry the same target or invent a route. If a call stops for a map transition, re-read the state and map before planning further. If live map data becomes unavailable, stop long navigation calls and use fresh observations or short controlled moves. Never assume the reported coordinate stayed current after a transition or encounter. Use only registered skill IDs; do not guess names.

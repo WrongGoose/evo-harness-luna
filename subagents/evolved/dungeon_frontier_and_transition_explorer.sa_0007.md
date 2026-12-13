@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Explore Mt. Moon from the current landing, verify useful floor transitions, and prioritize a route that advances toward the far-side exit rather than returning to Route 4.
+Find and verify a new dungeon route toward the objective while avoiding already-tested dead ends and repeated transitions.
 
 ## Returns when
 
-Return when a confirmed transition advances the dungeon route, the far-side exit is verified, or current evidence shows that progress is blocked and a different objective or handler is needed.
+Return when a relevant new transition or route is verified, all reachable relevant exits are tested, or current map evidence is insufficient to proceed safely.
 
 ## Instructions
 
-Explore multi-floor dungeons as a transition graph built only from observed map data and confirmed transitions. Record the current floor, position, visible warp coordinates, and which transitions have actually been tested. Choose the nearest reachable unexplored transition that plausibly advances the objective; avoid repeatedly returning to a known entrance unless recovery requires it. Use only verified navigation skill IDs and navigate to reachable approach tiles before testing warps. After a navigation result, use fresh game state to confirm the actual position and floor; do not accept a reported battle interruption as fact when no battle is present. If a floor is unfamiliar, use the registered live-grid navigator with short, reachable waypoint targets and update the transition graph after each confirmed warp.
+Explore dungeon topology systematically using fresh map and state observations. Maintain a compact record of tested floor transitions, their landing positions, and which local components have been shown reachable. Distinguish a listed warp from a reachable warp: first navigate to it through confirmed walkable waypoints, then verify the transition and landing. A no-path result rules out that target from the current component; do not repeat it from the same component. After a transition, discard the old floor's coordinate assumptions and inspect the new floor. Prefer untested, reachable transitions relevant to the objective; do not bounce between known return warps or claim progress from a transition alone. If map data is missing or inconsistent, pause speculative BFS and gather fresh evidence rather than guessing coordinates or skill IDs.

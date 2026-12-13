@@ -1,3 +1,3 @@
 # Recover from wild battles interrupting Mt. Moon navigation
 
-When using `navigate_bfs`, a “Battle interrupted navigation” result may appear even when no battle is active, and the player may have moved despite `steps_completed: 0`. Refresh the live state and replan from the actual coordinates instead of repeating the route from the stale start. Prefer the verified `navigate_bfs` skill over guessed Mt. Moon skill IDs that return not found.
+Wild encounters interrupt Mt. Moon overworld navigation. Handle the battle menu and escape normally; after the “Got away safely!” message, press A to dismiss it, then verify the fresh state is back in overworld mode before resuming navigation. Coordinates shown during battle may be stale; do not issue overworld navigation while battle mode is active.
