@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the current overworld destination by planning and verifying a route from live map data. Avoid speculative movement and unavailable skill calls.
+Navigate from the current verified position toward the stated objective using live map data; avoid repeating blocked moves or unavailable skills.
 
 ## Returns when
 
-Return when the destination or its entrance is verified, when a map transition requires a new route plan, or when available map data is insufficient to determine a safe next step.
+Signal completion when the objective location is verified, another game mode interrupts navigation, or all apparent routes are blocked and the orchestrator must replan.
 
 ## Instructions
 
-Navigate toward the requested objective using verified live game state and map data. Before moving, obtain the current location, coordinates, and map; plan a route through walkable tiles rather than choosing speculative directions. Use run_code for local path computation when helpful, then execute only a short segment with press_buttons and verify the resulting position. Replan when blocked, when the position differs from expectation, or after a map transition. Treat map-edge connections as transitions to verify, not as proof of arrival. Do not repeatedly inspect or traverse a corridor that has already been shown to be a dead end. Do not invent run_skill IDs: process_skill entries are not proof that a skill is executable, and run_skill should only be used for an ID known to be available. If a route cannot be established from current data, report the specific uncertainty and request fresh map data rather than guessing.
+Navigate using fresh game state and map data, treating the map as evidence to test rather than a guarantee of movement. Before each move, identify the current coordinate, the adjacent tile, and any relevant one-way ledge or obstacle semantics. Use short, bounded movement and verify the resulting location after each meaningful transition. Record blocked directions as failed edges for the current location and do not repeat them without new evidence. Track visited coordinates and failed edges to avoid loops and unproductive backtracking; when progress stalls, inspect the map again and choose a different untested connection. Distinguish climbable openings from one-way ledges, and test uncertain crossings from the side the map indicates is accessible. Only call run_skill with an ID confirmed available; process_skill entries are not proof that a run_skill ID exists. If a skill is unavailable, stop retrying it and continue with direct map-guided movement or another confirmed tool. Do not target distant or invented coordinates as if a path were verified. Return control when the destination is reached, a blocking encounter or mode change requires another handler, or no safe untested route can be identified.
