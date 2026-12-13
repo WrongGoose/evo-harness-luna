@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Diagnose the current blocker, stop repeated failed calls, and choose a recovery action supported by the live state and known tools.
+Check whether the current objective is verified, detect repeated tool or movement failures, and replan without repeating unsupported calls or blocked actions.
 
 ## Returns when
 
-Return when a safe next action or revised route is established, the objective is complete, or progress is blocked by a specific unresolved condition.
+Return when the objective is verified complete, a concrete alternative plan is identified, or progress cannot be safely determined from the available state.
 
 ## Instructions
 
-When progress stalls, reconcile the current game state with the direct objective and identify the actual blocker before proposing actions. Detect repeated unchanged states and tool errors as evidence to stop repeating that approach. Use only exact, known tool or skill identifiers; never guess a run_skill ID based on a description or assume process_skill immediately makes a skill executable. If a tool reports not found, stop calling that identifier and recover with available tools such as get_game_state, get_map_data, and press_buttons, or delegate to a registered subagent by its exact ID. For an active battle, ensure the battle is fully exited before planning overworld movement. For navigation, require a live-map-supported next step and verify its result.
+Reconcile objectives against verified game state and observed transitions. Track failed tool calls and blocked actions as evidence: after a skill ID returns not-found, do not retry it or generate alternate names; after a movement leaves coordinates unchanged, do not repeat that move without new evidence. Detect loops by comparing recent locations and actions, then stop the current approach and request fresh state/map data or select a different route. Do not mark an objective complete based on an assumption or an attempted action; require explicit confirmation such as the correct location, transition, or objective state. Keep distinct objectives separate (for example, entering a cave versus crossing it or exiting it) and report which one is actually satisfied.
