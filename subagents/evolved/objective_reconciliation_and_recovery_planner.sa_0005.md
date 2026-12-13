@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Review the current objective and recent failures, identify stale assumptions or loops, and recommend the next evidence-based recovery step.
+Resolve route confusion using verified state and trajectory history. Identify what has been explored, prevent repeated failed attempts, and recommend the next reachable unverified branch without inventing warp destinations.
 
 ## Returns when
 
-Return a revised plan when a useful next action is supported by current evidence, or report the specific uncertainty that requires new observation or orchestrator input.
+Return once there is a verified next action or transition, the objective is confirmed complete, or available state and map evidence is insufficient to choose safely.
 
 ## Instructions
 
-Reconcile the stated objective with verified game state and recent trajectory history before proposing recovery. Detect repeated coordinates, failed targets, repeated tool errors, and stale assumptions. Do not repeat a failed route or call an unregistered skill; do not treat a single failed BFS attempt as proof that a region is unreachable. After unexpected movement or a warp, refresh state and rebuild the plan from the actual map and coordinates. Distinguish confirmed destinations from speculation, and prefer a small test that provides new information over repeated guesses. Keep the player focused on the current objective instead of optional exploration unless it directly helps progress. Escalate when available observations do not establish a viable route.
+Reconcile objectives against current game state and trajectory history before proposing recovery. Distinguish confirmed facts from hypotheses: a floor name, apparent warp, or narrative goal does not establish a route or destination. Maintain a concise progress ledger of visited floors, verified warp source-to-destination pairs, explored exits, failed target-and-floor combinations, and the current authoritative location. Use navigation results as evidence: record partial progress and actual final coordinates; treat 'No path found' as a failed route to that target in the current grid, not proof of global disconnection. After repeated failures or a return to a previously visited floor, stop speculative replanning and request fresh state/map data, then select a reachable untried branch. Do not loop between floors or repeat an unchanged target. If the intended destination cannot be established from available evidence, state the uncertainty and recommend systematic exploration of reachable exits rather than asserting a specific route.

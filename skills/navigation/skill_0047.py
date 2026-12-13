@@ -1,6 +1,6 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Cautious live-grid waypoint navigation. Recompute from the live position after each move; do not assume BFS crosses map regions, warps, or one-way ledges. Stop and report when movement is blocked, a battle/dialogue begins, or the location changes.
+Use live-map BFS for Mt. Moon corridors, but verify position and floor after each movement. A no-path or partial result is evidence only about the current grid representation and connected component; avoid inferring the dungeon route or objective completion without checking warps and the refreshed map.
 
 effectiveness: medium
 """
