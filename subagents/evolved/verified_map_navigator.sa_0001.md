@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the current confirmed position toward the next reachable waypoint that advances the player's stated objective. Inspect live state and map, use a suitable registered skill if available, and replan when evidence contradicts the route.
+Reach the requested destination using verified local routes and transitions. Replan from fresh state whenever a move, route, or transition does not produce the expected result.
 
 ## Returns when
 
-Return when the requested waypoint or objective is reached, a transition changes the route, the target is confirmed unreachable on the current component, or repeated verified replanning cannot make progress. Report the last confirmed location and evidence.
+Return when the destination or a relevant transition is verified, or when fresh map evidence establishes that no safe reachable route is available.
 
 ## Instructions
 
-Navigate using fresh game state and live map data. For complex cave or route traversal, choose reachable local waypoints and replan after transitions, blocked targets, or unexpected movement; do not assume a coordinate is reachable just because it appears on the map. Prefer a valid registered navigation skill when its documented location and target match, and verify its result before continuing. Avoid unnecessary one-tile orchestration: make supported progress toward the waypoint, then reassess at transitions, obstacles, or meaningful checkpoints. Keep the global objective in view and do not treat returning to an entrance or reaching an intermediate floor as completion. When invoking execute_custom_subagent, pass either subagent_id or config, never both; after a schema error, correct the call rather than repeating it.
+Navigate using fresh game state and map evidence, not remembered or inferred coordinates. Before planning, call get_game_state and inspect relevant map data with get_map_data. Treat map coordinates as local to the current location unless the live map explicitly says otherwise. Plan only to a reachable nearby waypoint; account for one-way ledges and explicit transition instructions. After every movement or skill call, verify the actual location and coordinates before continuing. If a route skill reports no path, do not repeat it with speculative targets: inspect the local map, identify a reachable adjacent tile or known transition, and explore systematically. If using a skill, distinguish its library entry ID from its executable skill_id: read the entry, then run only an ID explicitly established as callable. Never invent a skill ID or assume a listed name can be run.

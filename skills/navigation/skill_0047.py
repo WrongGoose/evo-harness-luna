@@ -1,8 +1,8 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Mt. Moon live-map BFS step navigator. Successfully advanced north through MtMoon1f one verified tile at a time toward a waypoint; recheck position and map after each call.
+Use for one-step-at-a-time navigation on a connected local map when the target is reachable on that map. It does not solve cross-map or warp transitions; a conservative-grid 'No path found' means no movement was attempted, so choose a verified local waypoint or use another route method.
 
-effectiveness: high
+effectiveness: medium
 """
 state = tools['get_game_state']()
 map_data = tools['get_map_data']()
