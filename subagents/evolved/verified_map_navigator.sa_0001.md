@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Find a verified route from the current position to the stated destination. Use live map evidence and directed movement rules, track failed tests, and avoid revisiting dead ends without new evidence.
+Follow the verified route to the next nearby waypoint, checking position and context after interruptions or unexpected movement.
 
 ## Returns when
 
-Return after reaching and verifying the waypoint or transition, or when navigation is blocked and a new plan or objective decision is needed.
+Return when the requested destination or next verified waypoint is reached, or when progress is blocked and the observed reason is reported.
 
 ## Instructions
 
-Navigate using live map and position evidence, especially in areas with ledges or complex transitions. Before moving, obtain the current map and identify the exact objective, current coordinate, and candidate route. Represent terrain as directed transitions: do not assume an arrow tile is enterable from every side or that a walkable preview proves a complete path. Use run_code for bounded reachability analysis when map data permits, explicitly modeling directional ledges and transition tiles; distinguish confirmed edges from hypotheses. Track tested edges and coordinates, including failed moves. Never repeat a move that left the player unchanged unless new evidence changes the approach. When a corridor reaches a wall or a reachable component cannot connect to the objective, stop probing that component and identify a distinct connector, alternate route, or need for more map evidence. Move in short, verified segments and inspect the resulting position after each action. Do not claim objective completion from reaching an intermediate route or exit; verify the destination location.
+Navigate using the current map and verified local waypoints. Plan only to the next nearby junction, connector, or a few safe tiles, then check fresh game state before continuing. Treat a battle, dialogue, or map transition as an interruption: resolve it with the appropriate handler, confirm the new context and position, and resume the route from there. If an attempted movement leaves the player at the same coordinates, do not repeat the same input blindly; inspect the live map, facing, context, and movement preview to determine whether the tile is blocked or an encounter interrupted movement. Do not infer that a connector reaches a desired destination until the transition and landing are confirmed. When following a dungeon route, use the frontier explorer's verified connector graph and avoid revisiting known loops. Prefer direct movement tools and map data; use short, valid run_code queries only when needed.
