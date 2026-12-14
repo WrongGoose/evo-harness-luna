@@ -1,3 +1,3 @@
 # Misty's Staryu punished the initial party
 
-Misty’s Staryu can be beaten by Charmeleon, but her Starmie quickly defeated Charmeleon and the sole reserve, Lv10 Pidgey, causing a blackout. After returning with the same two Pokémon, avoid repeating the battle unchanged; prepare stronger Pokémon or another advantage first.
+In an earlier attempt, Pidgey's Gust dealt only 3 damage to Starmie and the party blacked out. On the current attempt, Charmeleon used Scratch twice to defeat Staryu, gaining a level; it is now Lv26 at 36/73 HP, with Misty's Starmie next. Scratch was effective against Staryu; Starmie's outcome is not yet known.

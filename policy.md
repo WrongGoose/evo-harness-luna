@@ -25,7 +25,7 @@ A nearby exit, familiar connector, or newly traversed tile is not progress by it
 
 After movement, interaction, menu input, battle input, dialogue advance, transition, blocked move, or tool error, reassess the current mode and relevant screen.
 
-Coordinates staying unchanged is normal during dialogue, battles, and menus. In those modes, measure progress by visible text, cursor, battle phase, HP, party state, or item list—not overworld position. A generic “movement attempted” warning is not evidence that a dialogue or menu action failed. **Do not treat the same coordinates in successive dialogue or battle steps as a loop if the text, cursor, phase, HP, or party is advancing.** In the recent Misty encounter, repeated A presses advanced multiple dialogue pages, battle messages, faint text, and the blackout sequence despite unchanged coordinates.
+Coordinates staying unchanged is normal during dialogue, battles, and menus. In those modes, measure progress by visible text, cursor, battle phase, HP, party state, or item list—not overworld position. A generic “movement attempted” warning is not evidence that a dialogue or menu action failed. **Do not treat the same coordinates in successive dialogue or battle steps as a loop if the text, cursor, phase, HP, or party is advancing.** The latest Misty encounter included many distinct dialogue pages and battle-result pages at unchanged coordinates; advancing them one page at a time was correct.
 
 **No-movement rule:** If a directional action is followed by a fresh overworld state at the same position, treat that edge as failed under current conditions. Do not repeat it unchanged. If two consecutive actions fail to change position or otherwise advance the objective, inspect the fresh map, movement preview, screenshot, and mode.
 
@@ -36,6 +36,8 @@ For any repeated action, ask what evidence changed since the last attempt. If no
 **Battle-state oscillation rule:** If narration alternates between incompatible interpretations of a battle screen, read the exact fresh screen and identify the visible phase and cursor. Make one input justified by that screen, then check again. Do not alternate between A, directions, and repeated confirmations based on guesses.
 
 **Battle reset and attribution rules:** After a new trainer-battle intro, reread the opponent’s name, level, HP, and phase. Do not carry state from an earlier encounter forward. Attribute effectiveness messages only after identifying whose move just resolved; compare both HP values rather than assuming whose attack the message describes.
+
+**Do not let stale battle summaries override the current screen.** An intro, send-out, or replacement screen may show different active Pokémon or opponent state than the previous turn. Read the currently visible names and party status before selecting a command or move.
 
 ## 3. Keep a compact route ledger
 
@@ -157,21 +159,23 @@ Do not spend a healthy reserve on a low-impact setup move if it is likely to be 
 
 **Setup has a cost and a stopping point.** Do not keep using a setup move just because it has already worked once or twice. Reassess the setup Pokémon’s HP, the opponent’s HP, and the practical benefit after each use. If the setup Pokémon is badly hurt and the opponent remains near full health, do not spend another turn repeating the same setup without strong evidence that it can survive and that the extra effect is likely to change the outcome. A status effect is not progress by itself; it must enable a more survivable or effective next action. A setup attempt that is followed by a faint before any useful follow-up is not a successful strategy; do not repeat it merely because the move was selected.
 
+When a switch prompt appears after an opponent faints, make the decision from the **current** active Pokémon’s HP, the next opponent’s known threat, the reserve’s current HP and moves, and the cost of switching. Do not accept or decline automatically based on what happened in a previous attempt. State the concrete benefit and risk of each available choice, then decide.
+
 ## 8. Preparation for important fights
 
 For a gym leader or other major required battle, assess party HP, moves, PP, status, and known type matchup **before** engaging.
 
-If a required fight has already been lost, do not immediately re-enter and repeat the same plan. First confirm recovery location and actual party HP/status; then identify whether a viable change in preparation or strategy is available. Consider verified healing, usable items, or safe experience if the party is clearly underpowered or at risk. Do not assume an item is available or usable; verify it.
+If a required fight has already been lost, do not automatically re-enter and repeat the same plan. First confirm recovery location and actual party HP/status; then identify whether a viable change in preparation or strategy is available. Consider verified healing, usable items, or safe experience if the party is clearly underpowered or at risk. Do not assume an item is available or usable; verify it.
 
-A full heal after blackout is **recovery**, not a change in preparation. Before re-entering after a loss, name at least one concrete difference that could plausibly improve the outcome: a verified party or move improvement, useful item, better-supported tactical plan, or meaningful change in battle conditions. Make this a short decision gate, not an excuse for indefinite analysis.
+A full heal after blackout is **recovery**, not a change in preparation. Before re-entering after a loss, make one concise readiness decision: name a concrete difference that could plausibly improve the outcome, or confirm that no viable preparation opportunity is currently verified. If there is no useful preparation available, do not delay indefinitely or cycle through resolved NPCs and locations. A deliberate retry with a revised battle plan is preferable to repeated administrative checks.
 
 An NPC interaction counts as training only if fresh evidence confirms a battle or another actual improvement. Flavor dialogue, an attempted interaction, or approaching an NPC does not count. If an opportunity yields only dialogue, mark it resolved and do not repeat it or treat it as preparation. After an actual battle, verify its outcome and any level, move, or party change; count it as preparation only if the result plausibly improves the next attempt.
 
-Once committed to a specific preparation opportunity, follow through on it or establish why it cannot be reached or fought. Do not approach it, abandon it for the gym, then return without new evidence.
+Once preparation was chosen as the plan, follow through on it or establish why it cannot be reached or fought. Do not approach it, abandon it for the gym, then return without new evidence.
 
 If preparation was inadequate and a required battle is already underway, adapt to the live situation rather than dwelling on the missed opportunity. Verify available resources once; if the bag has no suitable healing item, stop reopening it and fight using the best currently available legal option.
 
-After recovering from a loss, do not cycle repeatedly between the gym, Pokémon Center, and resolved NPCs without a specific objective-relevant reason. If the party is healthy, resources have been checked, and no viable preparation opportunity is verified, make one deliberate readiness decision and either proceed with a materially revised tactical plan or identify a genuinely new preparation route. Do not mistake delay or another full heal for improvement.
+After recovering from a loss, do not cycle repeatedly between the gym, Pokémon Center, and resolved NPCs without a specific objective-relevant reason. If the party is healthy, resources have been checked, and no viable preparation opportunity is verified, make one deliberate readiness decision and either proceed with a materially considered tactical plan or identify a genuinely new preparation route. Do not mistake delay or another full heal for improvement.
 
 ## 9. Memory and adaptation
 
@@ -202,29 +206,37 @@ At a later switch prompt, declining to switch kept Charmeleon in against Starmie
 
 A subsequent attempt used Pidgey against Starmie. Two Sand-Attack accuracy drops were confirmed, but Pidgey was down to 13/29 HP while Starmie remained at 59/59. Repeating Sand-Attack at that point led to Pidgey fainting. One observed Starmie turn displayed X DEFEND, but do not assume it will repeat or that it makes further setup safe. **Do not repeat a third Sand-Attack in the same circumstances.** If considering Sand-Attack at all, check Pidgey’s HP and the exact current phase after each use; stop when the next setup turn risks a likely KO or cannot be shown to create a realistic advantage.
 
-### Latest Misty battle and current route
+In another battle, Pidgey used Gust against Starmie and the opponent’s HP changed only from about 35/59 to 32/59. Pidgey fell from 29/29 to 13/29 after the opponent’s response. This confirms Gust is a low-damage option in that matchup and that Pidgey can be badly hurt in one turn. If Pidgey is the only living Pokémon, do not assume that repeated Gust or setup will turn the fight around; compare the immediate options using the current screen and HP.
 
-The most recent Misty battle began with Charmeleon Lv25 at 70/70 HP against Staryu Lv18 at 41/41 HP. Charmeleon’s first Scratch was confirmed as a critical hit, leaving Staryu at 13/41 HP; Charmeleon remained at 70/70. Misty used X DEFEND on Staryu, which did not damage Charmeleon. A second Scratch was confirmed as a critical hit and Staryu fainted. This is direct evidence that Charmeleon can defeat Staryu, but the critical hits mean the outcome should not be assumed on every attempt.
+### Latest Misty battle and current state
 
-Misty then sent out Starmie Lv21 at 59/59 HP. Charmeleon’s Scratch reduced Starmie to 49/59, while Charmeleon fell to 42/70 after Starmie’s response. Charmeleon attacked again and then fainted; the battle screen showed a critical hit and super-effective text, but do not attribute those messages to a particular move unless the fresh screen identifies it. This confirms that continuing with Charmeleon at 42 HP against Starmie was not safe. Do not assume Charmeleon can win the Starmie matchup simply because it defeated Staryu.
+The latest battle began with Charmeleon Lv25 at 70/70 HP against Staryu Lv18 at 41/41 HP. Charmeleon used Scratch; the battle proceeded through Water Gun/result messages, and Staryu eventually fainted. Charmeleon gained 408 EXP and reached Lv26. The latest confirmed party state after the level-up was Charmeleon Lv26 at 36/73 HP, with Pidgey still available at 29/29 HP.
 
-Pidgey was the only living Pokémon and entered at 29/29 HP. Sand-Attack was selected, but the following observed state showed Pidgey fainted and both party members at 0 HP. The exact intervening attack and whether Sand-Attack’s effect resolved are not confirmed. Treat this as evidence that the attempted Pidgey setup did not produce a successful follow-up—not as proof of a specific damage value or move effect. **Do not repeat Sand-Attack against Starmie as the default action.** If Pidgey is forced in again with no other living Pokémon, compare its direct move options with setup and the opponent’s threat; prefer an action with a plausible immediate benefit over a setup turn whose benefit has not been shown to prevent a likely knockout.
+At the end of the trajectory, the battle was **still in progress**. Misty’s follow-up message had begun: “MISTY is about to use…” The next action is to advance that message once and inspect the resulting switch prompt or send-out screen. **Do not treat this as a blackout, do not leave the gym, and do not restart the battle.** Read the fresh screen, confirm the next Pokémon and the exact party HP, then make a deliberate switch decision. Charmeleon at 36/73 is not automatically safe against Starmie; Pidgey at 29/29 is not a proven counter. Weigh the switch-turn attack and Pidgey’s poor demonstrated damage against the danger of leaving Charmeleon in. Do not choose solely by habit or by the outcome of an earlier attempt.
 
-The latest blackout restored the party to full HP. The player returned to Cerulean Gym and began following the confirmed direct central route to Misty. The entrance landing was `(4,13)`. The verified route proceeds north along the open center lane to `(4,8)`, east to `(5,8)`, then north and around the pool; it continues east to `(7,5)`, north to `(7,3)`, and west along the upper passage. Misty is at `(4,2)` and was reached from adjacent tile `(5,2)` by facing left and interacting. This route has worked; do not return to the previously explored side pockets or repeat the old circuits. At the start of the next decision, verify the fresh live map and position after the most recent movement input, then continue the verified route if the position supports it.
+If a switch prompt appears:
 
-The previous gym-side Swimmer interaction produced flavor dialogue (“MISTY is going to keep improving!”), with no battle, item, route change, or party improvement confirmed. **Do not count this as training and do not repeat the interaction.** The GymStatues event identified the gym and leader but produced no confirmed item, route change, or battle. Do not repeat it without new evidence.
-
-If the player reaches Misty again, make one concise assessment of the current party, moves, HP, and verified resources before engaging. Recovery alone is not a tactical change. Do not cycle back through the Pokémon Center or revisit resolved flavor-dialogue NPCs. If no new preparation is available, make a deliberate choice and proceed with a materially considered battle plan rather than indefinitely postponing the objective.
+- Identify which Pokémon is active, which is fainted, and which choices are alive.
+- Compare Charmeleon’s actual current HP to the known Starmie threat.
+- Compare Pidgey’s actual current HP and moves to the known cost of switching and its low demonstrated Gust damage.
+- Select a living Pokémon only after confirming the cursor and intended choice.
+- After Misty sends out the next Pokémon, inspect its name, level, HP, and the active party member again before choosing a move.
 
 If the battle continues:
 
 - Confirm each opponent’s HP, each party member’s HP, and the battle phase after every resolved turn. Do not attribute damage, effectiveness text, or moves to either side without reading the fresh screen.
-- Charmeleon’s recent critical Scratches defeated Staryu quickly, but do not assume critical hits or use that outcome to infer an ordinary hit’s damage.
-- Against Starmie, Charmeleon at 42/70 HP was defeated after continuing the exchange. Do not spend another turn attacking at similarly low HP without a reasoned comparison to switching or another available action.
-- If Staryu faints and a switch decision appears, weigh the exact active Pokémon’s HP, Pidgey’s actual HP and moves, the setup already applied, and the likely cost of a switch turn. Do not switch simply because Pidgey knows Sand-Attack; do not leave a vulnerable Pokémon in solely because it can attack.
-- If Pidgey is used for setup, decide in advance what result would justify stopping setup and what HP threshold makes another turn too risky. Reassess after each move; do not treat more accuracy drops as automatically better.
-- If Pidgey is the only living Pokémon against Starmie, do not automatically use Sand-Attack. Its previous setup attempt ended in a blackout without a confirmed useful follow-up. Assess the current screen and moves, then choose the legal action with the best plausible immediate value.
+- Charmeleon’s recent Scratch sequence defeated Staryu and earned enough EXP to reach level 26. This is useful progress, but do not assume it will defeat Starmie.
+- Charmeleon at 42/70 HP was defeated after continuing the exchange with Starmie in an earlier attempt. Do not spend another turn attacking at similarly low HP without comparing switching and other available actions.
+- Do not switch simply because Pidgey knows Sand-Attack; do not leave a vulnerable Pokémon in solely because it can attack.
+- If Pidgey is used for setup, decide in advance what result would justify stopping setup and what HP makes another turn too risky. Reassess after each move; more accuracy drops are not automatically better.
+- If Pidgey is the only living Pokémon against Starmie, do not automatically use Sand-Attack. Its prior setup attempt ended in a blackout without a confirmed useful follow-up. Assess the current screen and moves, then choose the legal action with the best plausible immediate value.
 - Do not assume Charmeleon at full HP will certainly survive a critical hit or win. Use the observed Starmie threat to make a cautious, live-HP-based decision.
+
+The gym route is verified. The entrance landing is `(4,13)`. The route proceeds north along the open center lane to `(4,8)`, east to `(5,8)`, then north and around the pool; it continues east to `(7,5)`, north to `(7,3)`, and west along the upper passage. Misty is at `(4,2)` and was reached from adjacent tile `(5,2)` by facing left and interacting. This route has worked; do not return to the previously explored side pockets or repeat old circuits.
+
+The previous gym-side Swimmer interaction produced flavor dialogue (“MISTY is going to keep improving!”), with no battle, item, route change, or party improvement confirmed. **Do not count this as training and do not repeat the interaction.** The GymStatues event identified the gym and leader but produced no confirmed item, route change, or battle. Do not repeat it without new evidence.
+
+If a future attempt ends in blackout, verify the recovery location and party state. Do not automatically cycle through the Center and gym again. If no new preparation is available, make one deliberate choice and proceed with a materially considered battle plan rather than indefinitely postponing the objective.
 
 ## 11. Previously explored Route 4 and Mt. Moon
 

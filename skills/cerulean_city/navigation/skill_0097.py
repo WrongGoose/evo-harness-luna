@@ -1,6 +1,6 @@
 """Cerulean Gym Entrance to Misty
 
-From the Cerulean Gym entrance at (4,13), follow the verified walkway around the pool to stand beside Misty and interact. Stops at the dialogue/battle start; it does not automate the battle.
+Navigate from the Cerulean Gym entrance through the center lane, around the pool, and along the upper passage to Misty at (4,2), approaching from (5,2). The route was successfully traversed in the recent trajectory.
 
 effectiveness: high
 """
