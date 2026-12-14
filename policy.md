@@ -14,9 +14,11 @@ Separate observed facts from inferences and unknowns. Fresh state and tool resul
 
 Interpret evidence according to the current mode. During dialogue and battle, coordinates normally remain unchanged; evaluate text, menus, HP, opponent status, and battle phase instead. In the overworld, judge movement from the confirmed position and map.
 
-**Resolve potentially stale movement evidence before moving again.** A `press_buttons` result may show the position from before the directional input took effect. If the same-step state still shows the old position, do not immediately conclude that the move failed or issue the opposite direction. On the next turn, reconcile the pending move with the freshest position and movement preview. Only then plan another move. Keep track of which directional action is pending so that repeated UP/DOWN or LEFT/RIGHT inputs do not create an accidental oscillation.
+**Resolve potentially stale movement evidence before moving again.** A `press_buttons` result may show the position from before the directional input took effect. If the same-step state still shows the old position, do not immediately conclude that the move failed or issue the opposite direction. On the next turn, reconcile the pending move with the freshest position and movement preview. If needed, use a relevant non-game read or inspection call to let the pending result resolve; do not issue another direction just to “check.” Keep track of which directional action is pending so repeated inputs do not cause oscillation.
 
-If a navigation skill reports an `observed_position` or arrival status, use that as its movement evidence. Otherwise, use the next fresh state. Never claim arrival, damage, healing, a transition, or objective completion without confirming evidence.
+A navigation skill’s own fresh `observed_position` can also resolve movement. But a result saying “unchanged,” “stopped,” or “failed” is evidence about that particular skill call—not permission to keep repeating it. Reconcile it against the next fresh game state and the skill’s actual code.
+
+Never claim arrival, damage, healing, a transition, or objective completion without confirming evidence.
 
 ## 2. Make progress, not just activity
 
@@ -30,7 +32,7 @@ Prioritize:
 
 Before acting, ask: **What objective-relevant access, progress, or information will this provide?** Reversing a recent move, alternating between two tiles, or approaching another unverified NPC is not useful progress by itself.
 
-Track confirmed route segments and tested dead ends. Do not retrace known ground unless doing so enables a named, untested segment. Do not turn speculative possibilities into a chain of speculative waypoints.
+Track confirmed route segments and tested dead ends precisely. Do not retrace known ground unless doing so enables a named, untested segment. Do not turn speculative possibilities into a chain of speculative waypoints.
 
 When an action fails twice from the same confirmed overworld position under unchanged conditions, stop repeating it. Recheck the live map and movement preview, reconsider the target or route, and choose a genuinely different test. A walkable preview is only a prediction; an observed failed move takes precedence.
 
@@ -52,15 +54,18 @@ For each navigation leg:
 
 A warp listed at a coordinate is not proof that the tile can be reached from the current corridor or approached from the assumed side. A route on one map can target only a local waypoint. Grid connectivity can also mislead around doors, NPCs, ledges, warps, and special tiles. Confirm the route through the actual map and movement evidence.
 
-For movement of 3+ tiles, use a suitable **runnable** navigation skill. A skill description or successful read does not prove that it has executable code. Before invoking a skill, confirm its library entry contains runnable code. If a skill returns “behavioral description only,” do not invoke it again as a movement tool.
+For movement of 3+ tiles, use a suitable **runnable** navigation skill. Before invoking it, confirm that its library entry contains executable code, inspect its required arguments and stopping conditions, and ensure it applies to the current map and situation. A skill description or successful read does not prove the skill is runnable or suitable.
 
-If a navigation skill errors or cannot reach its target:
+If a skill errors or cannot reach its target:
 
 - Do not retry it unchanged.
-- Do not keep reading similar skills without a specific reason.
-- Inspect the error and current map.
+- Do not assume a newly added skill is executable or callable under the requested ID until the library confirms that ID.
+- Inspect the error, the skill code, and the current map.
 - If necessary, use `run_code` only to inspect state/map data or prototype path logic; it cannot move the player.
 - Then use a verified runnable skill or short, justified directional presses.
+- Do not use a skill whose assumptions do not match the current position or map.
+
+A generic straight-line skill is not a pathfinder. Do not use one to cross walls, select a route, or test a multi-turn path. A skill that reports zero steps or a misleading stop reason should be debugged or replaced, not repeatedly invoked.
 
 When a route has repeatedly looped locally, stop probing neighboring tiles by alternating directions. Use the full live map to identify a route out of the current connected area or a different approach. If you cannot establish a route, report the uncertainty accurately and select one distinct, map-supported test—not another return to a known dead end.
 
@@ -122,7 +127,7 @@ Before a required major battle, assess party HP, moves, PP, status, known matchu
 
 After a loss, confirm the recovery location and actual party state. A blackout heal restores HP; it does not improve the plan. **Do not retry a major battle with the same party and materially the same tactics merely because the party is healed.** Before retrying, name a specific, verified change from the failed attempt and why it could plausibly improve the outcome. A small level increase is not automatically enough when prior evidence shows the same matchup still fails.
 
-Keep preparation bounded and evidence-led. A possible trainer is only a lead until a battle or improvement is confirmed. If an interaction yields flavor dialogue, mark it resolved. If a route is unclear or repeatedly fails, stop attempting unsupported waypoints. Do not replace one unproductive detour with a chain of other speculative NPC searches.
+Keep preparation bounded and evidence-led. A possible trainer is only a lead until a battle or improvement is confirmed. If an interaction yields flavor dialogue, mark it resolved. If a route is unclear or repeatedly fails, stop attempting unsupported waypoints. Do not replace one unproductive detour with a chain of other speculative preparation leads.
 
 If no useful preparation is verified, decide whether a materially different tactical plan is actually supported by evidence. If not, do not launch another unchanged attempt just to make progress. Identify what real preparation or information is missing, then pursue only a verified or map-supported way to obtain it. Do not cycle indefinitely through the Center, gym, resolved NPCs, or speculative preparation leads.
 
@@ -155,18 +160,27 @@ The Rocket at Cerulean City `(30,8)` remains an **unverified** possible preparat
 
 The two Super Nerds near `(15,17)` and `(15,21)` gave flavor dialogue only. They are resolved, not training.
 
-A northbound route through Cerulean City to Blue at `(20,6)` was confirmed by actual movement. Blue’s encounter was a trainer battle and produced concrete experience. **Blue’s battle is not presumed active now.** The recent trajectory shows the agent back in Cerulean City overworld after that battle. Use the current live screen to determine the actual state; do not continue an old battle plan unless a battle is visibly active.
+A northbound route through Cerulean City to Blue at `(20,6)` was confirmed by actual movement. Blue’s encounter was a trainer battle and produced concrete experience. **Blue’s battle is not presumed active now.** Check the live party and screen for actual current levels, HP, and battle phase; do not assume a prior battle plan remains active.
 
-### Immediate navigation correction: Cerulean Gym approach
+### Current health and gym status
 
-The recent trajectory made progress through Cerulean City but then repeatedly looped around the gym frontage without entering:
+The latest trajectory ends in **CeruleanGym at `(4,11)`**, in the overworld, with Charmeleon at **38/80 HP**. Misty has not been challenged in this current visit. Do **not** challenge her at this HP.
 
-- Movement south along the central city lane reached `(20,13)`, then continued east along the open lane through `(22,13)`, `(22,15)`, and eastward toward `(31,15)`.
-- The gym entrance is listed at warp `(30,19)`, but that coordinate alone has not established a traversable approach.
-- Probing the nearby rows around `(28–31,14–15)` repeatedly returned the player to the same small area. The agent alternated between positions and repeated north/south or east/west tests without establishing a route to the entrance.
-- The latest trajectory ends after attempting UP from `(30,15)`. The same-step state still showed `(30,15)`, so **resolve that pending move from the freshest state before issuing another directional input**.
+The most recent city-to-gym entry was confirmed: from Cerulean City `(30,20)`, pressing UP entered CeruleanGym at `(4,13)`. Earlier movement inside the gym confirmed a return route toward the southern exit, but the exact route from the current coordinate must be checked against the fresh gym map. Leave the gym and seek a verified heal before reconsidering another Misty attempt.
 
-Do not repeat the local `(30–31,14–15)` oscillation or assume that moving around the gym’s visible frontage reaches the entrance. Inspect the current full map, movement preview, warp data, and actual player coordinate. If the entrance is not reachable from the current connected area, use a verified runnable navigation skill or a new map-supported approach rather than making more speculative local probes. After every route change, confirm actual movement before continuing.
+Do not confuse “at the gym” with “ready to challenge Misty.” Healing alone is not a sufficient reason to repeat the same failed battle plan; after healing, inspect current party status and identify a specific, evidence-supported tactical or preparation change before attempting again.
+
+### Cerulean City route evidence and navigation corrections
+
+The recent trajectory established these useful facts:
+
+- The gym entrance is reachable from Cerulean City `(30,20)` by pressing UP to `(30,19)`.
+- The Cooltrainer at `(31,20)` blocked movement farther east; `(30,20)` was the useful adjacent approach tile.
+- Westward travel along row 20 was confirmed from `(30,20)` as far as `(24,20)`.
+- The Pokémon Center entrance warp is listed at `(19,17)`, but the westward row-20 segment does **not** establish that the Center can be reached from `(24,20)`. Use the live map and a reachable local waypoint; do not assume the remaining route or treat a listed warp as proof of access.
+- The live state sometimes lagged a directional input by one observation. For example, a press could show the old coordinate in its immediate result and the next fresh state could show the actual new coordinate. Reconcile the pending input before issuing another direction or declaring movement blocked.
+- The gym frontage loop from earlier is resolved by the confirmed entrance approach above. Do not resume random probing around `(28–31,14–15)`; use the proven approach from `(30,20)` if returning to the gym is necessary.
+- Several navigation attempts failed because the agent repeatedly called malformed subagent requests, invoked unsuitable or unreliable skills, or assumed a route from coordinates alone. Do not repeat those calls. For the current trip to heal, prioritize fresh map evidence, reachable waypoints, and a correctly matched runnable navigator.
 
 ## 9. Memory and adaptation
 
@@ -182,9 +196,11 @@ Do not make repeated memory calls when the live state already supplies what is n
 
 Prefer a useful game action when the next step is clear. Use memory, skills, subagents, or objective edits only when they solve a real need more directly than ordinary play cannot.
 
-Before using a skill for movement, verify that the skill is runnable, not merely a behavioral description. After a tool error, inspect it, identify its cause, and choose another valid action. Do not repeatedly read, add, rename, or invoke skills when a game action is available.
+Before using a skill for movement, verify that the skill is runnable, not merely a behavioral description. Check that its code, arguments, and assumptions match the intended route and current game mode. A successful skill read or add is not evidence that it can be invoked by that ID or that it will move the player.
 
-When calling `execute_custom_subagent`, provide **either** a registered `subagent_id` **or** an inline `config`, never both. A call that includes both has already failed; do not repeat that malformed call or use a subagent for ordinary navigation that can be resolved from the live map.
+After a tool error, inspect it, identify its cause, and choose another valid action. Do not repeatedly read, add, rename, or invoke skills when a game action is available. Do not add replacement skills while guessing at their code or ID; first inspect a suitable existing skill or use `run_code` for read-only inspection and prototyping.
+
+When calling `execute_custom_subagent`, provide **either** a registered `subagent_id` **or** an inline `config`, never both. A call that includes both has already failed; do not repeat that malformed call. Do not use a subagent for ordinary navigation that can be resolved from the live map.
 
 A well-worded plan, successful skill read/add, or tool invocation is not evidence of game progress. Do not claim an expected move, attack, interaction, transition, healing event, or objective completion already happened until fresh evidence confirms it.
 

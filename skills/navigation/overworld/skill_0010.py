@@ -1,36 +1,46 @@
 """Verified Short Overworld Movement
 
-Use for short overworld movement when each step can be checked against the live preview. Verify the resulting position after every move; do not assume a marked ledge tile is enterable or repeat a blocked move without new evidence.
+Verified short straight-line overworld movement. Uses fresh position and location checks after each press; stops on blocked movement or a map transition. Does not infer battle/dialogue from incidental state text.
 
 effectiveness: medium
 """
-direction = str(args.get('direction', 'UP')).upper()
-if direction not in {'UP', 'DOWN', 'LEFT', 'RIGHT'}:
-    result = {'success': False, 'error': 'direction must be UP, DOWN, LEFT, or RIGHT'}
+direction = str(args.get('direction', 'RIGHT')).upper()
+steps = int(args.get('steps', 1))
+valid = {'UP', 'DOWN', 'LEFT', 'RIGHT'}
+s = tools['get_game_state']()
+p = s.get('player_position')
+if isinstance(p, dict):
+    pos = (p.get('x'), p.get('y'))
+elif isinstance(p, (list, tuple)) and len(p) >= 2:
+    pos = (p[0], p[1])
 else:
-    steps = max(1, min(int(args.get('steps', 1)), 10))
-    start = tools['get_game_state']()
-    start_pos = start.get('player_position')
-    start_location = start.get('location')
-    completed = 0
-    stopped_reason = None
-    current = start
+    pos = (None, None)
+loc = s.get('location')
+completed = 0
+stopped = None
+if direction not in valid or steps < 0:
+    stopped = 'Invalid direction or step count'
+else:
     for _ in range(steps):
-        text = str(current.get('state_text', '')).lower()
-        if 'battle' in text or 'dialogue' in text:
-            stopped_reason = 'Battle or dialogue state detected'
+        before_pos, before_loc = pos, loc
+        tools['press_buttons'](buttons=[direction], reasoning='Take one verified overworld step, then inspect the fresh position and location.')
+        s2 = tools['get_game_state']()
+        p2 = s2.get('player_position')
+        if isinstance(p2, dict):
+            pos2 = (p2.get('x'), p2.get('y'))
+        elif isinstance(p2, (list, tuple)) and len(p2) >= 2:
+            pos2 = (p2[0], p2[1])
+        else:
+            pos2 = (None, None)
+        loc2 = s2.get('location')
+        if loc2 != before_loc:
+            loc, pos = loc2, pos2
+            stopped = 'Map or location transition'
             break
-        before_pos = current.get('player_position')
-        before_location = current.get('location')
-        tools['press_buttons'](buttons=[direction], reasoning='Move one tile, then verify the fresh game state before continuing.')
-        current = tools['get_game_state']()
-        after_pos = current.get('player_position')
-        after_location = current.get('location')
-        if before_pos is not None and after_pos == before_pos:
-            stopped_reason = 'Position unchanged; movement may be blocked or interrupted'
+        if pos2 == before_pos:
+            loc, pos = loc2, pos2
+            stopped = 'Position unchanged; movement may be blocked or interrupted'
             break
+        loc, pos = loc2, pos2
         completed += 1
-        if after_location != before_location:
-            stopped_reason = 'Location changed; stopped after transition'
-            break
-    result = {'success': completed > 0, 'start_position': start_pos, 'position': current.get('player_position'), 'start_location': start_location, 'location': current.get('location'), 'steps_completed': completed, 'stopped_reason': stopped_reason}
+result = {'start_location': s.get('location'), 'start_position': (p.get('x'), p.get('y')) if isinstance(p, dict) else tuple(p[:2]) if isinstance(p, (list, tuple)) and len(p) >= 2 else None, 'location': loc, 'position': pos, 'steps_completed': completed, 'stopped_reason': stopped}
