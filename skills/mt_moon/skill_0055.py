@@ -1,6 +1,6 @@
 """Mt. Moon 1F South Exit to Route 4
 
-Behavioral route guidance for reaching the Mt. Moon 1F south exit to Route 4; this entry has no executable code and must be read with process_skill and followed manually. The south exit returns to Route 4 and is not the Cerulean-side exit or proof of objective completion.
+From the verified x=14 southern corridor on MtMoon1f, move south one tile at a time, checking live state after every move. Stop on a battle, blocked move, unexpected location, or after confirming the Route4 landing.
 
-effectiveness: low
+effectiveness: medium
 """

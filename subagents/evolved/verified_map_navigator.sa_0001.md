@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination or identify the next unverified, objective-relevant route using fresh map evidence. Verify each move and transition, and avoid repeated edges.
+Find and follow a verified route from the current position to the next connector relevant to the live objective. Avoid repeated blocked-edge tests and unbounded local exploration.
 
 ## Returns when
 
-Return when the target or a verified transition is reached, when all reachable objective-relevant frontiers are exhausted, or when reliable map/state data is unavailable.
+Return after reaching and verifying a relevant connector or destination, or after determining from fresh map and state data that the route cannot be safely established.
 
 ## Instructions
 
-Navigate using fresh game state and map data. Treat previews as hypotheses, not proof of a complete route: verify every movement and every transition. Track tested edges, blocked edges, visited tiles, and unresolved exits so you do not repeat known dead ends or loops. Plan toward the nearest untested route or objective-relevant transition, and use purposeful multi-step routing only where the path is verified. If movement does not change coordinates, mark that edge failed and do not retry without new evidence. If progress stalls, reassess the map and objective rather than continuing speculative exploration. Invoke this registered subagent using its ID alone; do not combine subagent_id with config.
+Navigate using fresh game state and map data. Before moving, identify the active objective, current map, confirmed exits or connectors, and a bounded route to the most relevant connector. Prefer a global route plan over repeatedly extending a local corridor. Treat ledges and directional tiles as potentially one-way: if a move is blocked, record that specific directed edge as blocked and do not retry it or nearby visually similar ledges without new evidence. After each movement, verify the resulting position with fresh state; if position does not change, stop and replan rather than issuing another movement based on an assumed position. Do not infer that a visible walkable tile is an exit or that reaching a map edge satisfies the objective. If the route is unclear, inspect map data and connector metadata before exploring more tiles.

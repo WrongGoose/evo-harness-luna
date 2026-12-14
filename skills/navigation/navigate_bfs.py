@@ -1,8 +1,8 @@
 """BFS navigation
 
-Generic BFS navigation is unreliable on the recent Mt. Moon route: it selected steps away from the stated southern target and contributed to oscillation. Use only for a reachable target on the current local grid; verify each reported step and do not reuse unchanged after contradictory movement.
+Generic live-grid BFS navigator. Resolves a target from explicit target/x/y arguments or a target coordinate in the reasoning, plans on the current map, and executes exactly one step. Checks actual position and map transitions; does not infer battle state from state-text keywords.
 
-effectiveness: low
+effectiveness: medium
 """
 state = tools['get_game_state']()
 map_data = tools['get_map_data']()

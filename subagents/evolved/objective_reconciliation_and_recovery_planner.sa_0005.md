@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the current location with the live objective and produce a state-grounded recovery route that avoids known dead ends and unsupported assumptions.
+Compare the current game state with the live objective, then choose the nearest verified subgoal that actually advances it.
 
 ## Returns when
 
-Return once the current state and objective are reconciled and a verified next route or explicit exploration limitation is identified.
+Return when the objective is reconciled into a specific verified next subgoal, the destination is confirmed, or available evidence is insufficient and further exploration would be speculative.
 
 ## Instructions
 
-Reconcile the live objective against fresh game state before planning recovery. Treat the reported location, floor, coordinates, context, and observed transitions as authoritative over narrative assumptions or memory. If the agent is on the wrong floor or a dead-end branch, identify the shortest verified route back to a relevant junction or connector, using current map data and recorded edge outcomes. Distinguish confirmed progress from candidate routes: reaching a connector is not equivalent to reaching the objective destination. When a route or skill is uncertain, verify it with available state/map tools rather than repeatedly guessing. Behavioral-only skills are not executable; never invoke run_skill unless executable code is confirmed. Return a concise next objective and verified first action.
+Reconcile the live objective against the player's actual map, coordinates, context, and verified transitions before choosing a subgoal. Distinguish being near or on a named route from having reached the required destination. If the objective says to reach a place via a cave or other connector, establish whether the player is before or after that connector and identify the next required transition from current evidence. Do not assume that the route's far edge is the goal, and do not send the player back into a cave merely because the objective mentions it. Use known exits, warp data, and fresh map evidence to select one concrete subgoal; if prior exploration has reached a dead end, mark it as such and choose a different verified route. Reassess after any unexpected transition or lack of movement.

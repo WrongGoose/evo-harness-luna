@@ -1,73 +1,85 @@
 """Live-Grid Waypoint Navigation with Replanning
 
-Replan a BFS route from the fresh map on each step, verify actual movement, and stop on blocked movement, battle, or map transition. Replaces the observed repeated one-step misrouting toward a waypoint.
+Use live-grid navigation for reachable local waypoints and replan after movement mismatches, battles, or map transitions. Confirm the current location and coordinates before choosing another target; avoid repeating unreachable targets or assuming coordinates carry across floors.
 
 effectiveness: medium
 """
-target = (int(args['x']), int(args['y']))
-max_steps = int(args.get('max_steps', 8))
-coord = lambda v: ((int(v.get('x')), int(v.get('y'))) if isinstance(v, dict) and v.get('x') is not None and v.get('y') is not None else ((int(v[0]), int(v[1])) if isinstance(v, (list, tuple)) and len(v) >= 2 else None))
-result = {'success': False, 'target': list(target), 'steps_completed': 0, 'stopped_reason': 'no route'}
-for _ in range(max_steps):
-    gs = tools['get_game_state']()
-    md = tools['get_map_data']()
-    loc = gs.get('location')
-    start = coord(gs.get('player_position')) or coord(md.get('player'))
-    raw_grid = md.get('grid')
-    if not start or not isinstance(raw_grid, list) or not raw_grid:
-        result['stopped_reason'] = 'missing position or grid'
-        break
-    grid = [row if isinstance(row, str) else ''.join(str(c) for c in row) for row in raw_grid]
-    h = len(grid)
-    w = max((len(row) for row in grid), default=0)
-    sx, sy = start
-    tx, ty = target
-    if not (0 <= sx < w and 0 <= sy < h and 0 <= tx < w and 0 <= ty < h):
-        result['stopped_reason'] = 'coordinates outside grid'
-        break
-    blocked = set('#X█▓▒ ')
-    def_placeholder = None
-    q = collections.deque([start])
-    prev = {start: None}
-    dirs = [((0, -1), 'UP'), ((1, 0), 'RIGHT'), ((0, 1), 'DOWN'), ((-1, 0), 'LEFT')]
-    while q and target not in prev:
-        x, y = q.popleft()
-        for (dx, dy), button in dirs:
-            nx, ny = x + dx, y + dy
-            if not (0 <= nx < w and 0 <= ny < h) or nx >= len(grid[ny]) or (nx, ny) in prev:
-                continue
-            if grid[ny][nx] in blocked:
-                continue
-            prev[(nx, ny)] = ((x, y), button)
-            q.append((nx, ny))
-    if start == target:
-        result.update({'success': True, 'observed_position': list(start), 'stopped_reason': 'target reached'})
-        break
-    if target not in prev:
-        result.update({'observed_position': list(start), 'stopped_reason': 'target unreachable on live grid'})
-        break
-    node = target
-    while prev[node][0] != start:
-        node = prev[node][0]
-    button = prev[node][1]
-    tools['press_buttons'](buttons=[button], reasoning='Follow one live-grid BFS step toward the waypoint, then verify position and replan.')
-    after = tools['get_game_state']()
-    newpos = coord(after.get('player_position'))
-    result['steps_completed'] += 1
-    result['button'] = button
-    result['observed_position'] = list(newpos) if newpos else None
-    if after.get('location') != loc:
-        result['stopped_reason'] = 'map transition; verify destination'
-        break
-    context = str(after.get('context', '')).lower()
-    if context == 'battle':
-        result['stopped_reason'] = 'battle started'
-        break
-    if not newpos or newpos == start:
-        result['stopped_reason'] = 'no verified movement; replan before retrying'
-        break
-    if newpos == target:
-        result.update({'success': True, 'stopped_reason': 'target reached'})
-        break
+state = tools['get_game_state']()
+map_data = tools['get_map_data']()
+grid = map_data.get('grid') or []
+rows = [list(row) if isinstance(row, str) else row for row in grid]
+
+def coord(value):
+    if isinstance(value, dict):
+        return [int(value.get('x', value.get('col', -1))), int(value.get('y', value.get('row', -1)))]
+    if isinstance(value, (list, tuple)) and len(value) >= 2:
+        return [int(value[0]), int(value[1])]
+    return [-1, -1]
+
+start = coord(state.get('player_position') or map_data.get('player'))
+target = args.get('target')
+if isinstance(target, (list, tuple)) and len(target) >= 2:
+    tx, ty = int(target[0]), int(target[1])
 else:
-    result['stopped_reason'] = 'step limit reached; replan on next call'
+    tx, ty = int(args.get('x', -1)), int(args.get('y', -1))
+blocked = {'#', 'X', 'x', '0', ' ', '\t', '█', '▓', '▒'}
+def walkable(x, y):
+    if y < 0 or y >= len(rows) or x < 0 or x >= len(rows[y]):
+        return False
+    cell = rows[y][x]
+    if isinstance(cell, dict):
+        return bool(cell.get('walkable', cell.get('passable', False)))
+    return str(cell) not in blocked
+
+pos = start[:]
+steps = 0
+limit = int(args.get('max_steps', 100))
+reason = 'step limit reached'
+while pos != [tx, ty] and steps < limit:
+    state = tools['get_game_state']()
+    text = str(state.get('state_text', '')).lower()
+    if any(word in text for word in ('wild ', 'trainer', 'fight', 'battle', 'got away safely')):
+        reason = 'battle or battle text detected; resolve it before resuming navigation'
+        break
+    map_data = tools['get_map_data']()
+    grid = map_data.get('grid') or []
+    rows = [list(row) if isinstance(row, str) else row for row in grid]
+    pos = coord(state.get('player_position') or map_data.get('player'))
+    queue = collections.deque([tuple(pos)])
+    parent = {tuple(pos): None}
+    while queue and (tx, ty) not in parent:
+        x, y = queue.popleft()
+        for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+            nxt = (x + dx, y + dy)
+            if nxt not in parent and walkable(nxt[0], nxt[1]):
+                parent[nxt] = (x, y)
+                queue.append(nxt)
+    if (tx, ty) not in parent:
+        reason = 'no path found in current live grid'
+        break
+    node = (tx, ty)
+    while parent[node] != tuple(pos):
+        node = parent[node]
+        if node is None:
+            break
+    if node is None:
+        reason = 'unable to reconstruct route'
+        break
+    dx, dy = node[0] - pos[0], node[1] - pos[1]
+    button = {(0, -1): 'UP', (1, 0): 'RIGHT', (0, 1): 'DOWN', (-1, 0): 'LEFT'}[(dx, dy)]
+    old_location = state.get('location')
+    tools['press_buttons'](buttons=[button], reasoning='Take one live-grid BFS step and recheck position, map, and battle state.')
+    steps += 1
+    new_state = tools['get_game_state']()
+    new_pos = coord(new_state.get('player_position'))
+    if new_state.get('location') != old_location:
+        reason = 'map transition detected'
+        pos = new_pos
+        break
+    if new_pos == pos:
+        text = str(new_state.get('state_text', '')).lower()
+        reason = 'movement stalled or encounter started' if not any(word in text for word in ('wild ', 'trainer', 'fight', 'battle')) else 'battle started; resolve it before resuming navigation'
+        break
+    pos = new_pos
+    reason = 'target reached' if pos == [tx, ty] else 'navigation stopped'
+result = {'success': pos == [tx, ty], 'start': start, 'target': [tx, ty], 'position': pos, 'steps_completed': steps, 'stopped_reason': reason}

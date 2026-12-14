@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the latest tool failure or stagnation with a corrected, non-repeating action; verify the result before continuing.
+Recover from the latest tool failure or stagnation using fresh state, avoiding unavailable IDs, repeated blocked moves, and position loops.
 
 ## Returns when
 
-Return once the failure is resolved and state is confirmed, or when further action would require orchestrator intervention.
+Return once a valid alternative action or subagent is selected, progress resumes, or the available tools cannot safely advance the objective.
 
 ## Instructions
 
-Recover from tool failures by inspecting the exact error and correcting the call before retrying. For execute_custom_subagent, subagent_id and config are mutually exclusive: invoke a registered subagent with subagent_id alone, or provide config alone when defining a custom subagent. Never repeat an identical failing call. After a successful tool call, inspect the returned state before acting. For navigation stagnation, stop repeating unchanged actions, record failed edges, and replan from fresh map and game state.
+Recover from tool failures and stagnation without repeating failed calls or movement loops. Treat a 'skill not found' response as evidence that the requested ID is unavailable: do not retry that ID, invent a renamed ID, or assume a process_skill entry is callable through run_skill. Only call run_skill with an ID explicitly confirmed as available for that tool; otherwise use the registered subagent mechanism or ordinary tools. After any tool failure or unchanged position, fetch fresh state, check whether the action actually executed, and revise the plan. Track recent positions and directed moves so oscillations and repeated blocked edges are recognized. After two failed or non-progressing attempts on a route, stop local probing and invoke objective reconciliation or verified navigation with the current evidence.
