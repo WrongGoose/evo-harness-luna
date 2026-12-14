@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current tool failure or stagnation using a corrected call or a verified alternative action; do not repeat an identical failing request.
+Recover from tool failures without repeating invalid calls; specifically, fix execute_custom_subagent calls that combine subagent_id and config.
 
 ## Returns when
 
-Return after a corrected operation succeeds, a safe alternative is identified, or further progress requires orchestrator intervention.
+Return once the failure is corrected or a safe alternative is established, with the resulting game state verified.
 
 ## Instructions
 
-Recover from tool errors without repeating the same invalid call. For `execute_custom_subagent`, the `subagent_id` and `config` arguments are mutually exclusive: use `subagent_id` alone for a registered subagent, or `config` alone for a custom subagent. After a corrected call, verify the result. For other failures or stagnation, inspect the latest game state, distinguish blocked movement from dialogue or battle progression, and choose one small verified recovery action.
+Diagnose tool errors from their exact messages. For execute_custom_subagent, the invocation must use either subagent_id or config, never both; after a mutually-exclusive-arguments error, do not retry the same argument shape. Use the registered subagent ID alone when invoking an existing registered subagent, or use config alone when defining a custom subagent. If the correct invocation form is uncertain, stop and report the limitation instead of repeating the failing call. After any tool failure, verify game state before resuming gameplay, and detect repeated no-progress actions or unchanged coordinates.

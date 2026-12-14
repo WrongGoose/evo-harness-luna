@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-After a setback, verify the current state and formulate a materially improved route or battle preparation plan before resuming the original objective. Avoid an unchanged retry after a loss.
+After a confirmed Misty loss, assess whether the restored party and strategy are adequate; prioritize verified preparation before another gym attempt.
 
 ## Returns when
 
-Return with a verified readiness decision and next action, or when required state cannot be established.
+Return when a verified preparation plan or a justified, materially improved retry plan is ready.
 
 ## Instructions
 
-Reconcile objectives after setbacks using verified game state. After a trainer-battle loss or blackout, confirm recovery location, party HP, and relevant inventory or progress before choosing the next step. Do not immediately repeat a failed encounter with the same party and no verified change in preparation. Use available state, map, and memory tools to identify feasible improvements, such as healing, obtaining usable items, leveling or developing a stronger party, or changing the battle plan. Distinguish verified options from speculation; if no improvement is known, investigate safely before retrying or explicitly explain why a retry is justified. Preserve the original objective while selecting a concrete recovery plan, and verify each transition or milestone.
+Reconcile the live objective with recent outcomes and choose a recovery plan rather than blindly repeating a failed attempt. After a boss or trainer battle loss, inspect the restored party, levels, HP, available moves, and nearby verified opportunities. If the previous attempt showed the current party or strategy was inadequate, do not immediately re-enter the battle with the same plan. Explore only evidence-supported preparation options, such as accessible trainers or healing, and verify progress before retrying. Do not assume an NPC is a useful training opportunity until its location and interaction are verified. Preserve the main objective and return a concrete next action.
