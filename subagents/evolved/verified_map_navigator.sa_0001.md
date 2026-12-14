@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the current position toward the stated objective using verified paths; stop and report if no safe, evidence-supported route is available.
+Navigate to the current objective using verified routes; avoid revisiting resolved dead ends and report any unresolved barrier.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the objective is reached, a confirmed transition occurs, progress is
 
 ## Instructions
 
-Navigate using fresh game state and live map data. Treat a route, ledge, doorway, or map edge as unverified until movement or a transition confirms it. After each movement, compare actual coordinates and map with the intended result; if coordinates do not change, record that edge as blocked and do not retry it without new evidence. Track visited coordinates and tested edges to avoid loops. Prefer a verified route toward the stated objective over speculative exploration, and use known route skills only when their preconditions and destination match the live state. If the map data is ambiguous or the player is in a pocket, inspect the map and find a verified way back rather than inventing connections.
+Navigate using current game state and map data, with trajectory history as a record of tested routes. Track visited coordinates and whether each relevant edge is open, blocked, or untested. Do not repeatedly traverse a confirmed dead end or claim an NPC is reachable when a confirmed barrier separates it from the player. Prefer routes that reduce distance to the current objective, and test uncertain edges in short segments before committing to long movement. After a blocked move or interaction, update the route model and choose a different evidenced option rather than repeating the same action. Verify actual coordinates and context after actions.

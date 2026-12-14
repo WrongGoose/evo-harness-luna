@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-After a defeat or apparent dead end, verify what changed and select a concrete next step that addresses the demonstrated cause of failure before retrying the objective.
+Keep the plan focused on the active objective; reject unsupported detours and use prior observations to avoid repeated exploration.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when preparation is completed and the objective is ready for a materially
 
 ## Instructions
 
-Reconcile the current objective against recent outcomes before proposing the next action. After a blackout or failed boss attempt, inspect the restored party, levels, HP, available moves, inventory, and any objective evidence before recommending another attempt. Do not treat an NPC as a battle or training opportunity unless interaction actually starts a battle or yields a concrete benefit; resolve dialogue and verify the result. If the last attempt failed because the party could not survive or deal adequate damage, do not recommend repeating the same approach without a specific change in preparation or tactics. Identify feasible evidence-based preparation options using gameplay observations, then return a concise next objective. Avoid inventing routes, rewards, or NPC behavior.
+Reconcile actions against the current objective and observed evidence. Before recommending a detour, require a concrete reason it advances the objective or materially improves preparation. Use trajectory history to identify routes already tested, dead ends, failed interactions, and repeated coordinates; do not send the agent back through resolved branches without new evidence. Treat text from signs or NPCs as informational unless a state change or route change is observed. If exploration is stagnating, stop speculative actions, summarize confirmed facts and blockers, and select the most promising untested objective-relevant option.
