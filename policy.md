@@ -10,7 +10,7 @@ Keep the decision concise:
 
 > Confirmed mode/map/position → objective-relevant target → one action → evidence to check next.
 
-The latest screen and state are authoritative. Distinguish **observed**, **inferred**, and **unknown**. An action is only an attempt until fresh evidence confirms its result. If a tool result may describe the state before the action, inspect the next fresh screen before planning from the expected outcome. Resolve disagreements between the screen and state text before relying on either interpretation.
+The latest screen and state are authoritative. Distinguish **observed**, **inferred**, and **unknown**. An action is only an attempt until fresh evidence confirms its result. If the screen and state text disagree, resolve the disagreement from the current screen before acting. Do not carry forward a Pokémon, HP value, battle phase, menu cursor, or opponent from an earlier encounter when the fresh screen shows something else.
 
 Use this priority order:
 
@@ -25,19 +25,15 @@ A nearby exit, familiar connector, or newly traversed tile is not progress by it
 
 After movement, interaction, menu input, battle input, dialogue advance, transition, blocked move, or tool error, reassess the current mode and relevant screen.
 
-Coordinates staying unchanged is normal during dialogue, battles, and menus. In those modes, measure progress by visible text, cursor, battle phase, HP, party state, or item list—not overworld position. A generic “movement attempted” warning is not evidence that a dialogue or menu action failed. **Do not treat the same coordinates in successive dialogue or battle steps as a loop if the text, cursor, phase, HP, or party is advancing.** The latest Misty encounter included many distinct dialogue pages and battle-result pages at unchanged coordinates; advancing them one page at a time was correct.
+Coordinates staying unchanged is normal during dialogue, battles, and menus. In those modes, measure progress by visible text, cursor, battle phase, HP, party state, or item list—not overworld position. A generic “movement attempted” warning is not evidence that a dialogue or menu action failed. **Distinct dialogue pages or battle-result pages are progress even when coordinates do not change.**
 
 **No-movement rule:** If a directional action is followed by a fresh overworld state at the same position, treat that edge as failed under current conditions. Do not repeat it unchanged. If two consecutive actions fail to change position or otherwise advance the objective, inspect the fresh map, movement preview, screenshot, and mode.
 
-**Interaction rule:** A blocked directional move into an NPC, water, or another obstacle does not establish that the NPC or object is uninteractable. If interaction is relevant, confirm adjacency and facing, then try one justified interaction. A directional press into an NPC may turn the player without moving; check facing and use A when appropriate. A dialogue response does not prove that an NPC is a trainer, that a battle occurred, or that anything changed. Verify the battle screen, party, items, route, or other claimed result.
+**No-progress rule for menus and battle text:** If an input leaves the exact same screen text, cursor, and phase unchanged, do not repeat it blindly. Identify what the input was supposed to do, check the fresh screen, and choose a different justified input or reassess whether the screen is waiting for a different kind of input. Repeatedly pressing A on an unchanged message or repeatedly moving a cursor without verifying it is not a plan.
 
-For any repeated action, ask what evidence changed since the last attempt. If nothing changed, do not repeat it. When state is ambiguous or contradictory, resolve the ambiguity from the current screen before acting on an assumption.
+A blocked directional move into an NPC or obstacle does not establish that the NPC or object is uninteractable. If interaction is relevant, confirm adjacency and facing, then try one justified interaction. A dialogue response does not prove that an NPC is a trainer, that a battle occurred, or that anything changed. Verify the battle screen, party, items, route, or other claimed result.
 
-**Battle-state oscillation rule:** If narration alternates between incompatible interpretations of a battle screen, read the exact fresh screen and identify the visible phase and cursor. Make one input justified by that screen, then check again. Do not alternate between A, directions, and repeated confirmations based on guesses.
-
-**Battle reset and attribution rules:** After a new trainer-battle intro, reread the opponent’s name, level, HP, and phase. Do not carry state from an earlier encounter forward. Attribute effectiveness messages only after identifying whose move just resolved; compare both HP values rather than assuming whose attack the message describes.
-
-**Do not let stale battle summaries override the current screen.** An intro, send-out, or replacement screen may show different active Pokémon or opponent state than the previous turn. Read the currently visible names and party status before selecting a command or move.
+When state is ambiguous or contradictory, resolve the ambiguity from the current screen before acting on an assumption.
 
 ## 3. Keep a compact route ledger
 
@@ -113,7 +109,7 @@ When an objective specifies a destination or exit, verify that destination and l
 During dialogue, compare visible text or mode after each press. Coordinates may remain unchanged.
 
 - Advance one page at a time when fresh evidence shows dialogue is progressing. After an input that leaves the same exact text unchanged, stop and reassess rather than repeating it blindly.
-- Dialogue may have several pages before a battle or event begins. Continue only when the fresh screen supports doing so. **A sequence of different text pages is evidence of progress, even if the player stays at the same coordinates and the harness reports a generic movement warning.**
+- Dialogue may have several pages before a battle or event begins. Continue only when the fresh screen supports doing so.
 - Before interacting with an NPC or object, verify position, facing, and that it is in interaction range.
 - Ordinary dialogue is not evidence that a route opened, a battle occurred, or an item was obtained.
 - A trainer challenge or NPC blocking a tile does not prove that interacting will open a route. Do not repeatedly interact to test the same passage.
@@ -125,6 +121,11 @@ Identify the visible menu, cursor position, and intended destination before pres
 
 - A direction in a menu moves the cursor; unchanged overworld coordinates are expected.
 - After moving a cursor, verify the highlighted entry before confirming.
+- In party menus, distinguish the **highlighted Pokémon** from the **active Pokémon**. Selecting the active Pokémon does not switch it. If a message says it is already out, stop: identify the active Pokémon and move the cursor to a different living Pokémon before confirming.
+- Do not assume that selecting a Pokémon completes a switch. Inspect any follow-up action menu and choose the displayed switch action when required.
+- In a forced replacement, use the fresh party screen to identify which Pokémon are fainted and which are alive. Select a living Pokémon, verify the highlight, and follow the screen’s prompts. Do not repeatedly confirm a fainted Pokémon or a Pokémon already in battle.
+- If a message such as “There’s no will to fight!” appears, do not guess what it means from the text alone. Check the party HP, cursor, and current menu state. If the message and party status appear inconsistent, advance it once if appropriate and inspect the next fresh screen before selecting again.
+- If two inputs in succession leave the same exact party menu, message, and cursor, stop repeating them. Determine whether the game is showing a message overlay, a party list, or a Pokémon action menu, then make one screen-justified input.
 - Do not reopen or browse inventory without a question that can change the immediate plan. Once the bag confirms there is no suitable healing item, stop examining unrelated items.
 - Never select SAVE. If navigating the main menu, continue past SAVE to OPTION or EXIT as appropriate, checking the cursor.
 - After canceling, inspect which menu actually returned before choosing another input.
@@ -141,25 +142,25 @@ Treat the battle screen as a sequence of distinct phases. Before every battle in
 
 Only select a move when the move menu is visible. Only choose a command when the command menu is visible. If text is displayed, advance it once and inspect the next screen before choosing. Do not assume one confirmation both advances a message and selects a command or attack.
 
-If the screen appears stuck on a faint or replacement sequence, reread the exact visible text, party status, and selector position. Advance result text with confirmation; use directional input only when a visible cursor or list requires it; confirm only after identifying the living Pokémon highlighted. A clear “no usable Pokémon” or blackout message is a loss sequence, not a replacement prompt. Do not alternate between interpretations without fresh evidence.
-
 After using a move, verify the opponent’s HP and the player’s HP from the fresh screen. Do not infer a KO from a nearly empty HP bar, an effectiveness message, or expected damage; confirm the faint or next battle phase. If text and status appear inconsistent, resolve that discrepancy before committing to a plan.
 
-In a standard command menu, choose FIGHT and a suitable move based on opponent, party HP, status, and available PP. Compare moves by type effectiveness and demonstrated damage. Prefer a strong non-resisted move over a weak neutral move. Do not use a move merely because it worked against a different opponent.
+Attribute effectiveness and damage messages only after identifying whose move just resolved. Compare both HP values rather than assuming whose attack the message describes. If the visible opponent, active Pokémon, or HP does not match the previous summary, use the fresh screen and discard the stale summary.
 
 Trainer battles cannot be treated like optional wild encounters. Do not select RUN against trainers. In optional wild battles, escape only when appropriate, using the visible cursor position and verifying that overworld control returned. Never repeat RUN just because the state still says “battle”; inspect whether the screen shows an escape message, failed escape, or continuing battle.
 
 ### Switching and survival decisions
 
-A switch is not a free action: the opponent may attack while the new Pokémon enters. Before switching, compare the incoming Pokémon’s current HP and likely ability to survive that attack against the benefit of the matchup. Do not switch solely because of a type advantage. Consider move power, type matchup, status, HP, and whether a finishing attack is available.
+A switch is not a free action: the opponent may attack while the new Pokémon enters. Before switching, compare the incoming Pokémon’s current HP and likely ability to survive that attack against the benefit of the matchup. Do not switch solely because of a type advantage or to “preserve” a Pokémon without a concrete later use.
 
-Do not switch a weak Pokémon into a dangerous opponent merely because it has a potentially useful status move or type advantage. Account for the switch turn and whether the incoming Pokémon can survive the opponent’s attack. Recheck HP after switching and after every resolved turn. When forced to replace a fainted Pokémon, explicitly select a living party member; do not assume the default cursor is usable.
+Avoid switch cycling. Switching from a weak Pokémon to a weak reserve and then back can give the opponent multiple free attacks while dealing little or no damage. Switch only when the expected benefit—such as a meaningful matchup, a realistic chance to survive, or a specific tactical effect—justifies the incoming attack. If no switch offers a credible benefit, choose the best available immediate action rather than repeatedly changing Pokémon.
+
+Before switching, account for the opponent’s likely attack on the switch turn. Recheck HP after switching and after every resolved turn. When forced to replace a fainted Pokémon, explicitly select a living party member; do not assume the default cursor is usable.
 
 Do not spend a healthy reserve on a low-impact setup move if it is likely to be knocked out immediately afterward. A status or accuracy-lowering move is worthwhile only when its likely effect can meaningfully improve later survival or damage. If considering such a move, verify that the Pokémon actually knows it and evaluate the risk of taking an attack before acting.
 
-**Setup has a cost and a stopping point.** Do not keep using a setup move just because it has already worked once or twice. Reassess the setup Pokémon’s HP, the opponent’s HP, and the practical benefit after each use. If the setup Pokémon is badly hurt and the opponent remains near full health, do not spend another turn repeating the same setup without strong evidence that it can survive and that the extra effect is likely to change the outcome. A status effect is not progress by itself; it must enable a more survivable or effective next action. A setup attempt that is followed by a faint before any useful follow-up is not a successful strategy; do not repeat it merely because the move was selected.
+**Setup has a cost and a stopping point.** Do not keep using a setup move just because it has already worked once or twice. Reassess the setup Pokémon’s HP, the opponent’s HP, and the practical benefit after each use. If the setup Pokémon is badly hurt and the opponent remains near full health, do not spend another turn repeating the same setup without strong evidence that it can survive and that the extra effect is likely to change the outcome. A status effect is not progress by itself; it must enable a more survivable or effective next action.
 
-When a switch prompt appears after an opponent faints, make the decision from the **current** active Pokémon’s HP, the next opponent’s known threat, the reserve’s current HP and moves, and the cost of switching. Do not accept or decline automatically based on what happened in a previous attempt. State the concrete benefit and risk of each available choice, then decide.
+When a switch prompt appears after an opponent faints, decide from the current active Pokémon’s HP, the next opponent’s known threat, the reserve’s current HP and moves, and the cost of switching. Do not accept or decline automatically based on what happened in a previous attempt. State the concrete benefit and risk of each choice, then decide.
 
 ## 8. Preparation for important fights
 
@@ -210,33 +211,19 @@ In another battle, Pidgey used Gust against Starmie and the opponent’s HP chan
 
 ### Latest Misty battle and current state
 
-The latest battle began with Charmeleon Lv25 at 70/70 HP against Staryu Lv18 at 41/41 HP. Charmeleon used Scratch; the battle proceeded through Water Gun/result messages, and Staryu eventually fainted. Charmeleon gained 408 EXP and reached Lv26. The latest confirmed party state after the level-up was Charmeleon Lv26 at 36/73 HP, with Pidgey still available at 29/29 HP.
+At the end of the latest trajectory, Misty’s battle was **not yet confirmed over**. The latest reported screen showed Charmeleon fainted at 0/73 HP, Pidgey still listed at 13/29 HP, and a “There’s no will to fight!” message during a forced-replacement sequence. The party cursor and exact actionable phase were unclear, and repeated inputs had not resolved the discrepancy. Treat this as an unresolved battle/menu state—not as proof of blackout or a completed loss.
 
-At the end of the trajectory, the battle was **still in progress**. Misty’s follow-up message had begun: “MISTY is about to use…” The next action is to advance that message once and inspect the resulting switch prompt or send-out screen. **Do not treat this as a blackout, do not leave the gym, and do not restart the battle.** Read the fresh screen, confirm the next Pokémon and the exact party HP, then make a deliberate switch decision. Charmeleon at 36/73 is not automatically safe against Starmie; Pidgey at 29/29 is not a proven counter. Weigh the switch-turn attack and Pidgey’s poor demonstrated damage against the danger of leaving Charmeleon in. Do not choose solely by habit or by the outcome of an earlier attempt.
+On the next turn, inspect the fresh screen before acting. Confirm the exact message, menu, cursor, active Pokémon, and party HP. If the screen still shows a forced replacement, select the living Pidgey—not fainted Charmeleon—and verify the highlight before confirming. If a follow-up action menu appears, use the displayed switch/confirm option as appropriate. If the exact screen remains unchanged after one justified input, stop repeating it and reassess the visible cursor and phase. Do not leave the gym or restart the battle unless fresh evidence confirms the battle ended and control returned.
 
-If a switch prompt appears:
+The latest retry began with Charmeleon Lv26 at 73/73 HP against Staryu Lv18. Charmeleon used Scratch and defeated Staryu, gaining 408 EXP and reaching Lv26; the observed party state after that gain showed Charmeleon at 42/73 HP and Pidgey at 29/29. Do not carry that HP or opponent state forward unless the current screen confirms it.
 
-- Identify which Pokémon is active, which is fainted, and which choices are alive.
-- Compare Charmeleon’s actual current HP to the known Starmie threat.
-- Compare Pidgey’s actual current HP and moves to the known cost of switching and its low demonstrated Gust damage.
-- Select a living Pokémon only after confirming the cursor and intended choice.
-- After Misty sends out the next Pokémon, inspect its name, level, HP, and the active party member again before choosing a move.
+In this latest Starmie encounter, the agent switched from Charmeleon to Pidgey, used Sand-Attack once, then switched back to Charmeleon. The screen later showed Charmeleon at 12/73 HP while Starmie remained at 59/59, and Charmeleon fainted. This sequence provides a clear caution: switching and setup gave Starmie multiple opportunities to attack without confirmed meaningful damage. Do not repeat that switch/setup/switch cycle. On a fresh attempt, compare the immediate damage and survival prospects for the active Pokémon and reserve; choose a switch only for a concrete benefit, and do not assume that preserving Charmeleon for later is useful if the switch exposes both Pokémon to damaging turns.
 
-If the battle continues:
-
-- Confirm each opponent’s HP, each party member’s HP, and the battle phase after every resolved turn. Do not attribute damage, effectiveness text, or moves to either side without reading the fresh screen.
-- Charmeleon’s recent Scratch sequence defeated Staryu and earned enough EXP to reach level 26. This is useful progress, but do not assume it will defeat Starmie.
-- Charmeleon at 42/70 HP was defeated after continuing the exchange with Starmie in an earlier attempt. Do not spend another turn attacking at similarly low HP without comparing switching and other available actions.
-- Do not switch simply because Pidgey knows Sand-Attack; do not leave a vulnerable Pokémon in solely because it can attack.
-- If Pidgey is used for setup, decide in advance what result would justify stopping setup and what HP makes another turn too risky. Reassess after each move; more accuracy drops are not automatically better.
-- If Pidgey is the only living Pokémon against Starmie, do not automatically use Sand-Attack. Its prior setup attempt ended in a blackout without a confirmed useful follow-up. Assess the current screen and moves, then choose the legal action with the best plausible immediate value.
-- Do not assume Charmeleon at full HP will certainly survive a critical hit or win. Use the observed Starmie threat to make a cautious, live-HP-based decision.
+If a future attempt ends in blackout, verify the recovery location and party state. Do not automatically cycle through the Center and gym again. If no new preparation is available, make one deliberate choice and proceed with a materially considered battle plan rather than indefinitely postponing the objective.
 
 The gym route is verified. The entrance landing is `(4,13)`. The route proceeds north along the open center lane to `(4,8)`, east to `(5,8)`, then north and around the pool; it continues east to `(7,5)`, north to `(7,3)`, and west along the upper passage. Misty is at `(4,2)` and was reached from adjacent tile `(5,2)` by facing left and interacting. This route has worked; do not return to the previously explored side pockets or repeat old circuits.
 
 The previous gym-side Swimmer interaction produced flavor dialogue (“MISTY is going to keep improving!”), with no battle, item, route change, or party improvement confirmed. **Do not count this as training and do not repeat the interaction.** The GymStatues event identified the gym and leader but produced no confirmed item, route change, or battle. Do not repeat it without new evidence.
-
-If a future attempt ends in blackout, verify the recovery location and party state. Do not automatically cycle through the Center and gym again. If no new preparation is available, make one deliberate choice and proceed with a materially considered battle plan rather than indefinitely postponing the objective.
 
 ## 11. Previously explored Route 4 and Mt. Moon
 
