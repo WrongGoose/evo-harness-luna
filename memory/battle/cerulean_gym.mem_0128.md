@@ -1,3 +1,3 @@
 # Misty battle: critical party state and item check
 
-Misty’s battle has started. Last verified: her Staryu Lv18 was at 41/41 HP; Charmeleon was at 17/62 HP and Pidgey was fainted. The bag showed TM34, Ether, HP UP, and Moon Stone, with no healing item confirmed. A Potion was used on Pidgey during the preceding Gym trainer battle. Recheck the live battle screen and party before choosing an action.
+Misty battle attempt failed; Cascade Badge not earned. Charmeleon (Lv.18) and Pidgey were the only party members. Charmeleon’s Scratch reduced Staryu to 2 HP, but Charmeleon was at 0 HP after Staryu’s response; Pidgey also fainted. Do not repeat this underprepared matchup. Before retrying, check the party and supplies, heal, and preferably add/level more Pokémon or obtain healing items. After blackout the agent respawned in Cerulean City with party HP restored.

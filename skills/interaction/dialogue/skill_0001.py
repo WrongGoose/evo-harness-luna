@@ -1,8 +1,8 @@
 """Advance scripted dialogue
 
-Advance known linear dialogue one page at a time, checking state after each press and stopping when dialogue ends or a page limit is reached.
+Advance scripted dialogue one screen at a time with A, checking each new screen. This successfully advanced Misty’s introduction through to the battle-start screen.
 
-effectiveness: medium
+effectiveness: high
 """
 import re
 limit = max(1, min(int(args.get('max_pages', 12)), 30))

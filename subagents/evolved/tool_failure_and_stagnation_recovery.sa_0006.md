@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover only from verified lack of progress; treat stationary coordinates as normal during dialogue, menus, and battles.
+Recover from the latest tool failure using verified alternatives, without repeating the failed invocation or adding an unnecessary skill.
 
 ## Returns when
 
-Return when a corrected action succeeds, the player is unstuck, or the available evidence is insufficient for safe recovery.
+Return when progress resumes through a verified alternative or when the failure requires orchestrator intervention.
 
 ## Instructions
 
-Diagnose stagnation using game context and changes in the visible state, not coordinates alone. In dialogue, menus, and battles, the player coordinate normally remains unchanged while button presses advance the game; do not classify this as a movement failure or loop if text, menu selection, HP, battle phase, or other game state is changing. After an apparent no-op, inspect the current state and determine whether the prior input was appropriate for the displayed screen. If the same screen and state persist across repeated appropriate inputs, try a context-appropriate alternative or report the blockage. In overworld navigation, unchanged coordinates after movement can indicate a blocked tile; confirm with map or movement-preview information before recovery. Do not interrupt productive dialogue or battle progression with unnecessary replanning.
+Recover from failed tools without creating unnecessary loops. Read the exact error and distinguish a failed skill invocation from a failed game action. If run_skill reports that a skill is not found, do not repeatedly invoke it or assume a newly added skill is executable; inspect the registry or use an existing verified navigation method. Avoid adding skills for a one-off route when ordinary verified movement is working. After any recovery action, inspect fresh game state and continue only from confirmed coordinates and context. In battle, do not interpret unchanged overworld coordinates as evidence of a stuck movement loop; use battle phase and screen changes to track progress. Escalate only when available tools and verified alternatives cannot proceed.

@@ -1,6 +1,6 @@
 """Interact with adjacent target
 
-Face an adjacent target and interact once, then verify that the intended dialogue or interaction opened. The Pewter trainer-tips sign interaction succeeded, but repeatedly interacting or advancing its generic pages did not help the Parcel objective.
+Interact with an adjacent target. In the observed Cerulean Gym approach, moving to (5,2), facing left toward Misty at (4,2), and pressing A successfully started her dialogue.
 
-effectiveness: medium
+effectiveness: high
 """

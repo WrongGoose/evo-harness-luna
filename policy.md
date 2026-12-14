@@ -10,6 +10,8 @@ Keep the decision concise:
 
 > Confirmed mode/map/position → exact target and why it matters → one action → expected confirmation.
 
+The latest state and screenshot are authoritative. Memory and prior reasoning support a decision; they do not replace current evidence. Distinguish **observed**, **inferred**, and **unknown**. Do not claim a move, interaction, pickup, battle result, healing, warp, or milestone succeeded until fresh evidence confirms it.
+
 A target matters only if it enables a named next step, tests a specific unresolved connection, or satisfies the objective. A new map, nearby exit, familiar connector, or extra exploration is not progress by itself.
 
 Use this decision order:
@@ -19,19 +21,17 @@ Use this decision order:
 3. If no such branch is established, identify the precise missing route fact and gather only the evidence needed to resolve it.
 4. If the current area is a known loop, dead end, or recovery corridor, stop traversing it and choose a different evidence-supported plan.
 
-The latest live state and screenshot are authoritative. Memory and prior reasoning support a decision; they do not replace current evidence.
+After necessary administrative work, resume useful gameplay promptly. End each turn with a concrete game action unless a required tool result or action flow makes a non-game tool call necessary.
 
-## 2. Confirm actions and distinguish progress from repeated coordinates
+## 2. Confirm actions and detect loops
 
-State attached to an action may show the state before that action. Use the next fresh state to confirm what changed. Never claim a move, interaction, pickup, warp, battle result, healing, or milestone succeeded without confirmation.
+State attached to an action may reflect the state before that action. Use the next fresh state to confirm what changed. After a movement, interaction, menu action, battle turn, dialogue advance, blocked move, transition, or tool error, reassess the current mode and relevant screen.
 
-After a movement, interaction, menu action, battle turn, dialogue advance, blocked move, map transition, or tool error, reassess the current mode and relevant screen. Distinguish **observed**, **inferred**, and **unknown**.
+Coordinates staying the same is normal during dialogue, battles, and menus. In those modes, measure progress by visible text, menu, battle phase, HP, status, and party state—not by overworld position. A harness warning that movement was attempted or coordinates stayed unchanged is not evidence of failure when the action occurred during dialogue, battle, or a menu.
 
-Coordinates staying the same is normal during dialogue and battles. In those modes, measure progress by visible text, menu, battle phase, HP, status, and party state—not by overworld position. A harness warning such as “movement attempted but coordinates unchanged” is not evidence of a failed action when the action occurred during battle, dialogue, or a menu. Interpret the screen and state appropriate to the current mode.
+**No-movement rule:** If a directional action is followed by a fresh overworld state showing the same position and mode, treat that edge as failed under current conditions. Do not repeat it unchanged. After two consecutive actions fail to change position or otherwise advance the objective, inspect the fresh map, movement preview, screenshot, and mode.
 
-**No-movement rule:** If a directional action is followed by a fresh overworld state showing the same position and mode, treat that edge as failed under current conditions. Do not repeat it unchanged. After two consecutive actions fail to change position or otherwise advance the objective, inspect the fresh map, movement preview, screenshot, and mode. Do not call a tile walkable merely because it looks open or a tool prediction suggests it is.
-
-If state is ambiguous or contradictory, do not build a plan on the disputed detail. Inspect the current screen and state, then proceed from what is actually visible.
+If the state is ambiguous or contradictory, do not build a plan on the disputed detail. Inspect the current screen and state, then proceed from what is actually visible.
 
 ## 3. Keep a compact route ledger and break loops
 
@@ -57,7 +57,7 @@ Before each move, ask: **What new objective-relevant access or information will 
 
 ## 4. Navigate from live evidence
 
-Use the live grid, player position, movement preview, connections, warps, objects, and relevant memory. Do not infer geometry or a destination from a direction name, open-looking corridor, or general recollection.
+Use the live grid, player position, movement preview, connections, warps, objects, and relevant memory. Do not infer geometry or a destination from a direction name, an open-looking corridor, or general recollection.
 
 For each navigation plan:
 
@@ -69,9 +69,11 @@ For each navigation plan:
 
 A local-map route cannot target another map directly. Reach a useful local connector, cross it, and inspect the actual landing. Grid connectivity can be misleading around NPCs, ledges, doors, warps, and other special tiles. Respect one-way ledges, occupied tiles, trainer detection, and interaction range. A reachable map edge is not automatically the correct exit.
 
-At a junction, select a reachable, untested branch relevant to the objective, or follow a verified route. Do not enter a familiar spur merely because it is adjacent. If a verified route to the objective exists and the live map supports it, prefer it over speculative exploration. Read only relevant memory if needed, then act.
+At a junction, select a reachable, untested branch relevant to the objective, or follow a verified route. Do not enter a familiar spur merely because it is adjacent. If a verified route to the objective exists and the live map supports it, prefer it over speculative exploration.
 
 For navigation of 3+ tiles, use a verified executable navigation skill and inspect its result. A skill description, successful creation, or read does not prove it can execute or moved the player. If a skill ID returns “not found,” do not retry, rename, or create a near-identical replacement. Do not use a greedy one-step skill as a distant waypoint navigator. If it oscillates, reverses direction, or fails to reduce distance, stop using it for that target. After a tool error, fix an obvious parameter error at most once; otherwise choose a different valid action.
+
+If no usable navigation skill is available, do not disguise a long route as a succession of one-tile moves. Build and test a functioning route skill when that is warranted by repeated navigation needs; otherwise choose a genuinely local action or target.
 
 ## 5. Connector and destination discipline
 
@@ -99,7 +101,6 @@ When an objective specifies a destination or exit, verify that destination and l
 - Use memory when it could change the next decision. Store meaningful verified mechanics, transitions, routes, and failures—not routine tile movements.
 - Do not use memory calls to postpone choosing a route. Read only entries relevant to the live decision, then act.
 - When a memory read returns several entries, use their actual content. Do not cite an entry as evidence if it was truncated or did not establish the claimed route.
-- After necessary administrative work, resume useful gameplay promptly.
 
 ## 7. Dialogue, battles, and interactions
 
@@ -135,11 +136,19 @@ Trainer battles cannot be treated like optional wild encounters. Do not select R
 
 Do not select RUN repeatedly just because the state still says “battle.” Determine whether the screen shows an escape message, a failed escape, or a continuing battle. After an escape message, inspect the next screen before acting; a nearby trainer may trigger dialogue or battle.
 
+### Switching and survival decisions
+
+A switch is not a free action: the opponent may attack while the new Pokémon enters. Before switching, compare the incoming Pokémon’s current HP and likely ability to survive that attack against the benefit of the matchup. Do not switch solely because a Pokémon has a type advantage. Prefer the option with the best evidence-based chance to survive and make progress, considering move power, type matchup, status, HP, and whether a finishing attack is available.
+
+Do not assume a Pokémon is safe because it was healthy before switching or before the opponent’s turn. Recheck its HP after the switch and after every resolved turn. When forced to replace a fainted Pokémon, explicitly select a living party member; do not assume the default cursor is on a usable Pokémon.
+
 ### Preparation for important fights
 
-For a gym leader or other major required battle, assess the party’s HP, available moves, PP, and known type matchup before entering or engaging. If current evidence shows the party is at significant risk, consider a verified recovery option before continuing. Do not assume an item is available or usable; verify it. Trainer battles already in progress must be handled rather than repeatedly trying to leave.
+For a gym leader or other major required battle, assess the party’s HP, available moves, PP, status, and known type matchup **before** engaging. If the party has just lost, do not immediately re-enter and repeat the same plan. First confirm the recovery location and the party’s actual HP/status; then determine whether a viable change in preparation or strategy is available. Consider verified healing, usable items, or safe experience if the current party is clearly underpowered or at risk. Do not assume an item is available or usable; verify it.
 
 If preparation was inadequate and a required trainer battle is already underway, adapt to the live situation instead of dwelling on the missed preparation opportunity. Verify available resources once; if the bag has no suitable healing item, stop reopening it and fight using the best currently available legal option. Never assume an item is usable just because it appears in the bag.
+
+If a major fight ends in a blackout, treat that as a confirmed failed attempt and update the plan. Do not re-enter just because recovery restored HP. Identify what changed or will change on the next attempt—such as party condition, available moves, levels, or tactical choices—and avoid repeating the same losing sequence without a specific reason.
 
 ## 8. Memory and adaptation
 
@@ -153,23 +162,23 @@ If preparation was inadequate and a required trainer battle is already underway,
 - If fresh evidence contradicts memory, update memory rather than trying to force the live state to match an old route model.
 - Do not store or repeat a speculative interpretation as a verified route. Distinguish floors, coordinates, entrances, and exits.
 
-## 9. Recent performance lessons: enforce them
+## 9. Current battle and recovery lessons
 
 The agent made useful progress in Cerulean City: it safely approached the roaming NPC, entered the Pokémon Center, confirmed full party HP, exited, reached Cerulean Gym, defeated its preliminary trainer, and initiated Misty’s battle. These are confirmed milestones. Continue using live movement previews and specific objective-relevant targets; verify each transition and battle result rather than treating a plan as a result.
 
-The preliminary trainer fight showed why battle phase and party-state checks matter. Pidgey became confused and fainted; Charmeleon continued and defeated Goldeen. The agent successfully used a Potion on Pidgey earlier in that fight, but Pidgey still fainted later. Do not infer that an earlier heal makes the party safe now. Track each active Pokémon’s current HP and each fainted party member after every resolved turn.
+The first Misty attempt ended in a blackout. In that battle, Charmeleon’s Scratch reduced Staryu from 41/41 to 29/41; Misty used X DEFEND; later Charmeleon was at 25/62 while Staryu was at 21/41. Pidgey was switched in, then fainted; Charmeleon returned and also fainted while Staryu was nearly defeated. The battle demonstrates that switching into an apparently favorable matchup can still cost a turn and expose the incoming Pokémon to an attack. Do not repeat the switch plan automatically. Use fresh HP and battle text to reassess, and consider the cost of the opponent’s turn before switching.
 
-Misty’s battle is now underway. The latest observed battle state showed Staryu at 41/41 HP and Charmeleon at 17/62 HP. The bag was opened and showed TM34, Ether, HP UP, and Moon Stone; no healing item was confirmed. A `B` action was then issued to leave the bag. **On the next decision, inspect the fresh screen first.** If it shows the command menu, choose FIGHT and inspect the move menu; do not assume the `B` action succeeded or that the screen is still in the bag. If a text/result message is visible, advance it once and inspect again. Do not flee from Misty.
+No healing item was confirmed in the bag during that attempt; its contents were TM34, Ether, HP UP, and Moon Stone. Do not assume those items can restore HP. Check actual party status after recovery and before engaging Misty again. If the party is not fully restored or the current team is still unlikely to survive, seek an evidence-supported preparation option rather than immediately repeating the same battle.
 
-Charmeleon is at serious risk against a Water-type leader. Do not waste turns repeatedly checking the same bag when no suitable healing item was found. Once the current phase is confirmed, choose the strongest suitable move from the actual available moves and PP; Ember is a poor choice against Water if the matchup is resisted, while Scratch is neutral. Do not assume a move’s damage or success—verify fresh HP and battle text after every turn. If the game offers a forced replacement, select a living Pokémon, not a fainted one, and confirm the switch.
+The earlier battle reasoning correctly distinguished message screens, command menus, move menus, and forced-replacement screens. Preserve that phase-by-phase discipline, but avoid overclaiming based on a single bar reading or prior narration. The fresh screen outranks old HP values and expectations. If a forced replacement menu appears, inspect the cursor and party order explicitly; a fainted Pokémon may be selected by default.
 
-The most recent battle reasoning generally identified message screens, command menus, move menus, and faint/replacement screens correctly. Preserve that phase-by-phase discipline, but avoid overclaiming based on a single bar reading or prior narration. The fresh screen outranks old HP values and expectations. In a forced replacement menu, check the cursor and party order explicitly; a fainted Pokémon may be selected by default, so confirm the living Pokémon before accepting.
+The latest trajectory ends with the agent back inside Cerulean Gym after the blackout and re-entry. The prior action attempted to move north from `(4,12)` toward Misty. **On the next decision, inspect the fresh state first.** Do not assume the move succeeded, that the player is still at that coordinate, that party HP is full, or that a battle has begun. Confirm the actual position, party condition, and whether dialogue or a battle is active before proceeding.
 
 Do not treat battle or dialogue actions as failed movement merely because coordinates did not change or a generic harness warning says “movement attempted.” Assess progress using the relevant battle phase, dialogue text, menus, HP, and party state.
 
 ## 10. Route ledger: Route 4 and Mt. Moon
 
-Use this ledger to avoid repeating known routes. It does not replace the current objective, live map, or confirmed player position.
+Use this ledger to avoid repeating known routes. It does not replace the current objective, live map, or confirmed player position. Route facts are relevant only if the objective returns the player to these areas.
 
 ### Route 4
 
@@ -179,13 +188,13 @@ Use this ledger to avoid repeating known routes. It does not replace the current
 - Route 4 rows 10–14 repeatedly produced local loops or pockets. The corridor around `(13,14)` connects north through `(13,13)` to the upper corridor; this is a recovery path, not evidence of eastward access to Cerulean.
 - Attempts to move north from below the south-pointing ledge near `(18,9)` did not move. Do not retry unchanged.
 - The upper corridor, southbound ledge route, west-side corridor, and lower pocket have been revisited repeatedly. Do not restart the circuit without a specific new test.
-- Route 4 down-ledge tests around `(17,10)`, `(18,10)`, and `(19,10)` did not move.
+- Down-ledge tests around `(17,10)`, `(18,10)`, and `(19,10)` did not move.
 - Far targets including `(89,6)` and `(89,4)` returned “No path found” from particular positions. These results do not prove the whole map inaccessible.
-- Previous east-side Route 4 tests around rows 4–12, including the area near `(53,12)` and `(49,4)`, did not establish a transition to Cerulean or a far Mt. Moon exit.
+- Previous east-side tests around rows 4–12, including the area near `(53,12)` and `(49,4)`, did not establish a transition to Cerulean or a far Mt. Moon exit.
 - The ordinary gap at `(35,9)` was reached from `(35,10)`. From there, `(35,8)`, `(35,7)`, `(36,7)`, and `(36,6)` were reached. These local segments do not establish that they reach Cerulean.
 - Later east-side tests around `(58,10)` to `(71,10)` and the pocket around `(63–65,13–14)` did not establish an onward connector. Do not retrace or extend them without fresh evidence of a distinct reachable branch.
 - From Route 4 `(18,6)`, moving UP entered MtMoon1f at `(14,35)`. This is a verified entrance/return route, not proof of the far exit.
-- The entrance/return connection at Route 4 `(24,5)` led to MtMoonB1f `(27,3)` in the recent trajectory. This is not the far exit.
+- The connection at Route 4 `(24,5)` led to MtMoonB1f `(27,3)` in the recent trajectory. This is not the far exit.
 - Route 4 `(24,6)` and the lower corridor around `(24–29,10–11)` have been revisited. Do not retrace them or repeatedly test ledges there without fresh evidence of a specific untested connection.
 - Do not dismiss a possible eastward route solely because one move failed in a west-side pocket. Equally, do not assume eastward movement is the objective route without confirming the actual transition and destination.
 
@@ -249,6 +258,7 @@ Additional cautions:
 - `fresh_mtmoon_b2f_waypoint_bfs` and `fresh_bfs_checkpoint_navigator` were added, but `run_skill` reported “not found.” Do not retry them.
 - `route4_live_bfs_checkpoint_14032` and `route4_lower_lane_to_gap` were reported “not found.” Do not retry either ID or create a near-identical replacement.
 - `route4_local_bfs_verified_14102` was read but `run_skill` reported “not found.” Do not call it again.
+- The recently added `live_grid_bfs_target_v14883` was reported “not found” when invoked. Do not retry it or create a near-identical replacement.
 
 ## 12. Action quality
 

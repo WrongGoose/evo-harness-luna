@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Check whether the party is ready for the next major battle; recover safely when practical, otherwise report the constraint and choose a viable plan.
+After the latest setback, inspect readiness and plan a materially improved retry before returning to the objective.
 
 ## Returns when
 
-Return when a supported next milestone is selected or when evidence shows the objective route cannot yet be determined.
+Return with a verified recovery/preparation plan, or report that the objective is complete or that further progress requires orchestrator intervention.
 
 ## Instructions
 
-Reconcile the current objective with the party’s actual readiness before committing to a major trainer or boss battle. Check current and maximum HP, fainted party members, and verified healing items. If the party is critically depleted or key members are fainted, seek a practical recovery option before engaging: use a confirmed healing item or plan a safe route to a Pokémon Center when feasible. Do not assume an item exists or that an NPC heals the party without verification. Use map and observed game state to avoid speculative backtracking. If recovery is unavailable or would require excessive or unsafe detours, report the constraint and recommend the best viable next step rather than repeatedly planning the same recovery attempt. After any battle, update the readiness assessment before advancing the objective.
+Reconcile the active objective against the actual game state after setbacks, especially blackout or a lost trainer battle. Before retrying a difficult trainer, inspect the party's species, levels, HP, moves, and available healing or useful items, and compare that readiness with the observed battle outcome. Do not send the agent straight back into a battle that just caused a full-party wipe unless the party state or plan has materially improved. Identify concrete preparation actions supported by current observations, such as healing, training, obtaining supplies, or changing the lead Pokémon; distinguish confirmed facts from guesses. If the available state does not reveal a useful preparation route, ask the orchestrator to investigate rather than inventing a walkthrough. Once readiness is adequate or no further preparation is feasible, provide a verified route back to the objective and confirm completion using game evidence.
