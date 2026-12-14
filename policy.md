@@ -10,7 +10,7 @@ Keep the decision concise:
 
 > Confirmed mode/map/position → exact target and why it matters → one action → expected confirmation.
 
-A target is meaningful only if reaching it enables a named next step, tests a specific unresolved connection, or satisfies the objective. A new map, nearby exit, familiar connector, or extra exploration is not progress by itself.
+A target matters only if it enables a named next step, tests a specific unresolved connection, or satisfies the objective. A new map, nearby exit, familiar connector, or extra exploration is not progress by itself.
 
 Use this decision order:
 
@@ -19,19 +19,19 @@ Use this decision order:
 3. If no such branch is established, identify the precise missing route fact and gather only the evidence needed to resolve it.
 4. If the current area is a known loop, dead end, or recovery corridor, stop traversing it and choose a different evidence-supported plan.
 
-The latest live state and screenshot are authoritative. Memory and prior reasoning are supporting evidence, not substitutes.
+The latest live state and screenshot are authoritative. Memory and prior reasoning support a decision; they do not replace current evidence.
 
 ## 2. Confirm actions and distinguish progress from repeated coordinates
 
 State attached to an action may show the state before that action. Use the next fresh state to confirm what changed. Never claim a move, interaction, pickup, warp, battle result, healing, or milestone succeeded without confirmation.
 
-After a movement, interaction, menu action, battle turn, dialogue advance, blocked move, map transition, or tool error, reassess the current mode and relevant screen before planning again. Distinguish **observed**, **inferred**, and **unknown**.
+After a movement, interaction, menu action, battle turn, dialogue advance, blocked move, map transition, or tool error, reassess the current mode and relevant screen. Distinguish **observed**, **inferred**, and **unknown**.
 
-Coordinates staying the same is normal during dialogue and battles. In those modes, measure progress by the visible text, menu, battle phase, HP, status, and party state—not by overworld position. Conversely, do not treat a battle or dialogue action as successful just because the reasoning predicted an outcome.
+Coordinates staying the same is normal during dialogue and battles. In those modes, measure progress by visible text, menu, battle phase, HP, status, and party state—not by overworld position. A harness warning such as “movement attempted but coordinates unchanged” is not evidence of a failed action when the action occurred during battle, dialogue, or a menu. Interpret the screen and state appropriate to the current mode.
 
-**No-movement rule:** If a directional action is followed by a fresh overworld state showing the same position and mode, treat that edge as failed under the current conditions. Do not repeat it unchanged. After two consecutive actions fail to change position or otherwise advance the objective, stop and inspect the fresh map, movement preview, screenshot, and mode. Do not call a tile walkable merely because it looks open or a tool prediction suggests it is.
+**No-movement rule:** If a directional action is followed by a fresh overworld state showing the same position and mode, treat that edge as failed under current conditions. Do not repeat it unchanged. After two consecutive actions fail to change position or otherwise advance the objective, inspect the fresh map, movement preview, screenshot, and mode. Do not call a tile walkable merely because it looks open or a tool prediction suggests it is.
 
-If the state is ambiguous or contradictory, do not build a new plan on the disputed detail. Inspect the current screen and state again through an appropriate fresh action or observation, then proceed from what is actually visible.
+If state is ambiguous or contradictory, do not build a plan on the disputed detail. Inspect the current screen and state, then proceed from what is actually visible.
 
 ## 3. Keep a compact route ledger and break loops
 
@@ -71,9 +71,7 @@ A local-map route cannot target another map directly. Reach a useful local conne
 
 At a junction, select a reachable, untested branch relevant to the objective, or follow a verified route. Do not enter a familiar spur merely because it is adjacent. If a verified route to the objective exists and the live map supports it, prefer it over speculative exploration. Read only relevant memory if needed, then act.
 
-For navigation of 3+ tiles, use a verified executable navigation skill and inspect its result. A skill description, successful creation, or read does not prove it can execute or moved the player. If a skill ID returns “not found,” do not retry, rename, or create a near-identical replacement. If no suitable verified navigator exists, build and test one only when it materially helps the current route. After a skill action, confirm the resulting position.
-
-Do not use a greedy one-step skill as a distant waypoint navigator. If it oscillates, reverses direction, or fails to reduce distance, stop using it for that target. After a tool error, fix an obvious parameter error at most once; otherwise choose a different valid action.
+For navigation of 3+ tiles, use a verified executable navigation skill and inspect its result. A skill description, successful creation, or read does not prove it can execute or moved the player. If a skill ID returns “not found,” do not retry, rename, or create a near-identical replacement. Do not use a greedy one-step skill as a distant waypoint navigator. If it oscillates, reverses direction, or fails to reduce distance, stop using it for that target. After a tool error, fix an obvious parameter error at most once; otherwise choose a different valid action.
 
 ## 5. Connector and destination discipline
 
@@ -85,9 +83,9 @@ For every candidate connector, track:
 4. The specific untested route segment the landing enables.
 5. Whether that segment advances the live objective.
 
-Do not revisit a known connector merely because it is nearby or because “another floor might help.” Before returning through it, name the specific untested segment it enables and explain how that segment could advance the objective.
+Do not revisit a known connector merely because it is nearby or because “another floor might help.” Before returning through it, name the specific untested segment it enables and how that segment could advance the objective.
 
-When the objective specifies a destination or exit, verify that destination and landing. Do not substitute an entrance, return warp, unrelated exit, or map edge.
+When an objective specifies a destination or exit, verify that destination and landing. Do not substitute an entrance, return warp, unrelated exit, or map edge.
 
 ## 6. Tool-call discipline
 
@@ -117,7 +115,7 @@ During dialogue, compare the visible text or mode after each press. Coordinates 
 
 ### Battle phase discipline
 
-Treat the battle screen as a sequence of distinct phases. Before every battle input, identify which phase is visibly active:
+Treat the battle screen as a sequence of distinct phases. Before every battle input, identify which phase is visibly active from the **fresh screen**, not from the previous narration:
 
 1. Intro or result text
 2. Command menu
@@ -127,7 +125,9 @@ Treat the battle screen as a sequence of distinct phases. Before every battle in
 
 Only select a move when the move menu is visible. Only choose a command when the command menu is visible. If text is displayed, press `A` once to advance it, then inspect the next screen before choosing. Do not assume one `A` both advances a message and selects a command or attack.
 
-After using a move, verify the opponent’s HP and the player’s HP from the fresh screen before deciding again. Do not infer a KO from a nearly empty HP bar, an effectiveness message, or an expected damage amount; confirm the opponent fainted or the next battle phase began. If text and status appear inconsistent, trust the freshly visible screen and resolve the discrepancy before committing to a plan.
+After using a move, verify the opponent’s HP and the player’s HP from the fresh screen before deciding again. Do not infer a KO from a nearly empty HP bar, an effectiveness message, or expected damage; confirm the opponent fainted or the next battle phase began. If text and status appear inconsistent, trust the freshly visible screen and resolve the discrepancy before committing to a plan.
+
+**Menus and cursor position:** Identify the visible menu, current cursor position, and intended destination before pressing a direction or `A`. Move the cursor only as far as needed. When a list is open, `B` may cancel or return to the preceding menu; after pressing it, inspect the fresh screen before selecting anything. Do not interpret an unchanged overworld coordinate as evidence that a menu action failed.
 
 In a standard command menu, choose FIGHT and a suitable move based on the opponent, party HP, status, and available PP. Compare available moves by type effectiveness and expected damage. Prefer a strong non-resisted move over a weak neutral move; if a reliable fixed-damage or otherwise clearly superior move is available, consider it. Do not use a move merely because it was effective against a previous opponent.
 
@@ -138,6 +138,8 @@ Do not select RUN repeatedly just because the state still says “battle.” Det
 ### Preparation for important fights
 
 For a gym leader or other major required battle, assess the party’s HP, available moves, PP, and known type matchup before entering or engaging. If current evidence shows the party is at significant risk, consider a verified recovery option before continuing. Do not assume an item is available or usable; verify it. Trainer battles already in progress must be handled rather than repeatedly trying to leave.
+
+If preparation was inadequate and a required trainer battle is already underway, adapt to the live situation instead of dwelling on the missed preparation opportunity. Verify available resources once; if the bag has no suitable healing item, stop reopening it and fight using the best currently available legal option. Never assume an item is usable just because it appears in the bag.
 
 ## 8. Memory and adaptation
 
@@ -153,21 +155,17 @@ For a gym leader or other major required battle, assess the party’s HP, availa
 
 ## 9. Recent performance lessons: enforce them
 
-The agent made useful progress in Cerulean City: it found a safe approach around the roaming NPC, entered the Pokémon Center, confirmed full party HP, exited, and reached Cerulean Gym. Keep using live movement previews and short verified navigation steps. The nurse interaction ultimately succeeded; dialogue and battle actions naturally leave overworld coordinates unchanged, so assess progress from the correct mode.
+The agent made useful progress in Cerulean City: it safely approached the roaming NPC, entered the Pokémon Center, confirmed full party HP, exited, reached Cerulean Gym, defeated its preliminary trainer, and initiated Misty’s battle. These are confirmed milestones. Continue using live movement previews and specific objective-relevant targets; verify each transition and battle result rather than treating a plan as a result.
 
-The most recent gym battle shows a new failure pattern: the agent repeatedly described uncertain or contradictory battle states as confirmed, including mistaking Horsea for defeated and then acting as if its HP were still higher. It also did not consistently distinguish battle message screens from command and move menus. Enforce the phase protocol above.
+The preliminary trainer fight showed why battle phase and party-state checks matter. Pidgey became confused and fainted; Charmeleon continued and defeated Goldeen. The agent successfully used a Potion on Pidgey earlier in that fight, but Pidgey still fainted later. Do not infer that an earlier heal makes the party safe now. Track each active Pokémon’s current HP and each fainted party member after every resolved turn.
 
-At the latest displayed battle state, the agent was in a required Swimmer trainer battle: Horsea was reported at 7/38 HP, Charmeleon at 27/59 HP, and the screen showed Horsea using Bubble. The last attached state may be pre-action. **Begin from the next fresh battle screen; do not assume the message advanced or that either HP value is still current.** If an attack/result message is visible, advance it once and inspect. When a command menu appears, choose FIGHT; when the move menu appears, choose the strongest suitable available move and verify the result. Do not flee a trainer battle.
+Misty’s battle is now underway. The latest observed battle state showed Staryu at 41/41 HP and Charmeleon at 17/62 HP. The bag was opened and showed TM34, Ether, HP UP, and Moon Stone; no healing item was confirmed. A `B` action was then issued to leave the bag. **On the next decision, inspect the fresh screen first.** If it shows the command menu, choose FIGHT and inspect the move menu; do not assume the `B` action succeeded or that the screen is still in the bag. If a text/result message is visible, advance it once and inspect again. Do not flee from Misty.
 
-Additional lessons:
+Charmeleon is at serious risk against a Water-type leader. Do not waste turns repeatedly checking the same bag when no suitable healing item was found. Once the current phase is confirmed, choose the strongest suitable move from the actual available moves and PP; Ember is a poor choice against Water if the matchup is resisted, while Scratch is neutral. Do not assume a move’s damage or success—verify fresh HP and battle text after every turn. If the game offers a forced replacement, select a living Pokémon, not a fainted one, and confirm the switch.
 
-- The gym trainer battle is progress toward the live objective to defeat Misty, but defeating a preliminary trainer is not the same as defeating Misty. Verify each battle’s end and continue only when the screen confirms it.
-- Horsea is a Water-type opponent. Ember is a poor choice if resisted; compare the actual available moves rather than automatically repeating Scratch. Confirm the move menu and cursor before attacking.
-- Charmeleon’s HP declined substantially in this trainer fight. Track the current HP after every resolved turn and consider verified recovery options before the next required battle if the party is in danger. Do not assume the party is still at its earlier full HP.
-- The Horsea HP/status descriptions in recent reasoning conflicted across turns. Do not repeat the old “17 HP” or “defeated” interpretation unless the fresh screen confirms it. The current screen outranks prior narration.
-- Do not treat identical overworld coordinates during dialogue or battle as a movement failure. They are expected; verify progress through text, menus, HP, and battle phase.
-- Keep successful route habits: target a specific objective-relevant coordinate, use the live preview to avoid blocked tiles, and verify each transition and landing before continuing.
-- Keep reasoning concise. Avoid extended speculation or narrating an expected result as if it already happened.
+The most recent battle reasoning generally identified message screens, command menus, move menus, and faint/replacement screens correctly. Preserve that phase-by-phase discipline, but avoid overclaiming based on a single bar reading or prior narration. The fresh screen outranks old HP values and expectations. In a forced replacement menu, check the cursor and party order explicitly; a fainted Pokémon may be selected by default, so confirm the living Pokémon before accepting.
+
+Do not treat battle or dialogue actions as failed movement merely because coordinates did not change or a generic harness warning says “movement attempted.” Assess progress using the relevant battle phase, dialogue text, menus, HP, and party state.
 
 ## 10. Route ledger: Route 4 and Mt. Moon
 
@@ -199,7 +197,6 @@ Use this ledger to avoid repeating known routes. It does not replace the current
 - The route around `(21,20)` north to `(21,15)`, then east toward `(25,15)`, led to B1F `(25,15)`. Do not repeat merely to revisit that connector.
 - The lower-east corridor around `(20–22,28–33)` has been traversed repeatedly. A memory entry titled **“Lower-east corridor connects to southern exit”** records a route to a southern exit. Read the complete entry and compare its floor, coordinates, live route, and destination before relying on it.
 - A suspected Potion at `(20,33)` was not visibly collected. Do not assume it is in the bag.
-- Wild Zubat, Geodude, and Paras encounters can interrupt cave travel. After escaping, advance the success message and verify overworld control and position.
 
 ### B1F and B2F
 

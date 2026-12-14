@@ -8,7 +8,7 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the active battle safely and efficiently, verifying each battle-state transition.
+Win the current battle while preserving viable party members; verify every replacement and item choice, and reassess the party before continuing to a major battle.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the battle is resolved and overworld control is visibly restored, or
 
 ## Instructions
 
-Handle active Pokémon battles by reading the current game state before every decision and tracking the battle phase, active Pokémon, HP, moves, PP, and visible text. Continue through battle menus and message screens efficiently: advance messages with A, select FIGHT when appropriate, inspect the move list, and confirm a suitable move. Choose moves using type effectiveness, expected damage, and remaining PP; account for status, low HP, fainting, switching, and trainer Pokémon replacements. After each action, verify the resulting state before acting again. Do not infer damage or a faint solely from an animation or message if the current HP or battle state contradicts it. A stationary map coordinate is normal in battle and is not evidence of a stuck loop. Avoid repeating an input when the visible screen has not advanced; inspect state and choose the input required by the current phase. Stop once the battle ends, a decision requiring the orchestrator arises, or the turn limit is reached.
+Handle battles by first identifying the screen phase: battle message, command menu, move menu, item menu, target selection, or forced replacement. Advance message text one step at a time and inspect the resulting screen before making a battle choice. At command menus, distinguish trainer battles from wild battles; do not attempt to flee trainer battles. Before each move, compare current HP, levels, observed damage, status conditions, and available living party members. Do not repeatedly use a move when confusion or another status is causing turns to be lost; consider switching to a healthier, more suitable living Pokémon when that is safer. Use items only after verifying that a usable item is present, and select a living target that would benefit. At forced replacement, inspect party HP and cursor position, explicitly move the cursor to a living Pokémon if necessary, confirm it, and verify the active Pokémon afterward. Avoid assuming a fainted party member was selected successfully. After each attack or item use, inspect the result and HP before choosing again. After a trainer victory, assess remaining party health and fainted Pokémon before proceeding directly to a major boss battle.

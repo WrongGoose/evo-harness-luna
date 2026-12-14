@@ -1,36 +1,29 @@
-"""Verified Short Overworld Movement
+"""Verified Directional Overworld Corridor Mover
 
-Use for short overworld movement when each step can be checked against the live preview. Verify the resulting position after every move; do not assume a marked ledge tile is enterable or repeat a blocked move without new evidence.
+Moves in a specified direction for up to a specified number of tiles, verifying each position and stopping on blockage or map transition. Use only for confirmed straight corridors; this skill has been updated to accept direction/steps, with x/y fallback encoding (x=1 means RIGHT, y is max steps).
 
 effectiveness: medium
 """
-direction = str(args.get('direction', 'UP')).upper()
-if direction not in {'UP', 'DOWN', 'LEFT', 'RIGHT'}:
-    result = {'success': False, 'error': 'direction must be UP, DOWN, LEFT, or RIGHT'}
+direction = str(args.get('direction', 'RIGHT' if args.get('x', 1) == 1 else 'UP')).upper()
+steps = max(1, min(int(args.get('steps', args.get('y', 1))), 10))
+if direction not in {'UP','DOWN','LEFT','RIGHT'}:
+    result = {'success': False, 'error': 'invalid direction'}
 else:
-    steps = max(1, min(int(args.get('steps', 1)), 10))
     start = tools['get_game_state']()
-    start_pos = start.get('player_position')
-    start_location = start.get('location')
-    completed = 0
-    stopped_reason = None
     current = start
+    moved = 0
+    stop = None
     for _ in range(steps):
-        text = str(current.get('state_text', '')).lower()
-        if 'battle' in text or 'dialogue' in text:
-            stopped_reason = 'Battle or dialogue state detected'
-            break
-        before_pos = current.get('player_position')
-        before_location = current.get('location')
-        tools['press_buttons'](buttons=[direction], reasoning='Move one tile, then verify the fresh game state before continuing.')
+        before = current.get('player_position')
+        loc = current.get('location')
+        tools['press_buttons'](buttons=[direction], reasoning=f'Verified corridor movement {direction}; inspect after each step and stop at a transition or obstruction.')
         current = tools['get_game_state']()
-        after_pos = current.get('player_position')
-        after_location = current.get('location')
-        if before_pos is not None and after_pos == before_pos:
-            stopped_reason = 'Position unchanged; movement may be blocked or interrupted'
+        after = current.get('player_position')
+        if after == before:
+            stop = 'position unchanged'
             break
-        completed += 1
-        if after_location != before_location:
-            stopped_reason = 'Location changed; stopped after transition'
+        moved += 1
+        if current.get('location') != loc:
+            stop = 'map transition'
             break
-    result = {'success': completed > 0, 'start_position': start_pos, 'position': current.get('player_position'), 'start_location': start_location, 'location': current.get('location'), 'steps_completed': completed, 'stopped_reason': stopped_reason}
+    result = {'success': moved > 0, 'start_position': start.get('player_position'), 'position': current.get('player_position'), 'location': current.get('location'), 'steps_completed': moved, 'stopped_reason': stop}

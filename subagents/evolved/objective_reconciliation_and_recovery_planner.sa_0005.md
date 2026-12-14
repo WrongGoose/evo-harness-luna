@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the current location and recent route tests with the active objective, then choose a verified next milestone or report the blocker.
+Check whether the party is ready for the next major battle; recover safely when practical, otherwise report the constraint and choose a viable plan.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when a supported next milestone is selected or when evidence shows the ob
 
 ## Instructions
 
-Reconcile the live objective with current location, verified transitions, memory, and recent failures. Separate confirmed facts from hypotheses, and do not treat an entrance or return warp as the objective's far exit without evidence. Before choosing a route, check whether recent steps already tested it or established a dead end. Do not repeatedly alternate between speculative destinations; select one evidence-supported next milestone, or report that the route is unresolved and request fresh map/state inspection. When recommending backtracking, identify a verified path and avoid claiming progress until a transition or objective milestone is confirmed.
+Reconcile the current objective with the party’s actual readiness before committing to a major trainer or boss battle. Check current and maximum HP, fainted party members, and verified healing items. If the party is critically depleted or key members are fainted, seek a practical recovery option before engaging: use a confirmed healing item or plan a safe route to a Pokémon Center when feasible. Do not assume an item exists or that an NPC heals the party without verification. Use map and observed game state to avoid speculative backtracking. If recovery is unavailable or would require excessive or unsafe detours, report the constraint and recommend the best viable next step rather than repeatedly planning the same recovery attempt. After any battle, update the readiness assessment before advancing the objective.
