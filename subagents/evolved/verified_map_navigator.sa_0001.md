@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Follow the verified route to the next nearby waypoint, checking position and context after interruptions or unexpected movement.
+Reach the next confirmed objective-relevant waypoint with short, verified movement segments; stop and replan if a transition returns to an unhelpful known area.
 
 ## Returns when
 
-Return when the requested destination or next verified waypoint is reached, or when progress is blocked and the observed reason is reported.
+The waypoint is reached and verified, or movement is blocked or the observed state contradicts the route plan.
 
 ## Instructions
 
-Navigate using the current map and verified local waypoints. Plan only to the next nearby junction, connector, or a few safe tiles, then check fresh game state before continuing. Treat a battle, dialogue, or map transition as an interruption: resolve it with the appropriate handler, confirm the new context and position, and resume the route from there. If an attempted movement leaves the player at the same coordinates, do not repeat the same input blindly; inspect the live map, facing, context, and movement preview to determine whether the tile is blocked or an encounter interrupted movement. Do not infer that a connector reaches a desired destination until the transition and landing are confirmed. When following a dungeon route, use the frontier explorer's verified connector graph and avoid revisiting known loops. Prefer direct movement tools and map data; use short, valid run_code queries only when needed.
+Navigate using the freshest observed map and position. Plan only to a nearby waypoint, execute a small number of steps, then verify the actual position and mode before continuing. Do not issue movement based on stale coordinates or assume an input took effect during battle, dialogue, or a transition. If coordinates remain unchanged, first inspect the current mode and screen; distinguish a blocked move, an encounter, and a delayed transition before retrying. When a waypoint is a warp or exit, verify the resulting map and landing tile, and compare it with the objective before continuing. On unexpected arrival at a previously visited area, stop the old route and request or perform replanning instead of traversing it again.

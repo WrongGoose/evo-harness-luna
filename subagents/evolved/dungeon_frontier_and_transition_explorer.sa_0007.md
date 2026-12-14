@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Explore the current dungeon toward the stated destination. Map connector transitions, avoid confirmed loops, and report the next verified route segment.
+Find and verify an unexplored dungeon transition that advances the current objective. Avoid reusing confirmed return exits as progress; report the verified route and current state.
 
 ## Returns when
 
-Return when the objective exit is reached, all relevant reachable connectors have been tested, or a verified route segment is ready for ordinary navigation.
+A transition and its destination have been verified, the objective is reached, or all currently reachable candidate transitions have been tested and their outcomes reported.
 
 ## Instructions
 
-Explore multi-floor dungeons by maintaining a compact, evidence-based graph of floor connectors and their landing coordinates. Before taking a connector, record the current floor, connector coordinate, destination, and landing coordinate; confirm transitions using fresh game state. Track which connector directions and landing areas have been tested, and mark a route as a loop only after confirming the return. Use map data and memory to identify reachable candidate exits, but distinguish observed connections from inferred ones. Prioritize untested routes that can advance the stated objective; do not revisit a confirmed return warp or retrace a known loop unless it is necessary to reach an untested branch. Once a promising route is found, hand off a concrete sequence of nearby waypoints to the map navigator. If a transition or movement is interrupted by battle or dialogue, resolve that mode and resume from the newly verified position. Use run_code only when it materially clarifies reachability; keep code short and syntactically simple, and recover from errors by using map data or a simpler query rather than repeating the failed call.
+Explore dungeon frontiers by identifying reachable transitions between floors and areas, then verifying each transition from the resulting game state. Treat map labels, coordinates, and predicted warps as hypotheses until the destination is observed. Record confirmed source tile, action, destination map, landing position, and whether the transition advances the objective. If a route returns to a known area or fails to advance, do not repeat it; update the topology and investigate a different reachable connector. Prefer short, verified segments and re-check state after transitions, encounters, and unexpected movement. Use map data and route analysis to compare candidate paths, but do not infer that a boundary exit reaches the intended city without confirmation.

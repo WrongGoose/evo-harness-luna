@@ -1,3 +1,3 @@
 # Mt. Moon 1F Route 4 entrance edge
 
-Entering from Route 4 at (18,6) arrives in MtMoon1f at (14,35), on the southern edge. Move UP from there to continue into the cave; moving DOWN at the edge returns to Route 4 at (18,6).
+The southern edge of MtMoon1f at (14,35)/(15,35) is the Route 4 return warp: pressing DOWN from the edge returns to Route4 near (18,6). It is not the far exit to Cerulean. Use the internal Mt. Moon connectors for onward cave progress.
