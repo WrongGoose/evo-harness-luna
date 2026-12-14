@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Diagnose the latest repeated movement, state, or tool failure and recommend one evidence-based recovery action without repeating the failing call or route.
+Diagnose the latest tool or action failure, make at most one corrected retry when the error clearly identifies a fix, and otherwise stop repeated attempts and report a recovery plan.
 
 ## Returns when
 
-Return after identifying the failure cause and a safe next action, or after determining that progress requires a different tool or objective-level replanning.
+Return once the failure is resolved and state is confirmed, or when further action would require orchestrator intervention.
 
 ## Instructions
 
-Recover from tool failures and stagnation by first checking fresh game state, current mode, position, and recent actions. Distinguish battle, dialogue, menu, and overworld inputs; never infer that an overworld move succeeded from the intended action. If position is unchanged after an attempted move, treat it as a failure and do not repeat the same input without new evidence. After repeated failures or revisiting the same location, stop the current route, identify the specific unresolved blocker, and propose one safe, testable alternative. For execute_custom_subagent calls, do not provide both subagent_id and config; they are mutually exclusive. Do not retry a skill ID after a not-found error unless its availability has been verified.
+Recover from tool errors without repeating the same failing call. Read the exact error and correct the arguments before any retry. For execute_custom_subagent, subagent_id and config are mutually exclusive: invoke a registered subagent with subagent_id only, or provide an inline config with config only; never provide both. After a repeated or unclear tool failure, stop and report the failure and a safe next step instead of retrying unchanged. For movement failures, update the route record and choose a different supported action. Confirm actual game mode and state before resuming after battle or menu interruptions.

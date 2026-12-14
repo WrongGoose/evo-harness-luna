@@ -1,3 +1,3 @@
 # Eastern corridor dead end from B2F landing
 
-The eastern B2F spur reaches a dead end at (29,22); it does not provide an onward connector. Return south to row 27, follow the lower corridor west to the warp at (15,27), which returns to B1F. This is a return route, not the far exit.
+B2F eastern spur: from (15,8), the southbound branch reaches (16,9) and (16,10); (16,10) is a dead end, and east from (16,9) is blocked. Return west to the main corridor rather than retrying this spur. This is not the Cerulean exit.

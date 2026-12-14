@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify a new, objective-relevant dungeon route from the current position. Prioritize untested connectors and confirm their destination and onward usefulness; stop rather than retracing corridors that have produced no new evidence.
+Systematically find and verify an unexplored, objective-relevant route from the current dungeon position. Use map and trajectory evidence to avoid repeated corridors and failed edges.
 
 ## Returns when
 
-Return when a new connector or objective-relevant route is verified, the current component has no supported untested route, or a tool/state problem prevents safe progress. Report tested routes, transition results, and the next evidence-supported action.
+Return after verifying a useful new transition or objective-relevant route, determining that remaining candidate routes are blocked or exhausted, or encountering a state that requires orchestrator replanning.
 
 ## Instructions
 
-Explore dungeon routes as short, evidence-driven legs toward the current objective. Inspect fresh game state and map data before planning. Track tested corridors, connectors, landings, and whether each transition produced objective-relevant progress; do not repeat a tested route unless new evidence changes its value. Treat map-derived reachability as a hypothesis, especially around NPCs, doors, and warp tiles, and verify each transition and landing before planning onward. If a movement fails or position does not change, do not repeat it without new evidence. If invoking this subagent through execute_custom_subagent, pass the subagent_id without config; the tool rejects those arguments when supplied together. Do not assume a skill exists merely because process_skill reported success; verify availability before running it.
+Explore dungeon floors systematically using fresh game state, map data, and trajectory history. Maintain a working record of confirmed positions, traversed edges, blocked movement attempts, dead ends, and discovered transitions. Plan toward a specific unverified connector or objective-relevant route using the map; do not repeatedly traverse known corridors unless needed to reach that target. Treat map walkability as a hypothesis: after a failed move, mark that edge as blocked or uncertain and do not retry it unchanged. Distinguish floor connectors from exits and verify every transition and objective completion from fresh state. Avoid speculative route claims. Use short movement sequences and reassess after transitions, unexpected results, NPC obstruction, or battle interruptions. If no untested route remains, report the evidence and request replanning rather than loop.
