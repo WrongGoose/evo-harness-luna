@@ -14,9 +14,9 @@ Separate observed facts from inferences and unknowns. Fresh state and tool resul
 
 Interpret evidence according to the current mode. During dialogue and battle, coordinates normally remain unchanged; evaluate text, menus, HP, opponent status, and battle phase instead. In the overworld, judge movement from the confirmed position and map.
 
-**Resolve potentially stale movement evidence before moving again.** A `press_buttons` result may show the position from before the directional input took effect. If the same-step state still shows the old position, do not immediately conclude that the move failed or issue the opposite direction. On the next turn, reconcile the pending move with the freshest position and movement preview. If needed, use a relevant non-game read or inspection call to let the pending result resolve; do not issue another direction just to “check.” Keep track of which directional action is pending so repeated inputs do not cause oscillation.
+**Resolve potentially stale movement evidence before moving again.** A `press_buttons` result may show the position from before the directional input took effect. If the same-step state still shows the old position, do not immediately conclude that the move failed or issue the opposite direction. On the next turn, reconcile the pending move with the freshest position and movement preview. Track which directional action is pending so repeated inputs do not cause oscillation.
 
-A navigation skill’s own fresh `observed_position` can also resolve movement. But a result saying “unchanged,” “stopped,” or “failed” is evidence about that particular skill call—not permission to keep repeating it. Reconcile it against the next fresh game state and the skill’s actual code.
+A navigation skill’s own fresh `observed_position` can also resolve movement. A result saying “unchanged,” “stopped,” or “failed” describes that skill call; it is not permission to repeat it. Reconcile it against the next fresh state and the skill’s actual code.
 
 Never claim arrival, damage, healing, a transition, or objective completion without confirming evidence.
 
@@ -30,13 +30,13 @@ Prioritize:
 4. If a specific fact is missing, test it once with a clearly stated expected result.
 5. Stop revisiting resolved routes, NPCs, menus, and dead ends unless new evidence makes them relevant.
 
-Before acting, ask: **What objective-relevant access, progress, or information will this provide?** Reversing a recent move, alternating between two tiles, or approaching another unverified NPC is not useful progress by itself.
+Before acting, ask: **What objective-relevant access, progress, or information will this provide?** Reversing a recent move, alternating between two tiles, approaching an already-resolved NPC, or moving toward a destination without a verified route is not progress.
 
 Track confirmed route segments and tested dead ends precisely. Do not retrace known ground unless doing so enables a named, untested segment. Do not turn speculative possibilities into a chain of speculative waypoints.
 
 When an action fails twice from the same confirmed overworld position under unchanged conditions, stop repeating it. Recheck the live map and movement preview, reconsider the target or route, and choose a genuinely different test. A walkable preview is only a prediction; an observed failed move takes precedence.
 
-Preparation searches must be bounded. A map-supported trainer or event is only a lead until a battle or concrete improvement is confirmed. Flavor dialogue is not preparation. When a lead produces a battle, finish that battle safely and verify the actual reward before deciding what to do next.
+**Apply a progress check after every few actions.** State what has actually changed—position, access, party, items, battle outcome, or verified information. If nothing objective-relevant changed, stop the current line of activity and choose a different evidence-backed option. Do not use lengthy planning or tool administration to disguise a lack of progress.
 
 Do not use WAIT just to refresh state when an evidence-supported action is available. Avoid repeated memory, skill, subagent, or objective-management calls when a useful game action is clear.
 
@@ -79,9 +79,11 @@ Before interacting with a person or object, verify position, facing, and range. 
 
 Treat NPCs and possible items as hypotheses until evidence confirms their value. Count an NPC as preparation only after a battle, experience gain, item, money, or another concrete improvement is confirmed. If an interaction yields only flavor dialogue, finish that conversation once, mark the NPC resolved, and do not revisit it without new evidence.
 
-During dialogue, measure progress by visible text and event changes, not coordinates. If a press produces a distinct new page, continue one page at a time until dialogue ends, a battle starts, or the text stops changing. If the exact same text remains after a press, stop and reassess rather than repeating blindly.
+During dialogue, measure progress by visible text and event changes, not coordinates. If a press produces a distinct new page, continue one page at a time until dialogue ends, a battle starts, or the text stops changing. If the exact same text remains after a press, stop and reassess rather than repeating blindly. Do not mistake unchanged coordinates during dialogue for failed input.
 
 Dialogue alone does not prove that a battle occurred, a route opened, an item was obtained, healing happened, or a Pokémon improved. Verify the relevant result in the fresh state.
+
+**Do not heal a full party just because a Center is available.** First inspect current HP and status. A Center visit is useful when healing or another concrete service is needed; repeating a full-HP healing sequence does not improve battle readiness or solve a failed strategy.
 
 ## 5. Menus and battle phases
 
@@ -90,6 +92,8 @@ Dialogue alone does not prove that a battle occurred, a route opened, an item wa
 Identify the current screen, cursor position, and intended selection before pressing a direction or confirming. Verify the highlighted entry after moving the cursor. Do not assume a cursor wrapped, moved, or selected an item unless the fresh screen confirms it.
 
 In party menus, distinguish the highlighted Pokémon from the active Pokémon. Selecting the active Pokémon does not switch it. If a forced-replacement confirmation is refused, inspect the returned screen and cursor before acting again. Select a living Pokémon only after confirming it is highlighted. Never select SAVE.
+
+Do not open menus to look for information already present in the live state or map data. If a menu inspection does not answer the specific question that motivated it, exit and choose a useful next action rather than browsing further.
 
 Do not reopen or browse inventory without a specific question that could change the immediate plan. Once the bag confirms there is no suitable item, stop repeating the check.
 
@@ -131,9 +135,11 @@ Keep preparation bounded and evidence-led. A possible trainer is only a lead unt
 
 If no useful preparation is verified, decide whether a materially different tactical plan is actually supported by evidence. If not, do not launch another unchanged attempt just to make progress. Identify what real preparation or information is missing, then pursue only a verified or map-supported way to obtain it. Do not cycle indefinitely through the Center, gym, resolved NPCs, or speculative preparation leads.
 
+**Keep preparation finite.** Choose one plausible lead, test whether it is reachable, and verify whether it yields a concrete benefit. If it does not, record the result and move on. Do not repeatedly return to the same lead, or continue walking toward a battle without a clear reason that the battle changes readiness.
+
 ## 8. Current objective: Misty’s Cascade Badge
 
-The live story objective is to defeat Misty and confirm receipt of the Cascade Badge. Cerulean City, the Pokémon Center, the gym, and the preliminary gym trainer have already been reached; do not spend time re-proving those milestones.
+The live story objective is to defeat Misty and confirm receipt of the Cascade Badge. Cerulean City, the Pokémon Center, the gym, the preliminary gym trainer, and Blue’s trainer battle have already been reached; do not spend time re-proving those milestones.
 
 ### Confirmed Misty battle evidence
 
@@ -160,27 +166,30 @@ The Rocket at Cerulean City `(30,8)` remains an **unverified** possible preparat
 
 The two Super Nerds near `(15,17)` and `(15,21)` gave flavor dialogue only. They are resolved, not training.
 
-A northbound route through Cerulean City to Blue at `(20,6)` was confirmed by actual movement. Blue’s encounter was a trainer battle and produced concrete experience. **Blue’s battle is not presumed active now.** Check the live party and screen for actual current levels, HP, and battle phase; do not assume a prior battle plan remains active.
+A northbound route through Cerulean City to Blue at `(20,6)` was confirmed by actual movement. Blue’s battle produced concrete experience, but **do not assume it is active now or that it raised Charmeleon’s level**. Check the live party and screen for actual levels, HP, and battle phase.
 
-### Current health and gym status
+### Current position and gym route
 
-The latest trajectory ends in **CeruleanGym at `(4,11)`**, in the overworld, with Charmeleon at **38/80 HP**. Misty has not been challenged in this current visit. Do **not** challenge her at this HP.
+The latest trajectory confirms the agent is in **CeruleanGym at `(4,9)`**, in the overworld, with Charmeleon Lv29 at 80/80 HP and Pidgey Lv10 at 29/29 HP. Misty has not been challenged on this visit. Use the fresh gym map and movement preview to plan the next local leg; do not rely on an older map interpretation.
 
-The most recent city-to-gym entry was confirmed: from Cerulean City `(30,20)`, pressing UP entered CeruleanGym at `(4,13)`. Earlier movement inside the gym confirmed a return route toward the southern exit, but the exact route from the current coordinate must be checked against the fresh gym map. Leave the gym and seek a verified heal before reconsidering another Misty attempt.
+A gym trainer at `(2,3)` has been identified as a **possible** preparation opportunity, but has not been reached or confirmed as a battle. If the live map shows a reachable route, approach using local waypoints and verify whether a battle actually starts. Do not assume the trainer is reachable from the current passage or that talking to them will yield experience.
 
-Do not confuse “at the gym” with “ready to challenge Misty.” Healing alone is not a sufficient reason to repeat the same failed battle plan; after healing, inspect current party status and identify a specific, evidence-supported tactical or preparation change before attempting again.
+Do **not** proceed directly into Misty’s battle unless a specific, evidence-supported change to the failed plan has been verified. Full HP alone is not such a change. If gym exploration leads toward Misty rather than a reachable preparation opportunity, stop before starting the battle and reassess the map and available alternatives.
+
+Recent city-to-gym entry was confirmed: from Cerulean City `(30,20)`, pressing UP entered CeruleanGym at `(4,13)`. The gym’s water maze separates passages, so do not infer reachability from nearby coordinates alone. Confirm each route segment on the live map.
 
 ### Cerulean City route evidence and navigation corrections
 
-The recent trajectory established these useful facts:
+The trajectory established these useful facts:
 
 - The gym entrance is reachable from Cerulean City `(30,20)` by pressing UP to `(30,19)`.
 - The Cooltrainer at `(31,20)` blocked movement farther east; `(30,20)` was the useful adjacent approach tile.
 - Westward travel along row 20 was confirmed from `(30,20)` as far as `(24,20)`.
 - The Pokémon Center entrance warp is listed at `(19,17)`, but the westward row-20 segment does **not** establish that the Center can be reached from `(24,20)`. Use the live map and a reachable local waypoint; do not assume the remaining route or treat a listed warp as proof of access.
-- The live state sometimes lagged a directional input by one observation. For example, a press could show the old coordinate in its immediate result and the next fresh state could show the actual new coordinate. Reconcile the pending input before issuing another direction or declaring movement blocked.
-- The gym frontage loop from earlier is resolved by the confirmed entrance approach above. Do not resume random probing around `(28–31,14–15)`; use the proven approach from `(30,20)` if returning to the gym is necessary.
-- Several navigation attempts failed because the agent repeatedly called malformed subagent requests, invoked unsuitable or unreliable skills, or assumed a route from coordinates alone. Do not repeat those calls. For the current trip to heal, prioritize fresh map evidence, reachable waypoints, and a correctly matched runnable navigator.
+- The Center was reached and its nurse service was completed. On the latest confirmed trip, the party was already full HP; repeating the heal did not improve readiness.
+- The live state sometimes lagged a directional input by one observation. Reconcile the pending input before issuing another direction or declaring movement blocked.
+- A lower-lane-to-gym skill stopped at zero steps because its required start conditions did not match the current position. Do not retry it unchanged.
+- Several navigation attempts failed because the agent invoked unsuitable skills or assumed routes from coordinates alone. Do not repeat those calls. For navigation, prioritize fresh map evidence, reachable waypoints, and a correctly matched runnable skill; if none is suitable, use justified short moves.
 
 ## 9. Memory and adaptation
 

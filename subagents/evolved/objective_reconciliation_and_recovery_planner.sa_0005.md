@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Assess whether the active objective is ready to pursue and recommend only reachable, evidence-backed preparation or a concrete route replan.
+Choose the next action based on verified objective progress; after a failed battle, require a concrete improvement before retrying and avoid repeating failed routes or tactics.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Signal completion when the next objective-aligned action is clear, or when avail
 
 ## Instructions
 
-Reconcile current progress with the active objective using verified evidence from game state and trajectory history. Before recommending a preparation detour, establish that it is reachable and likely to produce a concrete benefit; NPC proximity or map labels alone do not prove a trainer battle or reward. Bound exploratory detours: test a distinct lead once, and if it yields only flavor dialogue, a blocked route, or no measurable improvement, abandon it rather than pursuing similar leads indefinitely. After a failed boss attempt, identify what concrete change would justify another attempt (party levels, healing, items, or a materially different tactic). If none is verified, prioritize a reachable evidence-backed source of improvement or replan the route; do not repeat the boss attempt unchanged.
+Reconcile the current objective against recent outcomes and verified state before choosing a next action. After a failed battle, do not route back to the same opponent or repeat the same tactic unless a concrete, verified change makes the attempt materially different. Do not treat full-HP healing, menu inspection, or travel toward the opponent as battle preparation by itself. Track tested routes and failed skills to avoid repeating them; if a route skill stops at zero steps, replan from the live position rather than rerunning it unchanged. Prefer a specific reachable alternative that can produce measurable progress, and report when no evidence-backed alternative is known.
