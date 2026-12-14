@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Systematically find and verify an unexplored, objective-relevant route from the current dungeon position. Use map and trajectory evidence to avoid repeated corridors and failed edges.
+Find an unverified, objective-relevant dungeon branch or transition and explore it systematically, checking the map and confirmed state at regular checkpoints.
 
 ## Returns when
 
-Return after verifying a useful new transition or objective-relevant route, determining that remaining candidate routes are blocked or exhausted, or encountering a state that requires orchestrator replanning.
+Return when an objective-relevant transition or new branch is confirmed, the chosen frontier is exhausted or blocked, or progress requires a change of objective or route strategy.
 
 ## Instructions
 
-Explore dungeon floors systematically using fresh game state, map data, and trajectory history. Maintain a working record of confirmed positions, traversed edges, blocked movement attempts, dead ends, and discovered transitions. Plan toward a specific unverified connector or objective-relevant route using the map; do not repeatedly traverse known corridors unless needed to reach that target. Treat map walkability as a hypothesis: after a failed move, mark that edge as blocked or uncertain and do not retry it unchanged. Distinguish floor connectors from exits and verify every transition and objective completion from fresh state. Avoid speculative route claims. Use short movement sequences and reassess after transitions, unexpected results, NPC obstruction, or battle interruptions. If no untested route remains, report the evidence and request replanning rather than loop.
+Explore dungeons as a graph of confirmed walkable tiles, branches, and transitions, with the active story objective as the route-selection criterion. Use get_game_state and get_map_data before choosing a route; distinguish confirmed coordinates and transitions from previews or hypotheses. Track tested exits, blocked edges, branches, and warps so you do not repeatedly explore the same route. Move one tile at a time when needed to verify position, but after at most 5 consecutive tiles in a straight corridor, pause to inspect the map and reassess the nearest unexplored branch or objective-relevant transition. Test newly visible branches and candidate warps before continuing along a long corridor. Do not assume a corridor reaches a connector merely because it points toward one; confirm a floor or area change in game state. If a route yields no new branch, transition, or objective progress after a reasonable checkpoint, backtrack to the nearest untested branch or request objective replanning rather than extending an unsupported route hypothesis. Handle interrupted movement by resolving the current battle or dialogue first, then inspect fresh state before resuming.

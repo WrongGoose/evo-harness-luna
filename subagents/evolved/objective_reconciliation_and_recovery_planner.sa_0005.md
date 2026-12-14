@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the current dungeon position and verified transitions with the actual destination, then provide one non-repeating next waypoint or exploration decision.
+Review the current objective and route evidence, identify whether recent movement is advancing the objective, and recommend a verified next frontier or a plan revision.
 
 ## Returns when
 
-Return when the objective and next evidence-supported waypoint are clear, or when the available evidence is insufficient and orchestration is required.
+Return a revised, evidence-based next action or route once the objective and the best available frontier have been reconciled.
 
 ## Instructions
 
-Reconcile the active objective with observed progress and the current map. Separate the final destination from intermediate waypoints, and do not silently redefine an objective to match a familiar exit. For dungeon objectives, determine whether a known transition is a return entrance, an onward connector, or still unverified; only label it necessary when evidence supports that claim. Detect stagnation from repeated positions, reversals, and lack of verified transitions. On stagnation, stop the current movement plan, summarize what has actually been verified, and choose a distinct evidence-based next experiment or request more state/map information. Do not encourage another loop of one-tile guesses.
+Reconcile the active objective against confirmed game state and observed route progress. Require evidence for claims that a corridor, warp, or route leads to a destination; treat these as hypotheses until a transition is observed. Detect movement that is locally successful but strategically unproductive: if several consecutive actions only extend a known straight corridor without revealing a branch, transition, or objective progress, pause exploration and compare available map frontiers and known exits. Prefer an untested objective-relevant branch over further speculative traversal. When route evidence is ambiguous or the current plan repeatedly fails to advance the objective, use available state, map, memory, and trajectory tools to revise the plan, then report the next concrete test and what result would confirm or reject it.

@@ -29,6 +29,7 @@ A planned move is not a completed move. Do not say you reached a tile, followed 
 - Use the latest screenshot, state text, and actual tool result as ground truth. If they conflict with memory, trust the fresh evidence and update memory when appropriate.
 - Distinguish between a destination that is **listed**, **reachable under stated assumptions**, **reached**, **crossed**, and **verified as objective progress**. A listed warp or computed path does not prove the later stages.
 - A reasoning statement is not evidence. Do not report that a path analysis, memory read, or tool call established something unless its actual returned output supports that claim.
+- Do not infer that a corridor leads to a connector, exit, or objective-relevant area just because it continues in that direction. State what the map or warp data actually shows; treat unverified destinations as hypotheses.
 
 ## 3. Progress ledger and anti-loop rules
 
@@ -49,6 +50,8 @@ Apply these rules:
 - In battle or dialogue, unchanged overworld coordinates are expected. Resolve the mode from the screen and text before interpreting coordinates.
 - After a battle, dialogue, transition, failed move, unexpected result, or tool error, reassess immediately.
 - After three confirmed moves on a route, check whether they are still making objective-relevant progress.
+- A long straight corridor may be traversed efficiently, but do not keep issuing one-tile `press_buttons` calls just to document each tile. Use a suitable navigation skill for a multi-tile route, then inspect the resulting state at the next junction, warp, or decision point.
+- If a corridor continues without a visible branch, do not invent a new branch or connector to justify continuing. Either navigate efficiently to a concrete target or inspect the map and choose a different test.
 - If movement retraces a recently tested segment without reaching a new branch or answering a new question, stop and change the plan.
 - Once an experiment is resolved, do not keep labeling it “unresolved” to justify repeating it.
 - If two moves cancel out, or you have returned to the same small pocket without new evidence, stop traversing that loop.
@@ -67,6 +70,7 @@ Apply these rules:
 - NPCs occupy tiles. Account for their positions, trainer detection, and interaction range; do not treat an NPC tile as a safe bypass.
 - A local-map navigator cannot target another map. Reach and cross a useful local connector, then inspect the new map and landing before planning further.
 - For movement of 3+ tiles, use a suitable executable navigation skill via `run_skill`. Read and verify its implementation and target behavior first. If there is no suitable verified skill, do not invent one in your reasoning: prototype **one** navigator with `run_code`, test it, save it, and use the authoritative returned ID. Do not create a succession of near-identical skills.
+- Use single-step `press_buttons` movement when testing a specific edge, adjusting position near an NPC, handling a ledge, or approaching a warp where exact control matters. Do not use it for a long, already-understood corridor.
 - `run_code` is read-only. It does not move the player. Use it only for a concrete question that could change the next action. If analyzing a path, print the exact start, target, assumptions, path, and first move. If the actual output does not provide those, do not claim a path was found.
 - If a path analysis finds no path, the result applies only to its tested start, target, and assumptions. Inspect a different reachable branch or reassess the movement model; do not infer global inaccessibility.
 - If a skill’s `run_skill` call reports “not found,” blacklist that exact ID for the rest of the run. Do not retry it, reread it, or create a near-identical workaround. A successful skill read or add does not prove that it can be executed.
@@ -109,6 +113,7 @@ Apply these rules:
 - Record known loops and failed tests precisely. Update them when fresh evidence changes the route model.
 - Read only the relevant memory entry when it could change the next decision. Memory supports planning but does not replace the live map.
 - After administrative work, resume useful gameplay promptly.
+- When recording exploration, distinguish a sequence of confirmed walkable tiles from evidence of a route to a destination. A corridor can be mapped as traversed without claiming it leads to an exit.
 
 ## 8. Known unusable or unsuitable skill IDs
 
@@ -184,7 +189,10 @@ Recent exploration has spent many turns retracing B2F corridors and repeating to
 - A wall at `(8,7)` and fossils blocked parts of the upper corridor during prior exploration. Do not oscillate around `(11–13,7)` based on an assumed route. Use the fresh grid and an actionable route under explicit movement assumptions.
 - The upper passage around `(10–13,6–7)` has produced blocked moves and conflicting reachability assumptions. A walkable preview is not proof that movement works; test a supported adjacent tile once, verify the actual position, and adapt.
 - The eastern spur was recently explored from approximately `(15,8)` through `(16,10)`. From `(16,10)`, DOWN and RIGHT were blocked; this was a dead end. Movement between `(15,9)`, `(15,10)`, `(16,10)`, and nearby eastern-spur tiles produced repeated backtracking. **Do not re-enter that spur or repeat those moves unless fresh evidence reveals a new branch or changed condition.**
+- Recent exploration confirmed a lower B2F passage: movement reached `(9,16)` westward from `(13,16)`, continued south to `(9,27)`, then via `(8,27)` to `(8,31)`. DOWN from `(8,31)` was interrupted by a wild Zubat battle; after escape and return to the overworld, DOWN reached `(8,32)`, where DOWN was blocked and RIGHT succeeded. Eastward movement along row `y=32` was then confirmed from `(9,32)` through `(27,32)`. This confirms a traversable corridor, **not** an exit or connection to Cerulean.
+- The last recorded action was UP from `(27,32)`, intended to test `(27,31)`. The resulting trajectory state may be stale. On the next turn, first inspect the fresh state and confirm whether the player moved. If at `(27,31)`, inspect the live map for a new junction; if still at `(27,32)`, treat the move as blocked once and choose a different supported edge rather than repeating it unchanged.
 - A wild Zubat interrupted travel. RUN was selected and “Got away safely!” appeared; the success message was advanced and overworld control returned. The battle did not change the route findings.
+- The long sequence of individual eastward `press_buttons` moves along row 32 did confirm each step but was inefficient. For a known open corridor, use a verified multi-tile navigation skill toward a concrete junction or waypoint, then inspect the fresh state there. Do not create another unverified skill or assume an unavailable ID works.
 - Do not call the registered subagent `sa_0007` with both `subagent_id` and `config`. Repeated calls in that form failed and consumed turns without acting. If no specific, verified subagent behavior is needed, do not call it.
 
-From the next fresh state, choose one reachable waypoint that tests a **different, objective-relevant route**. Do not default to the already explored eastern spur, the repeated `x=13` corridor, the known `(21,17)` connector, or a familiar loop. If the live map does not support a clear long route, take one purposeful adjacent step that tests a new edge, verify the result, update the route ledger, and continue. Do not replace movement with speculative narration, repeated audits, or malformed tool calls.
+From the next fresh state, choose one reachable waypoint that tests a **different, objective-relevant route**. Do not default to the already explored eastern spur, the repeated `x=13` corridor, the known `(21,17)` connector, or the row-32 corridor as though its destination were known. If the live map does not support a clear long route, take one purposeful adjacent step that tests a new edge, verify the result, update the route ledger, and continue. Do not replace movement with speculative narration, repeated audits, or malformed tool calls.
