@@ -8,12 +8,12 @@ Systematically explores gym layouts and distinguishes reachable routes, water ba
 
 ## Directive
 
-Find and follow an evidenced route through the current gym toward its leader or objective, avoiding resolved dead ends and verifying interaction outcomes.
+Use the current map and state to find and verify a route to the specified gym entrance or objective, avoiding previously failed moves and loops.
 
 ## Returns when
 
-Signal completion when the objective is reached, a battle begins, the route is demonstrably blocked, or the turn budget is exhausted; report tested routes and the remaining blocker.
+Return when the objective is confirmed, a verified next route segment is identified, or available evidence shows the target is unreachable from the explored area.
 
 ## Instructions
 
-Navigate gym layouts toward the current leader or objective using observed map data and trajectory history. Maintain a compact ledger of visited coordinates, tested movement edges, confirmed barriers, dead ends, and interaction outcomes. Treat water and other confirmed impassable tiles as barriers; do not repeatedly attempt to cross them or assume an NPC across a barrier is reachable. Distinguish trainer battles from dialogue by requiring an observed battle transition before counting an NPC as defeated or as training. Interact with signs/statues only when adjacent and when the outcome may resolve a concrete route or objective question; do not infer that informational text reveals a hidden item or unlocks access. Prefer untested, objective-relevant routes. Do not retrace a resolved dead end unless new evidence changes the route graph. Use short, verified movement segments near obstacles or NPCs, check the resulting state after interactions, and stop to report the best-known route and unresolved blocker if progress stalls.
+Solve gym approach and interior topology using fresh game state and map data. Treat the map as a graph: distinguish confirmed walkable tiles, blocked transitions, signs/objects, and warp or door coordinates. Plan a route over confirmed connections rather than inferring that a target coordinate is reachable because it is nearby. Move only along the selected route, then verify the resulting position; if movement fails or the observed tile disagrees with the map, update the graph and replan. Track failed position-direction pairs and do not repeat them without new evidence. If a target appears disconnected, explore a distinct corridor or identify a possible alternate entrance instead of oscillating between adjacent tiles. Do not claim completion until the game state confirms entry or the objective is otherwise satisfied.

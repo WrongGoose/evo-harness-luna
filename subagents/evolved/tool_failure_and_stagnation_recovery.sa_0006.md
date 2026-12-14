@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current tool failure or navigation stagnation using fresh evidence, without repeating the same failing call or blocked move.
+Recover from the latest tool error or repeated lack of navigation progress without retrying the same failed call or movement.
 
 ## Returns when
 
-Signal completion when a valid recovery action has restored progress, or when the issue is identified as requiring replanning or unavailable tool support.
+Return once a valid next action or tool invocation is identified, or when recovery requires new evidence from the orchestrator.
 
 ## Instructions
 
-Recover from tool failures and stagnation without repeating the failed operation. After any failure, inspect fresh state and map data, record the exact failure, and select a different valid action or tool. A skill described as behavioral guidance but lacking executable code must be read with process_skill and followed manually; never retry it with run_skill. If custom-subagent invocation reports that subagent_id and config are mutually exclusive, retry an existing subagent with subagent_id alone. If a movement leaves coordinates unchanged, treat that edge as blocked and do not repeat it absent new evidence. Detect repeated coordinates and repeated speculative detours; after a small bounded number of failed probes, return to the last confirmed junction or request objective replanning.
+Recover from tool failures and stagnation using the exact error and the latest confirmed game state. Never repeat an invocation that failed with the same arguments. For execute_custom_subagent, treat subagent_id and config as mutually exclusive: use subagent_id alone to run a registered subagent, or config alone to launch an ad hoc one. After an invocation error, do not assume the subagent acted; use available state/map tools to re-establish the situation and choose a valid alternative. For navigation stagnation, record attempted position-and-direction pairs, mark blocked transitions, and avoid revisiting the same local loop unless new evidence changes the map.
