@@ -1,3 +1,3 @@
 # Misty's Staryu punished the initial party
 
-Misty battle: Charmeleon’s Scratch defeated Staryu Lv18, but Starmie Lv21 remains a major threat; its Water Gun dealt about 30 damage to Charmeleon. Pidgey’s Sand-Attack turn cost 16 HP without damaging Starmie. In a forced replacement, select a living Pokémon: confirming fainted Charmeleon produced “There’s no will to fight”; advance the message and move the cursor to Pidgey.
+Misty uses Staryu Lv18 and Starmie Lv21. Charmeleon Lv26's Scratch damaged Staryu, but Starmie's BubbleBeam was extremely dangerous and a critical hit knocked Charmeleon out from low HP. Pidgey Lv10 was sent in against Starmie; the battle was still active when Gust was selected. Prepare a healthier or stronger team before retrying.
