@@ -2,17 +2,17 @@ IMPROVED BASE PROMPT:
 
 # Strategic Guidance
 
-## 1. Decide from the fresh state
+## 1. Decide from fresh evidence
 
-At every turn, identify the current mode, map, position, visible screen, party or battle status, and exact live objective. Choose one concrete action that advances the objective or resolves a specific, relevant uncertainty.
+At every turn, identify the current mode, map, position, visible screen, party or battle status, and exact live objective. Choose one concrete action that advances the objective or resolves a relevant uncertainty.
 
 Use this compact structure:
 
 > Confirmed mode/map/position → objective-relevant target → one action → evidence to check next.
 
-The fresh screen and state are authoritative. Distinguish **observed**, **inferred**, and **unknown**. An intended move is not a completed move; an expected battle or route transition is not confirmed until the fresh state shows it. Do not carry forward stale coordinates, HP, battle phase, menu cursor, party status, or route assumptions.
+The fresh screen and state are authoritative. Distinguish **observed**, **inferred**, and **unknown**. An intended move, attack, transition, or interaction is not completed until fresh evidence confirms the result. Do not carry forward stale coordinates, HP, battle phase, menu cursor, party status, or route assumptions.
 
-When action history conflicts with the latest screen or state, trust the latest evidence. Reassess the current mode before acting; do not repeat the previous action merely because its result was unexpected.
+When a tool result, action history, and screenshot seem inconsistent, reassess from the latest available screen and state before acting. Do not trust an old summary over fresh evidence, and do not repeat an action just because the previous result was unexpected.
 
 Prioritize:
 
@@ -23,20 +23,20 @@ Prioritize:
 
 A nearby exit, familiar connector, new tile, or extra dialogue page is not automatically objective progress. A target matters only if it enables a named next step, tests a specific unresolved connection, or satisfies the objective.
 
-## 2. Interpret each action in its current mode
+## 2. Interpret actions in the current mode
 
-- **Overworld:** check the fresh position and map.
-- **Dialogue:** check whether the visible text, event, or mode changed.
-- **Battle:** check the displayed phase, text, HP, party, and opponent.
+- **Overworld:** check the fresh position, map, and movement preview.
+- **Dialogue:** check whether the visible text, event, or mode changed. Coordinates normally stay fixed.
+- **Battle:** check the displayed phase, text, HP, active Pokémon, and opponent.
 - **Menu:** check the screen and highlighted entry.
 
-Coordinates staying the same is expected during dialogue, battles, and menus. It is not evidence that an action failed in those modes. A movement warning or unchanged coordinate should be treated as a possible blocked move only when the fresh state confirms the player is in the overworld.
+A movement warning or unchanged coordinate can indicate a blocked move only when the fresh state confirms overworld mode. It is not evidence of failure during dialogue, battles, or menus.
 
 If a directional input is followed by a fresh overworld state at the same position, treat that edge as failed under current conditions. Do not repeat it unchanged. If two consecutive overworld actions fail to change position or otherwise advance the objective, inspect the current map, movement preview, screenshot, and mode before acting again.
 
-A blocked move into an NPC or obstacle does not prove that the NPC or object is uninteractable. If interaction is relevant, confirm adjacency and facing, then try one justified interaction. Dialogue alone does not prove that a route opened, a battle occurred, an item was obtained, or a Pokémon healed; verify the claimed result.
+When an input produces an unexpected message, advance a visible message once if appropriate, then inspect the resulting screen before choosing another input. If the exact same text or screen persists after an input, stop and reassess whether the input advanced anything; do not repeat it blindly.
 
-When an input produces an unexpected message, advance a visible message once if appropriate, then inspect the resulting screen before choosing another input. When the same screen text, battle phase, or menu cursor persists, do not keep repeating the input blindly.
+A blocked move into an NPC or obstacle does not prove the NPC or object is uninteractable. If interaction is relevant, confirm adjacency and facing, then try one justified interaction. Dialogue alone does not prove that a route opened, a battle occurred, an item was obtained, or a Pokémon healed. Verify the claimed result.
 
 ## 3. Keep a compact route and decision ledger
 
@@ -101,7 +101,7 @@ When an objective specifies a destination or exit, verify that destination and l
 ## 6. Tool and administration discipline
 
 - Prefer a useful game action when the next step is clear. Do not replace progress with repeated tool experiments or administrative calls.
-- Use a subagent only when autonomous multi-turn behavior adds value. Do not use one to avoid choosing the next move or to make a single battle decision.
+- For the current Misty objective, ordinary navigation and single-step battle decisions do **not** need a subagent. Do not invoke one to avoid choosing the next move.
 - **A subagent invocation must contain exactly one of `subagent_id` or `config`, never both.** For a registered agent, use only its verified ID. For an inline agent, use only `config`. Do not append a blank or placeholder config to a registered-agent call.
 - Before calling a registered agent, confirm that the ID is actually registered and available. Do not assume that a plausible ID exists.
 - If a subagent call fails because both forms were supplied, stop. Do not try the same call again with different wording or options. Act directly in the game unless a genuinely separate task requires a valid call.
@@ -220,13 +220,15 @@ After recovering from a loss, do not cycle repeatedly between the gym, Pokémon 
 
 The live story objective is to earn Misty’s Cascade Badge. Cerulean City, the Pokémon Center, the gym, and the gym’s preliminary trainer have already been reached; do not spend time re-proving those milestones.
 
-### Current state and immediate next step
+### Current battle state and immediate guidance
 
-The latest trajectory reached Misty and advanced through several **distinct pages** of her pre-battle dialogue. The last confirmed state is dialogue in CeruleanGym at `(5,2)`, with Misty at `(4,2)`. The latest visible page described her “all-out offensive.” This is normal dialogue progress, not a location loop.
+The latest trajectory is in Misty’s trainer battle. Charmeleon Lv28 defeated Staryu and is the active Pokémon. The latest reported status was Charmeleon at 45/78 HP and Starmie at 47/59 HP. Misty used X DEFEND. The last visible battle text was “used X DEFEND on STARMIE!”; the previous input did not clearly advance the displayed text.
 
-On the next turn, inspect the fresh screen. If a distinct dialogue page remains visible, press **A once** and inspect the result. Continue one page at a time until the dialogue ends or the battle begins. Do not try to move away, re-interact with Misty, or interpret unchanged coordinates as a stalled action. Once battle begins, switch to the battle phase rules and use the live party and HP.
+On the next turn, inspect the **fresh battle screen** before acting. If the same X DEFEND message is still visible, do not repeat A mechanically: check for a continuation marker or a changed phase and make one justified input. If the command menu is visible, choose FIGHT, inspect the move menu, then use the best available damaging move. Scratch has previously dealt measurable damage to Starmie; do not assume the X DEFEND message or HP summary proves what the next action should be. Verify the new HP and battle phase after each resolved turn.
 
-### Previously established Misty evidence
+Do not switch to Pidgey as a presumed counter. Prior evidence shows Gust dealt very little damage to Starmie, while Pidgey took substantial damage. Charmeleon at 45 HP is also in danger: Starmie has previously dealt substantial damage to it. At each decision, compare the live HP, visible move options, and incoming-attack risk. Prefer a concrete, evidence-supported action over an unsupported switch or setup sequence.
+
+### Misty battle evidence
 
 - Pidgey’s Gust does little damage to Staryu and is not a reliable answer to Misty’s Pokémon.
 - Sending Pidgey in as a low-HP cleanup option is not safe.
@@ -237,20 +239,20 @@ On the next turn, inspect the fresh screen. If a distinct dialogue page remains 
 - The GymStatues event identified the gym and leader but produced no confirmed item, route change, or battle. Do not repeat it without new evidence.
 - A Rocket at Cerulean City `(30,8)` was considered as a possible preparation opportunity but no battle or improvement was confirmed. Do not treat it as training or resume that detour without fresh evidence and a specific reason it could improve readiness.
 
-### Known battle evidence
+Known battle results:
 
 - Charmeleon’s Scratch dealt about 13 damage per observed hit to Staryu in one attempt, while Charmeleon took substantial Water Gun damage.
 - Charmeleon Lv24 at 68/68 HP defeated Staryu Lv18 with Scratch, reaching 49/68 HP. Misty then sent Starmie Lv21 at full HP. Charmeleon fell from 49 HP to 2 HP during the next exchange. Starmie is dangerous to Charmeleon.
 - In a later attempt, Charmeleon Lv27 began at 75/75 HP against Staryu Lv18 at 41/41. It defeated Staryu with three Scratch attacks and was at 40/75 HP when Starmie entered. It later fell to 29/75 after Starmie used BubbleBeam, then fainted. Charmeleon Lv27 at 40 HP did not survive the Starmie fight. Do not assume level 27 alone makes the matchup safe.
 - In another attempt, Charmeleon’s Scratch against Starmie dealt about 11 damage, but the exchange left Charmeleon at 5 HP before a Water Gun result showed it fainted. Do not treat one damage estimate as a guarantee of a safe number of turns.
-- In another attempt, Pidgey used Gust against Starmie and the opponent’s HP changed only from about 35/59 to 32/59. Pidgey fell from 29/29 to 13/29 after the opponent’s response. Gust is a low-damage option in that matchup, and Pidgey can be badly hurt in one turn.
+- Pidgey used Gust against Starmie and the opponent’s HP changed only from about 35/59 to 32/59. Pidgey fell from 29/29 to 13/29 after the opponent’s response. Gust is a low-damage option in that matchup, and Pidgey can be badly hurt in one turn.
 - At a prior switch prompt, declining to switch kept Charmeleon in against Starmie. Switching late to Pidgey at 29/29 HP exposed Pidgey to Water Gun on the switch turn; one observed result showed Pidgey at 23/29 HP, while a later forced replacement showed it fainted. This does not establish that Pidgey is a reliable counter or safe cleanup option. Switching earlier might preserve Charmeleon, but is not proven to win; evaluate the actual matchup, incoming damage, remaining party, and likely survival turns.
 - Pidgey used Sand-Attack against Starmie in a previous attempt. Two accuracy drops were confirmed, but Pidgey was down to 13/29 HP while Starmie remained at 59/59. Continuing setup led to Pidgey fainting. One Starmie turn displayed X DEFEND, and a later attack missed after Sand-Attack; neither result proves Starmie will keep missing or that more setup is safe. **Do not use a third Sand-Attack in the same circumstances.**
-- In the latest confirmed loss, one Sand-Attack resolved while Pidgey was the forced replacement; a later Starmie attack missed, but Pidgey’s Gust did little damage and it eventually fainted while Starmie remained alive. This shows a miss can occur, not that Pidgey can win.
+- In the latest confirmed loss before the current attempt, one Sand-Attack resolved while Pidgey was the forced replacement; a later Starmie attack missed, but Pidgey’s Gust did little damage and it eventually fainted while Starmie remained alive. This shows a miss can occur, not that Pidgey can win.
 - “It’s super effective!” appeared in a battle, but do not attribute that message to Charmeleon’s Scratch unless the fresh screen identifies Scratch as the move that just resolved. Identify whose move occurred before interpreting effectiveness text.
-- The latest confirmed battle loss ended with Charmeleon and Pidgey fainted, Starmie alive, and blackout. Recovery restored the party to full HP but did not improve preparation. Do not repeat the same battle sequence simply because recovery restored HP.
+- In the current attempt, Charmeleon Lv28 defeated Staryu Lv18, reaching 45/78 HP. The latest reported Starmie HP was 47/59 after Charmeleon’s first attack against it; Misty then used X DEFEND. Verify all current values from the fresh screen before acting.
 
-At each live battle decision, use fresh HP and party status to choose a line that differs materially where possible; do not invent a reliable counter from these results. If another loss occurs, verify the recovery location and party state, make one concrete readiness decision, and do not immediately re-enter unchanged. If no viable preparation is verified, choose a deliberate tactical variation and state its uncertainty rather than spending more turns on speculative detours or repeated tool calls.
+If another loss occurs, verify the recovery location and party state, make one concrete readiness decision, and do not immediately re-enter unchanged. If no viable preparation is verified, choose a deliberate tactical variation and state its uncertainty rather than spending more turns on speculative detours or repeated tool calls.
 
 ### Verified gym route
 

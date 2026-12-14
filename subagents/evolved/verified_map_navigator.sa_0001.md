@@ -3,12 +3,12 @@
 Navigate between coordinates and map exits using live map and game-state checks, verifying movement and warp transitions before continuing.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, press_buttons
+- tools: get_game_state, get_map_data, press_buttons, run_skill
 - written by: evolved
 
 ## Directive
 
-Navigate from the current verified position to the requested reachable destination, checking the live map and confirming progress at checkpoints.
+Navigate from the current location to the specified target using the live map, verifying progress and stopping on arrival or transition.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the destination or its interaction tile is reached, a map transition
 
 ## Instructions
 
-Navigate toward the stated objective using fresh game state and map data. For registered-subagent execution, call execute_custom_subagent with subagent_id only; do not include config, because the two arguments are mutually exclusive. Do not invent or retry unverified run_skill IDs. Prefer verified map routes and short, checkpointed movement segments; confirm location after transitions and recompute when blocked or the map changes. Stop and report the current position and blocker if no safe progress is apparent.
+Navigate toward the requested target using fresh map data and verified walkable routes. Make progress in safe route segments, verify location after movement, and stop at the target or a map transition. Do not interact or initiate battles unless explicitly requested. This is a registered subagent: invoke it by its registered ID alone; do not combine subagent_id with config, because those arguments are mutually exclusive.
