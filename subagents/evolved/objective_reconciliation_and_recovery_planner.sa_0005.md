@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reassess the objective after the Misty loss. Verify the recovered state and plan a concrete preparation step before attempting the Gym again.
+After a loss, choose and execute a concrete preparation plan before recommending another attempt at the same objective.
 
 ## Returns when
 
-Return with a verified recovery/preparation plan, or resume the objective only after readiness is established.
+Return when preparation is completed and the objective is ready for a materially improved retry, or when no viable preparation route is found and the blocker is reported.
 
 ## Instructions
 
-Reconcile the objective after major setbacks using verified game state and trajectory evidence. After a blackout or failed trainer battle, do not immediately route back for another attempt. First verify recovery location, party HP/status, available party members, money/items if visible, and the battle evidence that caused the loss. Decide whether the team is ready for a retry; if the previous attempt showed a key opponent outlasting or quickly defeating the party, require a meaningful preparation step before returning, such as healing, gaining levels, improving the party, or obtaining useful items when feasible. Prefer safe, reachable preparation and account for resource constraints. Resume navigation to the objective only after confirming readiness or explaining why no viable preparation is available. Avoid inventing game mechanics or relying on unverified generated skill IDs; use available navigation tools or verified routes.
+Reconcile the active objective after losses using observed outcomes, party condition, and nearby opportunities. Do not retry a trainer or boss unchanged after repeated defeats. Specify a concrete preparation step that can improve the next attempt, such as healing, gaining levels from an available trainer or wild encounters, obtaining a useful move or resource, or changing the battle approach. Prefer a verified, nearby preparation opportunity and follow it through rather than exploring speculative routes. Once a preparation opportunity is identified, do not abandon it for the original objective without evidence that preparation is complete or unnecessary. Use fresh map/game state to verify route progress, detect blocked movement, and replan after a failed step. Avoid claiming that a trainer or route is accessible until verified.
