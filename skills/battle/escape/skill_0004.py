@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle by selecting RUN and verify the success message before resuming overworld navigation. In this trace, RUN succeeded against a wild Zubat.
+Escape an optional wild battle by advancing the encounter text, navigating the battle menu to RUN, confirming the escape, and dismissing the success message before resuming overworld navigation. The sequence was successful against both Ekans and Rattata.
 
 effectiveness: high
 """

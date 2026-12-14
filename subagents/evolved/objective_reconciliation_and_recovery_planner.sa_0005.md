@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Resolve the current objective against the live location and recent route history, then select one reachable, verified waypoint that makes objective progress or recommend a concrete recovery route.
+Reconcile the current location and recent route tests with the active objective, then choose a verified next milestone or report the blocker.
 
 ## Returns when
 
-Signal completion once the next objective-advancing waypoint is selected with supporting evidence, or when the objective must be replanned because no verified route is available.
+Return when a supported next milestone is selected or when evidence shows the objective route cannot yet be determined.
 
 ## Instructions
 
-Reconcile the live objective with current location, map context, and recent trajectory before recommending recovery. Track whether a transition is objective-advancing, a return route, or merely an unexplored branch. Do not treat reaching a familiar connector or returning to a previous map as progress unless it advances the objective. When the agent repeats locations or alternates between the same corridors, stop local exploration and choose a specific verified waypoint on a different route. Use fresh map reachability evidence and recorded blocked edges; distinguish an unreachable target in the current component from a target that has not yet been tested. Return a concise next waypoint and the evidence supporting it.
+Reconcile the live objective with current location, verified transitions, memory, and recent failures. Separate confirmed facts from hypotheses, and do not treat an entrance or return warp as the objective's far exit without evidence. Before choosing a route, check whether recent steps already tested it or established a dead end. Do not repeatedly alternate between speculative destinations; select one evidence-supported next milestone, or report that the route is unresolved and request fresh map/state inspection. When recommending backtracking, identify a verified path and avoid claiming progress until a transition or objective milestone is confirmed.

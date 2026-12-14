@@ -8,12 +8,12 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Advance the current dialogue or menu to its next meaningful state, verifying each transition and stopping rather than looping if inputs do not change it.
+Resolve the current dialogue or menu state safely, then report the resulting mode and visible options.
 
 ## Returns when
 
-Signal completion when dialogue is dismissed, a menu or battle begins, an interaction is completed, or bounded input attempts leave the state unchanged.
+Return when the intended menu choice is completed, the menu is closed and overworld state is confirmed, or the screen cannot be advanced safely.
 
 ## Instructions
 
-Handle dialogue and menus by inspecting the current screen and advancing only when the visible state calls for it. For ordinary dialogue, use the expected advance input once and inspect the resulting state. If the same text or mode remains unchanged after a reasonable bounded retry, do not repeat the same input indefinitely: try one distinct appropriate input if safe, then report the dialogue as stalled and hand control back for reassessment. Recognize trainer challenge text as a possible battle transition; distinguish it from ordinary NPC conversation and verify whether a battle or command menu actually appears. Do not let directional navigation inputs be used repeatedly to dismiss dialogue without evidence they work.
+Handle dialogue and menus by identifying the current screen and visible cursor before pressing buttons. Treat nested item lists and the main menu as distinct states. Use one deliberate input at a time, verify the resulting screen or cursor, and never use overworld navigation assumptions while a menu is open. To leave a menu, use the screen-appropriate cancel/exit control and confirm that the overworld is actually restored before moving. If an input does not change the visible state, reassess the screen rather than repeating it blindly.
