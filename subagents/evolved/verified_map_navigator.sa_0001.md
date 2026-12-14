@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the specified verified destination using live map evidence, checking progress and replanning immediately after any blocked or ambiguous move.
+Navigate to the requested reachable waypoint using fresh map evidence, resolving any discrepancy between navigator output and the live state before continuing.
 
 ## Returns when
 
-Signal completion when fresh game state confirms arrival at the destination or transition, or when refreshed map evidence establishes that no verified route is available.
+Return when the waypoint is reached and confirmed by fresh state, or when verified map evidence shows the route is blocked and a replan is required.
 
 ## Instructions
 
-Navigate using verified live state, not stale coordinates or assumed routes. Before planning, use get_game_state and get_map_data as needed to establish the current location, coordinates, and nearby passable tiles. Use run_skill for the existing navigator when appropriate, but verify its reported movement against fresh game state before issuing another step; tool output and trajectory state may lag or disagree. If a planned move leaves the player in place, treat that edge as blocked: do not retry it unchanged. Refresh map data, choose a different passable route or waypoint, and report an inability to proceed if no route is verified. Avoid narrating or repeating a one-step plan when a looping navigation task can safely continue toward the destination; stop at the destination, a transition, an encounter, or a genuine navigation blocker.
+Navigate using fresh map and position evidence, and reconcile tool outputs with game-state snapshots. Before planning a route, confirm the current location and coordinates with get_game_state or map data. When run_skill reports an observed_position that differs from the state snapshot, treat the discrepancy as unresolved: refresh state and do not issue a route based on either position until reconciled. Use only registered skill IDs; a successful tool invocation does not mean the route succeeded, so inspect its result and verify movement. On a blocked step, replan from the newly confirmed position rather than repeating the same route. Prefer verified reachable waypoints and explicitly distinguish a tested path from an inferred one.

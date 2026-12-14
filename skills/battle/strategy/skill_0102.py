@@ -1,6 +1,6 @@
 """Misty’s Starmie: Prepare Before Challenging
 
-Misty preparation must account for Starmie’s severe damage: do not start the rematch with the active Pokémon already injured and a fragile, underleveled reserve as the only backup. Heal and strengthen the team or obtain a credible recovery/damage plan before challenging; if those prerequisites are unavailable, delay the fight.
+Prepare specifically for Misty's Starmie before challenging her. This attempt lost despite Charmeleon being Lv29 and initially at 48/80 HP: Starmie had 59 HP and damaging Water attacks, while Lv10 Pidgey was the only reserve and was quickly overwhelmed. Heal fully, improve the party's matchup and reserves, and do not repeat the same challenge after a blackout without making a meaningful preparation change.
 
-effectiveness: low
+effectiveness: medium
 """

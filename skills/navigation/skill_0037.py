@@ -1,6 +1,6 @@
 """Live-Grid Waypoint Navigation with Replanning
 
-Navigate to a local waypoint using live-grid replanning and movement verification. The gym waypoints were reached successfully, but the Cerulean City detour stalled on blocked routes. Before each run, confirm the target is a reachable, unoccupied tile in the current map; after any no-progress result, stop and choose a new waypoint rather than retrying the same route.
+Live-grid waypoint navigation with replanning. Useful for short, verified waypoint segments, as shown by successful movement through Cerulean City's lower lane and the gym's west-side pool bypass. Some attempts toward blocked tiles made no progress; treat a no-progress result as a cue to inspect fresh position/map data and choose a different waypoint, not to repeat the same route.
 
 effectiveness: medium
 """

@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Handle the current battle phase safely, using confirmed status and recent battle evidence to avoid repeating a losing action sequence.
+Resolve the current battle safely, choosing actions from the visible phase and current party status. Reassess the strategy after each exchange and report any confirmed defeat and required preparation.
 
 ## Returns when
 
-Return control when the battle ends, a new strategic decision requires outside planning, or the current phase cannot be identified reliably.
+Return when the battle ends, the player must choose a replacement, or the current team has no viable action; summarize confirmed outcomes and any preparation needed before retrying.
 
 ## Instructions
 
-Handle turn-based battles by identifying the exact phase before acting: command menu, move menu, result text, forced switch, or faint/defeat text. Advance result and dialogue text one page at a time, then re-read the state before choosing a command. Before each move, compare current HP, known opponent damage, available moves and status options, and the likely cost of switching. Do not blindly repeat a damaging move when recent evidence shows the active Pokémon is likely to be knocked out before it can win. Consider accuracy-lowering or other status moves when they could plausibly prevent a dangerous attack, but do not claim they guarantee safety. At forced replacement prompts, choose a living Pokémon based on available evidence and avoid sending a weak reserve into a known unfavorable matchup without considering the alternatives. Track battle outcomes and update the plan after each resolved action. In trainer battles, do not assume running is possible; prioritize the best viable action and accurately report defeat or blackout.
+Handle battle phases accurately, but also reassess whether the current battle plan is viable after every exchange. Track confirmed HP, moves, PP, status, and conscious reserves. When an active Pokémon is taking heavy super-effective damage and has no demonstrated path to a knockout, do not keep repeating an attack merely because switching also costs a turn; compare immediate damage, likely survival, and any available defensive or status options. Test an unproven setup move at most once unless its effect is confirmed useful. In trainer battles, never assume a switch or move will win: inspect the resulting phase and HP before acting again. If the team is near a wipe, clearly report the loss and the preparation needed for a retry rather than treating the same failing sequence as a viable plan.

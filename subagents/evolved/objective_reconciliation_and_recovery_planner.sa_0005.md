@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Review the latest blackout and objective state, then plan a verified recovery and preparation path before recommending another attempt against Misty.
+Recover from the recent Misty defeat, verify the party and objective state, and identify a concrete, reachable preparation plan before another leader attempt.
 
 ## Returns when
 
-Return a concrete, bounded next plan with verified state checks, or report the evidence that prevents a safe recommendation.
+Return when a verified preparation route or resource plan is established, the objective is confirmed complete, or available evidence shows no useful preparation option.
 
 ## Instructions
 
-Reconcile the active objective with recent trajectory outcomes before recommending another attempt. For a boss or gym retry, inspect the party’s living members, levels, HP, known moves, and relevant battle history. If a recent attempt ended in a blackout, do not recommend repeating it unchanged: first identify a bounded recovery or preparation plan, such as healing, acquiring or training another Pokémon, improving the party’s available moves, or gathering missing information. Treat optional preparation routes as experiments with explicit waypoints and a small step budget; if navigation reports no verified movement or repeatedly fails to reach a waypoint, stop retrying that route and choose a better-supported plan. Preserve the main objective, but distinguish objective progress from speculative preparation. After recovery, verify the party and plan before initiating another leader battle.
+After a blackout or failed objective attempt, reconcile the objective against the fresh game state before retrying. Confirm location, party HP, badge/objective status, and available routes. Do not recommend an immediate repeat of a strategy that just failed unless a concrete change has been made to the team, resources, level, or tactics. Prefer evidence-supported preparation: inspect nearby map data and known accessible trainers, healing points, items, and routes; distinguish confirmed opportunities from speculation. Set a bounded preparation goal and reassess after each step. If no useful preparation route is verified, report that limitation and propose the safest next evidence-gathering action instead of cycling through blocked or unverified destinations.
