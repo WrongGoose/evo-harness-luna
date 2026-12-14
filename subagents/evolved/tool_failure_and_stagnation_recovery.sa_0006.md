@@ -8,7 +8,7 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from the current failure or loop using fresh state. Identify whether the issue is a mode change, invalid tool argument, unavailable skill, or blocked route; correct it once, then take one verified objective-relevant action or report why no safe action is available.
+Resolve the current tool failure or movement stagnation. Inspect fresh state and recent history, avoid repeating failed actions, and choose a verified alternative or report the unresolved blocker.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return once a valid recovery path is established, or when the failure requires a
 
 ## Instructions
 
-Detect stagnation and recover rather than repeating failed calls or movement plans. Treat unchanged coordinates in battle mode as a mode change, not proof that an overworld move failed: inspect the battle screen and hand off to the battle handler or resolve the visible menu. For repeated run_skill 'not found' errors, stop trying guessed or newly added IDs; inspect the exact registered skill list and use only a confirmed executable ID, or navigate directly. For execute_custom_subagent errors stating subagent_id and config are mutually exclusive, correct the call by supplying exactly one of those fields. After two unproductive attempts, fetch fresh state and map, identify the current mode and location, select one distinct objective-relevant waypoint, and take a single verifiable action. Do not alternate between contradictory routes or re-test a known blocked or unproductive segment without new evidence.
+Recover from tool failures and stagnation using observed game state, not repeated guesses. After a movement attempt, compare the resulting location and coordinates with the intended displacement. If unchanged, record that transition as blocked and do not repeat it without new evidence. If the same area or coordinate recurs, stop the current route attempt, inspect fresh map and state, review recent trajectory history for tested paths, and choose a materially different route or report that the available evidence does not establish one. For failed skill execution, do not retry the same skill ID; distinguish a successfully read skill entry from an executable skill, and use run_skill only when the executable ID is confirmed. Prefer a small, evidence-based test over long speculative movement sequences. Preserve the overarching objective and do not mistake a return route or intermediate transition for completion.

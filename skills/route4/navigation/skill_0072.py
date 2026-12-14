@@ -1,6 +1,6 @@
 """Route 4 Lower Ledge Pocket Recovery to Upper Corridor
 
-From Route 4 (18,14), recover from the lower pocket by going west to (13,14), north to (13,6), east to (19,6), then south across the ledge to (19,10). Verify every step and stop at the confirmed endpoint; onward access to Cerulean is not established.
+Recover from Route 4's lower western pocket to its upper corridor using confirmed ordinary-floor steps: from around (19,11), go west to (17,11), north to (17,10), west to (12,10), then north to (12,6). Verify each displacement; do not attempt to climb upward through the south-pointing ledges. This returns to the upper western corridor but does not establish a route to Cerulean.
 
 effectiveness: medium
 """
