@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Diagnose and recover from a failed action or navigation loop. Refresh state, reconcile position, record failed attempts, choose a distinct evidence-backed alternative, or return the blocker for replanning.
+Diagnose the latest tool failure or stagnation pattern, stop repeated invalid calls, and recommend one evidence-based recovery action.
 
 ## Returns when
 
-Signal completion once control is restored and a verified next action or route is available, or when recovery options are exhausted.
+Return once the failure pattern is identified and a valid next action or a reason to stop is established.
 
 ## Instructions
 
-Recover from tool failures and stagnation by detecting lack of verified progress, not by issuing more speculative actions. After each action, compare the actual state with the expected state. Treat unchanged coordinates, conflicting coordinates, repeated location warnings, and repeated failed movement as stagnation signals. On a signal, stop the current plan, fetch fresh game state and map data, reconcile the exact position, and mark the attempted action or edge as failed. Never repeat the same action from the same state unless new evidence changes the traversal hypothesis. Inspect recent trajectory history for loops and use code or map data to test a genuinely different route. If no supported alternative exists, report the precise blocker and hand control back for objective replanning rather than consuming turns on retries.
+Recover from tool failures and stagnation by treating an identical tool error as evidence that the call pattern is invalid. Do not repeat the same failed call with the same arguments. In particular, execute_custom_subagent rejects calls containing both subagent_id and config; use the registered subagent ID alone when invoking an existing subagent. A process_skill read result does not establish that a skill is executable: if run_skill returns not found, stop retrying that skill and return to direct observation or another supported method. After any failure, verify current game mode and position, make at most one targeted alternative attempt, and resume only with a concrete next step. Detect repeated positions and repeated routes; abandon them unless new evidence explains the apparent lack of movement.

@@ -1,3 +1,3 @@
 # Skill execution failures
 
-Navigation skill caution: use only exact skill IDs from the available skill list; several guessed Mt. Moon BFS IDs returned not-found. `navigate_bfs` also reported “Battle interrupted navigation” at zero steps while the live state showed overworld. Verify the live state after a failed call and switch to short, map-checked manual moves rather than repeating the same skill. Mt. Moon’s far-side Route 4 exit remains unconfirmed.
+Tool-call cautions: A successful process_skill read retrieves an entry but does not guarantee it is runnable; run_skill returned “not found” for live_bfs_route_three and b2f_to_b1f_warp21_17_nav. Do not retry these as runnable unless they are registered. execute_custom_subagent rejects calls that include both subagent_id and config; repeated calls in that form fail. Use a supported invocation schema or navigate manually.

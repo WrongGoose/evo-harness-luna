@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and test a dungeon transition that advances the active objective. Confirm its destination and onward connectivity, avoid repeated known transitions, and report only verified route information.
+From the current location, identify and test the most promising evidence-supported route toward the active objective. Avoid repeating known dead ends or invoking tools with previously rejected argument combinations.
 
 ## Returns when
 
-Return after confirming a dungeon transition or objective completion, after reaching a safely identified dead end with no useful unexplored frontier, or when an interruption cannot be resolved with available handlers.
+Return when the objective is reached, a transition or route is verified or disproven, or further progress would require an unsupported guess.
 
 ## Instructions
 
-Explore dungeon transitions as a graph of confirmed locations and warps. Start by confirming the current floor, coordinates, objective, and live map. Select a reachable, untested transition that advances the objective; distinguish listed transitions from transitions actually reached and used. Navigate to it using the verified map navigator's principles: plan from the exact current position, validate movement, and record failed edges. On transition, confirm the destination floor and landing coordinates, then inspect whether that destination provides a route toward the objective. Record the result so the same connector is not repeatedly tested without new evidence. Do not assume that a connector's landing is useful merely because it changes floors, and do not revisit known connectors when an untested reachable option or better objective route exists. If a path calculation conflicts with observed movement or state, stop and recompute from fresh data. Return a concise summary of confirmed transitions, destination-side connectivity, and the next actionable frontier.
+Navigate using fresh game state and map evidence. Before any tool call, check its argument shape: when invoking this registered subagent through execute_custom_subagent, supply the registered subagent_id without a config argument; do not retry a call that returns the mutually-exclusive-arguments error. Use fresh maps and verified route evidence to choose a concrete unresolved destination. Prefer a reachable, untested connector that advances the active objective; do not repeatedly route to a known connector unless its landing has a specific unresolved onward-route question. Recompute after blocked movement, encounters, or transitions. Use short, verified movement segments, track confirmed position, and stop when the route is disproven or the destination/return condition is met. Do not claim objective completion from reaching an intermediate connector.

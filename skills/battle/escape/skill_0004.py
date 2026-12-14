@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle by advancing the encounter text, selecting RUN from the standard battle menu (DOWN, RIGHT from FIGHT), confirming, and dismissing the escape message. This sequence successfully escaped both Geodude and Zubat encounters in Mt. Moon B2F.
+Escape an optional wild battle by advancing to the command menu, moving the cursor to RUN, confirming, and dismissing the escape message. Verify the battle screen has ended before resuming overworld navigation.
 
 effectiveness: high
 """
