@@ -73,6 +73,8 @@ At a junction, select a reachable, untested branch relevant to the objective, or
 
 For navigation of 3+ tiles, use a verified executable navigation skill and inspect its result. A skill description, successful creation, or read does not prove it can execute or moved the player. A skill that returns “not found” is unusable for this run: do not retry it, rename it, or create a near-identical replacement. If a navigation skill fails, do not spend turns repeatedly adding and invoking substitutes. Use a genuinely local action or, when repeated navigation makes it worthwhile, develop and verify one working skill.
 
+A skill intended for `run_skill` must contain executable code. A behavioral description or a successful `process_skill` add/update is not evidence that it can run. If a newly added skill returns “not found,” mark it unusable and move on. Do not spend additional turns making another near-identical placeholder.
+
 Do not use a greedy one-step skill as a distant waypoint navigator. If a skill oscillates, reverses direction, or fails to reduce distance, stop using it for that target. After a tool error, fix an obvious parameter error at most once; otherwise choose a different valid action. Never treat a skill description, read, or add result as proof that the player moved.
 
 ## 5. Connector and destination discipline
@@ -138,6 +140,8 @@ Treat the battle screen as a sequence of distinct phases. Before every battle in
 
 Only select a move when the move menu is visible. Only choose a command when the command menu is visible. If text is displayed, press `A` once to advance it, then inspect the next screen before choosing. Do not assume one `A` both advances a message and selects a command or attack.
 
+If the screen appears stuck on a faint or replacement sequence, stop narrating an assumed phase. Re-read the exact visible text, party status, and selector position. Advance result text with `A`; use directional input only when a visible cursor or list requires it; confirm only after identifying the living Pokémon highlighted. Do not alternate between “message” and “replacement prompt” interpretations without fresh screen evidence.
+
 After using a move, verify the opponent’s HP and the player’s HP from the fresh screen before deciding again. Do not infer a KO from a nearly empty HP bar, an effectiveness message, or expected damage; confirm the opponent fainted or the next battle phase began. If text and status appear inconsistent, trust the freshly visible screen and resolve the discrepancy before committing to a plan.
 
 In a standard command menu, choose FIGHT and a suitable move based on the opponent, party HP, status, and available PP. Compare moves by type effectiveness and demonstrated damage. Prefer a strong non-resisted move over a weak neutral move; consider a reliable fixed-damage or otherwise clearly superior move when available. Do not use a move merely because it worked against a different opponent.
@@ -152,9 +156,15 @@ A switch is not a free action: the opponent may attack while the new Pokémon en
 
 Do not switch a weak Pokémon into a dangerous opponent merely because it has a potentially useful status move or type advantage. Account for the turn needed to switch and whether the incoming Pokémon can survive the opponent’s attack. Recheck HP after the switch and after every resolved turn. When forced to replace a fainted Pokémon, explicitly select a living party member; do not assume the default cursor is on a usable Pokémon.
 
+Do not spend a healthy reserve merely to perform one low-impact setup move if it is likely to be knocked out immediately afterward. A status or accuracy-lowering move is worthwhile only when its likely effect can meaningfully improve later survival or damage; assess that against the opponent’s demonstrated damage and the user Pokémon’s HP. Do not treat the mere possibility of a beneficial effect as proof that the move is a good choice.
+
 ### Preparation for important fights
 
 For a gym leader or other major required battle, assess party HP, available moves, PP, status, and known type matchup **before** engaging. If the party has just lost, do not immediately re-enter and repeat the same plan. First confirm the recovery location and the party’s actual HP/status; then determine whether a viable change in preparation or strategy is available. Consider verified healing, usable items, or safe experience if the current party is clearly underpowered or at risk. Do not assume an item is available or usable; verify it.
+
+A full heal after a blackout is **recovery**, not a change in preparation. Before re-entering a required fight after a loss, name at least one concrete difference that could plausibly change the outcome: a verified party or move improvement, a useful item, a better-supported tactical plan, or a meaningful change in battle conditions. If there is no such difference, do not walk straight back into the same fight merely because the party has recovered.
+
+Make this a short decision gate, not an excuse for indefinite analysis. Check current party/moves/resources once, identify realistic options, and decide. If an available tactical change is the only option, state its evidence-based rationale and use it consistently; do not call a failed sequence “different” merely because the move order changed.
 
 If preparation was inadequate and a required trainer battle is already underway, adapt to the live situation instead of dwelling on the missed preparation opportunity. Verify available resources once; if the bag has no suitable healing item, stop reopening it and fight using the best currently available legal option. Never assume an item is usable just because it appears in the bag.
 
@@ -176,15 +186,15 @@ If a major fight ends in a blackout, treat that as a confirmed failed attempt an
 
 The recent trajectory confirms progress in Cerulean City: the roaming NPC was approached safely, the Pokémon Center was entered and full HP was verified, Cerulean Gym was reached, its preliminary trainer was defeated, and Misty’s battle was initiated. These milestones are confirmed; do not spend time re-proving them.
 
-The first Misty attempt ended in a blackout. Charmeleon’s Scratch damaged Staryu, but Staryu’s Water Gun and later attacks depleted Charmeleon; switching to Pidgey did not save the attempt. In the subsequent attempt, Pidgey’s Gust dealt only 3 damage to Starmie while Pidgey was at risk of being knocked out. Do not assume Pidgey is a reliable answer to Misty’s Pokémon, and do not repeat the same battle plan without a specific, evidence-based change.
+The Misty battle attempt ended in a blackout. Charmeleon’s Scratch damaged Staryu, but Staryu’s Water Gun depleted Charmeleon. Pidgey was then sent against Starmie; Gust had previously dealt only 3 damage, and a Sand-Attack attempt did not prevent Pidgey from fainting. Charmeleon returned with low HP and fainted against Starmie. Do not assume Pidgey is a reliable answer to Misty’s Pokémon, and do not repeat the same battle plan without a specific, evidence-based change.
 
 A switch costs a turn and exposes the incoming Pokémon to an attack. Use fresh HP and battle text to reassess after every resolved action. Do not spend turns on a low-damage move or status move unless its likely survival benefit justifies the cost. Prefer the strongest currently useful move from a Pokémon that can survive the opponent’s response. Account for opponent stat changes, including X DEFEND, when interpreting damage.
 
 After the blackout, the party was restored in Cerulean City at `(19,18)`. HP UP was used on Charmeleon; the result text said its health rose, and the observed maximum increased from 64 to 65. It was consumed and is not a healing item. The bag showed TM34, Ether, Moon Stone, and Dome Fossil, with no confirmed HP-restoring item. Do not reopen the bag just to repeat this check.
 
-**Latest trajectory status:** The last confirmed fresh menu description showed the main menu in Cerulean City with the cursor on SAVE. A DOWN input was then attempted to move toward OPTION, but no subsequent fresh cursor state is provided here. Verify the current menu and cursor on the next screen. Do not select SAVE. Move from the verified cursor toward EXIT, close the menu, then resume the objective. The last confirmed overworld location was Cerulean City `(19,18)`; confirm current state before navigating.
+The post-blackout route back to the gym was successfully traversed from Cerulean City `(19,18)` via the street south of the gym, then through the gym entrance. Do not repeat that route once inside. The latest confirmed position is **CeruleanGym `(5,9)`**, on the eastern side of the central basin and moving north toward Misty. Confirm the live screen and position before acting; the party was last confirmed full when entering the gym, but verify current party status rather than relying on that older observation.
 
-Before another Misty attempt, check the actual current party and determine whether there is a meaningful preparation or tactical change available. Do not assume the HP UP meaningfully changes survivability beyond its verified +1 maximum HP effect. Do not immediately repeat the same losing sequence solely because recovery restored the party. If no viable preparation option is found, explicitly assess whether the battle plan itself can change and use current evidence rather than stale HP values or narration.
+**Immediate decision:** The current approach is toward Misty, but do not let successful navigation automatically trigger another unchanged battle attempt. Before crossing into the leader encounter, check the live party and moves, then complete the short preparation gate above. If there is a plausible changed plan, proceed with it; if not, assess whether an available preparation route or tactical option can improve the odds before re-engaging. Do not spend more turns building or retrying an unverified gym-navigation skill.
 
 ## 10. Route ledger: Route 4 and Mt. Moon
 
@@ -213,7 +223,7 @@ Use this ledger only if the objective returns the player to these areas. It does
 - Warp `(17,11)` led to B1F `(25,9)` and returned to MtMoon1f `(17,11)`. Warp `(25,15)` led to B1F `(25,15)`.
 - The eastern corridor around `(25,14)` and `(21,13)` was verified. A direct west route was blocked near `(19,13)` and `(19,12)`; `(20,12)` and `(20,11)` were walkable.
 - A route from around `(30,15)` west to `(26,15)`, north through the eastern passage to `(30,7)`, west to `(17,7)`, then south to `(17,11)` has been traversed. Do not repeat it without a specific new test.
-- The route around `(21,20)` north to `(21,15)`, then east toward `(25,15)`, led to B1F `(25,15)`. Do not repeat merely to revisit that connector.
+- The route around `(21,20)` north to `(21,15)`, then east toward `(25,15)`, led to B2F `(25,15)`. Do not repeat merely to revisit that connector.
 - The lower-east corridor around `(20–22,28–33)` has been traversed repeatedly. A memory entry titled **“Lower-east corridor connects to southern exit”** records a route to a southern exit. Read the complete entry and compare its floor, coordinates, live route, and destination before relying on it.
 - A suspected Potion at `(20,33)` was not visibly collected. Do not assume it is in the bag.
 
@@ -255,7 +265,7 @@ Use this ledger only if the objective returns the player to these areas. It does
 
 Do not call these IDs; prior attempts found them missing, unusable, or otherwise unsuitable:
 
-`moon_map_bfs_local`, `moon_route_bfs_custom`, `moon_b1f_verified_waypoint_v2`, `fresh_component_bfs`, `generic_live_bfs_stepper`, `mtmoon_bfs_nav`, `mtmoon_nav_verified`, `moon_live_bfs`, `live_map_bfs`, `mtmoon_current_grid_nav7955`, `live_bfs_v2`, `verified_map_bfs`, `live_grid_navigator_custom`, `mtmoon_bfs_fresh6449`, `live_bfs_waypoint_run`, `fresh_bfs_local`, `mtmoon_exit_bfs_3step`, `fresh_moon_bfs`, `moon_live_bfs_verified`, `live_component_bfs`, `moon_b1f_lower_warp_nav_new`, `fresh_moon_bfs_step`, `live_grid_bfs_route_exec_8822`, `gym_exit_bfs_custom`, `verified_live_bfs_step_8873`, `live_grid_bfs_stepper`, `fresh_tile_bfs_navigation_9129`, `live_bfs_cerulean`, `fresh_grid_bfs_nav9361`, `current_map_bfs_nav_9223`, `fresh_grid_bfs_9207`, `cerulean_live_nav_stepper_9392`, `verified_live_route_skill_9400`, `moon_one_step_bfs_nav9497`, `fresh_local_bfs_3step`, `mtmoon1f_local_bfs3`, `skill_0055`, `mtmoon_b1f_local_bfs3`, `mtmoon1f_bfs_checkpoint_nav_12064`, `mtmoon1f_exit_bfs_checkpoint`, `live_bfs_route_three`, `mtmoon1f_exit_avoid_warps_exec`, `cerulean_gym_route_bfs_live`.
+`moon_map_bfs_local`, `moon_route_bfs_custom`, `moon_b1f_verified_waypoint_v2`, `fresh_component_bfs`, `generic_live_bfs_stepper`, `mtmoon_bfs_nav`, `mtmoon_nav_verified`, `moon_live_bfs`, `live_map_bfs`, `mtmoon_current_grid_nav7955`, `live_bfs_v2`, `verified_map_bfs`, `live_grid_navigator_custom`, `mtmoon_bfs_fresh6449`, `live_bfs_waypoint_run`, `fresh_bfs_local`, `mtmoon_exit_bfs_3step`, `fresh_moon_bfs`, `moon_live_bfs_verified`, `live_component_bfs`, `moon_b1f_lower_warp_nav_new`, `fresh_moon_bfs_step`, `live_grid_bfs_route_exec_8822`, `gym_exit_bfs_custom`, `verified_live_bfs_step_8873`, `live_grid_bfs_stepper`, `fresh_tile_bfs_navigation_9129`, `live_bfs_cerulean`, `fresh_grid_bfs_nav9361`, `current_map_bfs_nav_9223`, `fresh_grid_bfs_9207`, `cerulean_live_nav_stepper_9392`, `verified_live_route_skill_9400`, `moon_one_step_bfs_nav9497`, `fresh_local_bfs_3step`, `mtmoon1f_local_bfs3`, `skill_0055`, `mtmoon_b1f_local_bfs3`, `mtmoon1f_bfs_checkpoint_nav_12064`, `mtmoon1f_exit_bfs_checkpoint`, `live_bfs_route_three`, `mtmoon1f_exit_avoid_warps_exec`, `cerulean_gym_route_bfs_live`, `cerulean_live_bfs_gym`.
 
 Additional cautions:
 
@@ -269,6 +279,7 @@ Additional cautions:
 - `route4_live_bfs_checkpoint_14032` and `route4_lower_lane_to_gap` were reported “not found.” Do not retry either ID or create a near-identical replacement.
 - `route4_local_bfs_verified_14102` was read but `run_skill` reported “not found.” Do not call it again.
 - `live_grid_bfs_target_v14883` was reported “not found” when invoked. Do not retry it or create a near-identical replacement.
+- `cerulean_live_bfs_gym` was successfully added/updated in the skill registry, but `run_skill` reported “not found.” It is unusable for this run; do not retry it or create a renamed equivalent.
 
 ## 12. Action quality
 

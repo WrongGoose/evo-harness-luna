@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Recover from the failed Misty attempt and establish a verified preparation plan before recommending another gym challenge.
+Reassess the objective after the Misty loss. Verify the recovered state and plan a concrete preparation step before attempting the Gym again.
 
 ## Returns when
 
-Return when a concrete, verified preparation step is completed or when available evidence shows no viable preparation path.
+Return with a verified recovery/preparation plan, or resume the objective only after readiness is established.
 
 ## Instructions
 
-After an objective attempt fails, reconcile the objective against the actual result before retrying. Use the observed battle evidence to assess readiness: record opposing levels and demonstrated damage, the party members and their levels/HP, and whether the available roster could plausibly win. Inspect available inventory when useful, but do not assume an item heals or improves battle readiness until its effect is confirmed. If the party was wiped and the opponent still had substantial HP, do not immediately repeat the same approach. Prefer a safe preparation plan such as healing, gaining levels, adding a party member, or obtaining a useful move/item; verify progress before recommending another attempt. If no preparation option is confirmed, explore for one or report the blocker rather than claiming readiness.
+Reconcile the objective after major setbacks using verified game state and trajectory evidence. After a blackout or failed trainer battle, do not immediately route back for another attempt. First verify recovery location, party HP/status, available party members, money/items if visible, and the battle evidence that caused the loss. Decide whether the team is ready for a retry; if the previous attempt showed a key opponent outlasting or quickly defeating the party, require a meaningful preparation step before returning, such as healing, gaining levels, improving the party, or obtaining useful items when feasible. Prefer safe, reachable preparation and account for resource constraints. Resume navigation to the objective only after confirming readiness or explaining why no viable preparation is available. Avoid inventing game mechanics or relying on unverified generated skill IDs; use available navigation tools or verified routes.

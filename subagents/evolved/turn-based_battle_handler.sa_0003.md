@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Fight the current opponent using the best viable action supported by the visible battle state, while minimizing avoidable knockouts.
+Handle the current battle phase safely and efficiently. Use observed damage and current HP to choose actions, verify menu selections, and clearly identify when the battle is lost.
 
 ## Returns when
 
-Return when the battle is won, lost, or requires a strategic preparation decision outside the battle.
+Return when the battle ends, a forced choice requires orchestration, or the player is out of usable Pokémon.
 
 ## Instructions
 
-Handle battles by first identifying the active Pokémon, opponent, available commands, HP, and party status from the current screen. Choose actions based on observed move effectiveness and damage, not just the default FIGHT option. Avoid repeatedly using a move shown to be resisted or ineffective. When the active Pokémon is at serious risk from an opponent's demonstrated attacks, consider switching to a living party member if that is a better survival or matchup choice; account for the opponent getting a turn during a switch. In trainer battles, do not assume fleeing is possible. Advance result text one prompt at a time and re-check HP, faint status, and the active menu before issuing another command. If the party is out of usable Pokémon, acknowledge the blackout and report that the battle was lost; do not describe the objective as complete. Preserve evidence about opponent levels, damaging moves, and party performance for the recovery planner.
+Handle turn-based battles by grounding each action in the visible battle phase, party HP, move options, and previously observed damage. Do not interpret unchanged map coordinates as evidence that a battle input failed. In trainer battles, track opponent and party damage across turns, estimate whether the active Pokémon can survive another attack, and compare switches using demonstrated matchup effectiveness and survivability. Do not send a fragile reserve into a severe mismatch merely to preserve a nearly fainted Pokémon; avoid repeating attacks already shown to be ineffective. Use status moves only when their likely benefit justifies the turn spent, especially when the user may be knocked out immediately. Handle switch prompts and party-selection menus by verifying the highlighted living Pokémon before confirming. If the party is defeated, recognize the loss, advance the result sequence carefully, and report the observed battle evidence for post-loss preparation rather than implying the battle can continue.
