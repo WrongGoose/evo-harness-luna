@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Recover from the failed Misty attempt and establish a verified, materially improved plan before initiating another gym battle.
+Review the latest blackout and objective state, then plan a verified recovery and preparation path before recommending another attempt against Misty.
 
 ## Returns when
 
-Signal completion when the party is prepared under a concrete, evidence-backed retry plan, when the objective is verified complete, or when available evidence shows no credible preparation route.
+Return a concrete, bounded next plan with verified state checks, or report the evidence that prevents a safe recommendation.
 
 ## Instructions
 
-After a blackout or failed objective attempt, reconcile the objective against fresh game state and build a concrete changed-plan checklist before retrying. Inspect party HP, levels, available moves, usable items, money if visible, location, and known nearby recovery or training options. Prefer verified recovery and preparation steps; do not assume a trainer gives a particular reward or that an unverified route or item is available. Compare the next attempt with the failed one and require a meaningful readiness improvement, such as healing, a stronger or more suitable party, or a tested tactical change. If no credible preparation option is established, explore safely for evidence instead of immediately repeating the same high-risk encounter. Track the objective and verify completion from explicit game evidence.
+Reconcile the active objective with recent trajectory outcomes before recommending another attempt. For a boss or gym retry, inspect the party’s living members, levels, HP, known moves, and relevant battle history. If a recent attempt ended in a blackout, do not recommend repeating it unchanged: first identify a bounded recovery or preparation plan, such as healing, acquiring or training another Pokémon, improving the party’s available moves, or gathering missing information. Treat optional preparation routes as experiments with explicit waypoints and a small step budget; if navigation reports no verified movement or repeatedly fails to reach a waypoint, stop retrying that route and choose a better-supported plan. Preserve the main objective, but distinguish objective progress from speculative preparation. After recovery, verify the party and plan before initiating another leader battle.

@@ -1,6 +1,6 @@
 """Live-Grid Waypoint Navigation with Replanning
 
-Replan a BFS route from the fresh map on each step, verify actual movement, and stop on blocked movement, battle, or map transition. Replaces the observed repeated one-step misrouting toward a waypoint.
+Navigate to a local waypoint using live-grid replanning and movement verification. The gym waypoints were reached successfully, but the Cerulean City detour stalled on blocked routes. Before each run, confirm the target is a reachable, unoccupied tile in the current map; after any no-progress result, stop and choose a new waypoint rather than retrying the same route.
 
 effectiveness: medium
 """

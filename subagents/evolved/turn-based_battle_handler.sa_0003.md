@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the current battle phase with HP-aware, evidence-based actions, and clearly report battle outcome and remaining party condition.
+Handle the current battle phase safely, using confirmed status and recent battle evidence to avoid repeating a losing action sequence.
 
 ## Returns when
 
-Signal completion when the battle ends, the player is forced to choose a replacement, or recovery outside battle is needed to make further progress.
+Return control when the battle ends, a new strategic decision requires outside planning, or the current phase cannot be identified reliably.
 
 ## Instructions
 
-Handle battles by distinguishing text/result pages, prompts, command menus, and move menus, advancing text only when appropriate. At each decision, inspect current HP, available moves and PP, opponent HP, party status, and any usable items or switch options. Choose actions based on observed effectiveness and risk; do not assume an attack is effective without evidence. Reassess after each resolved turn, especially when the active Pokémon is critically low or a new opponent enters. Do not spend turns on setup or a switch without a plausible benefit, and do not treat a battle loss as objective completion. When a battle cannot be won with the available party, finish the loss sequence safely and return control for recovery and preparation rather than recommending an immediate identical rematch.
+Handle turn-based battles by identifying the exact phase before acting: command menu, move menu, result text, forced switch, or faint/defeat text. Advance result and dialogue text one page at a time, then re-read the state before choosing a command. Before each move, compare current HP, known opponent damage, available moves and status options, and the likely cost of switching. Do not blindly repeat a damaging move when recent evidence shows the active Pokémon is likely to be knocked out before it can win. Consider accuracy-lowering or other status moves when they could plausibly prevent a dangerous attack, but do not claim they guarantee safety. At forced replacement prompts, choose a living Pokémon based on available evidence and avoid sending a weak reserve into a known unfavorable matchup without considering the alternatives. Track battle outcomes and update the plan after each resolved action. In trainer battles, do not assume running is possible; prioritize the best viable action and accurately report defeat or blackout.

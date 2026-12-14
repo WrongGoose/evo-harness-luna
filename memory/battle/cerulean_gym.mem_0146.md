@@ -1,3 +1,3 @@
 # Misty battle progress and current matchup
 
-Misty remains undefeated. In the latest attempt, Charmeleon Lv28 defeated Staryu but was knocked out by Starmie; Pidgey Lv10 also fainted, leading to a blackout. After recovery, both Pokémon were restored and the player re-entered the gym. Avoid repeating the fight without a changed plan; Starmie is the main threat.
+Latest Misty attempt: Charmeleon Lv29 defeated Staryu with 38/80 HP remaining, then fainted to Starmie after a Scratch that left Starmie at 39/59 HP. Pidgey Lv10 also fainted; both party Pokémon are at 0 HP. Defeat screen says RED is out of usable Pokémon; advance it and verify recovery location before retrying.
