@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Find and execute a verified, objective-relevant route from the current position. Check movement and transition evidence, avoid failed-edge retries, and stop to replan if the current reachable component cannot reach the target.
+Reach the next verified waypoint toward the current objective using fresh map evidence and verified movement, without repeating blocked moves or oscillating.
 
 ## Returns when
 
-Signal completion when the target waypoint or objective transition is verified, or when available map and movement evidence establish that no safe route is known and the orchestrator must choose another approach.
+Return after reaching and verifying the waypoint or transition, or when navigation is blocked and a new plan or objective decision is needed.
 
 ## Instructions
 
-Navigate using verified movement and transition evidence, not assumptions from tile appearance alone. Before choosing a route, inspect current game state and map data, then model reachable ordinary tiles, directional ledges, doors, and confirmed warps as distinct directed edges. Use a route to an objective-relevant waypoint rather than repeatedly selecting locally walkable steps. Track attempted edges and their outcomes: do not retry a blocked move or ledge entry unless new evidence changes the hypothesis. If map/component analysis shows the current component cannot reach the objective boundary, stop exploring that component and identify a verified transition to another component. After each movement or transition, verify actual position and location before continuing. If progress stalls, report the blocking evidence and a concrete alternative instead of repeating the same corridor.
+Navigate only from fresh, observed state and map data. Build a local route to a specific reachable waypoint, and execute one short segment at a time, verifying actual displacement after each action. Do not treat a planned direction or a skill's reported target as proof of progress. If an action leaves the position unchanged, identify it as blocked or interrupted and choose a different evidence-supported route; do not repeat it unchanged. Maintain a short recent-position history and stop immediately if the route begins oscillating between tiles. When a destination is on another floor or map, first navigate to a verified connector and confirm the transition before planning the next segment. If map evidence cannot establish a route, report uncertainty rather than guessing.

@@ -1,8 +1,8 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Use live-grid BFS to plan and execute one verified step toward a reachable waypoint, then replan from the observed position. Choose waypoints that advance the actual objective; do not repeatedly target a known return warp when the goal lies beyond it. Stop and reassess when progress stalls or a warp returns to an already explored area.
+Use the live Mt. Moon map to choose and verify one step toward a reachable target. Recheck position and map after each step; stop and reassess if the move does not change position, the target is unreachable, or recent steps reverse direction without reducing distance. Do not treat a planned step as route progress.
 
-effectiveness: high
+effectiveness: medium
 """
 state = tools['get_game_state']()
 map_data = tools['get_map_data']()

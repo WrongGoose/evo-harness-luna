@@ -1,3 +1,3 @@
 # Avoid target oscillation when exploring Mt. Moon
 
-navigate_bfs completes one step at a time. After each step, use the fresh position and keep one reachable target until reaching it or encountering a transition/interruption; do not alternate between known connectors such as B1F (5,5) and (21,17). A confirmed return connector is not progress toward the far exit—record its result and choose a genuinely untested route.
+When stalled in MtMoon1f, do not keep oscillating through the lower corridor or treat the southern exit at (14–15,35) as progress toward Cerulean: it returns to Route 4. Re-anchor to the confirmed 1F-to-B2F warp chain in mem_0088 and continue from a verified position. Use executable navigation skills only; verify each move and stop to reassess after a blocked step, battle, or floor transition.

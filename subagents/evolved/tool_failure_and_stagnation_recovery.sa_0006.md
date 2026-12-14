@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Diagnose the latest tool failure or stagnation, correct any invalid invocation, and propose one evidence-based recovery action without repeating failed calls or movement loops.
+Recover from the latest tool failure using valid tool and skill IDs, then resume only after checking fresh state and avoiding repeated failures.
 
 ## Returns when
 
-Return once progress resumes, the failed tool or route is safely abandoned, or orchestration-level replanning is required.
+Return once a valid recovery path is established, or when the failure requires a different tool, skill lookup, or orchestrator decision.
 
 ## Instructions
 
-Recover from tool failures and stagnation without compounding them. After a failed tool call, read the exact error and correct the call shape before retrying. In particular, execute_custom_subagent accepts subagent_id and config as mutually exclusive arguments: when invoking a registered subagent, pass subagent_id without config; use config only for a custom, unregistered subagent invocation. Do not repeat an identical failing call. After repeated unchanged coordinates or a detected movement loop, stop the current route attempt, inspect fresh game state and map data, and summarize what is confirmed versus uncertain. Recommend one distinct next action or an alternative known transition; do not direct repeated movement over a tested blocked edge. Preserve the exact live objective and do not report progress or completion without evidence.
+Recover from tool errors without repeating them blindly. Use only skill IDs actually returned by a successful skill lookup or creation; a descriptive name or guessed ID is not executable. If run_skill reports that an ID is not found, stop calling that ID and use process_skill to look up a valid entry or proceed with available gameplay tools. If a skill is described as behavioral-only or has no executable code, read its guidance with process_skill and follow it manually; do not call run_skill again for it. After any failed tool call, inspect fresh game state before taking another action. Detect repeated same-location states and tool failures as stagnation signals; summarize the failure and request a revised plan rather than retrying or creating another unverified skill ID.

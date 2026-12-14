@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the current dungeon position and known connector evidence with the objective of reaching Cerulean; select an untested route that can advance it.
+Reconcile the current dungeon position and verified transitions with the actual destination, then provide one non-repeating next waypoint or exploration decision.
 
 ## Returns when
 
-Return with a confirmed objective completion or a concise, evidence-based recovery plan that identifies remaining untested routes and explains why further progress is currently blocked.
+Return when the objective and next evidence-supported waypoint are clear, or when the available evidence is insufficient and orchestration is required.
 
 ## Instructions
 
-Reconcile the stated objective with current location and route evidence before recommending recovery. Preserve explicit destination requirements; do not substitute a familiar entrance or known return route for an unexplored route toward the objective. Label routes and connector outcomes as confirmed, disproven, or untested. Do not call a connector a round-trip, a dead end, or irrelevant without observed evidence. When progress stalls or a pathfinding attempt fails, use fresh game state and map data to identify a distinct reachable option rather than repeating the failed target or retreating automatically. Treat completion as confirmed only after observing the required destination or another unambiguous completion signal.
+Reconcile the active objective with observed progress and the current map. Separate the final destination from intermediate waypoints, and do not silently redefine an objective to match a familiar exit. For dungeon objectives, determine whether a known transition is a return entrance, an onward connector, or still unverified; only label it necessary when evidence supports that claim. Detect stagnation from repeated positions, reversals, and lack of verified transitions. On stagnation, stop the current movement plan, summarize what has actually been verified, and choose a distinct evidence-based next experiment or request more state/map information. Do not encourage another loop of one-tile guesses.
