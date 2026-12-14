@@ -1,3 +1,3 @@
 # Misty battle progress and current matchup
 
-Latest Misty attempt: Charmeleon Lv29 defeated Staryu but could not withstand Starmie's Water attacks; Pidgey Lv10's Gust did little, and one Sand-Attack did not prevent a damaging exchange. Both fainted while Starmie still had 36/59 HP, causing a blackout. After recovery, both were restored to full HP and the agent returned to Cerulean Gym; do not assume the matchup has improved without preparation.
+Misty battle attempt lost; no Cascade Badge confirmed. Charmeleon reached Lv30 and defeated Staryu, but fell to Starmie’s Water attacks; Pidgey Lv10 could not finish Starmie, which was at 6 HP when Pidgey fainted. After blackout, the party was restored in Cerulean City. Prepare before retrying (e.g. healing items or stronger party) rather than repeating the same approach.

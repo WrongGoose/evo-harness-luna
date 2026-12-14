@@ -1,6 +1,6 @@
 """Misty Battle: Use Charmeleon’s Scratch on Staryu
 
-Against Misty’s Staryu, keep Charmeleon active and use Scratch for immediate damage. In the observed retry, Scratch helped defeat Staryu, while Water Gun reduced Charmeleon’s HP. This does not establish a winning strategy against Misty’s Starmie.
+Against Misty’s Staryu, use Charmeleon’s Scratch and verify the result after each attack. In this attempt, Scratch defeated Staryu and earned enough EXP for Charmeleon to reach Lv30.
 
-effectiveness: medium
+effectiveness: high
 """

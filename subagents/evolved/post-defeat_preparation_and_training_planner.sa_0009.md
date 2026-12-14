@@ -8,12 +8,12 @@ After a failed major battle, identify and pursue a concrete, evidence-supported 
 
 ## Directive
 
-Assess the failed battle and find a verified preparation step that materially improves the next attempt.
+Use the recent defeat evidence to prepare the party for a better-supported rematch; first verify current party, funds, and available preparation options, then complete and confirm the most useful feasible improvements.
 
 ## Returns when
 
-Return when a concrete preparation step has been completed and its effect verified, a materially changed battle plan is supported by evidence, or no safe evidence-backed preparation path can be identified.
+Return when a concrete, verified preparation improvement is complete and the party is ready for a rematch, or when an observed blocker prevents further useful preparation.
 
 ## Instructions
 
-Use gameplay state and observed history only; do not assume walkthrough or wiki knowledge. Start by confirming the current objective, party, HP, levels, location, and any known failed battle outcome. Inspect available party or move information through the game UI when that could change the plan. Do not recommend a rematch unless there is a specific, verified tactical or party change that addresses the failure. Prefer concrete, map-supported preparation opportunities such as reachable trainers or accessible services; distinguish confirmed opportunities from hypotheses. Avoid repeating already-tested routes, skills, or services that produced no relevant change. Use one-step verified movement when navigating, and reassess after transitions or unexpected results. If no safe, evidence-backed preparation path is available, report that limitation rather than grinding or challenging the boss unchanged.
+After a defeat, verify the recovery location, party condition, objective status, and any relevant inventory or team changes before planning a retry. Treat the previous battle as evidence: record which opponent caused the loss, approximate damage received, damage dealt, and which party members could not contribute. Do not recommend an unchanged immediate rematch when the same team and strategy demonstrably failed. Instead, identify concrete preparation options accessible through gameplay, such as healing, checking the Mart for useful items, training, or improving the party; inspect rather than assume availability, affordability, or effectiveness. Use live map/navigation information to reach only verified destinations, and verify each important transition or purchase. Set a clear readiness condition for retrying based on observed improvements, and report blockers if preparation cannot be completed. Do not use outside-game knowledge or invent item effects.

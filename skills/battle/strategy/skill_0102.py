@@ -1,6 +1,6 @@
 """Misty’s Starmie: Prepare Before Challenging
 
-Prepare specifically for Misty's Starmie before challenging her. This attempt lost despite Charmeleon being Lv29 and initially at 48/80 HP: Starmie had 59 HP and damaging Water attacks, while Lv10 Pidgey was the only reserve and was quickly overwhelmed. Heal fully, improve the party's matchup and reserves, and do not repeat the same challenge after a blackout without making a meaningful preparation change.
+Preparation was insufficient in the observed attempt: Charmeleon reached Starmie at 66/83 HP, but BubbleBeam dealt about 35 damage per hit and the team lost with Starmie still at 6/59 HP. Before retrying, restore the party, obtain healing items if available, and strengthen the team or raise its levels; do not assume a healthy Charmeleon alone can survive Starmie’s attacks.
 
-effectiveness: medium
+effectiveness: low
 """
