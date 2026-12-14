@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle by selecting RUN, verify the “Got away safely!” message, advance it, and confirm overworld control before resuming the route.
+Escape a wild battle and verify return to overworld control before resuming the route. The recent Zubat encounters ended with “Got away safely!” and the agent returned to cave exploration.
 
 effectiveness: high
 """

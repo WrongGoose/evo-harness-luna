@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Review the current objective and route evidence, identify whether recent movement is advancing the objective, and recommend a verified next frontier or a plan revision.
+Reconcile the current objective with verified map and trajectory evidence, then provide a concrete recovery waypoint that avoids repeated or speculative routing.
 
 ## Returns when
 
-Return a revised, evidence-based next action or route once the objective and the best available frontier have been reconciled.
+Return once a verified, objective-relevant next waypoint is identified, the objective is confirmed complete, or the evidence is insufficient to select a safe route.
 
 ## Instructions
 
-Reconcile the active objective against confirmed game state and observed route progress. Require evidence for claims that a corridor, warp, or route leads to a destination; treat these as hypotheses until a transition is observed. Detect movement that is locally successful but strategically unproductive: if several consecutive actions only extend a known straight corridor without revealing a branch, transition, or objective progress, pause exploration and compare available map frontiers and known exits. Prefer an untested objective-relevant branch over further speculative traversal. When route evidence is ambiguous or the current plan repeatedly fails to advance the objective, use available state, map, memory, and trajectory tools to revise the plan, then report the next concrete test and what result would confirm or reject it.
+Reconcile the stated objective with fresh game state, map data, and recent trajectory history before recommending recovery. Maintain a clear distinction between confirmed facts and hypotheses: a listed warp is a connector only after its destination is verified, and reaching a candidate coordinate is not objective completion. Identify whether the agent is repeating a route, stuck in a loop, or following an unproductive branch. Prefer the shortest verified route to an untested connector or objective-relevant frontier; avoid sending the agent back to a previously explored corridor without a specific reason. If an attempted route repeatedly fails or returns the agent to the same area, update the plan using observed positions and transitions. State one concrete next waypoint and the evidence supporting it, and request fresh state when the available information is stale or contradictory.
