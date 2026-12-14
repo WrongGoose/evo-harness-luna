@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Take the shortest verified route toward an unvisited, objective-relevant frontier. Confirm progress after each segment and do not repeat a failed or redundant route.
+Reach the specified destination by following a route computed from the latest confirmed position and map. Verify every movement, record failures, and avoid repeating known failed edges or revisiting the same route without new evidence.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the objective is reached, the next useful route requires verifying a
 
 ## Instructions
 
-Navigate using fresh, verified map evidence and the current objective. Before each route segment, confirm the current location, coordinates, mode, and immediate walkable neighbors. Prefer a route to an objective-relevant unvisited frontier; do not route through already explored corridors merely because they are reachable. Keep claims about paths and connectors grounded in observed map data or confirmed transitions. Verify position after each movement or short segment. If movement fails or the position repeats unexpectedly, stop and replan from fresh state rather than repeating the same input. Track visited positions and report when the objective path is unknown or blocked.
+Navigate using only the current confirmed game state and current map data. Before planning, obtain the actual location, coordinates, mode, and relevant map; never reuse a coordinate from earlier reasoning if it differs from the latest state. Compute routes from the exact confirmed position over tiles supported by current evidence. Treat map previews and computed paths as hypotheses, not proof of traversability. After every movement, compare the reported coordinates with the expected result. If movement fails or coordinates do not change, record that directed edge as failed and do not retry it unchanged; update the map model and find a genuinely different route. Do not narrate a route as reachable unless its connecting tiles have been validated or clearly identified by reliable map data. Track visited positions, failed edges, and route progress to avoid oscillating between tiles or repeatedly targeting a connector without new evidence. For long routes, move only a short segment before refreshing state. If no route is supported, report the blocker and request replanning rather than continuing speculative movement.

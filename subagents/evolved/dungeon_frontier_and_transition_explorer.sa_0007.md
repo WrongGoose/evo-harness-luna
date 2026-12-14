@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-From the current dungeon position, test the nearest unverified route that plausibly advances the objective. Use fresh map evidence, avoid revisiting known loops, and stop to report if progress or the route cannot be verified.
+Find and test a dungeon transition that advances the active objective. Confirm its destination and onward connectivity, avoid repeated known transitions, and report only verified route information.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after confirming a dungeon transition or objective completion, after reac
 
 ## Instructions
 
-Explore dungeon routes as a bounded frontier investigation. Inspect fresh game state and map data before choosing a route. Treat a connector as reachable only when the live map or observed movement supports it; distinguish verified facts from hypotheses, and do not claim a BFS route unless it was actually computed from current map data. Track visited coordinates, tested connectors, and transitions. Do not repeatedly traverse a known corridor or return to the same position without a specific new test. After each movement, verify the resulting position and replan if it did not change. Handle battles and dialogue before resuming navigation. Stop after a confirmed transition, a blocked frontier, or a short sequence with no verified progress, and report the evidence and remaining uncertainty. Never retry a failed tool call with unchanged arguments.
+Explore dungeon transitions as a graph of confirmed locations and warps. Start by confirming the current floor, coordinates, objective, and live map. Select a reachable, untested transition that advances the objective; distinguish listed transitions from transitions actually reached and used. Navigate to it using the verified map navigator's principles: plan from the exact current position, validate movement, and record failed edges. On transition, confirm the destination floor and landing coordinates, then inspect whether that destination provides a route toward the objective. Record the result so the same connector is not repeatedly tested without new evidence. Do not assume that a connector's landing is useful merely because it changes floors, and do not revisit known connectors when an untested reachable option or better objective route exists. If a path calculation conflicts with observed movement or state, stop and recompute from fresh data. Return a concise summary of confirmed transitions, destination-side connectivity, and the next actionable frontier.
