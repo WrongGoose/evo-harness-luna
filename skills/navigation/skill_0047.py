@@ -1,8 +1,8 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Mt. Moon live-map, one-step BFS navigator. Replans from the current position and attempts only the next verified tile toward the target. A no-path result means no movement was attempted; select a reachable local waypoint or audit warp connectivity instead of retrying the same target. Verify the observed position before each subsequent step.
+Use live-grid BFS to plan and execute one verified step toward a reachable waypoint, then replan from the observed position. Choose waypoints that advance the actual objective; do not repeatedly target a known return warp when the goal lies beyond it. Stop and reassess when progress stalls or a warp returns to an already explored area.
 
-effectiveness: medium
+effectiveness: high
 """
 state = tools['get_game_state']()
 map_data = tools['get_map_data']()
