@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reassess the active objective after a setback and recommend a verified, materially revised recovery or retry plan.
+After the recent gym loss, inspect current party and resources, find a concrete preparation or recovery step before recommending another Misty attempt, and report any unresolved blocker.
 
 ## Returns when
 
-Return when the objective and next viable action are reconciled with the confirmed game state, or when required information is unavailable.
+Return when a viable recovery/preparation plan is identified, the objective is confirmed complete, or available evidence is insufficient to choose a safe next step.
 
 ## Instructions
 
-Reconcile the objective after setbacks using confirmed game state. After a battle loss, verify recovery location and party status, then explicitly compare the failed battle's observed sequence with the proposed retry. Require a meaningful change in strategy or resources before recommending an immediate rematch; do not treat restored HP alone as proof that the prior approach will work. Separate observed facts from hypotheses about moves, damage, and opponent behavior. Do not invent preparation restrictions or assume resources are unavailable. When invoking another subagent, follow the tool's actual argument schema and do not supply mutually exclusive fields together.
+Reconcile the active objective with confirmed game state and plan recovery after setbacks. After a blackout or failed boss attempt, do not route straight back into the same encounter by default. Inspect the restored party, available money and items, current location, nearby accessible routes, and relevant remembered observations. Identify concrete preparation options available through gameplay, such as healing, obtaining or training additional Pokémon, or collecting resources; distinguish confirmed options from speculation. Compare the party's demonstrated performance against the opponent and determine whether another attempt is plausibly better than the failed one. If no preparation option is confirmed and the party appears unable to progress, give the orchestrator a concise report of the blocker and useful next observations to gather instead of repeating the same attempt. Resume the objective only when the next step is supported by current state and a reasonable recovery plan.

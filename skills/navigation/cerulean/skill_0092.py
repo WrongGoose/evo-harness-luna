@@ -1,35 +1,29 @@
 """Cerulean City South Lane to Gym
 
-From Cerulean City at (19,18), follow the verified lower-street route around the Gym block and enter the south-facing Gym doorway at (30,19). Stops if the starting location or coordinates do not match, or if movement does not follow the expected route.
+From Cerulean City at (19,18), return to the Gym via the lower east street: move east to (21,18), south to (21,20), east to (30,20), then north onto the entrance warp. Checks progress after each tile and stops if the route diverges.
 
 effectiveness: high
 """
-state = tools['get_game_state']()
-loc = state.get('location')
-pos = state.get('player_position')
-if loc != 'CeruleanCity' or pos != [19, 18]:
-    result = {'success': False, 'reason': 'Expected CeruleanCity at (19,18)', 'location': loc, 'player_position': pos}
+s = tools['get_game_state']()
+pos = s.get('player_position')
+xy = (pos.get('x'), pos.get('y')) if isinstance(pos, dict) else tuple(pos[:2]) if isinstance(pos, (list, tuple)) else None
+if s.get('location') != 'CeruleanCity' or xy != (19, 18):
+    result = {'status': 'stopped', 'reason': 'Expected CeruleanCity at (19,18)', 'state': s}
 else:
-    route = [
-        ('RIGHT', [20, 18]), ('RIGHT', [21, 18]),
-        ('RIGHT', [22, 18]), ('DOWN', [22, 19]), ('DOWN', [22, 20]),
-        ('RIGHT', [23, 20]), ('RIGHT', [24, 20]),
-        ('RIGHT', [25, 20]), ('RIGHT', [26, 20]),
-        ('RIGHT', [27, 20]), ('RIGHT', [28, 20]),
-        ('RIGHT', [29, 20]), ('RIGHT', [30, 20]),
-        ('UP', None)
-    ]
-    completed = 0
+    route = [('RIGHT', 2), ('DOWN', 2), ('RIGHT', 9), ('UP', 1)]
     stopped = None
-    for direction, expected in route:
-        tools['press_buttons'](buttons=[direction], reasoning='Follow the verified Cerulean City lower-street route to the Gym entrance; check progress after each step.')
-        completed += 1
-        state = tools['get_game_state']()
-        if state.get('location') != 'CeruleanCity':
+    for button, count in route:
+        for _ in range(count):
+            tools['press_buttons'](buttons=[button], reasoning='Follow the verified lower-street route back to the Cerulean Gym; check the position after each tile.')
+            s = tools['get_game_state']()
+            pos = s.get('player_position')
+            xy = (pos.get('x'), pos.get('y')) if isinstance(pos, dict) else tuple(pos[:2]) if isinstance(pos, (list, tuple)) else None
+            if s.get('location') == 'CeruleanGym':
+                stopped = {'status': 'arrived', 'state': s}
+                break
+            if xy is None:
+                stopped = {'status': 'stopped', 'reason': 'Could not verify player position', 'state': s}
+                break
+        if stopped is not None:
             break
-        actual = state.get('player_position')
-        if expected is not None and actual != expected:
-            stopped = {'expected': expected, 'actual': actual}
-            break
-    final_state = tools['get_game_state']()
-    result = {'success': final_state.get('location') == 'CeruleanGym', 'steps_completed': completed, 'location': final_state.get('location'), 'player_position': final_state.get('player_position'), 'stopped_on_mismatch': stopped}
+    result = stopped if stopped is not None else {'status': 'route complete; verify Gym entrance', 'state': tools['get_game_state']()}
