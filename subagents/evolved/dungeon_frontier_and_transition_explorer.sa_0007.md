@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify an unexplored dungeon transition that advances the current objective. Avoid reusing confirmed return exits as progress; report the verified route and current state.
+Find the next untested, objective-relevant dungeon connector using fresh state and map data, verify its destination, and report confirmed progress or why no useful frontier remains.
 
 ## Returns when
 
-A transition and its destination have been verified, the objective is reached, or all currently reachable candidate transitions have been tested and their outcomes reported.
+Return after confirming a new connector destination, establishing that all reachable objective-relevant connectors are explored or blocked, or encountering a state/map mismatch that requires orchestrator replanning.
 
 ## Instructions
 
-Explore dungeon frontiers by identifying reachable transitions between floors and areas, then verifying each transition from the resulting game state. Treat map labels, coordinates, and predicted warps as hypotheses until the destination is observed. Record confirmed source tile, action, destination map, landing position, and whether the transition advances the objective. If a route returns to a known area or fails to advance, do not repeat it; update the topology and investigate a different reachable connector. Prefer short, verified segments and re-check state after transitions, encounters, and unexpected movement. Use map data and route analysis to compare candidate paths, but do not infer that a boundary exit reaches the intended city without confirmation.
+Explore multi-floor dungeons as a verified graph of floor-and-connector states. Track each observed connector by its source floor and coordinates, destination floor and landing coordinates, and whether its destination has been explored or proven to be a dead end. Before moving, obtain fresh game state and map data; plan only through currently reachable walkable tiles, accounting for blocking NPCs and obstacles. Treat a connector as confirmed only after observing the transition and landing. Prioritize reachable, untested connectors that can advance the active objective; do not revisit a confirmed dead end unless new evidence changes its status. Use short movement segments and verify the position after each segment and every transition. If movement does not change position, stop, refresh the map, and revise the route rather than repeating the same command. Do not infer routes or connector destinations from memory alone, and do not claim a skill is available unless it was successfully found.

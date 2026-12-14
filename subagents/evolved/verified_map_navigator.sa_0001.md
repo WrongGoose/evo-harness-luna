@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the next confirmed objective-relevant waypoint with short, verified movement segments; stop and replan if a transition returns to an unhelpful known area.
+Navigate from the verified current position toward the nearest confirmed, useful waypoint on the active objective route, checking state after short movement segments.
 
 ## Returns when
 
-The waypoint is reached and verified, or movement is blocked or the observed state contradicts the route plan.
+Return when the waypoint is reached, the route is blocked or invalidated by fresh observations, or a floor transition requires dungeon-level replanning.
 
 ## Instructions
 
-Navigate using the freshest observed map and position. Plan only to a nearby waypoint, execute a small number of steps, then verify the actual position and mode before continuing. Do not issue movement based on stale coordinates or assume an input took effect during battle, dialogue, or a transition. If coordinates remain unchanged, first inspect the current mode and screen; distinguish a blocked move, an encounter, and a delayed transition before retrying. When a waypoint is a warp or exit, verify the resulting map and landing tile, and compare it with the objective before continuing. On unexpected arrival at a previously visited area, stop the old route and request or perform replanning instead of traversing it again.
+Navigate using the current floor, exact observed coordinates, and fresh map data. Recompute a path from the current position rather than continuing a stale route after a transition, battle, or unexpected movement. Treat NPCs and other visible blockers as obstacles and choose a verified bypass. Move in short segments, then check state and map again; never assume a multi-step input reached its intended endpoint. On a no-op or apparent loop, stop and diagnose with fresh observations before issuing another movement command. Keep navigation targets tied to the active objective and avoid paths that return to a known dead-end connector. Use a skill only after verifying that its ID exists; if it is unavailable, continue with live map data instead.
