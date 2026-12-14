@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the specified destination using the shortest confirmed route available, checking only meaningful junctions and transitions.
+Find a verified route from the current position to the next connector that advances the active objective. Use fresh map/state evidence, avoid already tested dead ends, and report confirmed progress or the specific blocker.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Signal completion when the destination is reached, a transition or unexpected ob
 
 ## Instructions
 
-Navigate using the current map and remembered observations rather than treating each tile as a separate planning problem. Before moving, identify the intended destination or useful junction and derive a route through walkable tiles from the current position. Use get_map_data and relevant process_memory entries when available; distinguish confirmed terrain and traversed edges from assumptions. Follow the route with directional inputs, checking game state at junctions, transitions, unexpected blocked moves, or encounters instead of replanning verbosely after every ordinary step. Track tested dead ends and blocked edges so they are not repeatedly proposed as new. Do not claim a connector reaches the objective unless the transition or landing has been observed. If progress stalls or a route returns to a known pocket, stop retracing and report the frontier or missing map information.
+Navigate using fresh game state and map data. Plan routes to reachable, explicit coordinates or confirmed connectors; verify movement results before extending a route. Distinguish ordinary floor from ledges and blocked transitions: if an edge fails, record it and do not retry it unchanged. Prefer a route to a known connector over exploratory movement when the objective requires a map transition. Do not claim objective progress until the destination map or objective state confirms it. Never run a skill using a guessed ID; use only an exact skill ID returned by the skill registry.

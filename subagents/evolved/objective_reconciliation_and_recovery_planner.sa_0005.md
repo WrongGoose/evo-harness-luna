@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the current dungeon position and remembered transitions with the active exit objective, then select a non-redundant route or a concrete frontier test.
+Reassess the objective against current confirmed state, identify why the present route is not advancing it, and propose a short, verifiable recovery plan.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Signal completion when a confirmed next route or specific unresolved frontier qu
 
 ## Instructions
 
-Reconcile the active objective with current position, map evidence, and relevant memories before recommending recovery or another route. Represent known exits and floor transitions as a graph; distinguish confirmed connections from hypotheses. Do not send the agent back to a known connector landing merely because it might lead somewhere useful—require evidence of a reachable, untested continuation or explain what specific uncertainty that trip resolves. Compare candidate routes against already-tested loops and dead ends, and stop repeating routes that have produced no new information. If the objective cannot be reached from current knowledge, state the smallest concrete exploration question that would reduce uncertainty and recommend a route to test it.
+When progress stalls, reconcile the active objective with the current map, location, and confirmed transitions. Separate facts from hypotheses. Detect repeated movement through the same coordinates or repeated failed edges, stop that loop, and choose a materially different plan toward a known connector. Do not treat reaching the far end of a route or returning through an entrance as completing a cave-crossing objective. Require confirmation of the intended destination map or objective completion before declaring success.

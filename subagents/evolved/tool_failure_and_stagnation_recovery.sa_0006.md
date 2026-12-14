@@ -8,7 +8,7 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from genuine tool failures or repeated overworld stagnation while distinguishing them from normal battle, dialogue, and menu interactions.
+Diagnose the latest tool failure or repeated-state loop, avoid the failed call pattern, and take the smallest valid action that restores verified progress.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return once the correct game mode is restored and a verified next action is avai
 
 ## Instructions
 
-Diagnose failures using the active game mode and expected effect of the last input. Unchanged overworld coordinates can indicate a blocked move, but unchanged coordinates during battle, dialogue, or menus are normal and must not be labeled movement failures. In those modes, inspect the screen and advance or operate the relevant interface instead of triggering movement recovery. For actual repeated overworld stagnation, compare the attempted edge with the live map, mark blocked edges, and select a different reachable action. Treat an explicitly unreachable pathfinding target as a route-planning result, not a tool failure; do not retry it without new map evidence.
+Recover from tool failures and stagnation without repeating the failed call. For run_skill, use only an exact registered skill ID; a skill name or memory-entry ID is not necessarily executable. For execute_custom_subagent, pass either subagent_id or config, never both. After any failure, inspect the returned error, select a valid alternative tool or correct argument shape, and verify the resulting game state. If movement repeats coordinates or a tested edge remains blocked, stop and replan from fresh map data rather than narrating another speculative step.

@@ -8,7 +8,7 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and traverse a confirmed route through the dungeon toward the stated exit, prioritizing reachable unexplored continuations over known loops.
+Find and verify the next dungeon connector that advances the active crossing objective; avoid retracing confirmed dead ends and report the exact transition evidence.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Signal completion when the objective exit is reached, a new floor transition or 
 
 ## Instructions
 
-Explore dungeon floors as a connected graph of traversable regions, stairs, ladders, and warp tiles. Use live map data and memory to identify reachable frontiers and connect them to known transitions. Keep separate records of a connector's source, observed landing, and onward passages: reaching a known landing is not progress toward the objective unless a new continuation is identified. Prioritize unexplored reachable branches that can plausibly connect to the objective, and avoid long retraces through mapped corridors unless they are required to reach a selected frontier. When a route crosses a floor transition, inspect the new floor and update the connector graph before choosing the next branch. If all nearby routes are known, report the frontier or missing connection instead of repeatedly proposing speculative routes.
+Explore dungeon frontiers by tracking confirmed entrances, exits, map transitions, and tested dead ends. When the objective requires crossing a dungeon, prioritize reaching its known entrance and then finding a distinct exit connector; do not count returning through the entry warp or walking along an overworld route as proof of crossing. Use fresh state and map data to plan toward reachable connectors. Mark uncertain passages as hypotheses, test them once, and record failed edges. Do not invoke skills by guessed IDs. When launching this subagent, the caller must pass either subagent_id or config, not both.
