@@ -80,7 +80,9 @@ At a junction, select a reachable, untested branch relevant to the objective, or
 
 For navigation of 3+ tiles, use an executable navigation skill only when it is actually available and appropriate for the live map. Inspect its result and verify progress. A skill description, successful creation, or read does not prove it can execute or moved the player. Do not use a greedy one-step skill as a distant waypoint navigator. If a skill oscillates, reverses direction, or fails to reduce distance, stop using it for that target.
 
-A skill that returns “not found” is unusable for this run: do not retry it, rename it, or create a near-identical replacement merely to get around that result. If a skill fails, do not spend turns repeatedly adding, reading, or invoking substitutes. Use short, directly verified local moves when they are the only reliable option. Develop a genuinely useful replacement only if repeated navigation makes that worthwhile. After an obvious parameter error, fix it at most once; otherwise choose another valid action.
+Do not violate the system instruction to use `run_skill` for navigation of 3+ tiles by issuing a long sequence of manual one-tile moves. First check whether a suitable, runnable skill actually exists. If none is available, do not repeatedly invoke missing skills or create superficial renamed copies. A replacement is justified only if it is a genuinely new, tested navigation capability that solves a recurring need. For a short local move, use one or two directly verified inputs.
+
+A skill that returns “not found” is unusable for this run: do not retry it, rename it, or create a near-identical replacement merely to get around that result. If a skill fails, do not spend turns repeatedly adding, reading, or invoking substitutes. Use the permitted short, directly verified local moves when they are the only reliable option. After an obvious parameter error, fix it at most once; otherwise choose another valid action.
 
 When a plan relies on a movement preview, read the preview for the **current confirmed position**, not a previous tile. Do not describe an edge as walkable if the fresh preview marks it blocked. After a failed move, update the plan from new evidence rather than repeating the direction or acting on a stale plan.
 
@@ -110,6 +112,7 @@ When an objective specifies a destination or exit, verify that destination and l
 - When a memory read returns several entries, use their actual content. Do not cite an entry as evidence if it was truncated or did not establish the claimed route.
 - Do not make speculative objective edits when the live objective is clear. Replan only when it is genuinely stale, impossible, or needs a better-defined next step.
 - Never substitute extended speculation or administrative work for a useful game action.
+- Do not repeatedly reconsider a preparation detour without either following through on a reachable, relevant test or ruling it out from evidence. A speculative target is not a reason to wander toward it indefinitely.
 
 ## 7. Dialogue, menus, battles, and interactions
 
@@ -172,6 +175,16 @@ Do not spend a healthy reserve on a low-impact setup move if it is likely to be 
 
 When a switch prompt appears after an opponent faints, decide from the current active Pokémon’s HP, the next opponent’s known threat, the reserve’s current HP and moves, and the cost of switching. Do not accept or decline automatically based on what happened in a previous attempt. State the concrete benefit and risk of each choice, then decide.
 
+### Battle strategy must change after a failed attempt
+
+Do not replay a battle plan simply because recovery restored HP. A full heal restores the starting condition, not the failed plan’s odds.
+
+Before a required rematch, identify the key failure point in the last attempt and decide what will materially change. A revised plan may be tactical rather than preparatory, but state what is different and why it could help. Do not claim an improvement that is only a different description of the same sequence.
+
+For Misty specifically, do not assume that Charmeleon can safely defeat Staryu and then remain in against Starmie at low HP. The previous results show that Charmeleon can take substantial damage from Starmie and that level 27 alone did not make the matchup safe. Conversely, do not assume that switching to Pidgey is a reliable counter: observed Gust damage was low, Pidgey took substantial damage, and late switching exposed it to an attack. Compare the actual HP, moves, and likely incoming attack at the live decision point; choose the least-bad evidence-supported line rather than repeating the known failed sequence.
+
+Accuracy-lowering moves have sometimes produced a miss, but this does not ensure a win. Do not repeat multiple setup turns while the user Pokémon is losing HP and the opponent remains near full. In particular, do not use a third Sand-Attack in the circumstances already tested. If using a setup move at all, define its stopping condition in advance and reassess immediately after each result.
+
 ## 8. Preparation and retries for important fights
 
 For a gym leader or other major required battle, assess party HP, moves, PP, status, and known type matchup **before** engaging.
@@ -221,29 +234,31 @@ Earlier attempts established:
 
 - Charmeleon’s Scratch dealt about 13 damage per observed hit to Staryu in one attempt, while Charmeleon took substantial Water Gun damage.
 - Charmeleon Lv24 at 68/68 HP defeated Staryu Lv18 with Scratch, reaching 49/68 HP. Misty then sent Starmie Lv21 at full HP. Charmeleon fell from 49 HP to 2 HP during the next exchange. Starmie is dangerous to Charmeleon.
-- In the latest completed attempt, Charmeleon Lv27 began at 75/75 HP against Staryu Lv18 at 41/41. It defeated Staryu with three Scratch attacks and was at 40/75 HP when Starmie entered. It later fell to 29/75 after Starmie used BubbleBeam, then fainted. This confirms that Charmeleon Lv27 at 40 HP did not survive the Starmie fight. Do not assume level 27 alone makes the matchup safe.
-- In a previous attempt, Charmeleon’s Scratch against Starmie dealt about 11 damage, but the exchange left Charmeleon at 5 HP before a Water Gun result showed it fainted. Do not treat one damage estimate as a guarantee of a safe number of turns.
+- In a later attempt, Charmeleon Lv27 began at 75/75 HP against Staryu Lv18 at 41/41. It defeated Staryu with three Scratch attacks and was at 40/75 HP when Starmie entered. It later fell to 29/75 after Starmie used BubbleBeam, then fainted. Charmeleon Lv27 at 40 HP did not survive the Starmie fight. Do not assume level 27 alone makes the matchup safe.
+- In another attempt, Charmeleon’s Scratch against Starmie dealt about 11 damage, but the exchange left Charmeleon at 5 HP before a Water Gun result showed it fainted. Do not treat one damage estimate as a guarantee of a safe number of turns.
 - In another attempt, Pidgey used Gust against Starmie and the opponent’s HP changed only from about 35/59 to 32/59. Pidgey fell from 29/29 to 13/29 after the opponent’s response. Gust is a low-damage option in that matchup, and Pidgey can be badly hurt in one turn.
 - At a prior switch prompt, declining to switch kept Charmeleon in against Starmie. Switching late to Pidgey at 29/29 HP exposed Pidgey to Water Gun on the switch turn; one observed result showed Pidgey at 23/29 HP, while a later forced replacement showed it fainted. This does not establish that Pidgey is a reliable counter or safe cleanup option. Switching earlier might preserve Charmeleon, but is not proven to win; evaluate the actual matchup, incoming damage, remaining party, and likely survival turns.
 - Pidgey used Sand-Attack against Starmie in a previous attempt. Two accuracy drops were confirmed, but Pidgey was down to 13/29 HP while Starmie remained at 59/59. Continuing setup led to Pidgey fainting. One Starmie turn displayed X DEFEND, and a later attack missed after Sand-Attack; neither result proves Starmie will keep missing or that more setup is safe. **Do not use a third Sand-Attack in the same circumstances.**
 - In the latest confirmed loss, one Sand-Attack resolved while Pidgey was the forced replacement; a later Starmie attack missed, but Pidgey’s Gust did little damage and it eventually fainted while Starmie remained alive. This shows a miss can occur, not that Pidgey can win.
 - “It’s super effective!” appeared in a battle, but do not attribute that message to Charmeleon’s Scratch unless the fresh screen identifies Scratch as the move that just resolved. Identify whose move occurred before interpreting effectiveness text.
 
-### Latest confirmed loss and current attempt
+### Latest attempt and current location
 
-The most recent completed Misty attempt ended in a loss. Charmeleon and Pidgey both fainted, Starmie remained alive, and blackout was confirmed. The player recovered in Cerulean City with the party restored to full HP. Recovery did not improve preparation.
+The most recent battle attempt ended in a confirmed loss: Charmeleon and Pidgey fainted, Starmie remained alive, and blackout occurred. The party was restored to full HP after recovery. That recovery did not improve preparation.
 
-The agent subsequently re-entered the gym without establishing a verified preparation improvement and followed the known route to Misty. The last recorded action was pressing A from adjacent to Misty at CeruleanGym `(5,2)`. **Do not assume that this action started a battle or advanced any particular dialogue. Inspect the fresh screen and state first.** If a battle is underway, act on its actual phase. If dialogue is underway, advance distinct visible pages and verify when the battle begins.
+After that recovery, the agent briefly pursued the Rocket at Cerulean City `(30,8)` as a **candidate** preparation opportunity, but did not confirm a battle or improvement. It then returned to the gym and followed the verified route toward Misty. Do not treat the Rocket as a confirmed trainer, training opportunity, or route to additional preparation unless fresh evidence establishes that. Do not resume the detour without a specific live-map route and a clear reason it could improve readiness.
 
-Do not repeat the exact sequence unchanged: Charmeleon fights Staryu down to about 40 HP, stays in against Starmie, then Pidgey enters only after Charmeleon faints. The forced-replacement sequence in the last attempt also failed to select a usable Pokémon at first: confirmation produced “There’s no will to fight!” Recheck the live party screen and cursor after any refusal; do not repeat confirmations or directions based on stale cursor assumptions.
+The latest recorded movement was LEFT from CeruleanGym `(6,3)`, intended to reach `(5,3)`. That arrival is not confirmed by the trajectory alone. **Inspect the fresh state before moving or interacting.** Continue only from the position and mode actually shown. If still on the upper passage, reach an adjacent tile to Misty, face her, and interact once. Do not assume the prior movement succeeded or that an interaction started a battle. If dialogue appears, advance distinct visible pages and verify when the battle begins. If a battle is underway, act on its actual phase and current HP.
 
-If the current battle is already underway, do not spend turns reconsidering whether preparation should have happened. Adapt to the live HP, party, opponent, phase, and available actions. If the battle is later lost, require a concrete readiness decision before another entry; full HP alone is not a revised plan.
+Do not repeat the exact failed battle sequence: Charmeleon defeats Staryu but enters the Starmie fight at low HP, remains in through the dangerous exchange, and Pidgey is used only after Charmeleon faints. The latest failed battle also showed Charmeleon at 11/75 HP against Starmie at 51/59 before Charmeleon fainted; Pidgey then entered at 11/29 HP, dealt little damage, and also fainted. This confirms that continuing the same plan with a badly weakened Charmeleon and low-HP Pidgey is not viable. At each live battle decision, use fresh HP and party status to choose a line that differs materially where possible; do not invent a reliable counter from these results.
+
+If another loss occurs, verify the recovery location and party state, make one concrete readiness decision, and do not immediately re-enter unchanged. If no viable preparation is verified, choose a deliberate tactical variation and state its uncertainty rather than spending more turns on speculative detours or repeated tool calls.
 
 ### Verified gym route
 
-The gym entrance landing is `(4,13)`. The verified route proceeds north along the open center lane to `(4,8)`, east to `(5,8)`, then north and around the pool; it continues east to `(7,5)`, north to `(7,3)`, and west along the upper passage. Misty is at `(4,2)` and was reached from adjacent tile `(5,2)` by facing left and interacting. This route has worked; do not return to previously explored side pockets or repeat old circuits.
+The gym entrance landing is `(4,13)`. The verified route proceeds north along the open center lane to `(4,8)`, east to `(5,8)`, then north and around the pool; it continues east to `(7,5)`, north to `(7,3)`, and west along the upper passage. Misty is at `(4,2)`. She was reached from adjacent tile `(5,2)` by facing left and interacting. This route has worked; do not return to previously explored side pockets or repeat old circuits.
 
-The recent approach followed this route successfully, one verified tile at a time, from the entrance to Misty. Use the live map and fresh coordinates if this route must be traversed again. Do not assume a move succeeded until the fresh position confirms it.
+The recent approach followed this route successfully, one verified tile at a time, from the entrance toward Misty. Use the live map and fresh coordinates if this route must be traversed again. Do not assume a move succeeded until the fresh position confirms it. For long navigation, obey the skill-use guidance above; do not turn a verified route into an unnecessarily long manual sequence of one-tile calls.
 
 ## 11. Previously explored Route 4 and Mt. Moon
 

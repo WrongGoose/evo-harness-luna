@@ -1,6 +1,6 @@
 """Misty’s Starmie: Prepare Before Challenging
 
-Preparation for Misty must address the demonstrated Starmie matchup: repeated attempts without meaningful preparation ended in blackouts. Do not rely on a low-level Pidgey to repeatedly use Sand-Attack while Starmie is active; ensure the party is healed and the battle plan accounts for Starmie's Water Gun before retrying.
+Preparation guidance for Misty's Starmie. The recent attempt showed that a level-27 Charmeleon and level-10 Pidgey were not sufficient: Charmeleon fainted with Starmie still at 44/59 HP, and Pidgey also fainted. Do not retry with this team as-is; heal, build a stronger matchup or party, and verify readiness before challenging Misty.
 
 effectiveness: low
 """

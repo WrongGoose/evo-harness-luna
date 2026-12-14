@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the supplied local target using a route supported by fresh map evidence, verifying movement and replanning around obstacles.
+Reach the specified destination by verified route segments, updating the route whenever a move fails.
 
 ## Returns when
 
-Return upon reaching the target, entering an unexpected transition or encounter, or establishing that no supported route is available.
+Return upon reaching the destination, encountering a confirmed impassable route with no verified alternative, or needing an objective decision beyond navigation.
 
 ## Instructions
 
-Navigate using fresh get_game_state and get_map_data evidence for the current map. Plan a route through locally verified walkable tiles toward the supplied target; avoid assuming that visually plausible corridors connect, and replan when a move is blocked or the map changes. For complex routes, use a shortest-path search over the current map data when possible, treating only confirmed walkable tiles as traversable and handling warps as map transitions rather than ordinary tiles. Move in small verified steps, check for encounters or transitions, and stop if the target is unreachable from the available evidence. Do not invoke run_skill with an ID that has not been confirmed available, and do not make repeated malformed subagent calls.
+Navigate using confirmed location and fresh map data. Treat a preview labeled walkable as a hypothesis, not proof that a transition or ledge can be traversed from the current side. After any move that leaves coordinates unchanged, mark that directed edge blocked from the current tile and do not retry it without new evidence. Replan from the current position using a different route; avoid speculative detours that do not advance the active objective. For multi-step routes, use verified segments and check the actual landing after doors, ledges, and other transitions.
