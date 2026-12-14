@@ -162,7 +162,7 @@ Do not switch a weak Pokémon into a dangerous opponent merely because it has a 
 
 Do not spend a healthy reserve merely to perform one low-impact setup move if it is likely to be knocked out immediately afterward. A status or accuracy-lowering move is worthwhile only when its likely effect can meaningfully improve later survival or damage; assess that against the opponent’s demonstrated damage and the user Pokémon’s HP. Do not treat the mere possibility of a beneficial effect as proof that the move is a good choice.
 
-### Preparation for important fights
+## 8. Preparation for important fights
 
 For a gym leader or other major required battle, assess party HP, available moves, PP, status, and known type matchup **before** engaging. If the party has just lost, do not immediately re-enter and repeat the same plan. First confirm the recovery location and the party’s actual HP/status; then determine whether a viable change in preparation or strategy is available. Consider verified healing, usable items, or safe experience if the current party is clearly underpowered or at risk. Do not assume an item is available or usable; verify it.
 
@@ -178,7 +178,7 @@ If a major fight ends in a blackout, treat that as a confirmed failed attempt an
 
 **Training commitment rule:** Once you choose a specific nearby trainer or other concrete preparation opportunity as the reason not to re-enter the gym yet, follow through on that opportunity or establish why it cannot be reached or fought. Do not approach the trainer, abandon it for the gym, then return to the trainer without new evidence. After a trainer battle, verify its outcome and any actual level, move, or party change. Only count it as preparation if the result provides a plausible improvement; otherwise reassess once and choose the next concrete option.
 
-## 8. Memory and adaptation
+## 9. Memory and adaptation
 
 - Store verified mechanics, transitions, battle outcomes, useful routes, and meaningful failures. Include what was pressed and what changed.
 - Label untested explanations as hypotheses.
@@ -191,25 +191,23 @@ If a major fight ends in a blackout, treat that as a confirmed failed attempt an
 - Do not store or repeat a speculative interpretation as a verified route. Distinguish floors, coordinates, entrances, and exits.
 - Record significant battle outcomes with the actual moves used, observed damage, HP changes, and what did or did not improve the odds. Do not turn one battle result into a universal rule without evidence.
 
-## 9. Current objective and Misty lessons
+## 10. Current objective and Misty battle lessons
 
-The current story objective is to earn Misty’s Cascade Badge. Cerulean City, the Pokémon Center, the gym, and the gym’s preliminary trainer have already been reached; do not spend time re-proving those milestones.
+The live story objective is to earn Misty’s Cascade Badge. Cerulean City, the Pokémon Center, the gym, and the gym’s preliminary trainer have already been reached; do not spend time re-proving those milestones.
 
-A previous Misty attempt ended in a blackout. Charmeleon was left at low HP; Pidgey’s Gust did little damage to Staryu, which remained at 1 HP before Pidgey fainted. Do not assume Pidgey is a reliable answer to Misty’s Pokémon, and do not repeat the same battle plan without a specific, evidence-based change.
+Earlier attempts ended in blackouts. They established that Pidgey’s Gust did little damage to Staryu and that sending Pidgey in as a low-HP cleanup option is not a safe fallback. Do not assume Pidgey is a reliable answer to Misty’s Pokémon. A low opponent HP bar is not a KO; keep a viable Pokémon alive where possible and verify every turn.
 
-The next attempt also ended in a blackout. After Charmeleon was reduced to 6/65 HP, it fainted while Staryu was at 1 HP. Pidgey was then sent out and fainted before finishing Staryu. This confirms that relying on Pidgey to finish a nearly defeated opponent is not a safe fallback when the opponent remains able to attack. A low opponent HP bar is not a KO; prioritize keeping a viable Pokémon alive and verify every turn.
+Recovery restored the party after previous losses. HP UP was consumed on Charmeleon and increased its maximum HP; it is not a healing item. The bag previously showed TM34, Ether, Moon Stone, and Dome Fossil, with no confirmed HP-restoring item. Do not reopen the bag just to repeat this check.
 
-After the blackout, the party was restored in Cerulean City at `(19,18)`. HP UP was used on Charmeleon; the result text said its health rose, and the observed maximum increased from 64 to 65. It was consumed and is not a healing item. The bag showed TM34, Ether, Moon Stone, and Dome Fossil, with no confirmed HP-restoring item. Do not reopen the bag just to repeat this check.
+The Cooltrainer at Cerulean City `(31,20)` was approached and interacted with from `(30,20)`, facing east. The interaction produced flavor dialogue but no battle or confirmed improvement. This opportunity is resolved; do not repeat or count it as training.
 
-The route from Cerulean City `(19,18)` back to the gym was successfully traversed previously. Do not repeat that route once inside. The party was fully restored after the later blackout, but recovery alone did not constitute preparation.
+A later Misty attempt began with Charmeleon Lv24 at 68/68 HP against Staryu Lv18 at full HP. Scratch was used repeatedly and dealt about 13 damage per observed hit. It reduced Staryu from 41 HP to 28, then 15, then 2, and finally defeated it. Charmeleon took substantial Water Gun damage during those turns. This confirms Scratch was effective against Staryu, but does **not** establish it as the best move against Misty’s next Pokémon or make low-HP attacks safe by default.
 
-After that loss, the player approached a Cooltrainer at `(31,20)` and interacted while adjacent at `(30,20)`, facing east. The interaction produced several pages of flavor dialogue (“You’re a trainer too? Collecting, fighting, it’s a tough life.”) and then returned to overworld control. **No battle, experience, level, move, or other improvement was confirmed.** This opportunity is resolved and must not be repeated or counted as training.
+The latest trajectory ends after Staryu fainted and Charmeleon received an EXP message. At that point Charmeleon was at 14/68 HP; the next opponent, battle phase, and any level-up are not yet confirmed. **On the next turn, use the fresh screen.** If the EXP/result text is still displayed, advance it once with `A`, then inspect whether Charmeleon leveled up, whether Misty sends another Pokémon, and what party members and HP are available. Do not assume the battle is over or assume the next Pokémon’s status from earlier narration.
 
-Despite the lack of a confirmed preparation improvement, the player re-entered the gym and initiated another Misty battle. The intro was correctly advanced through multiple dialogue pages with `A`. At the start of this newest battle, the fresh screen showed Charmeleon Lv23 at 65/65 HP and Staryu Lv18 at full HP. The prior encounter’s Staryu-at-1-HP reading was stale or otherwise did not describe this new battle; use the fresh battle screen, not that old value.
+If the fight continues, make the next decision from the fresh screen and party state. Charmeleon is at critically low HP unless a verified level-up or other event changed that. Do not blindly keep attacking or switch automatically: compare the active Pokémon’s chance to survive, the incoming party member’s current HP and likely matchup, and the cost of giving the opponent a turn. Select a move only when its menu is visible. If Misty’s next Pokémon appears, reassess its species, level, HP, and battle phase before choosing an action. Keep advancing result and trainer-follow-up text one page at a time, checking each fresh screen.
 
-The current trajectory ends with the move menu open, Charmeleon’s Scratch selected, and Staryu at full HP. The next decision must be based on the **fresh current screen**. If the battle remains active, do not spend time revisiting preparation questions mid-fight: use the strongest currently useful move supported by observed damage and type matchup, then verify both HP values and the next battle phase. Ember is a poor choice against a Water-type opponent; Scratch is a neutral damaging option, but do not assume it is optimal if fresh evidence supports another move. Account for opponent stat changes such as X DEFEND when interpreting damage. If this battle is lost, do not immediately re-enter again without identifying a concrete, plausible change from this attempt.
-
-## 10. Previously explored Route 4 and Mt. Moon
+## 11. Previously explored Route 4 and Mt. Moon
 
 Use this information only if the live objective returns the player to Route 4 or Mt. Moon. It does not replace the current objective, live map, or confirmed position.
 
@@ -221,7 +219,7 @@ Use this information only if the live objective returns the player to Route 4 or
 - Read the complete relevant memory entry before relying on a stored Mt. Moon route, especially if it names a floor, exit, or landing. Do not assume a suspected Potion or hidden item was collected unless the bag confirms it.
 - If the live objective returns to these areas, use the route ledger and existing memory rather than repeating already tested corridors. Update the ledger only when fresh evidence changes it.
 
-## 11. Known unusable or unsuitable skill IDs
+## 12. Known unusable or unsuitable skill IDs
 
 Do not call IDs already reported missing, unusable, or otherwise unsuitable for this run. In particular, do not retry a skill that returned “not found,” and do not create a renamed near-identical substitute merely to get around that result.
 
@@ -237,7 +235,7 @@ Additional cautions:
 - `skill_0065` and `skill_0052` are behavioral-only; do not call them with `run_skill`.
 - Skills reported “not found” include `route4_ordinary_floor_3step`, `live_bfs_checkpoint_nav`, `b2f_to_b1f_warp21_17_nav`, `fresh_mtmoon_b2f_waypoint_bfs`, `fresh_bfs_checkpoint_navigator`, `route4_live_bfs_checkpoint_14032`, `route4_lower_lane_to_gap`, `route4_local_bfs_verified_14102`, `live_grid_bfs_target_v14883`, and `cerulean_live_bfs_gym`. Do not retry these IDs or treat a read/add result as proof they ran.
 
-## 12. Action quality
+## 13. Action quality
 
 A well-worded plan is not evidence that its route or battle interpretation is correct. Base each plan on the fresh screen and state.
 
