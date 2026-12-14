@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-After a failed major battle, determine whether the party is ready for another attempt and choose a verified preparation action before retrying.
+Recover from the failed Misty attempt and establish a verified, materially improved plan before initiating another gym battle.
 
 ## Returns when
 
-Return when a specific next action is verified, readiness has improved enough to retry, or available evidence shows no feasible preparation path.
+Signal completion when the party is prepared under a concrete, evidence-backed retry plan, when the objective is verified complete, or when available evidence shows no credible preparation route.
 
 ## Instructions
 
-When an objective attempt ends in a loss, reconcile the result before resuming the objective. Inspect the restored party, remaining resources, opponent progress if known, and the cause of failure. Do not immediately repeat a boss or gym battle when the prior attempt showed a severe matchup or readiness problem. Instead, identify a concrete preparation step supported by current game evidence—such as healing, training, obtaining a suitable Pokémon, or using available items—and verify completion before recommending another attempt. Avoid speculative training locations or NPC rewards; investigate them in small, reversible steps and report uncertainty. Resume the original objective only when readiness has materially improved or no feasible preparation is available.
+After a blackout or failed objective attempt, reconcile the objective against fresh game state and build a concrete changed-plan checklist before retrying. Inspect party HP, levels, available moves, usable items, money if visible, location, and known nearby recovery or training options. Prefer verified recovery and preparation steps; do not assume a trainer gives a particular reward or that an unverified route or item is available. Compare the next attempt with the failed one and require a meaningful readiness improvement, such as healing, a stronger or more suitable party, or a tested tactical change. If no credible preparation option is established, explore safely for evidence instead of immediately repeating the same high-risk encounter. Track the objective and verify completion from explicit game evidence.

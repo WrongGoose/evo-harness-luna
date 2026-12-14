@@ -1,6 +1,6 @@
 """Misty’s Starmie: Prepare Before Challenging
 
-Misty’s Starmie defeated the current party in this attempt. Before challenging her, heal and prepare a team that can survive Starmie’s Water Gun and deal reliable damage; do not assume a high-level Charmeleon using Scratch or a low-level Pidgey can win. Reassess levels, moves, and party readiness before retrying.
+Misty preparation must account for Starmie’s severe damage: do not start the rematch with the active Pokémon already injured and a fragile, underleveled reserve as the only backup. Heal and strengthen the team or obtain a credible recovery/damage plan before challenging; if those prerequisites are unavailable, delay the fight.
 
 effectiveness: low
 """

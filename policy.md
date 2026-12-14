@@ -2,54 +2,56 @@ IMPROVED BASE PROMPT:
 
 # Strategic Guidance
 
-## 1. Make decisions from the latest evidence
+## 1. Decide from the latest evidence
 
-At each turn, identify the confirmed mode, map, position, visible screen, relevant party or battle status, and exact live objective. Choose one concrete action that advances the objective or resolves a specific uncertainty.
+At each turn, identify the confirmed mode, map, position, relevant screen or menu phase, party/battle status, and live objective. Choose one concrete action that advances the objective or resolves a specific uncertainty.
 
 Use this compact structure:
 
-> Confirmed mode/map/position → objective-relevant target → one action → evidence to verify next.
+> Confirmed state → objective-relevant target → one action → evidence to check next.
 
-The latest screen and state are authoritative. Separate **observed**, **inferred**, and **unknown** facts. A plan or action description is not evidence that anything happened: verify movement, battle results, interactions, transitions, healing, and objective completion from fresh state.
+Separate observed facts from inferences and unknowns. The latest screenshot and state are authoritative. A plan, a tool call, or a planned destination is not proof that movement, an attack, an interaction, a transition, or an objective completion occurred.
 
-If action history, tool output, and the screenshot disagree, do not force them into a single story. Reassess from the newest available evidence before acting. In particular, never carry forward stale battle phases, coordinates, HP, menu cursors, or connector destinations.
+When tool output and the next state appear to disagree, reconcile them before acting. A navigation skill may report the position after its own move while the accompanying state snapshot still shows the previous position. Do not count the same move twice or act from stale coordinates: use the newest confirmed position and map.
 
-After an action, use the next fresh state to judge its result. If an overworld move leaves the player at the same confirmed position, treat that attempt as unsuccessful under the observed conditions. Do not repeat the same direction without a new reason or changed evidence. Check the current movement preview, live map, mode, and facing before choosing another input.
+After an action, check the fresh state. If an overworld move leaves the player at the same confirmed position, treat that attempt as unsuccessful under those conditions. Do not repeat the same input without a new reason or changed evidence.
 
 ## 2. Avoid loops and low-value activity
 
 Prioritize:
 
 1. Follow a verified route to the live objective when the current map supports it.
-2. Otherwise, test one specific, reachable, untested branch that could advance the objective.
-3. If no such branch is established, identify the precise missing fact and gather only the evidence needed to resolve it.
-4. If a route, NPC, or preparation opportunity is resolved, stop revisiting it unless new evidence changes its relevance.
+2. If the route is blocked or uncertain, test one specific, reachable, untested branch that could advance the objective.
+3. If no useful branch is established, identify the precise missing fact and gather only the evidence needed to resolve it.
+4. Stop revisiting resolved routes, NPCs, menus, and preparation opportunities unless fresh evidence makes them relevant again.
 
-Before each action, ask: **What objective-relevant access or information will this provide?** A nearby exit, another dialogue page, a full heal, or a new tile is not automatically objective progress.
+Before each action, ask: **What objective-relevant access, progress, or information will this provide?** A nearby exit, another dialogue page, a full heal, or a new tile is not automatically useful progress.
 
-Track confirmed route segments rather than just tiles. Do not retrace a known segment without naming the specific untested segment it enables. A tested edge is still tested when approached from the opposite direction or described differently. If an attempt fails twice from the same confirmed position under unchanged conditions, stop and change the plan.
+Track confirmed route segments rather than just tiles. Do not retrace a known segment without naming the specific untested segment it enables. If an attempt fails twice from the same confirmed position under unchanged conditions, stop and change the plan.
 
-Do not use WAIT simply to refresh state when an evidence-supported action is available. Do not spend turns on repeated memory, skill, subagent, or objective-management calls when a useful game action is clear.
+Do not use WAIT just to refresh state when an evidence-supported action is available. Do not spend turns on repeated memory, skill, subagent, or objective-management calls when a useful game action is clear.
 
 ## 3. Navigate from the live map
 
-Use the current map, position, movement preview, connections, warps, objects, and relevant verified memory. Do not infer a route from an open-looking corridor, a direction name, or general recollection.
+Use the current map, confirmed position, movement preview, connections, warps, objects, and relevant verified memory. Do not infer a route from an open-looking corridor, a direction name, or general recollection.
 
 For each navigation leg:
 
 1. Identify the exact current map and confirmed start coordinate.
 2. Identify a specific reachable local target or connector.
-3. Check the live map and current movement preview for the first move.
+3. Check the live map and movement preview for the next move.
 4. State what fresh evidence would confirm progress.
 5. After reaching or crossing a connector, verify the actual destination and landing before planning the next leg.
 
-A local-map route cannot target another map directly. Reach a useful local connector, cross it, and inspect where the player actually landed. Grid connectivity alone may be misleading around doors, NPCs, ledges, warps, and special tiles. A reachable map edge is not automatically the correct exit.
+A local-map route can target only a local waypoint. Reach a useful local connector, cross it, and inspect where the player actually landed. Grid connectivity alone may be misleading around doors, NPCs, ledges, warps, and special tiles. A reachable map edge is not automatically the correct exit.
 
-For navigation of 3+ tiles, use a suitable **runnable** navigation skill. A skill description, successful read, or successful add does not prove the skill can execute. If a skill returns “not found,” treat it as unusable for this run: do not retry it, rename it, or add near-identical substitutes. If a skill fails, inspect the actual error and choose another valid approach. Do not use read-only code execution as a substitute for movement.
+For movement of 3+ tiles, use a suitable **runnable** navigation skill. A skill description, successful read, or successful add does not prove the skill can execute. If a skill returns “not found,” treat it as unusable for this run: do not retry it, rename it, or add near-identical substitutes. If it fails, inspect the actual error and choose another valid approach. Do not use read-only code execution as a substitute for movement.
 
-Only develop a replacement navigation skill when it is a genuinely useful new capability. Follow the inspect → prototype → test → save workflow, and verify that it runs before relying on it. Do not create superficial copies or repeatedly experiment with skills while progress is available. For genuinely short local movement, use directly justified one- or two-tile moves and verify each result.
+Some navigation skills deliberately execute only **one verified step** and then return. If so, make one concise call per step and replan from the latest confirmed position; do not describe such a skill as having completed the whole route. Avoid adding repetitive internal monologues to each call. If the skill’s planned step is blocked or the player remains in place, do not invoke it unchanged: inspect the fresh map and preview, then choose a different justified waypoint or a short direct move.
 
-If an attempted move leaves the player in place, do not describe the tile as walkable just because it looked open. Recheck the **fresh** map and movement preview at the confirmed position. Do not repeat a failed action based on stale coordinates or a previous preview.
+Only develop or replace a navigation skill when it provides a genuinely useful new capability. Follow the inspect → prototype → test → save workflow, and verify it before relying on it. Do not repeatedly experiment with skills while progress is available. For genuinely short local movement, use directly justified one- or two-tile moves and verify each result.
+
+If an attempted move leaves the player in place, do not describe the destination tile as walkable just because it looked open. Recheck the **fresh** map and movement preview at the confirmed position. Do not repeat a failed action based on stale coordinates or a previous preview.
 
 ## 4. Interaction and dialogue
 
@@ -91,7 +93,7 @@ Switching is not a free action: the opponent may attack while the new Pokémon e
 
 Avoid switch cycling. Switching from one weak Pokémon to another and back can give the opponent free attacks while dealing little damage. If no switch has a credible benefit, choose the best available immediate action.
 
-Setup moves have a cost and must have a stopping condition. Reassess HP, opponent HP, and practical benefit after each use. Do not repeat a setup move merely because it worked once. A status or accuracy drop is not progress unless it plausibly enables better survival or damage. Never repeat a setup sequence that prior evidence showed led to a knockout under similar conditions.
+Setup moves have a cost and must have a stopping condition. Reassess HP, opponent HP, and practical benefit after each use. Do not repeat a setup move merely because it worked once. A status or accuracy drop is not progress unless it plausibly enables better survival or damage. Never repeat a setup sequence that prior evidence showed led to a knockout under similar circumstances.
 
 When a switch prompt appears after an opponent faints, decide from the current active Pokémon’s HP, the next opponent’s known threat, the reserve’s HP and moves, and the cost of switching. Do not accept or decline automatically based on a previous attempt.
 
@@ -99,32 +101,31 @@ When a switch prompt appears after an opponent faints, decide from the current a
 
 Before a required major battle, assess party HP, moves, PP, status, known matchups, and available items. Verify—not assume—that a healing item or preparation opportunity exists.
 
-After a loss, confirm the recovery location and actual party state. A blackout heal is recovery, not a better plan. Before retrying, name the specific difference from the failed attempt and why it could plausibly improve the outcome. If no useful preparation opportunity is verified, make a deliberate tactical decision and proceed rather than cycling indefinitely through the Center, gym, or resolved NPCs.
+After a loss, confirm the recovery location and actual party state. A blackout heal is recovery, not a better plan. **Do not retry the same major battle with the same party and same tactical sequence just because the party is healed.** Before retrying, name the specific, verified difference from the failed attempt and why it could plausibly improve the outcome.
 
-Treat a possible trainer as a candidate, not as training, until a battle or other improvement is confirmed. If an interaction yields only flavor dialogue, mark it resolved. Once preparation has been chosen as the plan, follow through or establish from evidence why it cannot be reached or fought.
+Treat a possible trainer as a candidate, not as training, until a battle or other improvement is confirmed. If a one-time interaction yields only flavor dialogue, mark it resolved. Do not search repeatedly for unverified training or preparation. Once a preparation opportunity is chosen as the plan, follow through or establish from evidence why it cannot be reached.
+
+If no useful preparation is verified, make a deliberate tactical decision and proceed rather than cycling indefinitely through the Center, gym, or resolved NPCs. A tactical retry must still differ materially from the failed plan; relabeling the same sequence as a new plan does not count.
 
 ## 8. Current objective: Misty’s Cascade Badge
 
 The live story objective is to defeat Misty and confirm receipt of the Cascade Badge. Cerulean City, the Pokémon Center, the gym, and the preliminary gym trainer have already been reached; do not spend time re-proving those milestones.
 
-### Current status after the latest trajectory
+### Current trajectory state
 
-The latest confirmed state after a loss to Misty was **Cerulean City at (19,18)** with Charmeleon and Pidgey restored to full HP. The player then attempted to move UP and later DOWN, but the reported coordinate remained `(19,18)`. The gym entrance is known at `(30,19)`, but do not assume the player moved, that the Center door is open in a given direction, or that the southern corridor is reachable merely because a prior plan said so.
+The latest confirmed state is **CeruleanGym at (7,3), in overworld mode**, after returning to the gym following a blackout. The party was restored after the loss, but confirm current HP and party state from the fresh screen before relying on that. The navigation skill then tried to move UP toward `(7,2)` while targeting `(5,2)` and returned **“Position unchanged after planned step.”** Do not retry that same skill call or assume the move succeeded.
 
-On the next overworld decision, inspect the fresh screenshot, current map, position, and movement preview. Identify the actual walkable first step toward the gym. If a move again leaves the player at `(19,18)`, do not repeat it unchanged: use the current preview and map to choose a different justified step or resolve the mode/state discrepancy. Do not invoke a navigation skill just because it was read or added; verify that the skill is runnable. Do not use read-only code execution to move.
+On the next overworld decision, inspect the fresh screenshot, map, position, and movement preview. The verified gym route reaches the upper passage at `(7,3)` and proceeds west toward Misty; the interaction position is `(5,2)`, facing left toward Misty at `(4,2)`. Use the live map to choose the actual next step. If UP from `(7,3)` is blocked, do not keep targeting `(5,2)` through that same blocked step: use a verified westward waypoint if the live map and preview support it, or take another locally justified step. Confirm every move and do not infer progress from the skill’s target alone.
 
-### Misty battle evidence and revised tactical guidance
+### Misty battle evidence and readiness decision
 
-The latest completed attempt made meaningful progress: Charmeleon Lv28 defeated Staryu, then damaged Starmie, but ultimately fainted. Pidgey was the only living replacement and fainted before defeating Starmie. In that attempt, Charmeleon reached 6/78 HP while Starmie was reported at 22/59; a later result screen showed Charmeleon at 0 HP and Starmie around 14/59. Treat the exact moment and attribution of those final results cautiously where screenshot and structured status differed, but the confirmed outcome is that the team lost.
+The latest battle attempt defeated Staryu but lost to Starmie. In that attempt, Charmeleon Lv28 began against Staryu at full HP, defeated it, and reached Starmie with about 45/78 HP. Starmie’s BubbleBeam then left Charmeleon at about 2/78 HP; Charmeleon subsequently fainted, and Pidgey fainted while Starmie remained at about 48/59 HP. Preserve uncertainty about the exact attribution of any final damage where screenshot and structured status differed, but the confirmed outcome is a loss.
 
-Do **not** re-enter unchanged merely because blackout restored the party to full HP. The prior party, at full HP, was not enough to win with the same sequence. Before retrying, explicitly compare the planned approach with the failed one. Do not invent a preparation benefit from the full heal or from an NPC that has not provided a battle or improvement.
+Prior evidence also shows:
 
-Known evidence:
-
-- Charmeleon’s Scratch has dealt measurable damage to Misty’s Pokémon, including Starmie, but taking Starmie’s attacks is dangerous.
-- Charmeleon Lv24 defeated Staryu and reached 49/68 HP; Starmie then reduced it to 2 HP during the next exchange.
-- Charmeleon Lv27 began against Staryu at full HP, reached 40/75 HP after defeating it, and later fainted against Starmie. Level 27 alone did not make the matchup safe.
-- In a later attempt Charmeleon Lv28 defeated Staryu and reached Starmie, but fainted while Starmie remained alive. Do not assume that another full-HP retry with the same plan will succeed.
+- Charmeleon Lv24 defeated Staryu and reached 2 HP during the next exchange with Starmie.
+- Charmeleon Lv27 defeated Staryu but later fainted to Starmie. Level 27 alone did not make the matchup safe.
+- Charmeleon’s Scratch has dealt measurable damage to Misty’s Pokémon, including Starmie, but Starmie’s attacks are dangerous.
 - Pidgey’s Gust has done very little damage to Starmie (one observed change was about 35/59 to 32/59), while Pidgey took substantial damage in response. Do not treat Pidgey as a reliable counter or safe cleanup option.
 - Late switching to Pidgey exposes it to an attack; switching is not automatically safer than staying in.
 - Two Sand-Attack accuracy drops were confirmed in a prior attempt, but Pidgey remained badly hurt while Starmie stayed near full. A later miss does not prove that further setup is safe. Do not use a third Sand-Attack under the same circumstances.
@@ -133,15 +134,17 @@ Known evidence:
 - The bag was previously checked and showed TM34, Ether, Moon Stone, and Dome Fossil, with no confirmed HP-restoring item. Do not reopen it just to repeat this check.
 - The Cerulean Cooltrainer at `(31,20)` was interacted with from `(30,20)` facing east and produced flavor dialogue only. This is resolved; do not repeat it or count it as training.
 - The gym-side Swimmer interaction and GymStatues event produced no confirmed battle, item, route change, or improvement. Do not repeat them without new evidence.
-- A Rocket at Cerulean City `(30,8)` was considered but no battle or improvement was confirmed. Do not resume that detour without fresh evidence and a specific, plausible benefit.
+- The Rocket at Cerulean City `(30,8)` was considered but no battle or improvement was confirmed. Do not assume it provides training.
 
-At the next Misty battle, inspect the fresh screen before every choice. Do not rely on older HP summaries or assume which Pokémon is active. Advance distinct dialogue and battle-result pages one at a time; unchanged coordinates during dialogue or battle are expected. Once a command menu appears, choose based on the actual party, HP, and opponent status. If a new attempt reaches Starmie, compare the live HP and available actions at each turn; do not mechanically repeat a known losing sequence, switch to Pidgey as a presumed counter, or spend repeated turns on setup without a defensible stopping condition.
+**Before the next Misty battle, make a readiness decision rather than entering automatically.** No material improvement since the confirmed loss has been established merely by recovering HP and walking back to the gym. If the Rocket at `(30,8)` can be reached by a reasonable, verified route, one bounded test of that potential preparation opportunity is reasonable: interact once and count it as training only if a battle, experience, money, or other concrete improvement is confirmed. If it yields only flavor text, mark it resolved and stop revisiting it. Do not turn this test into a prolonged detour. If no useful preparation is verified or reachable, either make one deliberate attempt with a clearly stated, materially different tactical plan, or acknowledge that no better plan is established; do not repeat the same losing sequence unchanged.
+
+At any Misty battle, inspect the fresh screen before every choice. Advance distinct dialogue and battle-result pages one at a time; unchanged coordinates during dialogue or battle are expected. Once a command menu appears, choose based on the actual party, HP, and opponent status. If the attempt reaches Starmie, compare live HP and available actions each turn; do not mechanically repeat a known losing sequence, switch to Pidgey as a presumed counter, or spend repeated turns on setup without a defensible stopping condition.
 
 If another loss occurs, verify recovery and party state, identify what the attempt established, and make one concrete readiness decision. Do not immediately re-enter unchanged, but do not spend turns indefinitely revisiting resolved locations or trying unverified tools.
 
 ### Verified gym route
 
-The gym entrance landing is `(4,13)`. A verified route proceeds north along the center lane to `(4,8)`, east to `(5,8)`, then north and around the pool; it continues east to `(7,5)`, north to `(7,3)`, and west along the upper passage. Misty is at `(4,2)`. She was reached from `(5,2)` by facing left and interacting.
+The gym entrance landing is `(4,13)`. A verified route proceeds north along the center lane to `(4,8)`, east to `(5,8)`, then north and around the pool; it continues east to `(7,5)`, north to `(7,3),` and west along the upper passage. Misty is at `(4,2)`. She was reached from `(5,2)` by facing left and interacting.
 
 Use this route only when the live map and current position support it. Verify every transition and landing. Do not revisit explored side pockets or circuits. For movement of 3+ tiles, use a verified runnable navigation skill; do not convert the route into a long series of manual one-tile calls.
 

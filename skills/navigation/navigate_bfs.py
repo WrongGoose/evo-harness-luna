@@ -1,69 +1,66 @@
 """BFS navigation
 
-Generic BFS navigation is unreliable on the recent Mt. Moon route: it selected steps away from the stated southern target and contributed to oscillation. Use only for a reachable target on the current local grid; verify each reported step and do not reuse unchanged after contradictory movement.
+One-step live-grid BFS navigator. Use explicit target coordinates when available; treats common wall and water glyphs as blocked, takes only the first path step, and verifies the resulting position. If blocked or the map cannot be interpreted, stop and replan rather than repeating the move.
 
-effectiveness: low
+effectiveness: medium
 """
-state = tools['get_game_state']()
-map_data = tools['get_map_data']()
-grid = map_data.get('grid', [])
-if not grid:
-    result = {'success': False, 'reason': 'No live grid available'}
+reasoning = str(args.get('reasoning', ''))
+target = args.get('target') or args.get('goal')
+if target is None and 'x' in args and 'y' in args:
+    target = [args['x'], args['y']]
+if target is None:
+    import re
+    pairs = re.findall(r'\[\s*(-?\d+)\s*,\s*(-?\d+)\s*\]|\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)', reasoning)
+    if pairs:
+        p = pairs[-1]
+        target = [int(p[0] or p[2]), int(p[1] or p[3])]
+if not isinstance(target, (list, tuple)) or len(target) < 2:
+    result = {'success': False, 'reason': 'Provide target=[x,y] or x and y'}
 else:
-    grid = [list(row) if isinstance(row, str) else list(row) for row in grid]
-    height = len(grid)
-    width = max((len(row) for row in grid), default=0)
-    pos = state.get('player_position', map_data.get('player'))
-    if isinstance(pos, dict):
-        pos = [pos.get('x'), pos.get('y')]
-    if not (isinstance(pos, (list, tuple)) and len(pos) >= 2):
-        result = {'success': False, 'reason': 'Could not determine player position', 'state': state}
+    goal = (int(target[0]), int(target[1]))
+    gs = tools['get_game_state']()
+    pos = gs.get('player_position')
+    md = tools['get_map_data']()
+    grid = md.get('grid')
+    if not isinstance(pos, (list, tuple)) or len(pos) < 2 or not isinstance(grid, list) or not grid or not all(isinstance(row, str) for row in grid):
+        result = {'success': False, 'reason': 'Live position or character grid unavailable; replan from fresh map data', 'position': pos, 'location': gs.get('location')}
     else:
         start = (int(pos[0]), int(pos[1]))
-        target = args.get('target')
-        if isinstance(target, dict):
-            target = [target.get('x'), target.get('y')]
-        if not (isinstance(target, (list, tuple)) and len(target) >= 2):
-            if args.get('x') is not None and args.get('y') is not None:
-                target = [args.get('x'), args.get('y')]
-            else:
-                match = re.search(r'target\s*[:=]?\s*\(?\s*(\d+)\s*,\s*(\d+)\s*\)?', str(args.get('reasoning', '')), re.I)
-                target = [int(match.group(1)), int(match.group(2))] if match else None
-        if target is None:
-            result = {'success': False, 'reason': 'Provide target=[x,y], x/y, or a target coordinate in reasoning'}
+        h = len(grid)
+        w = min(len(row) for row in grid)
+        blocked = set('#Xx~≈█▓░') | {'w'}
+        def walkable(x, y):
+            if y < 0 or y >= h or x < 0 or x >= len(grid[y]):
+                return False
+            return grid[y][x] not in blocked
+        if start == goal:
+            result = {'success': True, 'reason': 'Already at target', 'position': list(start), 'location': gs.get('location')}
+        elif not (0 <= start[1] < h and 0 <= start[0] < len(grid[start[1]]) and 0 <= goal[1] < h and 0 <= goal[0] < len(grid[goal[1]])):
+            result = {'success': False, 'reason': 'Coordinates do not align with the live grid; stop rather than guessing', 'position': list(start), 'target': list(goal), 'grid_dimensions': [w, h]}
         else:
-            goal = (int(target[0]), int(target[1]))
-            blocked = set(['#', 'X', 'x', '█', '▓', '~', ' '])
-            def walkable(x, y):
-                return 0 <= y < height and 0 <= x < len(grid[y]) and str(grid[y][x]) not in blocked
-            if not walkable(goal[0], goal[1]):
-                result = {'success': False, 'reason': 'Target is blocked or outside the current grid', 'position': list(start), 'target': list(goal)}
+            from collections import deque
+            q = deque([start])
+            prev = {start: None}
+            while q and goal not in prev:
+                x, y = q.popleft()
+                for nx, ny in ((x, y-1), (x+1, y), (x, y+1), (x-1, y)):
+                    nxt = (nx, ny)
+                    if nxt not in prev and (nxt == goal or walkable(nx, ny)):
+                        prev[nxt] = (x, y)
+                        q.append(nxt)
+            if goal not in prev:
+                result = {'success': False, 'reason': 'No route found on the current grid; inspect map and replan', 'position': list(start), 'target': list(goal), 'location': gs.get('location')}
             else:
-                from collections import deque
-                queue = deque([start])
-                parent = {start: None}
-                direction = {(0, -1): 'UP', (0, 1): 'DOWN', (-1, 0): 'LEFT', (1, 0): 'RIGHT'}
-                while queue and goal not in parent:
-                    x, y = queue.popleft()
-                    for dx, dy in [(0, -1), (0, 1), (-1, 0), (1, 0)]:
-                        nxt = (x + dx, y + dy)
-                        if nxt not in parent and walkable(nxt[0], nxt[1]):
-                            parent[nxt] = ((x, y), direction[(dx, dy)])
-                            queue.append(nxt)
-                if goal not in parent:
-                    result = {'success': False, 'reason': 'No path found on current grid', 'position': list(start), 'target': list(goal)}
-                elif start == goal:
-                    result = {'success': True, 'reason': 'Already at target', 'position': list(start), 'target': list(goal)}
+                cur = goal
+                while prev[cur] != start:
+                    cur = prev[cur]
+                dx, dy = cur[0] - start[0], cur[1] - start[1]
+                button = 'UP' if dy == -1 else 'RIGHT' if dx == 1 else 'DOWN' if dy == 1 else 'LEFT'
+                tools['press_buttons'](buttons=[button], reasoning='Take one live-grid BFS step and verify the actual position before replanning.')
+                after = tools['get_game_state']()
+                newpos = after.get('player_position')
+                expected = list(cur)
+                if after.get('location') != gs.get('location') or not isinstance(newpos, (list, tuple)) or tuple(map(int, newpos[:2])) != cur:
+                    result = {'success': False, 'reason': 'Planned step did not reach its expected tile; re-read the map and replan', 'planned_step': expected, 'position': newpos, 'location': after.get('location'), 'target': list(goal)}
                 else:
-                    node = goal
-                    while parent[node][0] != start:
-                        node = parent[node][0]
-                    button = parent[node][1]
-                    old_location = state.get('location')
-                    tools['press_buttons'](buttons=[button], reasoning='Take one BFS-planned step on the current live grid; replan after checking the resulting state.')
-                    fresh = tools['get_game_state']()
-                    new_pos = fresh.get('player_position')
-                    if isinstance(new_pos, dict):
-                        new_pos = [new_pos.get('x'), new_pos.get('y')]
-                    moved = fresh.get('location') != old_location or new_pos != list(start)
-                    result = {'success': bool(moved), 'reason': 'One verified step completed; call again to replan' if moved else 'Position unchanged after planned step', 'planned_step': list(node), 'button': button, 'position': new_pos, 'location': fresh.get('location'), 'target': list(goal)}
+                    result = {'success': True, 'reason': 'One verified step completed; call again to replan', 'planned_step': expected, 'button': button, 'position': newpos, 'location': after.get('location'), 'target': list(goal)}

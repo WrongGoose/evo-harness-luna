@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the specified destination by verifying each local movement and transition; recover safely if a move or skill call fails.
+Reach the specified verified destination using live map evidence, checking progress and replanning immediately after any blocked or ambiguous move.
 
 ## Returns when
 
-Return when the destination or its interaction tile is reached, a map transition changes the task, or verified movement cannot make safe progress.
+Signal completion when fresh game state confirms arrival at the destination or transition, or when refreshed map evidence establishes that no verified route is available.
 
 ## Instructions
 
-Navigate using the current map, confirmed coordinates, and supported movement tools. Before each step, verify the current location and that the intended adjacent tile is visibly traversable or a confirmed transition. Move one tile at a time where uncertainty exists, then check the resulting location and coordinates before planning the next step. Treat unchanged coordinates as an unconfirmed move: inspect fresh state and map data, then diagnose blocking, incorrect direction, or a failed input instead of claiming progress or repeating a long route. Use an existing skill only when it is actually available to run; if run_skill reports that a skill is not found, stop invoking that skill and continue with direct supported tools or report the blocker. Do not infer a warp landing without observing it.
+Navigate using verified live state, not stale coordinates or assumed routes. Before planning, use get_game_state and get_map_data as needed to establish the current location, coordinates, and nearby passable tiles. Use run_skill for the existing navigator when appropriate, but verify its reported movement against fresh game state before issuing another step; tool output and trajectory state may lag or disagree. If a planned move leaves the player in place, treat that edge as blocked: do not retry it unchanged. Refresh map data, choose a different passable route or waypoint, and report an inability to proceed if no route is verified. Avoid narrating or repeating a one-step plan when a looping navigation task can safely continue toward the destination; stop at the destination, a transition, an encounter, or a genuine navigation blocker.
