@@ -1,8 +1,8 @@
 """Verified Short Overworld Movement
 
-Use short overworld movements along confirmed walkable tiles, then verify the resulting position and replan from fresh state. This approach supported sustained progress through Mt. Moon.
+Use for short overworld movement when each step can be checked against the live preview. Verify the resulting position after every move; do not assume a marked ledge tile is enterable or repeat a blocked move without new evidence.
 
-effectiveness: high
+effectiveness: medium
 """
 direction = str(args.get('direction', 'UP')).upper()
 if direction not in {'UP', 'DOWN', 'LEFT', 'RIGHT'}:

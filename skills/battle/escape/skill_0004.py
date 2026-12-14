@@ -1,11 +1,25 @@
 """Escape Wild Battle and Resume Route
 
-Escape an optional wild battle by advancing to the command menu, selecting RUN, and dismissing the escape message. Verify that control has returned to the overworld before resuming navigation.
+Escape an optional wild encounter, advance through the battle introduction and command menu to RUN, dismiss the success message, and verify overworld control before resuming the route.
 
 effectiveness: high
 """
-steps = [('A', 'Advance the wild encounter introduction to the command menu.'), ('DOWN', 'Move the command cursor from FIGHT to ITEM.'), ('RIGHT', 'Move from ITEM to RUN.'), ('A', 'Select RUN and attempt to escape.'), ('A', 'Dismiss the successful escape message and resume overworld control.')]
-results = []
-for button, reasoning in steps:
-    results.append(tools['press_buttons'](buttons=[button], reasoning=reasoning))
-result = {'sequence': [button for button, _ in steps], 'actions': results, 'final_state': tools['get_game_state']()}
+sequence = [
+    (['A'], 'Acknowledge the wild encounter and open the battle command menu.'),
+    (['DOWN'], 'Move the command cursor from FIGHT to ITEM.'),
+    (['RIGHT'], 'Move the command cursor from ITEM to RUN.'),
+    (['A'], 'Select RUN and attempt to escape the wild battle.'),
+    (['A'], 'Dismiss the escape result message and return to the overworld.'),
+]
+observations = []
+for buttons, reasoning in sequence:
+    action_result = tools['press_buttons'](buttons=buttons, reasoning=reasoning)
+    state = tools['get_game_state']()
+    observations.append({
+        'buttons': buttons,
+        'action_result': action_result,
+        'location': state.get('location'),
+        'player_position': state.get('player_position'),
+        'state_text': state.get('state_text'),
+    })
+result = {'sequence': observations}

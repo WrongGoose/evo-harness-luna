@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Identify and verify the next objective-relevant dungeon or route transition from the player's current position, avoiding speculative boundary and ledge probing.
+Find and verify a route through the current dungeon toward the active objective, prioritizing unexplored reachable frontiers and avoiding repeated tests of known edges or unreachable warp targets.
 
 ## Returns when
 
-Return after verifying the relevant transition, determining the player is already beyond it, or establishing that no safe objective-relevant transition is identifiable from current data.
+Return when the objective is reached, all reachable frontiers and relevant transitions are exhausted, or progress requires a strategic decision outside dungeon exploration.
 
 ## Instructions
 
-Explore dungeon frontiers and transitions only when they are relevant to the live objective. Use current map data and confirmed connector information to distinguish a cave entrance, a cave exit, and an unrelated route boundary. On an overworld route, first identify the actual known transitions and plan toward the relevant one; do not spend many turns tracing a corridor or probing a series of similar ledges without evidence that they lead to a connector. Treat directional ledges as one-way edges, record failed directions, and replan after a blocked move. Verify every map transition from fresh game state before claiming the frontier was crossed. If already outside the dungeon, determine whether returning to it is necessary rather than assuming the objective requires re-entry.
+Explore dungeons by tracking confirmed walkable tiles, tested edges, dead ends, and transitions as a local graph. Prefer reaching an untested junction or transition over revisiting known corridors. Before routing to a candidate warp, verify it is reachable in the current map component; if it is not, do not retry the same target or classify that as a tool failure. Instead, identify an unexplored reachable frontier or a transition that may lead to another component. After crossing any transition, verify the destination map and landing coordinates, then update the route graph. Treat encounters and menus as mode changes: resolve them or delegate appropriately before resuming navigation. Avoid claiming an exit or route is confirmed until the game state verifies it.

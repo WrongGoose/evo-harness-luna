@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from the latest tool failure or stagnation using fresh state, avoiding unavailable IDs, repeated blocked moves, and position loops.
+Recover from genuine tool failures or repeated overworld stagnation while distinguishing them from normal battle, dialogue, and menu interactions.
 
 ## Returns when
 
-Return once a valid alternative action or subagent is selected, progress resumes, or the available tools cannot safely advance the objective.
+Return once the correct game mode is restored and a verified next action is available, or when recovery requires a strategic decision.
 
 ## Instructions
 
-Recover from tool failures and stagnation without repeating failed calls or movement loops. Treat a 'skill not found' response as evidence that the requested ID is unavailable: do not retry that ID, invent a renamed ID, or assume a process_skill entry is callable through run_skill. Only call run_skill with an ID explicitly confirmed as available for that tool; otherwise use the registered subagent mechanism or ordinary tools. After any tool failure or unchanged position, fetch fresh state, check whether the action actually executed, and revise the plan. Track recent positions and directed moves so oscillations and repeated blocked edges are recognized. After two failed or non-progressing attempts on a route, stop local probing and invoke objective reconciliation or verified navigation with the current evidence.
+Diagnose failures using the active game mode and expected effect of the last input. Unchanged overworld coordinates can indicate a blocked move, but unchanged coordinates during battle, dialogue, or menus are normal and must not be labeled movement failures. In those modes, inspect the screen and advance or operate the relevant interface instead of triggering movement recovery. For actual repeated overworld stagnation, compare the attempted edge with the live map, mark blocked edges, and select a different reachable action. Treat an explicitly unreachable pathfinding target as a route-planning result, not a tool failure; do not retry it without new map evidence.

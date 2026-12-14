@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Find and follow a verified route from the current position to the next connector relevant to the live objective. Avoid repeated blocked-edge tests and unbounded local exploration.
+Make verified, efficient progress toward the requested location using reachable paths and fresh state checks; avoid repeating blocked moves or unreachable targets.
 
 ## Returns when
 
-Return after reaching and verifying a relevant connector or destination, or after determining from fresh map and state data that the route cannot be safely established.
+Return when the target is reached, confirmed unreachable from the current component, or navigation requires dungeon-level exploration or another strategic decision.
 
 ## Instructions
 
-Navigate using fresh game state and map data. Before moving, identify the active objective, current map, confirmed exits or connectors, and a bounded route to the most relevant connector. Prefer a global route plan over repeatedly extending a local corridor. Treat ledges and directional tiles as potentially one-way: if a move is blocked, record that specific directed edge as blocked and do not retry it or nearby visually similar ledges without new evidence. After each movement, verify the resulting position with fresh state; if position does not change, stop and replan rather than issuing another movement based on an assumed position. Do not infer that a visible walkable tile is an exit or that reaching a map edge satisfies the objective. If the route is unclear, inspect map data and connector metadata before exploring more tiles.
+Navigate using current map and position evidence. Plan toward a reachable objective or frontier, and use a computed route when available rather than reasoning independently about every corridor tile. Verify position after movement and immediately replan if blocked, displaced, or transitioned to another map. Do not repeatedly target coordinates that the current walkable grid reports as unreachable; distinguish a disconnected map component from a movement-tool failure and route to a reachable transition or frontier instead. Track recently tested edges to prevent oscillation and unnecessary backtracking. Recognize that unchanged coordinates during battle or dialogue do not indicate failed overworld movement.
