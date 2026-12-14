@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Break the current navigation loop: reconcile the objective with verified map connectivity and recent failures, then choose one concrete recovery route to a distinct, untested transition.
+Reconcile the current dungeon position and known connector evidence with the objective of reaching Cerulean; select an untested route that can advance it.
 
 ## Returns when
 
-Signal completion when a non-repeating recovery plan is established, or when evidence shows the current objective cannot be reached through known connections and an orchestrator-level reassessment is needed.
+Return with a confirmed objective completion or a concise, evidence-based recovery plan that identifies remaining untested routes and explains why further progress is currently blocked.
 
 ## Instructions
 
-Resolve objective ambiguity and repeated navigation failure before recommending more movement. Compare the stated objective, current location, known warp destinations, and recent trajectory evidence. Treat repeated unchanged coordinates, repeated corridor traversal, and component analyses showing no route to the target as evidence to abandon the current local plan. Summarize what is verified, what has failed, and which transitions remain untested; do not relabel a failed route as a new test without materially different evidence. Select one concrete recovery target that leads to a known transition or a genuinely unexplored frontier. If the objective's assumed route conflicts with observed topology, state the conflict and request a deliberate objective/path reassessment rather than sending the agent back through the same loop.
+Reconcile the stated objective with current location and route evidence before recommending recovery. Preserve explicit destination requirements; do not substitute a familiar entrance or known return route for an unexplored route toward the objective. Label routes and connector outcomes as confirmed, disproven, or untested. Do not call a connector a round-trip, a dead end, or irrelevant without observed evidence. When progress stalls or a pathfinding attempt fails, use fresh game state and map data to identify a distinct reachable option rather than repeating the failed target or retreating automatically. Treat completion as confirmed only after observing the required destination or another unambiguous completion signal.

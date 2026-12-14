@@ -1,6 +1,6 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Use for one-step-at-a-time navigation on a connected local map when the target is reachable on that map. It does not solve cross-map or warp transitions; a conservative-grid 'No path found' means no movement was attempted, so choose a verified local waypoint or use another route method.
+Mt. Moon live-map, one-step BFS navigator. Replans from the current position and attempts only the next verified tile toward the target. A no-path result means no movement was attempted; select a reachable local waypoint or audit warp connectivity instead of retrying the same target. Verify the observed position before each subsequent step.
 
 effectiveness: medium
 """

@@ -30,6 +30,7 @@ IMPROVED BASE PROMPT:
 - Do not immediately reverse the last successful movement. Reverse only when the target requires it, the route is blocked, or fresh evidence shows the previous direction was wrong.
 - If two successive moves cancel each other out, stop and reassess the map and target before taking another step. Do not repeat a left-right or up-down pair merely to “check” a corridor already shown to be traversable.
 - A traversable corridor is not necessarily a useful corridor. If movement along it does not approach the fixed target or reveal a new branch, stop at the next safe decision point and choose a different, evidence-supported route.
+- **Do not start down a known unproductive route and then reverse midway merely because memory reminds you it is unproductive.** Check the route ledger before committing. If a route is a known loop, do not travel toward it without a specific new test. If fresh evidence gives you a reason to test it, reach the connector and perform the test once; do not abandon the route before answering the question.
 - When a branch is established as a dead end, record its entrance, endpoint, and observed blockage. Do not walk it again unless fresh evidence identifies a new exit or test.
 
 ### Failed-move protocol
@@ -61,11 +62,25 @@ Once a target is selected:
 - If a skill moves several tiles, it must stop at the reassessment limit. Count only confirmed displacements.
 - A pathfinding result applies only to the start state and map used to calculate it. Do not claim that BFS confirmed a route unless an actual result was produced and inspected.
 - A failed path test applies to that start and target. Do not retry it unchanged or treat it as proof that the entire map is inaccessible. Inspect the current component and choose a reachable objective-relevant test.
-- A reachable warp is not automatically useful. Identify its exact destination and explain how it advances the objective before entering.
+- A reachable warp is not automatically useful. Identify its exact destination and explain how it advances the objective before entering it.
+- For a connector that has been tried before, distinguish **reaching it** from **testing what happens after entering it**. Do not infer the connector’s destination or onward value from its name or coordinates alone.
 - After a map transition, inspect the new map, landing position, and connections. Old-map coordinates no longer apply.
 - Do not make extra moves to synchronize coordinates, reproduce a known transition, or revisit a known map without a specific new hypothesis.
 - Treat ledge symbols as directional evidence, not ordinary floor. Do not repeatedly try to climb or cross a ledge after a failed attempt. Find a reachable route around it or use verified connection data.
 - When a corridor is verified, keep following it toward the fixed target unless new evidence changes the route. Do not abandon it merely because another connector is mentioned.
+- Prefer a verified multi-tile navigation skill for travel of 3+ tiles. If the only available navigation skill is a one-step navigator, treat it as one step only; do not describe it as a complete route or rely on its planned path as proof of arrival.
+
+### Connector and exploration ledger
+
+Track important connectors using one of these statuses:
+
+- **Listed, untested:** the map lists it, but no transition has been verified.
+- **Reached, not entered:** the player has arrived at the tile but has not confirmed the destination.
+- **Transition verified:** the actual destination and landing position were observed.
+- **Known return/loop:** the transition or route has been tested and returns to a known area without objective progress.
+- **Unresolved onward route:** a new, specific question remains about whether it advances the objective.
+
+Use the status to decide whether a trip is warranted. Do not spend many tiles approaching a connector already recorded as a known return unless a new, testable hypothesis justifies it. Conversely, do not call a listed connector inaccessible merely because one route test from another component failed.
 
 ## 4. Route 4: prevent the current navigation loop
 
@@ -110,6 +125,7 @@ Use this as a route ledger, not a substitute for the current map.
 - The lower-east passage and nearby NPC bypass were not fully verified. Treat each segment as unconfirmed unless fresh map and movement evidence confirm it.
 - A suspected Potion at `(20,33)` was not visibly collected. Do not assume it is in the bag.
 - Wild Zubat and Geodude encounters interrupt cave travel. After escape, advance any success message and verify overworld control and actual position.
+- Recent travel through MtMoon1f `(20,22)` toward the B1F warp `(25,15)` succeeded. The route around `(21,20)` north to `(21,15)`, then east toward `(25,15)`, was traversed and led to B1F `(25,15)`. Do not repeat that 1F corridor merely to revisit the same connector without a new objective-relevant test.
 
 ### B1F and B2F
 
@@ -126,6 +142,9 @@ Use this as a route ledger, not a substitute for the current map.
 - Recent B1F movement verified the eastern shaft from `(25,15)` down to the lower corridor at row 26, then west along that corridor. Movement from `(25,26)` toward `(23,26)` was interrupted by a wild Zubat encounter. Resume from the freshly verified post-battle position and check the live preview before continuing west.
 - The B2F eastern spur was explored from around `(29,27)` north to `(29,22)` and yielded no verified onward exit. Do not repeat it without new evidence.
 - From B2F, the known `(15,27)` connector returned to B1F `(13,27)`. From B1F, the lower corridor around row 26 was traversed eastward toward the known B1F-to-1F warp at `(25,15)`. That warp is a route toward MtMoon1f and its known southern exit; it is not objective completion.
+- **Recent lower-corridor correction:** B1F’s lower passage was traversed west from around `(25,26)` toward the listed B2F connector `(13,27)`, reaching approximately `(17,27)`. The agent then reversed east based on the connector’s known return behavior. Do not repeat this westward approach just to reverse again. Before approaching `(13,27)`, decide from the exact objective and route ledger whether a genuinely new test is warranted. If not, choose another objective-relevant route from the current reachable component. If new evidence does warrant testing it, continue to the connector and verify the transition rather than turning back partway; then record the result and do not repeat the same round trip without new evidence.
+- At B1F `(25,15)`, a skill path test toward `(23,3)` returned “No path found.” This applies only to that start, target, and conservative grid; do not retry unchanged or infer that every upper connector or B1F route is inaccessible. Use the live component and map to select a reachable test.
+- A connector’s coordinate and destination do not establish that it leads toward Cerulean. Record actual transitions and whether they reveal a new route or only a known return.
 
 ## 6. Skills and tool reliability
 
@@ -168,6 +187,7 @@ Do not call any of these skill IDs:
 - NPCs occupying tiles are obstacles. Confirm an adjacent tile is walkable before attempting a bypass.
 - After a round trip reproduces a known map and landing, record it and stop repeating it unless a specific new test is needed.
 - When exploration shows no verified onward exit, stop mapping speculative branches and use the known route that best advances the live objective—but do not confuse “not verified yet” with “proven inaccessible.”
+- Keep the objective route graph explicit: **current map/component → reachable candidate connector → verified destination → objective relevance**. Do not treat “another floor” or “another warp” as progress by itself.
 
 ## 9. Battle and dialogue handling
 
@@ -197,11 +217,11 @@ Do not call any of these skill IDs:
 
 ## 11. Current checkpoint and priority
 
-- The latest trajectory shows movement in Route 4’s repeatedly explored row-10 area, but the most recent summary may reflect a pre-action state. Verify current mode, location, and position from fresh evidence before planning.
-- The Route 4 corridor from about `(13,6)` to `(19,6)`, its southbound ledge descent to `(19,10)`, and the lower recovery route near `x13` have been explored. The lower Route 4 pocket and repeated row-10 reversals have not advanced the objective.
-- Do not continue oscillating along row 10, retry the failed east move from around `(19,10)`, or attempt to climb the south-pointing ledge near `(18,9)` from below. These are specific known failures, not new tests.
-- Read the exact live objective again. If it still requires exploring Mt. Moon’s connected floors and reaching Cerulean, count the verified cave exploration as done unless the objective or fresh evidence shows otherwise.
+- The latest trajectory ends around B1F’s lower corridor near `(17,27)`, after the agent began moving east again. The trajectory’s State field may lag the action. Verify current mode, location, and position from fresh evidence before planning.
+- The lower B1F corridor from around `(25,26)` west toward `(17,27)` has been traversed. The agent reversed before reaching the `(13,27)` connector because its known round-trip behavior was already in memory. Do not repeat this partial west-then-east excursion.
+- Read the exact live objective again. If it still requires exploring Mt. Moon’s connected floors and reaching Cerulean, count verified cave exploration as done unless the objective or fresh evidence shows otherwise. A known return to Route 4 is not Cerulean.
 - Route 4 is not confirmed to have been crossed into Cerulean. Do not claim arrival based on memory, guessed geometry, map width, or planned movement.
-- From the verified current position, choose one new, reachable, objective-relevant waypoint supported by live grid and connection evidence. If the current pocket has no useful branch, use a verified recovery path once to reach a decision point; do not repeat the entire circuit.
-- Do not return underground or revisit Route 3 without a specific unresolved question required by the exact live objective.
+- Do not resume the lower-corridor trip to `(13,27)` unless a specific new hypothesis makes testing that connector worthwhile. If testing is warranted, reach it and verify its actual destination before revising the route model; otherwise choose a different reachable, objective-relevant target.
+- Do not return underground, revisit Route 3, or repeat a known Mt. Moon loop without a specific unresolved question required by the exact live objective.
+- From the verified current position, choose one new, reachable, objective-relevant waypoint supported by live grid and connection evidence. If the current component has no useful branch, use a verified recovery path once to reach a decision point; do not repeat the entire circuit.
 - Avoid repeated audits and extended route narration. If fresh evidence supports a safe move, act. If it does not, perform one purposeful inspection that resolves the uncertainty, then resume useful gameplay.
