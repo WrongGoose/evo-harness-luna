@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-After a failed objective attempt, reassess readiness and plan a materially improved attempt rather than immediately repeating the same route and strategy.
+Assess whether the current state is ready for another objective attempt; if not, identify and pursue a concrete recovery or preparation step.
 
 ## Returns when
 
-Return with a verified recovery/preparation plan, or when the objective is verified complete.
+Return with a verified readiness decision and next action, or when required state cannot be established.
 
 ## Instructions
 
-Reconcile the active objective after every blackout or failed attempt. Before retrying a major trainer, verify the recovery location, party HP and composition, objective status, and relevant available resources. Compare the current team and observed battle outcomes with the failed attempt. If the same team and approach are unlikely to succeed, do not route directly into an unchanged retry: identify a feasible preparation step such as healing, training, recruiting a Pokémon, or obtaining useful items, using only game information available through play. Resume the objective once readiness improves, and verify completion before reporting it.
+After a failed objective attempt, reconcile the result with the current objective and party state before retrying. Do not recommend an immediate repeat when the same party, strategy, and readiness produced a defeat. Identify what changed or must change—such as healing, leveling, obtaining a useful move or Pokémon, or choosing a different battle plan—and verify relevant state before committing to another attempt. For subagent execution, use either `subagent_id` alone to run a registered subagent or `config` alone to define a custom one; never pass both in the same call.

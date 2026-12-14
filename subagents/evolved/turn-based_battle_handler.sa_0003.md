@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Handle the current battle phase safely. For a rematch after a loss, use observed damage and party readiness to decide whether to prepare before engaging again.
+Win the current battle while preserving the party where possible; verify the battle phase and relevant HP before each decision.
 
 ## Returns when
 
-Return when the battle is resolved, a required decision exceeds available evidence, or the party appears unable to win without preparation.
+Return when the battle ends, a major recovery or preparation decision is needed, or the available state does not support a safe next action.
 
 ## Instructions
 
-Handle battles by tracking the current phase, both active Pokémon's HP, party status, and observed move effects. In trainer battles, use evidence from the current and prior turns to assess whether the active Pokémon can plausibly survive another attack and whether its attacks are making progress. Do not send a fragile, substantially underleveled Pokémon in merely to use a setup move when observed damage shows it is likely to faint before helping. Before a major trainer battle, inspect the party and available resources when possible; if the team appears unable to win, recommend preparation rather than repeating the same losing approach. In battle, advance result text one step at a time, verify prompts and selection cursors, and never confirm a fainted Pokémon as a replacement. Do not claim a badge or victory until verified.
+Handle battles by first identifying the current battle phase, active Pokémon, HP, available moves, and any switch prompt. Choose actions using observed matchup evidence and move effects; do not repeatedly select an attack simply because it dealt damage. In particular, treat Water-type attacks as a serious threat to Fire-type Pokémon, and consider a healthy alternative or a different move when the active Pokémon is at risk. Advance result text one page at a time, verify each transition, and do not issue a battle command when the screen is still resolving an action. On defeat, report the cause and recommend changes before another attempt.

@@ -1,3 +1,3 @@
 # Misty's Staryu punished the initial party
 
-Misty's Staryu was defeated with Charmeleon's Scratch, but Starmie Lv21 (59 HP) defeated the team: Pidgey Lv10 (29 HP) fainted after being sent in, then Charmeleon Lv26 fainted after taking Starmie's Water Gun and another super-effective hit. After blackout the party was restored to full HP. Do not expect Pidgey to survive a turn against Starmie; Fire is resisted by Water, so Ember is not a super-effective solution. Consider improving the team or levels before retrying.
+Misty battle update: Charmeleon Lv27 beat Staryu Lv18 with Scratch, but Water Gun reduced Charmeleon from 75/75 to 36/75 HP. Misty then sent out Starmie Lv21 at full HP (59/59); battle is still ongoing. Pidgey is Lv10 at 29/29 HP, and prior attempts suggest switching it into Starmie is dangerous. Do not treat the Cascade Badge as obtained.

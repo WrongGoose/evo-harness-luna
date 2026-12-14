@@ -7,7 +7,7 @@ Model: `gpt-6-luna`
 | | |
 |---|---|
 | `policy.md` | the policy the player is following now, as it last rewrote it |
-| `skills/` | code it wrote to do things in the game (104) |
+| `skills/` | code it wrote to do things in the game (106) |
 | `subagents/` | helpers it defined for itself (8) |
 | `memory/` | what it decided was worth remembering (144) |
 | `milestones.md` | how far it has got (15 reached) |
