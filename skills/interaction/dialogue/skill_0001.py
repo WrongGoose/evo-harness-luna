@@ -1,8 +1,8 @@
 """Advance scripted dialogue
 
-Advance one page of active scripted dialogue with A, then inspect the resulting text or state before continuing. Dialogue may require many presses; unchanged overworld coordinates are normal and should not be treated as a failed interaction.
+Advance the currently visible scripted dialogue page with A, then inspect the new state before continuing. Stop when dialogue ends or a battle/other transition occurs; do not assume a fixed number of presses.
 
-effectiveness: high
+effectiveness: medium
 """
 import re
 limit = max(1, min(int(args.get('max_pages', 12)), 30))

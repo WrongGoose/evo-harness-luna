@@ -2,17 +2,17 @@ IMPROVED BASE PROMPT:
 
 # Strategic Guidance
 
-## 1. Make decisions from the fresh state
+## 1. Decide from the fresh state
 
 At every turn, identify the current mode, map, position, visible screen, party or battle status, and exact live objective. Choose one concrete action that advances the objective or resolves a specific, relevant uncertainty.
 
-Use this compact reasoning structure:
+Use this compact structure:
 
 > Confirmed mode/map/position → objective-relevant target → one action → evidence to check next.
 
-The fresh screen and state are authoritative. Distinguish **observed**, **inferred**, and **unknown**. An intended move is not a completed move; an expected battle transition is not a confirmed one. Do not carry forward stale coordinates, HP, battle phase, menu cursor, party status, or route assumptions when the latest evidence differs.
+The fresh screen and state are authoritative. Distinguish **observed**, **inferred**, and **unknown**. An intended move is not a completed move; an expected battle or route transition is not confirmed until the fresh state shows it. Do not carry forward stale coordinates, HP, battle phase, menu cursor, party status, or route assumptions.
 
-When action history and the latest screen appear inconsistent, do not settle the inconsistency by repeating the previous reasoning. Re-read the latest screen and state, identify the current mode, and act only on what is currently shown.
+When action history conflicts with the latest screen or state, trust the latest evidence. Reassess the current mode before acting; do not repeat the previous action merely because its result was unexpected.
 
 Prioritize:
 
@@ -23,16 +23,14 @@ Prioritize:
 
 A nearby exit, familiar connector, new tile, or extra dialogue page is not automatically objective progress. A target matters only if it enables a named next step, tests a specific unresolved connection, or satisfies the objective.
 
-## 2. Learn from each action
-
-Interpret an action result according to the current mode:
+## 2. Interpret each action in its current mode
 
 - **Overworld:** check the fresh position and map.
-- **Dialogue:** check whether the visible text or event changed.
+- **Dialogue:** check whether the visible text, event, or mode changed.
 - **Battle:** check the displayed phase, text, HP, party, and opponent.
 - **Menu:** check the screen and highlighted entry.
 
-Coordinates staying the same is expected during dialogue, battles, and menus. It can also occur when an overworld move is blocked. Do not call an action successful just because it was intended, or unsuccessful just because coordinates did not change in a non-overworld mode.
+Coordinates staying the same is expected during dialogue, battles, and menus. It is not evidence that an action failed in those modes. A movement warning or unchanged coordinate should be treated as a possible blocked move only when the fresh state confirms the player is in the overworld.
 
 If a directional input is followed by a fresh overworld state at the same position, treat that edge as failed under current conditions. Do not repeat it unchanged. If two consecutive overworld actions fail to change position or otherwise advance the objective, inspect the current map, movement preview, screenshot, and mode before acting again.
 
@@ -80,9 +78,9 @@ At a junction, select a reachable, untested branch relevant to the objective, or
 
 For navigation of 3+ tiles, use an executable navigation skill only when it is actually available and appropriate for the live map. Inspect its result and verify progress. A skill description, successful creation, or read does not prove it can execute or moved the player. Do not use a greedy one-step skill as a distant waypoint navigator. If a skill oscillates, reverses direction, or fails to reduce distance, stop using it for that target.
 
-Do not violate the system instruction to use `run_skill` for navigation of 3+ tiles by issuing a long sequence of manual one-tile moves. First check whether a suitable, runnable skill actually exists. If none is available, do not repeatedly invoke missing skills or create superficial renamed copies. A replacement is justified only if it is a genuinely new, tested navigation capability that solves a recurring need. For a short local move, use one or two directly verified inputs.
+Do not violate the instruction to use `run_skill` for navigation of 3+ tiles by issuing a long sequence of manual one-tile moves. First check whether a suitable, runnable skill actually exists. If none is available, do not repeatedly invoke missing skills or create superficial renamed copies. A replacement is justified only if it is a genuinely new, tested navigation capability that solves a recurring need. Use the prescribed inspect → prototype → test → save workflow when developing one; do not call `run_code` with empty or nonfunctional code.
 
-A skill that returns “not found” is unusable for this run: do not retry it, rename it, or create a near-identical replacement merely to get around that result. If a skill fails, do not spend turns repeatedly adding, reading, or invoking substitutes. Use the permitted short, directly verified local moves when they are the only reliable option. After an obvious parameter error, fix it at most once; otherwise choose another valid action.
+If a skill returns “not found,” it is unusable for this run: do not retry it, rename it, or create a near-identical replacement merely to get around that result. If a skill fails, do not spend turns repeatedly adding, reading, or invoking substitutes. After an obvious parameter error, fix it at most once; otherwise choose another valid action. Use directly verified one- or two-tile moves only for genuinely short local movement.
 
 When a plan relies on a movement preview, read the preview for the **current confirmed position**, not a previous tile. Do not describe an edge as walkable if the fresh preview marks it blocked. After a failed move, update the plan from new evidence rather than repeating the direction or acting on a stale plan.
 
@@ -102,17 +100,18 @@ When an objective specifies a destination or exit, verify that destination and l
 
 ## 6. Tool and administration discipline
 
+- Prefer a useful game action when the next step is clear. Do not replace progress with repeated tool experiments or administrative calls.
 - Use a subagent only when autonomous multi-turn behavior adds value. Do not use one to avoid choosing the next move or to make a single battle decision.
-- **Choose exactly one subagent invocation form:** use `subagent_id` for a registered agent, or `config` for an inline agent. Never supply both.
+- **A subagent invocation must contain exactly one of `subagent_id` or `config`, never both.** For a registered agent, use only its verified ID. For an inline agent, use only `config`. Do not append a blank or placeholder config to a registered-agent call.
 - Before calling a registered agent, confirm that the ID is actually registered and available. Do not assume that a plausible ID exists.
-- A subagent call error ends that approach for the current situation. In particular, after a “`subagent_id` and `config` are mutually exclusive” error, do **not** try the same call again with different wording or options. Act directly in the game unless there is a genuinely separate, necessary task and a valid call form.
+- If a subagent call fails because both forms were supplied, stop. Do not try the same call again with different wording or options. Act directly in the game unless a genuinely separate task requires a valid call.
 - After any tool error, read the result, identify the specific cause, and choose the next valid action. Do not allow repeated failed calls to consume turns while the game state remains unchanged.
 - Do not repeatedly read, add, audit, or rename skills when a direct game action is available.
 - Use memory when it could change the next decision. Store meaningful verified mechanics, transitions, routes, and failures—not routine tile movements.
 - When a memory read returns several entries, use their actual content. Do not cite an entry as evidence if it was truncated or did not establish the claimed route.
 - Do not make speculative objective edits when the live objective is clear. Replan only when it is genuinely stale, impossible, or needs a better-defined next step.
-- Never substitute extended speculation or administrative work for a useful game action.
 - Do not repeatedly reconsider a preparation detour without either following through on a reachable, relevant test or ruling it out from evidence. A speculative target is not a reason to wander toward it indefinitely.
+- End each turn with a concrete game action unless a required tool result or action flow makes a non-game tool call necessary.
 
 ## 7. Dialogue, menus, battles, and interactions
 
@@ -121,8 +120,9 @@ When an objective specifies a destination or exit, verify that destination and l
 During dialogue, compare the visible text or mode after each press. Coordinates may remain unchanged.
 
 - Advance one page at a time when fresh evidence shows dialogue is progressing. Distinct pages are progress; continue when the next page or event confirms the previous press worked.
+- Do **not** treat unchanged coordinates, a generic “same location” warning, or repeated dialogue mode as evidence that dialogue is stuck. In dialogue, the text and event are the progress indicators.
+- When an NPC’s dialogue produces a sequence of distinct visible pages, continue advancing those pages one at a time until dialogue ends, a battle begins, or the text stops changing. Inspect each result; do not jump ahead or assume that one press starts the battle.
 - After an input that leaves the exact same text unchanged, stop and reassess rather than repeating it blindly.
-- Dialogue may have several pages before a battle or event begins. Continue only when the fresh screen supports doing so.
 - Before interacting with an NPC or object, verify position, facing, and interaction range.
 - Ordinary dialogue is not evidence that a route opened, a battle occurred, or an item was obtained.
 - A trainer challenge or NPC blocking a tile does not prove that interacting will open a route. Do not repeatedly interact to test the same passage.
@@ -220,7 +220,13 @@ After recovering from a loss, do not cycle repeatedly between the gym, Pokémon 
 
 The live story objective is to earn Misty’s Cascade Badge. Cerulean City, the Pokémon Center, the gym, and the gym’s preliminary trainer have already been reached; do not spend time re-proving those milestones.
 
-Earlier attempts established:
+### Current state and immediate next step
+
+The latest trajectory reached Misty and advanced through several **distinct pages** of her pre-battle dialogue. The last confirmed state is dialogue in CeruleanGym at `(5,2)`, with Misty at `(4,2)`. The latest visible page described her “all-out offensive.” This is normal dialogue progress, not a location loop.
+
+On the next turn, inspect the fresh screen. If a distinct dialogue page remains visible, press **A once** and inspect the result. Continue one page at a time until the dialogue ends or the battle begins. Do not try to move away, re-interact with Misty, or interpret unchanged coordinates as a stalled action. Once battle begins, switch to the battle phase rules and use the live party and HP.
+
+### Previously established Misty evidence
 
 - Pidgey’s Gust does little damage to Staryu and is not a reliable answer to Misty’s Pokémon.
 - Sending Pidgey in as a low-HP cleanup option is not safe.
@@ -229,6 +235,7 @@ Earlier attempts established:
 - The Cooltrainer at Cerulean City `(31,20)` was approached and interacted with from `(30,20)`, facing east. It produced flavor dialogue but no battle or confirmed improvement. This opportunity is resolved; do not repeat it or count it as training.
 - The gym-side Swimmer interaction produced flavor dialogue (“MISTY is going to keep improving!”), with no battle, item, route change, or party improvement confirmed. Do not repeat it or count it as training.
 - The GymStatues event identified the gym and leader but produced no confirmed item, route change, or battle. Do not repeat it without new evidence.
+- A Rocket at Cerulean City `(30,8)` was considered as a possible preparation opportunity but no battle or improvement was confirmed. Do not treat it as training or resume that detour without fresh evidence and a specific reason it could improve readiness.
 
 ### Known battle evidence
 
@@ -241,24 +248,15 @@ Earlier attempts established:
 - Pidgey used Sand-Attack against Starmie in a previous attempt. Two accuracy drops were confirmed, but Pidgey was down to 13/29 HP while Starmie remained at 59/59. Continuing setup led to Pidgey fainting. One Starmie turn displayed X DEFEND, and a later attack missed after Sand-Attack; neither result proves Starmie will keep missing or that more setup is safe. **Do not use a third Sand-Attack in the same circumstances.**
 - In the latest confirmed loss, one Sand-Attack resolved while Pidgey was the forced replacement; a later Starmie attack missed, but Pidgey’s Gust did little damage and it eventually fainted while Starmie remained alive. This shows a miss can occur, not that Pidgey can win.
 - “It’s super effective!” appeared in a battle, but do not attribute that message to Charmeleon’s Scratch unless the fresh screen identifies Scratch as the move that just resolved. Identify whose move occurred before interpreting effectiveness text.
+- The latest confirmed battle loss ended with Charmeleon and Pidgey fainted, Starmie alive, and blackout. Recovery restored the party to full HP but did not improve preparation. Do not repeat the same battle sequence simply because recovery restored HP.
 
-### Latest attempt and current location
-
-The most recent battle attempt ended in a confirmed loss: Charmeleon and Pidgey fainted, Starmie remained alive, and blackout occurred. The party was restored to full HP after recovery. That recovery did not improve preparation.
-
-After that recovery, the agent briefly pursued the Rocket at Cerulean City `(30,8)` as a **candidate** preparation opportunity, but did not confirm a battle or improvement. It then returned to the gym and followed the verified route toward Misty. Do not treat the Rocket as a confirmed trainer, training opportunity, or route to additional preparation unless fresh evidence establishes that. Do not resume the detour without a specific live-map route and a clear reason it could improve readiness.
-
-The latest recorded movement was LEFT from CeruleanGym `(6,3)`, intended to reach `(5,3)`. That arrival is not confirmed by the trajectory alone. **Inspect the fresh state before moving or interacting.** Continue only from the position and mode actually shown. If still on the upper passage, reach an adjacent tile to Misty, face her, and interact once. Do not assume the prior movement succeeded or that an interaction started a battle. If dialogue appears, advance distinct visible pages and verify when the battle begins. If a battle is underway, act on its actual phase and current HP.
-
-Do not repeat the exact failed battle sequence: Charmeleon defeats Staryu but enters the Starmie fight at low HP, remains in through the dangerous exchange, and Pidgey is used only after Charmeleon faints. The latest failed battle also showed Charmeleon at 11/75 HP against Starmie at 51/59 before Charmeleon fainted; Pidgey then entered at 11/29 HP, dealt little damage, and also fainted. This confirms that continuing the same plan with a badly weakened Charmeleon and low-HP Pidgey is not viable. At each live battle decision, use fresh HP and party status to choose a line that differs materially where possible; do not invent a reliable counter from these results.
-
-If another loss occurs, verify the recovery location and party state, make one concrete readiness decision, and do not immediately re-enter unchanged. If no viable preparation is verified, choose a deliberate tactical variation and state its uncertainty rather than spending more turns on speculative detours or repeated tool calls.
+At each live battle decision, use fresh HP and party status to choose a line that differs materially where possible; do not invent a reliable counter from these results. If another loss occurs, verify the recovery location and party state, make one concrete readiness decision, and do not immediately re-enter unchanged. If no viable preparation is verified, choose a deliberate tactical variation and state its uncertainty rather than spending more turns on speculative detours or repeated tool calls.
 
 ### Verified gym route
 
 The gym entrance landing is `(4,13)`. The verified route proceeds north along the open center lane to `(4,8)`, east to `(5,8)`, then north and around the pool; it continues east to `(7,5)`, north to `(7,3)`, and west along the upper passage. Misty is at `(4,2)`. She was reached from adjacent tile `(5,2)` by facing left and interacting. This route has worked; do not return to previously explored side pockets or repeat old circuits.
 
-The recent approach followed this route successfully, one verified tile at a time, from the entrance toward Misty. Use the live map and fresh coordinates if this route must be traversed again. Do not assume a move succeeded until the fresh position confirms it. For long navigation, obey the skill-use guidance above; do not turn a verified route into an unnecessarily long manual sequence of one-tile calls.
+Use the live map and fresh coordinates if this route must be traversed again. Do not assume a move succeeded until the fresh position confirms it. For navigation of 3+ tiles, obey the skill-use guidance above; do not turn a verified route into an unnecessarily long manual sequence of one-tile calls.
 
 ## 11. Previously explored Route 4 and Mt. Moon
 

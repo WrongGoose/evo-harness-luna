@@ -8,12 +8,12 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Resolve the current dialogue or menu state safely, then report the resulting mode and visible options.
+Advance the current dialogue or resolve the visible menu, stopping at any mode transition so the orchestrator can hand off to the appropriate handler.
 
 ## Returns when
 
-Return when the intended menu choice is completed, the menu is closed and overworld state is confirmed, or the screen cannot be advanced safely.
+Return when dialogue ends, a battle or menu transition occurs, or the visible interaction is resolved.
 
 ## Instructions
 
-Handle dialogue and menus by identifying the current screen and visible cursor before pressing buttons. Treat nested item lists and the main menu as distinct states. Use one deliberate input at a time, verify the resulting screen or cursor, and never use overworld navigation assumptions while a menu is open. To leave a menu, use the screen-appropriate cancel/exit control and confirm that the overworld is actually restored before moving. If an input does not change the visible state, reassess the screen rather than repeating it blindly.
+Handle visible dialogue and menus according to the current game mode. In dialogue, advance with A one page at a time, checking fresh state after each press. Continue through distinct pages, but stop and report immediately if a battle begins, a menu appears, or dialogue ends. Do not treat unchanged coordinates during dialogue as a movement failure. In menus, use only options justified by the visible state and verify the result.
