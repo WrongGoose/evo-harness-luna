@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the verified current position toward the nearest confirmed, useful waypoint on the active objective route, checking state after short movement segments.
+Take one verified step at a time toward the active objective, confirming movement and avoiding previously failed or looping route segments.
 
 ## Returns when
 
-Return when the waypoint is reached, the route is blocked or invalidated by fresh observations, or a floor transition requires dungeon-level replanning.
+Return when the objective is reached, the next useful route requires verifying an unknown dungeon transition, or fresh evidence shows the current route is blocked or looping.
 
 ## Instructions
 
-Navigate using the current floor, exact observed coordinates, and fresh map data. Recompute a path from the current position rather than continuing a stale route after a transition, battle, or unexpected movement. Treat NPCs and other visible blockers as obstacles and choose a verified bypass. Move in short segments, then check state and map again; never assume a multi-step input reached its intended endpoint. On a no-op or apparent loop, stop and diagnose with fresh observations before issuing another movement command. Keep navigation targets tied to the active objective and avoid paths that return to a known dead-end connector. Use a skill only after verifying that its ID exists; if it is unavailable, continue with live map data instead.
+Navigate only from fresh state and map evidence. For each route, state the actual objective and select a reachable path toward it; do not treat an arbitrary nearby warp or return connector as the objective. Use map data or code analysis to check reachability and blocked tiles, but validate the proposed first step against the current position before acting. After each move, confirm the resulting coordinates and update the route. If movement does not change position, do not repeat the same input blindly: inspect the map, mode, and obstruction, then replan. Detect loops using recent positions and route segments. If the same area or connector is revisited without new information, stop following that route and report the loop or request dungeon-transition exploration. For dungeon routes, use known transition outcomes where available and distinguish verified destinations from candidates.

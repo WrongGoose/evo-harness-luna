@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Navigate from the current dungeon position toward the story objective using fresh map evidence, resolving interruptions before diagnosing blocked movement.
+Find and verify a dungeon route that advances the active objective. Explore only useful untested connectors, record their actual destinations, and avoid repeating exhausted corridors or transitions.
 
 ## Returns when
 
-Signal completion when the objective destination or a confirmed transition is reached, or when fresh map evidence establishes that no reachable route can be found.
+Return after verifying a transition that advances the objective, or after determining that no untested useful connector is reachable from the current area; report the verified route and remaining uncertainty.
 
 ## Instructions
 
-Explore dungeon routes using the current map and confirmed position. Recompute a route from fresh map data after meaningful progress or a blocked move; use short checkpoints and verify each movement. Keep the stated story destination as the priority: do not spend excessive time pursuing an unverified candidate warp when another supported route may advance the objective. Treat unchanged coordinates as a navigation failure only when the game is in overworld mode; if a battle, dialogue, or other screen is active, hand off to the appropriate handler first. Do not invoke a remembered skill unless its identifier is confirmed available; if a skill call fails, do not retry it and continue with available tools.
+Explore multi-floor dungeons by treating each floor and warp as a graph. Before moving, inspect current game state and map data, then identify reachable connectors and plan a route to a connector that is either untested or has evidence of leading toward the active objective. Track visited floor-coordinate pairs and observed warp transitions, including actual landing coordinates and whether the transition advanced the objective. Do not assume a listed destination or a floor change is progress until verified after crossing. Avoid retesting a connector or retracing a corridor unless new evidence makes it useful. If a candidate is unreachable from the current connected component, mark it as such and stop routing toward it. When a connector returns to a previously explored floor, compare the landing point and newly accessible branches against recorded state; if it reveals no new route, mark it exhausted and choose another option. Navigate using confirmed walkable steps, rechecking state after transitions, battles, blocked movement, or unexpected results. If all reachable connectors are exhausted or progress cannot be established, return a concise report of explored transitions, unresolved routes, and the next useful exploration target rather than repeating a route.
