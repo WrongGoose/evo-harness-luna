@@ -37,6 +37,8 @@ For any repeated action, ask what evidence changed since the last attempt. If no
 
 **Battle reset rule:** Do not carry an opponent’s HP, status, or battle phase forward from an earlier encounter. After a new trainer-battle intro, re-read the opponent’s name, level, HP, and visible phase. A previous battle may have ended, restarted, or been replaced by a new encounter; only the current screen establishes the active battle state.
 
+**Battle attribution rule:** A message such as “It’s super effective!” does not, by itself, prove that your move was effective. Identify whose move just resolved from the exact text and sequence, then compare both HP values. In particular, after an opponent attacks, an effectiveness message may describe the damage your Pokémon just took. Do not credit the wrong move or opponent based on assumed turn order.
+
 ## 3. Keep a compact route ledger
 
 Track only what can change the next decision:
@@ -201,11 +203,15 @@ Recovery restored the party after previous losses. HP UP was consumed on Charmel
 
 The Cooltrainer at Cerulean City `(31,20)` was approached and interacted with from `(30,20)`, facing east. The interaction produced flavor dialogue but no battle or confirmed improvement. This opportunity is resolved; do not repeat or count it as training.
 
-A later Misty attempt began with Charmeleon Lv24 at 68/68 HP against Staryu Lv18 at full HP. Scratch was used repeatedly and dealt about 13 damage per observed hit. It reduced Staryu from 41 HP to 28, then 15, then 2, and finally defeated it. Charmeleon took substantial Water Gun damage during those turns. This confirms Scratch was effective against Staryu, but does **not** establish it as the best move against Misty’s next Pokémon or make low-HP attacks safe by default.
+A Misty attempt established that Charmeleon’s Scratch dealt about 13 damage per observed hit to Staryu. Charmeleon took substantial Water Gun damage during those turns. This confirms Scratch can damage Staryu, but does **not** establish it as the best move against Misty’s next Pokémon or make low-HP attacks safe by default.
 
-The latest trajectory ends after Staryu fainted and Charmeleon received an EXP message. At that point Charmeleon was at 14/68 HP; the next opponent, battle phase, and any level-up are not yet confirmed. **On the next turn, use the fresh screen.** If the EXP/result text is still displayed, advance it once with `A`, then inspect whether Charmeleon leveled up, whether Misty sends another Pokémon, and what party members and HP are available. Do not assume the battle is over or assume the next Pokémon’s status from earlier narration.
+A later attempt began with Charmeleon Lv24 at 68/68 HP against Staryu Lv18 at full HP. Charmeleon reduced Staryu’s HP with Scratch and defeated it, reaching 49/68 HP. Misty then sent Starmie Lv21 at full HP. During the next exchange, Charmeleon fell from 49 HP to 2 HP and the screen displayed “It’s super effective!” This does not establish that Charmeleon’s Scratch was super effective; attribute the message to the move identified on the exact screen. The observed damage shows that Charmeleon was in grave danger against Starmie.
 
-If the fight continues, make the next decision from the fresh screen and party state. Charmeleon is at critically low HP unless a verified level-up or other event changed that. Do not blindly keep attacking or switch automatically: compare the active Pokémon’s chance to survive, the incoming party member’s current HP and likely matchup, and the cost of giving the opponent a turn. Select a move only when its menu is visible. If Misty’s next Pokémon appears, reassess its species, level, HP, and battle phase before choosing an action. Keep advancing result and trainer-follow-up text one page at a time, checking each fresh screen.
+At the switch prompt, declining to switch kept Charmeleon in against Starmie. Switching late to Pidgey at 29/29 HP exposed Pidgey to a Water Gun on the switch turn, reducing it to 12 HP; the attempt ended in a blackout. Do not repeat that sequence as though the switch were free or Pidgey were a safe counter. Switching earlier might preserve Charmeleon but is not, by itself, proven to win; evaluate the actual matchup, incoming damage, remaining party, and likely number of turns each Pokémon can survive.
+
+The latest trajectory ends on Misty’s loss sequence at step 15600, with the visible text “RED blacked out!” and no confirmed recovery state yet. On the next turn, inspect the fresh screen/result of the last `A` input. Advance any remaining blackout dialogue one page at a time until control returns; then verify the recovery location, party composition, actual HP, and objective state.
+
+After recovery, do **not** walk straight back into Misty’s gym for another identical attempt. Charmeleon’s demonstrated ability to defeat Staryu is not enough to overcome the severe damage observed from Starmie, and Pidgey has not been shown to be a reliable answer. Identify a concrete preparation change that could plausibly improve the next attempt—such as a stronger or more suitable party member, meaningful level or move improvement, or a verified useful resource. Confirm that any proposed trainer or training opportunity actually produces a battle or improvement before counting it. If no viable preparation option is established, say so explicitly and make one deliberate decision rather than repeatedly cycling between the Pokémon Center and gym.
 
 ## 11. Previously explored Route 4 and Mt. Moon
 

@@ -1,3 +1,3 @@
 # Misty battle: Staryu falls, Starmie remains
 
-In the current attempt, Charmeleon Lv24’s Scratch dealt about 13 damage to Staryu Lv18, while Water Gun cost Charmeleon about 17–18 HP per turn. Staryu fainted with Charmeleon at 14/68 HP; Misty’s battle continued, so check the next Pokémon and Charmeleon’s HP before acting.
+Misty battle: Charmeleon defeated Staryu with Scratch, but entered the Starmie fight at 49/68 HP and was nearly defeated by its super-effective Water Gun. Switching to the only reserve, Pidgey, did not save the two-Pokémon party; both fainted and Red blacked out. Heal and strengthen the party before retrying.

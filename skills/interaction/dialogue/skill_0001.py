@@ -1,6 +1,6 @@
 """Advance scripted dialogue
 
-Advance the currently displayed scripted dialogue one page at a time with A, checking the fresh screen after each press. Continue through multi-page trainer dialogue until the battle transition or another clear state change.
+Advance one page of active scripted dialogue with A, then inspect the resulting text or state before continuing. Dialogue may require many presses; unchanged overworld coordinates are normal and should not be treated as a failed interaction.
 
 effectiveness: high
 """
