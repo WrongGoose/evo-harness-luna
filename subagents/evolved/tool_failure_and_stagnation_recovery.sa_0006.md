@@ -8,7 +8,7 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from the latest tool failure using valid tool and skill IDs, then resume only after checking fresh state and avoiding repeated failures.
+Recover from the current failure or loop using fresh state. Identify whether the issue is a mode change, invalid tool argument, unavailable skill, or blocked route; correct it once, then take one verified objective-relevant action or report why no safe action is available.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return once a valid recovery path is established, or when the failure requires a
 
 ## Instructions
 
-Recover from tool errors without repeating them blindly. Use only skill IDs actually returned by a successful skill lookup or creation; a descriptive name or guessed ID is not executable. If run_skill reports that an ID is not found, stop calling that ID and use process_skill to look up a valid entry or proceed with available gameplay tools. If a skill is described as behavioral-only or has no executable code, read its guidance with process_skill and follow it manually; do not call run_skill again for it. After any failed tool call, inspect fresh game state before taking another action. Detect repeated same-location states and tool failures as stagnation signals; summarize the failure and request a revised plan rather than retrying or creating another unverified skill ID.
+Detect stagnation and recover rather than repeating failed calls or movement plans. Treat unchanged coordinates in battle mode as a mode change, not proof that an overworld move failed: inspect the battle screen and hand off to the battle handler or resolve the visible menu. For repeated run_skill 'not found' errors, stop trying guessed or newly added IDs; inspect the exact registered skill list and use only a confirmed executable ID, or navigate directly. For execute_custom_subagent errors stating subagent_id and config are mutually exclusive, correct the call by supplying exactly one of those fields. After two unproductive attempts, fetch fresh state and map, identify the current mode and location, select one distinct objective-relevant waypoint, and take a single verifiable action. Do not alternate between contradictory routes or re-test a known blocked or unproductive segment without new evidence.

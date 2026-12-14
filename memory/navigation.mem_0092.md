@@ -1,3 +1,3 @@
 # Navigator battle-state errors and uncallable added skills
 
-On MtMoon1f, navigate_bfs repeatedly returned “Battle state” while fresh state and successful adjacent movement confirmed overworld control. Updating the skill did not resolve the error. A skill added with process_skill also returned “not found” when run. Do not repeat the navigator unchanged or guess skill IDs; verify actual callable IDs and use fresh-state adjacent moves when needed.
+Tool-call cautions confirmed during Mt. Moon navigation: a successful process_skill read/add does not guarantee the returned ID is callable with run_skill; several newly added or read IDs returned “Skill not found.” The registered skill_0047 did run successfully and returned a single planned movement, so verify fresh state after each step. execute_custom_subagent rejects calls that include both subagent_id and config; do not retry that argument combination.
