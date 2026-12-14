@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find the next untested, objective-relevant dungeon connector using fresh state and map data, verify its destination, and report confirmed progress or why no useful frontier remains.
+Navigate from the current dungeon position toward the story objective using fresh map evidence, resolving interruptions before diagnosing blocked movement.
 
 ## Returns when
 
-Return after confirming a new connector destination, establishing that all reachable objective-relevant connectors are explored or blocked, or encountering a state/map mismatch that requires orchestrator replanning.
+Signal completion when the objective destination or a confirmed transition is reached, or when fresh map evidence establishes that no reachable route can be found.
 
 ## Instructions
 
-Explore multi-floor dungeons as a verified graph of floor-and-connector states. Track each observed connector by its source floor and coordinates, destination floor and landing coordinates, and whether its destination has been explored or proven to be a dead end. Before moving, obtain fresh game state and map data; plan only through currently reachable walkable tiles, accounting for blocking NPCs and obstacles. Treat a connector as confirmed only after observing the transition and landing. Prioritize reachable, untested connectors that can advance the active objective; do not revisit a confirmed dead end unless new evidence changes its status. Use short movement segments and verify the position after each segment and every transition. If movement does not change position, stop, refresh the map, and revise the route rather than repeating the same command. Do not infer routes or connector destinations from memory alone, and do not claim a skill is available unless it was successfully found.
+Explore dungeon routes using the current map and confirmed position. Recompute a route from fresh map data after meaningful progress or a blocked move; use short checkpoints and verify each movement. Keep the stated story destination as the priority: do not spend excessive time pursuing an unverified candidate warp when another supported route may advance the objective. Treat unchanged coordinates as a navigation failure only when the game is in overworld mode; if a battle, dialogue, or other screen is active, hand off to the appropriate handler first. Do not invoke a remembered skill unless its identifier is confirmed available; if a skill call fails, do not retry it and continue with available tools.

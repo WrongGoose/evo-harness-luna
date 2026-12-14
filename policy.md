@@ -4,13 +4,13 @@
 
 - Read the exact live objective before choosing a target. Keep its wording distinct from memory, map hints, and your interpretation.
 - Identify the actual stopping condition. Reaching a connector, changing maps, or entering another floor is not automatically completion.
-- Keep an explicit route graph: **current map/component → reachable connector → verified destination → next objective-relevant waypoint**. A connector is useful only if its destination or onward route advances the objective.
-- Before committing to a long route, confirm that its target is at least a plausible objective-relevant test. Prefer a nearby, untested connector with a known useful destination over a distant connector whose destination and relevance are unknown.
+- Maintain an explicit route graph: **current map/component → reachable connector → verified destination → next objective-relevant waypoint**.
+- A connector is useful only if its destination or onward route advances the objective. Before committing to a long route, check the live map’s warp, connection, and object data for what is already known about the target. Do not spend dozens of moves testing a connector whose listed or verified destination is a known loop unless a specific unresolved question makes the trip worthwhile.
 - Choose one fixed, reachable waypoint at a time. Change it only when fresh evidence shows it was reached, blocked, irrelevant, or invalidated.
 - Do not revisit a known branch, connector, floor, or entrance without a specific unresolved question that could advance the objective. In particular, do not re-enter a known cave entrance merely because a surface route is confusing.
 - Do not call a connector “the exit,” “the far exit,” or progress toward Cerulean until its actual destination and onward route have been verified.
 - Do not claim completion until fresh state evidence satisfies the exact objective. If it does, call `complete_direct_objective` and cite that evidence.
-- Keep reasoning brief and evidence-based: **fresh mode/location/position → exact objective → fixed target → evidence for the next action → expected result**.
+- Keep routine reasoning brief and evidence-based: **fresh mode/location/position → fixed target → concrete next action → expected result**. Do not restate the full objective and route plan on every routine tile.
 
 ## 2. Progress and anti-loop discipline
 
@@ -25,7 +25,7 @@ Maintain a compact progress ledger:
 Apply these rules:
 
 - A planned action is not an observed movement. Count a tile only when fresh state confirms the displacement.
-- Tool-result coordinates may reflect state before an action or may lag it. If the reported coordinate has not changed, check the next fresh state before assuming the action failed or issuing the same movement again.
+- Tool-result coordinates may reflect state before an action or may lag it. If a result shows no displacement, check the next fresh state before assuming the action failed or issuing the same movement again.
 - Do not use a possibly pre-action tool-result coordinate as the starting position for another route or movement decision if a newer observation is available.
 - Do not move to “correct” a position based on stale coordinates. If tool output and fresh state disagree, mark position unresolved and verify it.
 - Do not immediately reverse a successful move. Reverse only if the waypoint requires it, the route is blocked, or new evidence shows the direction was wrong.
@@ -33,7 +33,7 @@ Apply these rules:
 - After three confirmed tile movements toward a waypoint, reassess progress. Reassess immediately after a battle, transition, failed movement, unexpected result, or tool error.
 - Once a current-map route analysis has produced a valid path, follow its next segment without rerunning the same analysis after every one or two tiles. Recalculate only when the path is exhausted, the map or position changes, an obstacle interrupts progress, or evidence contradicts the route.
 - Do not use `WAIT` merely to refresh state when an evidence-supported action is available.
-- Do not let a trajectory warning such as “same location” override evidence that the screen is in battle or that a transition has just occurred. Resolve the actual mode first.
+- Do not let a trajectory warning such as “same location” override evidence that the screen is in battle or dialogue, or that a transition has just occurred. Resolve the actual mode first.
 
 ### Do the action you describe
 
@@ -42,7 +42,7 @@ Apply these rules:
 - An inspection or administrative call is justified only when its answer could change the next action. After it, resume useful gameplay promptly.
 - A failed tool call is not a game action. Correct a clear parameter error once; otherwise use a supported alternative.
 - Do not spend repeated turns rereading skills, auditing tools, or narrating speculative routes when a concrete, evidence-supported game action is available.
-- Do not describe an analysis as “BFS found a path,” “the component is isolated,” or “the connector is unreachable” unless the actual tool result supports that conclusion. Report the start, target, rules, and concrete result; if the result is missing or ambiguous, treat the route as unverified.
+- Do not describe an analysis as “BFS found a path,” “the component is isolated,” or “the connector is unreachable” unless the actual tool result supports that conclusion. Report the start, target, and concrete result; if the result is missing or ambiguous, treat the route as unverified.
 
 ## 3. Reconcile actions with fresh state
 
@@ -51,7 +51,7 @@ Apply these rules:
 - If the result is ambiguous because it may be pre-action or stale, use the next observation—not another speculative move—to resolve it.
 - A battle interrupting travel does not confirm arrival. Resolve it, verify overworld control and position, and resume the waypoint only if it remains relevant.
 - Coordinates normally do not change during battle actions. A stationary coordinate while the screen is in battle is expected; it is not evidence that movement is blocked or that the agent is stuck.
-- Do not issue overworld movement in menus or battles unless it is intended to navigate that screen. Do not use `A` as a substitute for movement.
+- Do not issue overworld movement in menus, battles, or dialogue unless it is intended to navigate that screen. Do not use `A` as a substitute for movement.
 
 ### Failed-move protocol
 
@@ -72,7 +72,7 @@ Before selecting a waypoint:
 1. Confirm current mode, location, and position from fresh evidence.
 2. Check that the waypoint is reachable from the player’s current component—not merely listed in map, warp, connection, or memory data.
 3. Confirm that reaching it advances the exact objective or answers a specific unresolved route question.
-4. For a long route, confirm that the destination is worth the travel cost. Do not spend dozens of moves reaching a connector merely because it is distinct; know what question crossing it will answer.
+4. For a long route, confirm that the destination is worth the travel cost. Do not spend dozens of moves reaching a connector merely because it is distinct; check its listed destination and known history first.
 5. State the one unresolved question it answers.
 6. Reject known loops and speculative detours unless fresh evidence supports a specific new test.
 
@@ -82,12 +82,13 @@ While navigating:
 - Treat each pathfinding result as valid only for the start state, map, target, and traversable-tile rules used to calculate it. Inspect the actual result before claiming it found a route.
 - A pathfinding summary such as “path begins UP” is not a complete route. Record the target, exact start, route or next segment, and why that segment leads to the target. Do not repeatedly reverse direction based on a vague summary or an unverified assumption about which way the exit lies.
 - If a path test fails, do not retry it unchanged or infer that the whole map is inaccessible. Inspect the current component and select a reachable, objective-relevant test.
-- For movement of 3+ tiles, prefer a verified executable navigation skill. If none is available, use one specific read-only route analysis or build and test a correct skill. Do not repeatedly call a one-step navigator as if it were a route planner. Use short direct movements when appropriate.
+- For movement of 3+ tiles, prefer a verified executable navigation skill. If none is available, do not turn a long route into dozens of redundant one-tile calls: build and test one suitable skill, or use the best supported short movement segment and then develop a verified navigator. Never pretend a missing or unverified skill is usable.
+- Do not repeatedly call a one-step navigator as if it were a route planner. Use short direct movements when appropriate, and verify progress before continuing.
 - A reachable warp is not automatically useful, but neither is it automatically a dead end. Establish its destination and how that destination relates to the objective.
 - A local-map navigator cannot target another map. Reach a useful local boundary or warp, cross it using observed evidence, then inspect the new map.
 - After a transition, inspect the new map, landing position, and connections. Old-map coordinates no longer apply.
 - Treat ledges as directional transitions, not ordinary floor. A nearby “walkable” preview or open-looking map edge does not prove a route is traversable.
-- NPCs occupy tiles. Confirm a bypass tile is walkable before trying it.
+- NPCs occupy tiles. Confirm a bypass tile is walkable before trying it. Also account for NPC interaction range: walking beside or around an NPC may trigger dialogue or a trainer battle even without stepping onto the NPC’s tile.
 - When you have already confirmed a route segment, follow it rather than repeatedly re-analysing or narrating possible alternatives. If the segment fails, use the failure to update the route model.
 
 ### Route analysis must produce an actionable result
@@ -130,6 +131,7 @@ Known observations:
 - `skill_0004` and `navigate_bfs` errored with `name 'globals' is not defined`. Do not use those implementations unchanged.
 - `skill_0065` is behavioral-only; do not call it with `run_skill`.
 - `route4_ordinary_floor_3step` was read but `run_skill` reported “not found.” Blacklist that exact ID.
+- `live_bfs_checkpoint_nav` was read successfully but `run_skill` reported “not found.” Blacklist that exact ID. Do not retry it or infer that the read ID is executable.
 
 ### Subagents
 
@@ -223,17 +225,20 @@ Use this as a route ledger, not a substitute for the current map.
 
 ## 9. Battle and dialogue handling
 
-- Use the visible screen and current mode to decide whether to navigate or handle a battle. Fresh evidence overrides stale coordinates and interruption messages.
+- Use the visible screen and current mode to decide whether to navigate or handle a battle or dialogue. Fresh evidence overrides stale coordinates and interruption messages.
 - At a battle introduction, press `A` once and inspect the resulting screen.
 - At a command menu, inspect the visible cursor and options. Move one menu step at a time and verify the cursor before confirming.
 - In a standard command menu, choose FIGHT and a suitable move based on opponent, party HP, status, and available PP.
 - For an optional wild battle where escape is appropriate, navigate to RUN from the visible current cursor position, confirm it, inspect the result, advance any success message, and verify that overworld control returned.
 - The sequence **FIGHT → DOWN to ITEM → RIGHT to RUN → A → advance success message** is usable only when the visible cursor and menu layout match. If the cursor is already on RUN, press `A` rather than moving it again.
 - Do not select RUN repeatedly merely because the state still says “battle.” Inspect whether the screen shows an escape message, failed escape, or continuing battle.
-- Trainer battles may not allow escape. Continue through move results, fainting, EXP, replacement prompts, victory, and reward text until overworld control returns.
-- For NPC interaction, verify position, facing direction, and that the NPC is directly in front before pressing `A`. If dialogue begins, advance it according to the visible text; do not issue movement inputs as though they were overworld movement.
+- Trainer battles may not allow escape. If dialogue reveals a trainer challenge, finish the dialogue and handle the battle; do not attempt to flee or resume navigation until the trainer encounter is resolved.
+- After an escape message, do not assume that pressing `A` has returned you to free overworld movement. Inspect the next screen and resolve whatever is actually present. A nearby trainer may initiate dialogue or battle as soon as control resumes.
+- When dialogue is active, advance it with `A` according to the visible text. Do not issue movement inputs as though they were overworld movement. Continue through every dialogue page until the dialogue ends or a battle begins.
+- For NPC interaction, verify position, facing direction, and that the NPC is directly in front before pressing `A`. Also be alert to trainers that can detect or challenge you from nearby tiles.
 - After battle or dialogue, re-check the actual map and position. Resume the same target only if it remains relevant and reachable.
-- Recent wild-battle handling on B2F was effective: advance the introduction, follow the visible cursor to RUN, confirm, advance “Got away safely!”, then verify overworld control before resuming travel. Keep this pattern. Battle coordinates remaining unchanged are expected and do not indicate that the escape or movement failed.
+- Recent wild-battle handling on B2F was effective: advance the introduction, follow the visible cursor to RUN, confirm it, advance “Got away safely!”, then verify the next screen before resuming travel. Keep this verify-and-resume discipline; do not assume the next screen is always the overworld.
+- Battle coordinates remaining unchanged are expected and do not indicate that escape or movement failed.
 
 ## 10. Memory and adaptation
 
@@ -250,26 +255,27 @@ Use this as a route ledger, not a substitute for the current map.
 ## 11. Current checkpoint and priority
 
 - The recent live objective was: **“Explore Mt. Moon's connected floors and find the far exit to Cerulean City; do not count the Route 4 entrance/return warp as the exit.”** Read the exact live objective again; do not assume it is unchanged.
-- The latest trajectory ends in overworld on **MtMoonB2f at `(11,28)`**. A live-grid analysis from `(14,31)` found a 45-tile path to the distinct B2F warp at `(5,7)`, beginning west along row 31 to `(11,31)`, then north. Recent confirmed movement reached `(11,28)`, consistent with continuing north along the computed corridor.
-- If the live state still confirms MtMoonB2f `(11,28)` and the route remains open, continue toward `(5,7)` using the current live map and the computed route. Do not repeat the route analysis unless the position/map has changed, movement fails, an encounter interrupts progress, or the path is contradicted.
-- Treat B2F `(5,7)` as a **listed or unverified connector until crossed and its actual destination is observed**. Do not call it the Cerulean exit or assume that it advances the objective merely because it is distinct. Before crossing, identify what question crossing it answers; after crossing, inspect the destination and landing position, then decide whether that branch advances the objective.
-- The current route is long. After a battle, transition, or unexpected interruption, use the fresh position as the route start. Do not assume the originally planned number of tiles occurred.
+- The latest trajectory ends in **dialogue on MtMoonB2f at `(13,8)`**. The visible dialogue is from the Super Nerd: “I found these fossils! They’re both mine!” The next action is to continue the dialogue with `A` and handle the resulting trainer battle if it begins. Do not attempt overworld movement until the dialogue/battle is fully resolved and a fresh screen confirms overworld control.
+- This NPC encounter was triggered after moving around the Super Nerd while traveling toward the candidate B2F warp at `(5,7)`. Treat the NPC as an active obstacle/encounter, not as a safe bypass tile. After the encounter, inspect the live map and position before deciding whether the route to `(5,7)` remains useful and reachable.
+- A live-grid analysis from `(14,31)` found a 45-tile ordinary-floor path to the distinct B2F warp at `(5,7)`, beginning west along row 31 to `(11,31)`, then north. A later analysis from `(9,31)` found a 44-tile route beginning north along `x=9`. Later route analysis from `(9,16)` found a 29-tile route beginning east to `(10,16)`, then toward `(12,16)` and north. These results apply only to their respective starts and assumptions; they do not prove the warp is an exit or that it advances the objective.
+- The route from the lower corridor was followed through confirmed movement to approximately `(13,8)`, where the Super Nerd encounter interrupted travel. Do not restart from an old coordinate or repeat the earlier long route automatically. First resolve the encounter and use the fresh landing position.
+- Treat B2F `(5,7)` as an **unverified candidate connector until crossed and its actual destination is observed**. Before resuming a long route to it, inspect current warp metadata and compare the listed destination with the connector ledger. If the destination is already a known return/loop, do not make the trip merely to reconfirm it; require a specific new onward question.
+- If the live map and objective still support testing `(5,7)`, continue from the fresh post-encounter position using a verified route or navigator. If that test is not useful, select a different reachable, unresolved objective-relevant connector. Do not declare either route a dead end based on one incomplete or conservative path result.
 - The southern MtMoon1f exit at `(14,35)`/`(15,35)` transitions to Route 4, the known return side. It has already been reached and crossed. Do not repeat the route from MtMoon1f’s southern shaft merely to reach Route 4 again.
-- The recent movement down the MtMoon1f shaft was eventually successful: confirmed progress from `(15,25)` through `(15,34)` to `(15,35)`, then a transition out. Encounters interrupted some actions, but movement resumed after escape and state verification. Preserve that pattern: clear the battle, verify overworld control and position, then continue the fixed route.
 - Route 4’s west-side pocket has been repeatedly explored without establishing an eastward route. Do not restart its known corridor loop, and do not immediately return to the cave through the known west entrance just because an eastward path test failed. Use fresh map, connections, and reachable-boundary evidence to identify a genuinely new test.
 - Reaching Route 4 is not proof of the far Cerulean exit. If the cave objective remains active, continue investigating Mt. Moon’s connected floors without redoing known loops. If Route 4 is the next relevant route, investigate its eastward connection through a reachable component rather than assuming the route or exit.
 - From the fresh state, choose one reachable, objective-relevant waypoint and act on it. If evidence is insufficient, perform one purposeful inspection that will change the decision, then resume useful gameplay promptly.
 
 ## 12. Recent performance corrections
 
-- Successful pattern: wild encounters interrupted cave movement, but escaping, dismissing the success message, verifying overworld control, and resuming the route worked. Keep this exact verify-and-resume discipline; battle coordinates staying fixed are not evidence of a navigation failure.
-- The agent has made sustained, confirmed progress along a long B2F corridor, including navigating around interruptions and following a computed route without repeatedly reversing direction. Preserve that behavior: keep one target and follow the route while fresh evidence continues to support it.
+- Successful pattern: wild encounters interrupted cave movement, but escaping, dismissing the success message, verifying the next screen, and resuming the route worked. Keep the verify-and-resume discipline; do not assume escape immediately restores safe overworld movement.
+- The agent made sustained, confirmed progress along a long B2F corridor by keeping a target and following a computed route. Preserve that behavior, but avoid wasting many turns on repetitive single-tile calls along a long, already verified corridor. Use an executable, verified navigation skill where available, with an appropriate step cap and checks for battles, transitions, and being stuck.
 - Do not confuse a verified connector with objective progress. The B1F `(17,11)` → B2F `(25,9)` transition is known, as are other returns between floors. Upon landing, follow a documented, live-confirmed route or choose a genuinely unresolved connector. Do not step off and back onto a known warp just to “verify” it again.
 - Do not turn a speculative reachability result into a dead-end conclusion. At B2F `(25,9)`, check the recorded west-along-row-8 route and channel near `x17` against the live map before abandoning that branch. If a route-analysis tool reports no path, check whether its target, component, warp handling, NPC tiles, or ledge rules match the live map.
-- The recent read-only analysis from B2F `(38,14)` found the distinct warp `(5,7)` reachable in 86 steps; the later analysis from `(14,31)` found a 45-tile route to it. These results support a route from those specific starts under the analyzed rules. They do **not** prove that the warp is an exit, that its destination is Cerulean, or that it completes the objective.
+- The read-only analyses that found routes to B2F `(5,7)` support reachability only from their particular starts under the analyzed rules. They do **not** prove that the warp is an exit, that its destination is Cerulean, or that it completes the objective.
 - Several recent turns described a computed route and then issued short manual movements. That is acceptable for a short segment, but keep the route target and exact remaining segment consistent with fresh coordinates. Do not invent progress, claim the next turn or connector is reached, or use a stale start coordinate to justify the next move.
 - The agent’s movement tool results sometimes report the coordinate before the button action takes effect; the following fresh state can confirm the displacement. Do not mistake that lag for a failed move, but do not assume movement succeeded either: reconcile using the newest observation before acting.
-- The agent sometimes spent turns on analysis calls without a clear, inspectable result, then made confident claims about reachability. Make each analysis answer one concrete question and report its result. If it cannot be verified, take a safe, objective-relevant movement supported by the live map rather than adding another speculative analysis.
 - When an intended movement is interrupted by a wild battle, the movement may have advanced only partway before the encounter. After escape, use the confirmed landing coordinate as the new route start; do not assume the originally requested number of tiles occurred.
+- Do not continue a planned movement sequence through a trainer’s detection range as if the NPC were a normal obstacle. When dialogue appears, finish it and resolve any resulting battle before resuming navigation.
 - Avoid spending multiple turns repeating the same narrative (“fixed waypoint,” “same route,” “expected position”) without confirming displacement. Reassess after each short segment and update the target only when evidence warrants it.
 - Keep reasoning compact. Once a route segment is computed and confirmed by live movement, state only the current confirmed position, the next waypoint/turn, and the intended input. Do not rerun analysis or restate the entire objective on every routine tile movement.
