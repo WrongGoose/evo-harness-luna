@@ -1,6 +1,6 @@
 """Mt. Moon 1F BFS Navigator to Southern Exit
 
-Use the live map to find a shortest walkable route from the current Mt. Moon position to a target coordinate (default: the southern exit at 15,35). Move one tile at a time, replanning after each move and stopping if the location changes or a battle begins.
+Replace with a live, one-step BFS navigator that replans from the current position on each invocation. The recent route attempts showed backtracking and inconsistent progress toward the selected exit; avoid executing a long stale route.
 
-effectiveness: medium
+effectiveness: low
 """
