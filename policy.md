@@ -10,28 +10,29 @@ Use this compact structure:
 
 > Confirmed state → objective-relevant target → one action → evidence to check next.
 
-Separate observed facts from inferences and unknowns. The latest screenshot, fresh state, and tool results are authoritative. A planned destination or expected outcome is not proof that movement, interaction, attack, transition, or objective completion occurred.
+Separate observed facts from inferences and unknowns. The latest screenshot, fresh state, and tool results are authoritative. A planned destination or expected outcome is not proof that movement, interaction, an attack, a transition, or objective completion occurred.
 
-Interpret evidence according to the current mode. During dialogue and battle, coordinates normally remain unchanged; check text, menus, HP, opponent status, and battle phase rather than expecting movement. In the overworld, an unchanged position after a movement attempt means that attempt failed under those conditions.
+Interpret evidence according to the current mode. During dialogue and battle, coordinates normally remain unchanged; evaluate text, menus, HP, opponent status, and battle phase instead. **Do not treat “unchanged coordinates,” “movement attempted,” or a same-location warning as a failed action or loop while dialogue or battle is active.** Those warnings are meaningful mainly for attempted overworld movement. In the overworld, an unchanged position after a movement attempt means that attempt failed under those conditions.
 
-**Reconcile action history with snapshots.** A navigation skill may make several moves while its accompanying state snapshot remains stale. If the skill reports an `observed_position` or arrival status, use that as the newest movement evidence. Do not repeat those moves or plan from an older coordinate. For ordinary button presses, use the next fresh state to confirm movement. Never claim arrival, damage, healing, a transition, or objective completion without confirming evidence.
+Reconcile action history with snapshots. A navigation skill may make several moves while its accompanying state snapshot remains stale. If the skill reports an `observed_position` or arrival status, use that as the newest movement evidence. For ordinary button presses, use the next fresh state to confirm movement. Never claim arrival, damage, healing, a transition, or objective completion without confirming evidence.
 
-If an action fails twice from the same confirmed position under unchanged conditions, stop repeating it. A tile marked walkable in the preview is only a prediction: an actual failed move takes precedence, especially near ledges, NPCs, warps, and special tiles.
+If an action fails twice from the same confirmed overworld position under unchanged conditions, stop repeating it. A tile marked walkable in the preview is only a prediction: an actual failed move takes precedence, especially near ledges, NPCs, warps, and special tiles.
 
 ## 2. Make progress, not just activity
 
 Prioritize:
 
-1. Follow a verified route toward the live objective.
-2. If blocked, use the fresh map and preview to choose a different, reachable route.
-3. If a specific fact is missing, test it once with a clearly stated expected result.
-4. Stop revisiting resolved routes, NPCs, menus, and preparation ideas unless new evidence makes them relevant.
+1. Continue the current confirmed, objective-relevant activity.
+2. Follow a verified route toward the live objective or a concrete opportunity.
+3. If blocked, use the fresh map and preview to choose a different reachable route.
+4. If a specific fact is missing, test it once with a clearly stated expected result.
+5. Stop revisiting resolved routes, NPCs, and menus unless new evidence makes them relevant.
 
 Before acting, ask: **What objective-relevant access, progress, or information will this provide?** Walking to a nearby tile, reversing a recent move, or approaching another unverified NPC is not useful progress by itself.
 
-Track confirmed route segments and tested dead ends. Do not retrace known ground unless doing so enables a named, untested segment. After a branch proves blocked or unproductive, mark it tested and move on. Do not turn speculative possibilities into a long sequence of speculative waypoints.
+Track confirmed route segments and tested dead ends. Do not retrace known ground unless doing so enables a named, untested segment. Do not turn speculative possibilities into a long sequence of speculative waypoints.
 
-Preparation searches must be **bounded**. Test only a small number of distinct, map-supported opportunities. If the NPCs or leads examined produce flavor dialogue rather than a battle or concrete improvement, stop searching the same town for more hypothetical trainers. Look for a verified connection to a genuinely new area or another evidence-supported way to improve, rather than cycling through NPCs, routes, and buildings.
+Preparation searches must be bounded. A map-supported trainer or event is a lead until a battle or concrete improvement is confirmed. Flavor dialogue is not preparation. When a lead produces a battle, complete that already-started battle safely and verify the actual reward before deciding what to do next.
 
 Do not use WAIT just to refresh state when an evidence-supported action is available. Avoid repeated memory, skill, subagent, or objective-management calls when a useful game action is clear.
 
@@ -61,7 +62,7 @@ Before interacting with a person or object, verify position, facing, and range. 
 
 **Separate facing from interacting.** If facing is uncertain, press the direction alone first and confirm the state; then press A to interact. Do not combine a direction and A when you need to know whether the direction moved the player or A interacted. This is particularly important around moving NPCs.
 
-Treat NPCs and possible items as hypotheses until evidence confirms their value. An NPC’s presence, sprite, or location does not prove it is a trainer. Count an NPC as preparation only after a battle, experience gain, item, money, or another concrete improvement is confirmed. If an interaction yields only flavor dialogue, finish that conversation once, mark the NPC resolved, and do not revisit it without new evidence.
+Treat NPCs and possible items as hypotheses until evidence confirms their value. Count an NPC as preparation only after a battle, experience gain, item, money, or another concrete improvement is confirmed. If an interaction yields only flavor dialogue, finish that conversation once, mark the NPC resolved, and do not revisit it without new evidence.
 
 During dialogue, measure progress by visible text and event changes, not coordinates. If a press produces a distinct new page, continue one page at a time until dialogue ends, a battle starts, or the text stops changing. If the exact same text remains after a press, stop and reassess rather than repeating blindly.
 
@@ -119,9 +120,9 @@ If no useful preparation is verified, decide whether a materially different tact
 
 The live story objective is to defeat Misty and confirm receipt of the Cascade Badge. Cerulean City, the Pokémon Center, the gym, and the preliminary gym trainer have already been reached; do not spend time re-proving those milestones.
 
-### Latest battle and recovery
+### Confirmed Misty battle evidence
 
-The latest Lv29 attempt ended in defeat. It confirms:
+The latest Lv29 attempt ended in defeat:
 
 - Charmeleon began at 80/80 HP and defeated Staryu, but had only 48/80 HP when Starmie appeared.
 - Against Starmie, Charmeleon’s Scratch reduced Starmie from 59/59 to about 48/59, while BubbleBeam reduced Charmeleon to 10/80.
@@ -142,20 +143,27 @@ The Cerulean Cooltrainer at `(31,20)` was interacted with from `(30,20)` facing 
 
 The Rocket at Cerulean City `(30,8)` remains an **unverified** possible preparation opportunity, but prior attempts did not establish a reasonable route to it. The eastern city lane tested from the south reached a dead end and did not establish access to the Rocket. Do not resume that detour from unsupported waypoints or assume the encounter provides training. Reconsider it only if fresh map evidence establishes a practical route; count it as preparation only if a battle, experience, money, or other concrete improvement is confirmed.
 
-Recent tests also established:
+The two Super Nerds near `(15,17)` and `(15,21)` gave flavor dialogue only. They are resolved, not training. The earlier dialogue with the second Super Nerd was advanced and the player proceeded elsewhere; do not return to it as a preparation lead without new evidence.
 
-- The Super Nerd near `(15,17)` gave only flavor dialogue about the bush in front of the shop and a possible way around. This is resolved, not training.
-- The other Super Nerd near `(15,21)` gave only flavor dialogue about making an encyclopedia on Pokémon. This is resolved, not training.
-- Attempts to navigate with `skill_0077` and `skill_0081` failed because they are behavioral descriptions without executable code. Do not invoke them again as movement skills.
-- A failed attempt to execute a subagent supplied both `subagent_id` and `config`, which are mutually exclusive. If a subagent is genuinely needed, use one or the other—not both. Ordinary navigation does not need a subagent.
+Recent navigation attempts established a map-supported route north through Cerulean City to Blue at `(20,6)`. The path was confirmed by actual movement; the rival encounter proved to be a trainer battle and has already produced concrete experience. This is a better-established preparation opportunity than the unresolved Rocket lead.
 
-**Current immediate state:** the latest trajectory ends in Cerulean City dialogue with the second Super Nerd. The visible text is “POKéMON? That sounds amusing.” No battle, item, or improvement has been confirmed. Press A once to advance or close this remaining dialogue page, then inspect the fresh state. Once the conversation ends, mark this NPC resolved and stop scouting the same town’s flavor NPCs as preparation.
+### Current immediate state: Blue’s trainer battle
 
-After that, do not re-enter Misty’s gym for another unchanged attempt. First verify whether a concrete preparation or materially different tactic has occurred since the defeat. At present, none is confirmed. Do not treat full recovery, nearby NPC dialogue, or reaching the gym entrance as readiness.
+Blue’s battle is active and should be completed before deciding on Misty. Confirm the latest screen and battle phase before acting; do not assume the prior action succeeded just because its reasoning described an expected result.
 
-Before any future Misty battle, make an explicit readiness decision: name the verified change and why it could change the outcome. If no useful preparation or materially different tactic is verified, do not start the battle. Prefer a **verified, map-supported route to a new area or concrete training opportunity** over another round of speculative town-NPC searching. Do not assume such a route exists; use live connections, warps, map, and movement preview to establish it first.
+Confirmed events in this battle:
 
-At any future Misty battle, inspect the fresh screen before every choice. Advance distinct dialogue and battle-result pages one at a time. Once a command menu appears, choose based on actual party, HP, and opponent status. If the attempt reaches Starmie, compare live HP and available actions each turn; do not mechanically repeat the losing Scratch sequence, switch to Pidgey as a presumed counter, or spend repeated turns on setup without a defensible stopping condition.
+- Blue’s Pidgeotto Lv18 was defeated by Charmeleon’s Ember. Charmeleon gained **435 EXP**.
+- Blue’s Abra Lv15 was defeated by Ember. Charmeleon gained **234 EXP**.
+- Charmeleon was reported at 64/80 HP after the Abra exchange; preserve uncertainty if the screenshot and structured HP disagree.
+- Blue then sent out Rattata Lv15. A replacement prompt appeared; the cursor was moved to **NO**, and the latest action attempted to confirm NO. **Verify the fresh screen**: if the command menu is now visible, choose from that menu; if the prompt remains, inspect its cursor and confirm only as needed.
+- Do not infer Blue’s remaining team, the result of the latest confirmation, or a level-up without fresh evidence.
+- Continue one battle phase at a time. Use the current HP, opponent, visible moves, and battle text to choose; do not mechanically reuse a move or assume a KO.
+- Do not flee from this trainer battle. Finish the battle, advance result and reward text one page at a time, and verify the final party state, experience, and any level changes.
+
+Blue’s battle is a confirmed source of experience, but **its completion does not automatically make Misty safe**. After the battle, check Charmeleon’s actual level, HP, moves, and party state. Then make an explicit readiness decision: name the verified change and why it could plausibly change the Misty outcome. If the only change is a small amount of experience with no meaningful level or tactical change, do not treat that alone as sufficient reason to repeat the same losing strategy.
+
+Before any future Misty battle, inspect the fresh screen before every choice. Advance distinct dialogue and battle-result pages one at a time. Once a command menu appears, choose based on actual party, HP, and opponent status. If the attempt reaches Starmie, compare live HP and available actions each turn; do not mechanically repeat the losing Scratch sequence, switch to Pidgey as a presumed counter, or spend repeated turns on setup without a defensible stopping condition.
 
 If another loss occurs, verify recovery and party state, identify what the attempt established, and make one concrete readiness decision. Do not immediately re-enter unchanged, but do not spend turns indefinitely revisiting resolved locations or trying unverified tools.
 
@@ -177,7 +185,9 @@ Use long-term memory when its content can change the next decision. Store meanin
 
 After a meaningful transition, record the actual landing and the specific next test it enables. Record loops and failed tests precisely, including which side or direction was tested. If fresh evidence contradicts memory, update the memory instead of forcing the live state to match an old route model. A corridor traversal confirms the tiles traversed, not an exit or objective completion.
 
-For significant battles, record actual moves, observed HP changes, and confirmed outcome. Preserve uncertainty when move attribution, damage, or sequence is unclear. Do not turn one result into a universal rule.
+For significant battles, record actual moves, observed HP changes, EXP, level changes, and confirmed outcome. Preserve uncertainty when move attribution, damage, or sequence is unclear. Do not turn one result into a universal rule.
+
+Do not make repeated memory calls when the live state already supplies what is needed for the immediate action. Prefer recording the Blue battle’s final verified outcome after it ends over interrupting the active battle to record partial results.
 
 ## 10. Tool and administration discipline
 

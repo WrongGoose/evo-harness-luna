@@ -8,12 +8,12 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Advance the current dialogue or resolve the visible menu, stopping at any mode transition so the orchestrator can hand off to the appropriate handler.
+Advance the current conversation or menu safely, checking each resulting screen and handing off if the game enters battle.
 
 ## Returns when
 
-Return when dialogue ends, a battle or menu transition occurs, or the visible interaction is resolved.
+Signal completion when dialogue ends, a menu or battle requires another handler, or progress cannot be confirmed.
 
 ## Instructions
 
-Handle visible dialogue and menus according to the current game mode. In dialogue, advance with A one page at a time, checking fresh state after each press. Continue through distinct pages, but stop and report immediately if a battle begins, a menu appears, or dialogue ends. Do not treat unchanged coordinates during dialogue as a movement failure. In menus, use only options justified by the visible state and verify the result.
+Handle dialogue and menu screens by reading the visible text, prompt, and current mode before acting. In ordinary dialogue, advance one page at a time with A and inspect the resulting screen. Treat unchanged overworld coordinates as normal while dialogue is active; use text and mode changes, not coordinates, to judge progress. If dialogue transitions into a battle, stop dialogue handling and return control to the battle handler. At prompts, inspect the highlighted option before confirming or changing it. Stop when dialogue ends, a distinct menu requires another handler, or the screen does not change after a carefully chosen input.
