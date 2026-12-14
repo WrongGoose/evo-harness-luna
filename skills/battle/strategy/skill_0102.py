@@ -1,6 +1,6 @@
 """Misty’s Starmie: Prepare Before Challenging
 
-Prepare specifically for Misty’s Starmie before starting the gym battle. This trajectory defeated Staryu but lost Charmeleon to Starmie’s BubbleBeam and left only a level-10 Pidgey against a still-healthy Starmie. Enter with a viable Water-resistant or Electric/Grass attacker, a trained backup, and healing items; do not rely on Charmeleon’s Scratch or setup moves to carry the fight.
+Misty’s Starmie proved dangerous in the observed attempt: it knocked out level-10 Pidgey after one Sand-Attack, then defeated Charmeleon with Water Gun. Do not rely on Pidgey as a safe setup switch. Enter only with a deliberate preparation plan, adequate healing and a stronger or larger team; verify party HP and available resources before challenging Misty.
 
 effectiveness: low
 """
