@@ -1,6 +1,6 @@
 """Mt. Moon Live BFS Warp Step with Progress Check
 
-Uses the current map to BFS from the player to a specified warp, takes only the next step, and checks the resulting position. Call again to replan from fresh state; returns without moving if the target is unreachable.
+Take one BFS-guided step toward a warp, then inspect fresh game state and confirm displacement. If the move is blocked or an encounter/dialogue interrupts navigation, stop and replan from the resulting state rather than repeating the same input or continuing on a stale route.
 
 effectiveness: medium
 """

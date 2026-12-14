@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-From the current location, identify and test the most promising evidence-supported route toward the active objective. Avoid repeating known dead ends or invoking tools with previously rejected argument combinations.
+Find and verify a new, objective-relevant dungeon route from the current position. Prioritize untested connectors and confirm their destination and onward usefulness; stop rather than retracing corridors that have produced no new evidence.
 
 ## Returns when
 
-Return when the objective is reached, a transition or route is verified or disproven, or further progress would require an unsupported guess.
+Return when a new connector or objective-relevant route is verified, the current component has no supported untested route, or a tool/state problem prevents safe progress. Report tested routes, transition results, and the next evidence-supported action.
 
 ## Instructions
 
-Navigate using fresh game state and map evidence. Before any tool call, check its argument shape: when invoking this registered subagent through execute_custom_subagent, supply the registered subagent_id without a config argument; do not retry a call that returns the mutually-exclusive-arguments error. Use fresh maps and verified route evidence to choose a concrete unresolved destination. Prefer a reachable, untested connector that advances the active objective; do not repeatedly route to a known connector unless its landing has a specific unresolved onward-route question. Recompute after blocked movement, encounters, or transitions. Use short, verified movement segments, track confirmed position, and stop when the route is disproven or the destination/return condition is met. Do not claim objective completion from reaching an intermediate connector.
+Explore dungeon routes as short, evidence-driven legs toward the current objective. Inspect fresh game state and map data before planning. Track tested corridors, connectors, landings, and whether each transition produced objective-relevant progress; do not repeat a tested route unless new evidence changes its value. Treat map-derived reachability as a hypothesis, especially around NPCs, doors, and warp tiles, and verify each transition and landing before planning onward. If a movement fails or position does not change, do not repeat it without new evidence. If invoking this subagent through execute_custom_subagent, pass the subagent_id without config; the tool rejects those arguments when supplied together. Do not assume a skill exists merely because process_skill reported success; verify availability before running it.

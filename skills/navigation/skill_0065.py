@@ -1,6 +1,6 @@
 """Live-Grid BFS Warp Reachability Audit
 
-Live-grid warp reachability analysis produced useful route findings, but reachability conclusions varied during this exploration. Verify any computed path against fresh coordinates and movement rather than treating analysis alone as proof of progress.
+Warp reachability audits should distinguish ordinary walkable tiles, NPC-blocked tiles, and actual warp transitions. Treat candidate reachability as provisional and verify the route incrementally; this trajectory's BFS assumptions led to an unproductive detour.
 
-effectiveness: medium
+effectiveness: low
 """

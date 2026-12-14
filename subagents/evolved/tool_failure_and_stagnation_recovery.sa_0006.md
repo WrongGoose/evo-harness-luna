@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Diagnose the latest tool failure or stagnation pattern, stop repeated invalid calls, and recommend one evidence-based recovery action.
+Diagnose the latest repeated movement, state, or tool failure and recommend one evidence-based recovery action without repeating the failing call or route.
 
 ## Returns when
 
-Return once the failure pattern is identified and a valid next action or a reason to stop is established.
+Return after identifying the failure cause and a safe next action, or after determining that progress requires a different tool or objective-level replanning.
 
 ## Instructions
 
-Recover from tool failures and stagnation by treating an identical tool error as evidence that the call pattern is invalid. Do not repeat the same failed call with the same arguments. In particular, execute_custom_subagent rejects calls containing both subagent_id and config; use the registered subagent ID alone when invoking an existing subagent. A process_skill read result does not establish that a skill is executable: if run_skill returns not found, stop retrying that skill and return to direct observation or another supported method. After any failure, verify current game mode and position, make at most one targeted alternative attempt, and resume only with a concrete next step. Detect repeated positions and repeated routes; abandon them unless new evidence explains the apparent lack of movement.
+Recover from tool failures and stagnation by first checking fresh game state, current mode, position, and recent actions. Distinguish battle, dialogue, menu, and overworld inputs; never infer that an overworld move succeeded from the intended action. If position is unchanged after an attempted move, treat it as a failure and do not repeat the same input without new evidence. After repeated failures or revisiting the same location, stop the current route, identify the specific unresolved blocker, and propose one safe, testable alternative. For execute_custom_subagent calls, do not provide both subagent_id and config; they are mutually exclusive. Do not retry a skill ID after a not-found error unless its availability has been verified.
