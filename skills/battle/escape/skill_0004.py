@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle by advancing the introduction, moving the command cursor from FIGHT down to ITEM and right to RUN, selecting RUN, then advancing the escape message. Verify the next screen: returning to the overworld may immediately trigger an adjacent trainer encounter.
+Escape a wild battle by advancing the encounter text, selecting RUN from the standard battle menu (DOWN, RIGHT from FIGHT), confirming, and dismissing the escape message. This sequence successfully escaped both Geodude and Zubat encounters in Mt. Moon B2F.
 
 effectiveness: high
 """
