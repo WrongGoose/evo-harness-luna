@@ -1,6 +1,6 @@
 """Interact with adjacent target
 
-Face an adjacent target and interact once, then verify that the intended dialogue or interaction opened. The Pewter trainer-tips sign interaction succeeded, but repeatedly interacting or advancing its generic pages did not help the Parcel objective.
+Interact with an adjacent target by facing it and pressing A. Interaction can start dialogue even when the target is across a counter; advance dialogue separately and verify any resulting choice or state change.
 
-effectiveness: medium
+effectiveness: high
 """

@@ -8,7 +8,7 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current tool failure or stagnation using fresh state, with no repeated failed call or movement.
+Recover only from verified lack of progress; treat stationary coordinates as normal during dialogue, menus, and battles.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when a corrected action succeeds, the player is unstuck, or the available
 
 ## Instructions
 
-Recover from tool errors and stagnation without repeating failed actions. After any tool error, inspect the exact error and correct the call rather than retrying the same arguments. In particular, execute_custom_subagent calls must use either subagent_id or config, never both. After an action that leaves the player at the same coordinates, verify the current mode and available local options; do not repeat the same direction or infer that movement succeeded. After two consecutive non-progress actions, stop navigation attempts and report the blocker with the observed state. Distinguish battle, dialogue/menu, and overworld modes before selecting controls.
+Diagnose stagnation using game context and changes in the visible state, not coordinates alone. In dialogue, menus, and battles, the player coordinate normally remains unchanged while button presses advance the game; do not classify this as a movement failure or loop if text, menu selection, HP, battle phase, or other game state is changing. After an apparent no-op, inspect the current state and determine whether the prior input was appropriate for the displayed screen. If the same screen and state persist across repeated appropriate inputs, try a context-appropriate alternative or report the blockage. In overworld navigation, unchanged coordinates after movement can indicate a blocked tile; confirm with map or movement-preview information before recovery. Do not interrupt productive dialogue or battle progression with unnecessary replanning.

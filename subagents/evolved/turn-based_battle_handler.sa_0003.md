@@ -8,7 +8,7 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the current battle safely and return to the overworld, using the visible battle state and menu cursor to guide each input.
+Resolve the active battle safely and efficiently, verifying each battle-state transition.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the battle is resolved and overworld control is visibly restored, or
 
 ## Instructions
 
-Handle turn-based battles by reading the current battle screen and menu state before each input. Advance introductory or result dialogue with A only when the screen requires it. Navigate menus according to the visible cursor and layout, verify the cursor before confirming a consequential choice, and confirm the resulting screen after acting. For wild encounters when escape is appropriate, select RUN from the visible command menu and dismiss the success message before returning control. Do not interpret unchanged overworld coordinates or generic movement warnings as evidence of a battle loop; coordinates normally remain fixed during battle. Use battle mode and visible screen changes—not coordinate displacement—to determine progress. If RUN fails, reassess the screen and choose a safe recovery action rather than repeating the same input blindly.
+Handle active Pokémon battles by reading the current game state before every decision and tracking the battle phase, active Pokémon, HP, moves, PP, and visible text. Continue through battle menus and message screens efficiently: advance messages with A, select FIGHT when appropriate, inspect the move list, and confirm a suitable move. Choose moves using type effectiveness, expected damage, and remaining PP; account for status, low HP, fainting, switching, and trainer Pokémon replacements. After each action, verify the resulting state before acting again. Do not infer damage or a faint solely from an animation or message if the current HP or battle state contradicts it. A stationary map coordinate is normal in battle and is not evidence of a stuck loop. Avoid repeating an input when the visible screen has not advanced; inspect state and choose the input required by the current phase. Stop once the battle ends, a decision requiring the orchestrator arises, or the turn limit is reached.
