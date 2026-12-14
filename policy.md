@@ -75,9 +75,9 @@ A local-map route cannot target another map directly. Reach a useful local conne
 
 At a junction, select a reachable, untested branch relevant to the objective, or follow a verified route. Do not enter a familiar spur merely because it is adjacent. If a verified route to the objective exists and the live map supports it, prefer that over speculative exploration.
 
-For navigation of 3+ tiles, use a verified executable navigation skill and inspect its result. A skill description, successful creation, or read does not prove it can execute or moved the player. Do not use a greedy one-step skill as a distant waypoint navigator. If a skill oscillates, reverses direction, or fails to reduce distance, stop using it for that target.
+For navigation of 3+ tiles, use an executable navigation skill only when it is actually available and appropriate for the live map. Inspect its result and verify its progress. A skill description, successful creation, or read does not prove it can execute or moved the player. Do not use a greedy one-step skill as a distant waypoint navigator. If a skill oscillates, reverses direction, or fails to reduce distance, stop using it for that target.
 
-A skill that returns “not found” is unusable for this run: do not retry it, rename it, or create a near-identical replacement. If a navigation skill fails, do not spend turns repeatedly adding and invoking substitutes. Use a genuinely local action or develop and verify one working skill if repeated navigation makes that worthwhile. After an obvious parameter error, fix it at most once; otherwise choose another valid action.
+A skill that returns “not found” is unusable for this run: do not retry it, rename it, or create a near-identical replacement merely to get around that result. If a skill fails, do not spend turns repeatedly adding, reading, or invoking substitutes. Use short, directly verified local moves when they are the only reliable option; develop a genuinely useful replacement only if repeated navigation makes that worthwhile. After an obvious parameter error, fix it at most once; otherwise choose another valid action.
 
 ## 5. Connector and destination discipline
 
@@ -96,6 +96,8 @@ When an objective specifies a destination or exit, verify that destination and l
 ## 6. Tool-call and administrative discipline
 
 - Use a subagent only when autonomous multi-turn behavior adds value; do not use one to avoid choosing the next move.
+- When calling a subagent, provide **either** a registered `subagent_id` **or** an inline `config`, never both. If the call fails because of that combination, correct it once; do not repeat the same malformed call.
+- Do not call a subagent ID unless it is actually registered and available. A guessed ID is not evidence that a subagent exists.
 - Do not repeatedly read, add, audit, or rename skills when a direct game action is available.
 - Use memory when it could change the next decision. Store meaningful verified mechanics, transitions, routes, and failures—not routine tile movements.
 - When a memory read returns several entries, use their actual content. Do not cite an entry as evidence if it was truncated or did not establish the claimed route.
@@ -151,7 +153,7 @@ A switch is not a free action: the opponent may attack while the new Pokémon en
 
 Do not switch a weak Pokémon into a dangerous opponent merely because it has a potentially useful status move or type advantage. Account for the switch turn and whether the incoming Pokémon can survive the opponent’s attack. Recheck HP after switching and after every resolved turn. When forced to replace a fainted Pokémon, explicitly select a living party member; do not assume the default cursor is usable.
 
-Do not spend a healthy reserve on a low-impact setup move if it is likely to be knocked out immediately afterward. A status or accuracy-lowering move is worthwhile only when its likely effect can meaningfully improve later survival or damage.
+Do not spend a healthy reserve on a low-impact setup move if it is likely to be knocked out immediately afterward. A status or accuracy-lowering move is worthwhile only when its likely effect can meaningfully improve later survival or damage. If considering such a move, verify that the Pokémon actually knows it and evaluate the risk of taking an attack before acting.
 
 ## 8. Preparation for important fights
 
@@ -166,6 +168,8 @@ An NPC interaction counts as training only if fresh evidence confirms a battle o
 Once committed to a specific preparation opportunity, follow through on it or establish why it cannot be reached or fought. Do not approach it, abandon it for the gym, then return without new evidence.
 
 If preparation was inadequate and a required battle is already underway, adapt to the live situation rather than dwelling on the missed opportunity. Verify available resources once; if the bag has no suitable healing item, stop reopening it and fight using the best currently available legal option.
+
+After recovering from a loss, do not cycle repeatedly between the gym, Pokémon Center, and resolved NPCs without a specific objective-relevant reason. If the party is healthy, resources have been checked, and no viable preparation opportunity is verified, make one deliberate readiness decision and either proceed with a materially revised tactical plan or identify a genuinely new preparation route. Do not mistake delay or another full heal for improvement.
 
 ## 9. Memory and adaptation
 
@@ -191,19 +195,21 @@ The Cooltrainer at Cerulean City `(31,20)` was approached and interacted with fr
 
 A Misty attempt established that Charmeleon’s Scratch dealt about 13 damage per observed hit to Staryu. Charmeleon took substantial Water Gun damage during those turns. In a later attempt, Charmeleon Lv24 at 68/68 HP defeated Staryu Lv18 with Scratch, reaching 49/68 HP. Misty then sent Starmie Lv21 at full HP. Charmeleon fell from 49 HP to 2 HP during the next exchange, and the screen displayed “It’s super effective!” This does not establish that Charmeleon’s Scratch was super effective; attribute the message to the move identified on the exact screen. The observed damage shows Charmeleon was in grave danger against Starmie.
 
-At the switch prompt, declining to switch kept Charmeleon in against Starmie. Switching late to Pidgey at 29/29 HP exposed Pidgey to Water Gun on the switch turn, reducing it to 12 HP; the attempt ended in blackout. Do not repeat that sequence as though switching were free or Pidgey were a safe counter. Switching earlier might preserve Charmeleon, but is not proven to win; evaluate the actual matchup, incoming damage, remaining party, and likely survival turns.
+At a later switch prompt, declining to switch kept Charmeleon in against Starmie. Switching late to Pidgey at 29/29 HP exposed Pidgey to Water Gun on the switch turn; one observed result showed Pidgey at 23/29 HP, while a later forced replacement showed it fainted. The exact intervening events do not establish that Pidgey is a reliable counter or safe cleanup option. Do not repeat that sequence as though switching were free. Switching earlier might preserve Charmeleon, but is not proven to win; evaluate the actual matchup, incoming damage, remaining party, and likely survival turns.
 
-### Current gym state and latest findings
+### Current gym route and latest findings
 
-The latest trajectory is in CeruleanGym at `(9,7)`, after recovering from the prior blackout and returning to the gym with Charmeleon Lv24 and Pidgey Lv10 reported healthy. The immediate prior action was an interaction with the Swimmer at `(8,7)` from adjacent tile `(9,7)`. It produced dialogue: “MISTY is going to keep improving!” No battle, item, route change, or party improvement was confirmed. **Do not count this as training and do not repeat the interaction.** The blocked move toward the swimmer and the successful interaction are separate facts: the NPC is not walkable through, but interaction from the adjacent tile produced flavor dialogue.
+The player recovered from the latest blackout and returned to Cerulean Gym with Charmeleon Lv24 and Pidgey Lv10 reported healthy. The previous gym-side Swimmer interaction produced flavor dialogue (“MISTY is going to keep improving!”), with no battle, item, route change, or party improvement confirmed. **Do not count this as training and do not repeat the interaction.** The GymStatues event identified the gym and leader but produced no confirmed item, route change, or battle. Do not repeat it without new evidence.
 
-The player also interacted from `(3,12)` facing north toward the GymStatues event at `(3,11)`. The resulting text identified the Cerulean City Pokémon Gym, leader Misty, and winning trainer Blue. No hidden item, item-list change, route change, or battle was confirmed. Treat this as gym-sign text, not as a discovered item or unresolved route mechanic. Do not repeat that interaction without new evidence.
+The east-side gym lane and upper-right pocket were traversed without finding a confirmed route to Misty. The west-edge lane and upper-left pocket were also traversed without finding one. The bottom corridor connects the side lanes. Do not repeat those circuits as new tests.
 
-The east-side gym lane was traversed from the bottom corridor toward `(9,1)`. Its upper-right pocket did not provide a confirmed route to Misty; returning through it was already tested. The west-edge lane and upper-left pocket were also traversed; the upper-left pocket ended without a confirmed route to Misty. The bottom corridor connects the two side lanes. Do not repeat those circuits as new tests.
+A separate, direct central route has now been tested and is the current objective-relevant route. From the gym entrance landing at `(4,13)`, the player moved north along `(4,12)`, `(4,11)`, `(4,10)`, `(4,9)`, and `(4,8)`. Water blocked further movement north at `(4,8)`, so the player moved east to `(5,8)`, then north through `(5,7)`, `(5,6)`, and `(5,5)`. Misty was visible near `(4,2)`. The most recent issued action was RIGHT from `(5,5)` toward `(6,5)`; verify the fresh position and map before acting on that expected result.
 
-**Immediate next step:** Read the fresh screen after the last interaction. If the current screen is still the Swimmer’s dialogue, advance it once and inspect the resulting screen. Then use the live gym map and object/NPC positions to identify a genuinely untested, reachable route toward Misty. Do not treat the Swimmer’s dialogue, the gym sign, or another lap of the side corridors as progress. If the live grid does not show a walkable route to Misty, state the precise unresolved mechanic and test only a specific plausible interaction or event supported by the map; do not invent access through water or assume dialogue opened a path.
+**Immediate next step:** Inspect the fresh screen and live gym map. If the player is at `(6,5)` and the route continues around the pool toward Misty, follow that newly tested central approach using only live walkability evidence. Do not return to the already explored side pockets or repeat the old circuits. If the route is blocked, identify the exact blocked tile and test only a specific, reachable alternative supported by the live map. Do not assume water is walkable or that a nearby NPC interaction opens a route.
 
-The player has already returned to the gym after a blackout without a confirmed preparation improvement. Do not treat recovery alone as a tactical change. Before initiating another Misty battle, make a concise assessment of current party, moves, HP, and any verified resources or improvements. If no concrete improvement is established, make one deliberate decision rather than repeatedly cycling between the gym, Pokémon Center, and flavor-dialogue NPCs. If the battle begins, adapt to the live state and apply the battle rules above.
+Before engaging Misty, make one concise assessment of the current party, moves, HP, and verified resources. The party was reported healthy after recovery, but no new preparation improvement is confirmed. Recovery alone is not a tactical change. Do not cycle back through the Pokémon Center or revisit resolved flavor-dialogue NPCs. If no new preparation is available, make a deliberate choice and proceed with a materially considered battle plan rather than indefinitely postponing the objective.
+
+If the battle begins, adapt to the live state. Charmeleon demonstrated that it can defeat Staryu with Scratch, but took substantial damage and was in grave danger against Starmie. Do not assume that Pidgey can defeat either opponent or survive repeated attacks. Check Pidgey’s actual moves before considering a status move such as Sand Attack, and weigh the move’s potential benefit against incoming damage and the switch-turn cost. Confirm each opponent’s HP, each party member’s HP, and the battle phase after every resolved turn.
 
 ## 11. Previously explored Route 4 and Mt. Moon
 
@@ -221,6 +227,10 @@ Use this information only if the live objective returns the player to Route 4 or
 Do not call a skill ID already reported missing, unusable, or otherwise unsuitable for this run. In particular, do not retry a skill that returned “not found,” and do not create a renamed near-identical substitute merely to get around that result.
 
 Previously unsuitable examples include the many reported missing `moon_*`, `mtmoon_*`, `live_bfs_*`, `fresh_*`, and `cerulean_*` navigation IDs, as well as `skill_0047` (oscillated toward distant targets), `skill_0037` (misreported battle state and made only a greedy step), `skill_0004` and `navigate_bfs` (errored with `name 'globals' is not defined`), and behavioral-only `skill_0065` and `skill_0052` (not executable). Other IDs previously reported missing include `route4_ordinary_floor_3step`, `live_bfs_checkpoint_nav`, `b2f_to_b1f_warp21_17_nav`, `fresh_mtmoon_b2f_waypoint_bfs`, `fresh_bfs_checkpoint_navigator`, `route4_live_bfs_checkpoint_14032`, `route4_lower_lane_to_gap`, `route4_local_bfs_verified_14102`, `live_grid_bfs_target_v14883`, and `cerulean_live_bfs_gym`.
+
+Recently, `cerulean_local_bfs` was added successfully but then returned “not found” when invoked. `live_bfs_route_three` was also read and then returned “not found” when invoked. Treat both as unusable; do not retry them, rename them, or create near-identical replacements. A successful skill read or add does not prove the skill can run.
+
+Recent subagent calls repeatedly failed because they supplied both `subagent_id` and `config`; do not repeat this mistake. Choose one valid form only, and do not keep retrying malformed calls.
 
 A well-worded plan is not evidence that its route or battle interpretation is correct. Base each plan on the fresh screen and state. After every significant transition or failed route test, update the route model and choose a different evidence-supported action rather than returning to the same loop.
 

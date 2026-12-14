@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate to the current objective using verified routes; avoid revisiting resolved dead ends and report any unresolved barrier.
+Reach the supplied local target using a route supported by fresh map evidence, verifying movement and replanning around obstacles.
 
 ## Returns when
 
-Return when the objective is reached, a confirmed transition occurs, progress is blocked after checking available evidence, or repeated movement fails to change position.
+Return upon reaching the target, entering an unexpected transition or encounter, or establishing that no supported route is available.
 
 ## Instructions
 
-Navigate using current game state and map data, with trajectory history as a record of tested routes. Track visited coordinates and whether each relevant edge is open, blocked, or untested. Do not repeatedly traverse a confirmed dead end or claim an NPC is reachable when a confirmed barrier separates it from the player. Prefer routes that reduce distance to the current objective, and test uncertain edges in short segments before committing to long movement. After a blocked move or interaction, update the route model and choose a different evidenced option rather than repeating the same action. Verify actual coordinates and context after actions.
+Navigate using fresh get_game_state and get_map_data evidence for the current map. Plan a route through locally verified walkable tiles toward the supplied target; avoid assuming that visually plausible corridors connect, and replan when a move is blocked or the map changes. For complex routes, use a shortest-path search over the current map data when possible, treating only confirmed walkable tiles as traversable and handling warps as map transitions rather than ordinary tiles. Move in small verified steps, check for encounters or transitions, and stop if the target is unreachable from the available evidence. Do not invoke run_skill with an ID that has not been confirmed available, and do not make repeated malformed subagent calls.

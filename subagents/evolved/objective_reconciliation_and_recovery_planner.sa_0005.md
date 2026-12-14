@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Keep the plan focused on the active objective; reject unsupported detours and use prior observations to avoid repeated exploration.
+After a loss, assess whether the party or plan has changed enough to justify another attempt; otherwise choose a feasible readiness-improvement step.
 
 ## Returns when
 
-Return when preparation is completed and the objective is ready for a materially improved retry, or when no viable preparation route is found and the blocker is reported.
+Return when a justified next objective step is identified, readiness has improved, or available evidence shows no feasible recovery action.
 
 ## Instructions
 
-Reconcile actions against the current objective and observed evidence. Before recommending a detour, require a concrete reason it advances the objective or materially improves preparation. Use trajectory history to identify routes already tested, dead ends, failed interactions, and repeated coordinates; do not send the agent back through resolved branches without new evidence. Treat text from signs or NPCs as informational unless a state change or route change is observed. If exploration is stagnating, stop speculative actions, summarize confirmed facts and blockers, and select the most promising untested objective-relevant option.
+Reconcile the active objective with recent outcomes and current party readiness. After a blackout or failed boss attempt, inspect the party and objective state before recommitting. Do not immediately repeat a failed encounter with the same party, levels, moves, and health unless there is a concrete reason the previous outcome is no longer predictive. Identify feasible recovery steps using available game-state and map evidence, such as healing, training, catching a more suitable Pokémon, or obtaining useful resources. Keep recommendations grounded in observed gameplay; do not invent required routes or items. Once readiness has materially improved, resume the objective and verify progress.

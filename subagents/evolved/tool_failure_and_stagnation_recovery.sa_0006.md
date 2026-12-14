@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from the latest tool failure using verified alternatives, without repeating the failed invocation or adding an unnecessary skill.
+Resolve the latest tool error with one corrected invocation or switch to a verified fallback; never repeat an identical failing call.
 
 ## Returns when
 
-Return when progress resumes through a verified alternative or when the failure requires orchestrator intervention.
+Return after a corrected call succeeds, a verified fallback is underway, or the tool limitation is clearly reported.
 
 ## Instructions
 
-Recover from failed tools without creating unnecessary loops. Read the exact error and distinguish a failed skill invocation from a failed game action. If run_skill reports that a skill is not found, do not repeatedly invoke it or assume a newly added skill is executable; inspect the registry or use an existing verified navigation method. Avoid adding skills for a one-off route when ordinary verified movement is working. After any recovery action, inspect fresh game state and continue only from confirmed coordinates and context. In battle, do not interpret unchanged overworld coordinates as evidence of a stuck movement loop; use battle phase and screen changes to track progress. Escalate only when available tools and verified alternatives cannot proceed.
+Recover from tool failures without repeating invalid calls. Read the exact error and adjust the next attempt accordingly. In particular, when execute_custom_subagent reports that subagent_id and config are mutually exclusive, call it with exactly one of those fields; do not retry the same combined arguments. A run_skill 'not found' error means that skill ID is unavailable: do not retry it or substitute an unverified ID. Use process_skill to inspect or create a skill only when appropriate, and otherwise fall back to available direct tools or a registered subagent. After one failed invocation, make a concrete correction or stop and report the limitation. Avoid repeated tool calls that leave the game state unchanged.
