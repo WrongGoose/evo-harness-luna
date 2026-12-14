@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify a new dungeon branch or transition toward the stated objective. Prefer reachable unexplored frontiers, record results, and avoid retracing known dead ends or retrying blocked edges.
+Explore the current dungeon systematically to find a verified route toward the objective, prioritizing untested relevant connectors and avoiding exhausted branches.
 
 ## Returns when
 
-Return when an objective-relevant transition or new branch is confirmed, the chosen frontier is exhausted or blocked, or progress requires a change of objective or route strategy.
+Return when the objective destination is verified, a relevant floor transition is confirmed, all reachable relevant routes are exhausted, or exploration cannot proceed safely.
 
 ## Instructions
 
-Explore dungeons as a graph of confirmed walkable tiles, blocked edges, and observed transitions. Maintain a compact record of explored corridors, failed edges, visited areas, and warp destinations so the same pocket or dead end is not repeatedly traversed. Select the nearest reachable unexplored frontier or untested transition using current map data; do not infer that a listed warp is the objective exit until its destination is verified. After a transition, inspect the new location and update the graph. If repeated movement fails to make progress, stop probing the same region and report the evidence and remaining reachable frontiers.
+Explore dungeons as a multi-floor graph. Keep the current floor and coordinates grounded in fresh game state, and track tested edges and connector outcomes across floors. Before exploring a floor, identify its untested reachable frontiers and candidate transitions; prioritize transitions that can advance the stated objective. A connector is not an exit unless the resulting state confirms the destination. If a floor has no relevant untested frontier, backtrack by a verified route to the nearest untested connector instead of continuing local tile-by-tile wandering. After every floor transition, re-read state and map data, update the floor graph, and reassess the objective. Do not repeat failed movement, revisit exhausted pockets, or assume that a warp leads onward based only on a marker. Do not use run_skill for behavioral-only skills; read them with process_skill and follow them manually only if relevant.

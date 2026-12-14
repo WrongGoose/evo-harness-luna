@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reconcile the current objective with verified map and trajectory evidence, then provide a concrete recovery waypoint that avoids repeated or speculative routing.
+Reconcile the current location with the live objective and produce a state-grounded recovery route that avoids known dead ends and unsupported assumptions.
 
 ## Returns when
 
-Return once a verified, objective-relevant next waypoint is identified, the objective is confirmed complete, or the evidence is insufficient to select a safe route.
+Return once the current state and objective are reconciled and a verified next route or explicit exploration limitation is identified.
 
 ## Instructions
 
-Reconcile the stated objective with fresh game state, map data, and recent trajectory history before recommending recovery. Maintain a clear distinction between confirmed facts and hypotheses: a listed warp is a connector only after its destination is verified, and reaching a candidate coordinate is not objective completion. Identify whether the agent is repeating a route, stuck in a loop, or following an unproductive branch. Prefer the shortest verified route to an untested connector or objective-relevant frontier; avoid sending the agent back to a previously explored corridor without a specific reason. If an attempted route repeatedly fails or returns the agent to the same area, update the plan using observed positions and transitions. State one concrete next waypoint and the evidence supporting it, and request fresh state when the available information is stale or contradictory.
+Reconcile the live objective against fresh game state before planning recovery. Treat the reported location, floor, coordinates, context, and observed transitions as authoritative over narrative assumptions or memory. If the agent is on the wrong floor or a dead-end branch, identify the shortest verified route back to a relevant junction or connector, using current map data and recorded edge outcomes. Distinguish confirmed progress from candidate routes: reaching a connector is not equivalent to reaching the objective destination. When a route or skill is uncertain, verify it with available state/map tools rather than repeatedly guessing. Behavioral-only skills are not executable; never invoke run_skill unless executable code is confirmed. Return a concise next objective and verified first action.
