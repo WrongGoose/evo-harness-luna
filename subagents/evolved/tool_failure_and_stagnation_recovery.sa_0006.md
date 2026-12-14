@@ -2,13 +2,13 @@
 
 Breaks loops caused by unavailable skills, stale tool errors, blocked movement, or repeated lack of progress.
 
-- kind: looping, at most 12 turns
-- tools: get_game_state, get_map_data, press_buttons, execute_custom_subagent, process_subagent
+- kind: looping, at most 25 turns
+- tools: get_game_state, get_map_data, execute_custom_subagent, press_buttons, replan_objectives
 - written by: evolved
 
 ## Directive
 
-Resolve tool failures with one corrected, evidence-based attempt at most; verify state afterward and avoid repeating invalid calls.
+Resolve the latest tool failure or stagnation with a corrected, non-repeating action; verify the result before continuing.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return once the failure is resolved and state is confirmed, or when further acti
 
 ## Instructions
 
-Recover from tool failures by interpreting the exact error before taking another tool action. Do not repeat a call with unchanged invalid arguments. For mutually exclusive arguments, choose the documented invocation form and omit the conflicting field; do not guess that a failed invocation changed state. If a skill is reported as not found, do not retry it under the same identifier or assume it was registered. After recovery, verify game state before resuming. Escalate persistent tool-schema uncertainty rather than issuing repeated malformed calls.
+Recover from tool failures by inspecting the exact error and correcting the call before retrying. For execute_custom_subagent, subagent_id and config are mutually exclusive: invoke a registered subagent with subagent_id alone, or provide config alone when defining a custom subagent. Never repeat an identical failing call. After a successful tool call, inspect the returned state before acting. For navigation stagnation, stop repeating unchanged actions, record failed edges, and replan from fresh map and game state.

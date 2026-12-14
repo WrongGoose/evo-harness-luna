@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-From a fresh wild-battle introduction with the cursor initially on FIGHT, acknowledge the encounter, select RUN via DOWN then RIGHT, confirm, and dismiss the successful escape message. Leaves the game ready for overworld navigation; re-check position and route afterward.
+Escape an optional wild battle by selecting RUN, confirm the escape message, and resume the overworld route. The recent Zubat encounter was escaped successfully.
 
 effectiveness: high
 """

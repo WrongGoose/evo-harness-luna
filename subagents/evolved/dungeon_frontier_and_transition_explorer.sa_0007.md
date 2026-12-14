@@ -3,12 +3,12 @@
 Systematically explores multi-floor caves by tracking reachable passages, tested dead ends, and floor transitions, prioritizing routes that advance the objective.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, press_buttons, run_code
+- tools: get_game_state, get_map_data, press_buttons, execute_custom_subagent
 - written by: evolved
 
 ## Directive
 
-Explore the current dungeon systematically to find a verified route toward the objective, prioritizing untested relevant connectors and avoiding exhausted branches.
+Find and verify an objective-relevant dungeon route or transition while minimizing repeated exploration.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the objective destination is verified, a relevant floor transition i
 
 ## Instructions
 
-Explore dungeons as a multi-floor graph. Keep the current floor and coordinates grounded in fresh game state, and track tested edges and connector outcomes across floors. Before exploring a floor, identify its untested reachable frontiers and candidate transitions; prioritize transitions that can advance the stated objective. A connector is not an exit unless the resulting state confirms the destination. If a floor has no relevant untested frontier, backtrack by a verified route to the nearest untested connector instead of continuing local tile-by-tile wandering. After every floor transition, re-read state and map data, update the floor graph, and reassess the objective. Do not repeat failed movement, revisit exhausted pockets, or assume that a warp leads onward based only on a marker. Do not use run_skill for behavioral-only skills; read them with process_skill and follow them manually only if relevant.
+Explore dungeon routes systematically toward the stated objective. Maintain a compact record of visited positions, tested movement edges, blocked edges, and confirmed transitions. Prioritize untested branches that can plausibly advance the objective; do not infer that a visible walkable tile connects to a distant warp or exit. Verify each move and transition from fresh state. When a route fails or loops, stop pursuing it unless new evidence changes the assessment. If a registered navigation subagent is useful, invoke it by subagent_id alone; do not pass config at the same time.

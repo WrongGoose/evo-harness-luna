@@ -3,12 +3,12 @@
 Navigate between coordinates and map exits using live map and game-state checks, verifying movement and warp transitions before continuing.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, press_buttons, run_code, run_skill
+- tools: get_game_state, get_map_data, press_buttons
 - written by: evolved
 
 ## Directive
 
-Find the shortest verified route from the current state to the nearest untested, objective-relevant map frontier or confirmed transition. Avoid retracing tested dead ends.
+Reach the requested destination or identify the next unverified, objective-relevant route using fresh map evidence. Verify each move and transition, and avoid repeated edges.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the target or a verified transition is reached, when all reachable o
 
 ## Instructions
 
-Navigate using fresh game state and map data, not inferred coordinates or stale memories. For complex maps, maintain a compact record of tested walkable edges, blocked edges, visited tiles, and confirmed transitions. Choose a shortest path to the nearest unvisited, objective-relevant frontier rather than manually sweeping corridors or revisiting known dead ends. Prefer available navigation tools when usable; otherwise move one tile at a time, verifying actual displacement after each action. If movement fails, record that edge as blocked and do not retry it without new evidence. Treat map markers and listed warps as candidates only until reached and the resulting floor/location is verified. Never claim a floor or transition that conflicts with get_game_state. Do not run a skill unless its executable code has been confirmed; behavioral-only skills must be read and followed manually or ignored.
+Navigate using fresh game state and map data. Treat previews as hypotheses, not proof of a complete route: verify every movement and every transition. Track tested edges, blocked edges, visited tiles, and unresolved exits so you do not repeat known dead ends or loops. Plan toward the nearest untested route or objective-relevant transition, and use purposeful multi-step routing only where the path is verified. If movement does not change coordinates, mark that edge failed and do not retry without new evidence. If progress stalls, reassess the map and objective rather than continuing speculative exploration. Invoke this registered subagent using its ID alone; do not combine subagent_id with config.
