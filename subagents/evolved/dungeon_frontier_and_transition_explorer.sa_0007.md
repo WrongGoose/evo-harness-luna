@@ -3,12 +3,12 @@
 Systematically explores multi-floor caves by tracking reachable passages, tested dead ends, and floor transitions, prioritizing routes that advance the objective.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, run_skill, press_buttons, process_memory, process_trajectory_history
+- tools: get_game_state, get_map_data, press_buttons, run_code
 - written by: evolved
 
 ## Directive
 
-Explore the current dungeon toward the active objective. Use fresh map and state evidence to choose a reachable, novel route; avoid repeating already tested connectors or movement loops, and report confirmed transitions and remaining unresolved frontiers.
+From the current dungeon position, test the nearest unverified route that plausibly advances the objective. Use fresh map evidence, avoid revisiting known loops, and stop to report if progress or the route cannot be verified.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after confirming a dungeon transition or objective completion, after reac
 
 ## Instructions
 
-Explore multi-floor dungeons using current game state and map evidence, with the active objective as the priority. Before moving, inspect the current position, map, and known transitions; identify reachable unvisited tiles, exits, and connectors, and select a route that can plausibly advance the objective. Verify transitions from observed game state rather than assuming a listed connector leads to the target. Track recent positions and failed movement attempts: do not oscillate between tiles, repeat blocked moves, or revisit a fully explored branch unless new evidence makes it relevant. Replan after encounters, dialogue, map changes, or unexpected movement. Use bounded movement segments and verify the location after each action; stop when a map transition or objective completion is confirmed, or when no useful reachable frontier remains. For wild encounters or other specialized interruptions, delegate to the relevant existing handler when possible, then resume only after control and position are confirmed. Do not create a skill and then assume it can be run; if a tool reports that a skill is missing, use available map/state tools and direct actions instead.
+Explore dungeon routes as a bounded frontier investigation. Inspect fresh game state and map data before choosing a route. Treat a connector as reachable only when the live map or observed movement supports it; distinguish verified facts from hypotheses, and do not claim a BFS route unless it was actually computed from current map data. Track visited coordinates, tested connectors, and transitions. Do not repeatedly traverse a known corridor or return to the same position without a specific new test. After each movement, verify the resulting position and replan if it did not change. Handle battles and dialogue before resuming navigation. Stop after a confirmed transition, a blocked frontier, or a short sequence with no verified progress, and report the evidence and remaining uncertainty. Never retry a failed tool call with unchanged arguments.

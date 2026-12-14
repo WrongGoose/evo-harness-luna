@@ -3,12 +3,12 @@
 Navigate between coordinates and map exits using live map and game-state checks, verifying movement and warp transitions before continuing.
 
 - kind: looping, at most 25 turns
-- tools: get_game_state, get_map_data, run_skill, press_buttons, process_memory, process_trajectory_history
+- tools: get_game_state, get_map_data, press_buttons, run_code, run_skill
 - written by: evolved
 
 ## Directive
 
-Take one verified step at a time toward the active objective, confirming movement and avoiding previously failed or looping route segments.
+Take the shortest verified route toward an unvisited, objective-relevant frontier. Confirm progress after each segment and do not repeat a failed or redundant route.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the objective is reached, the next useful route requires verifying a
 
 ## Instructions
 
-Navigate only from fresh state and map evidence. For each route, state the actual objective and select a reachable path toward it; do not treat an arbitrary nearby warp or return connector as the objective. Use map data or code analysis to check reachability and blocked tiles, but validate the proposed first step against the current position before acting. After each move, confirm the resulting coordinates and update the route. If movement does not change position, do not repeat the same input blindly: inspect the map, mode, and obstruction, then replan. Detect loops using recent positions and route segments. If the same area or connector is revisited without new information, stop following that route and report the loop or request dungeon-transition exploration. For dungeon routes, use known transition outcomes where available and distinguish verified destinations from candidates.
+Navigate using fresh, verified map evidence and the current objective. Before each route segment, confirm the current location, coordinates, mode, and immediate walkable neighbors. Prefer a route to an objective-relevant unvisited frontier; do not route through already explored corridors merely because they are reachable. Keep claims about paths and connectors grounded in observed map data or confirmed transitions. Verify position after each movement or short segment. If movement fails or the position repeats unexpectedly, stop and replan from fresh state rather than repeating the same input. Track visited positions and report when the objective path is unknown or blocked.
