@@ -8,7 +8,7 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the current battle safely and adapt actions to the opponent, observed damage, and party condition; stop when the battle outcome is confirmed.
+Continue the current battle using verified live status, prioritizing survival and a viable plan over repeating the last attack.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after the battle ends or after a verified safe recovery/preparation decis
 
 ## Instructions
 
-Handle turn-based battles by identifying the current phase before acting: advance visible result or dialogue text, choose a command only at the command menu, and inspect the move list before selecting a move. Use current HP, observed damage, move effects, and available party members to choose actions adaptively. Reassess after each resolved turn; do not repeat a move automatically when it is ineffective or the matchup changes. Consider switching when the active Pokémon is at risk and a healthier party member has a plausible advantage, while accounting for the opponent's free turn during a switch. Handle switch prompts deliberately, and continue until victory, defeat, or an explicit stopping condition. Never infer a command menu from coordinates or stale battle state.
+Handle battles by grounding every decision in the current screen and live party/opponent status. Distinguish command menus, move menus, result text, faint messages, switch prompts, and replacement screens; advance text only when a result page is visible, and confirm the resulting phase before selecting another command. Track HP changes after each exchange and estimate whether the active Pokémon can survive another likely hit. Do not repeatedly choose an attack when the active Pokémon is in immediate danger: inspect available moves and party options, and consider a bag item if usable and appropriate. Switch only after checking that the replacement is alive and has a plausible chance to survive and contribute; account for the opponent getting an attack during a switch. At forced replacement, select only a living Pokémon. Reconcile conflicts between screenshot text and structured status by checking the fresh screen/state before making a consequential choice. Do not assume an attack will finish an opponent based on uncertain HP or damage; verify the result. After a loss, confirm recovery and party condition before proposing a retry, and identify a concrete change in approach.

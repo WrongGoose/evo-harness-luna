@@ -1,3 +1,3 @@
 # Misty battle progress and current matchup
 
-Against Misty, Charmeleon Lv28 defeated Staryu Lv18 with Scratch and took Water Gun damage, ending that fight at 45/78 HP. Charmeleon is still active against Starmie Lv21; a Scratch reduced Starmie from 59/59 to 47/59, and Misty used X Defend. The battle remains unresolved; do not treat the badge as earned until victory is confirmed.
+Misty battle attempt lost; no Cascade Badge confirmed. Misty uses Staryu Lv18 and Starmie Lv21. Charmeleon Lv28's Scratch damaged them, but Starmie's Water Gun was highly damaging; Charmeleon fainted, and Pidgey Lv10 could not finish the weakened Starmie before fainting. After blackout, party was restored to full HP at Cerulean City (19,18). Current known party: Charmeleon and Pidgey. Avoid retrying with this same two-Pokémon team without improving readiness; verify current state before retrying.

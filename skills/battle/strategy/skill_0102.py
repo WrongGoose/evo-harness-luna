@@ -1,6 +1,6 @@
 """Misty’s Starmie: Prepare Before Challenging
 
-Preparation guidance for Misty's Starmie. The recent attempt showed that a level-27 Charmeleon and level-10 Pidgey were not sufficient: Charmeleon fainted with Starmie still at 44/59 HP, and Pidgey also fainted. Do not retry with this team as-is; heal, build a stronger matchup or party, and verify readiness before challenging Misty.
+Misty’s Starmie defeated the current party in this attempt. Before challenging her, heal and prepare a team that can survive Starmie’s Water Gun and deal reliable damage; do not assume a high-level Charmeleon using Scratch or a low-level Pidgey can win. Reassess levels, moves, and party readiness before retrying.
 
 effectiveness: low
 """

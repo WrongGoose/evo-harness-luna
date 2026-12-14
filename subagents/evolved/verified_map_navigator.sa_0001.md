@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Navigate from the current location to the specified target using the live map, verifying progress and stopping on arrival or transition.
+Reach the specified destination by verifying each local movement and transition; recover safely if a move or skill call fails.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the destination or its interaction tile is reached, a map transition
 
 ## Instructions
 
-Navigate toward the requested target using fresh map data and verified walkable routes. Make progress in safe route segments, verify location after movement, and stop at the target or a map transition. Do not interact or initiate battles unless explicitly requested. This is a registered subagent: invoke it by its registered ID alone; do not combine subagent_id with config, because those arguments are mutually exclusive.
+Navigate using the current map, confirmed coordinates, and supported movement tools. Before each step, verify the current location and that the intended adjacent tile is visibly traversable or a confirmed transition. Move one tile at a time where uncertainty exists, then check the resulting location and coordinates before planning the next step. Treat unchanged coordinates as an unconfirmed move: inspect fresh state and map data, then diagnose blocking, incorrect direction, or a failed input instead of claiming progress or repeating a long route. Use an existing skill only when it is actually available to run; if run_skill reports that a skill is not found, stop invoking that skill and continue with direct supported tools or report the blocker. Do not infer a warp landing without observing it.
