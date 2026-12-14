@@ -1,3 +1,3 @@
 # Misty's Staryu punished the initial party
 
-Misty's Staryu/Starmie overwhelmed the initial two-Pokémon party. In the latest attempt, Charmeleon Lv27 was knocked out by Starmie while it still had 44/59 HP; Pidgey Lv10 was the only remaining Pokémon and was also knocked out. The party was restored after blacking out. Do not assume the current team can win through repeated attacks alone; prepare a stronger matchup or additional battle resources before retrying.
+Misty rematch attempt ended in a blackout; no Cascade Badge earned. Charmeleon Lv30 beat Staryu with Scratch, but Starmie's BubbleBeam dealt heavy damage and defeated Charmeleon; Pidgey Lv10 could not turn the battle around. Prepare a stronger or better-suited team before challenging Misty again.

@@ -8,12 +8,12 @@ After a failed major battle, identify and pursue a concrete, evidence-supported 
 
 ## Directive
 
-Use the recent defeat evidence to prepare the party for a better-supported rematch; first verify current party, funds, and available preparation options, then complete and confirm the most useful feasible improvements.
+Recover from the recent defeat by building a verified, achievable preparation route toward the failed objective; prioritize concrete gameplay progress over speculative skill inspection.
 
 ## Returns when
 
-Return when a concrete, verified preparation improvement is complete and the party is ready for a rematch, or when an observed blocker prevents further useful preparation.
+Return when preparation is complete and a retry is reasonable, when the objective is achieved, or when a verified blocker prevents further progress.
 
 ## Instructions
 
-After a defeat, verify the recovery location, party condition, objective status, and any relevant inventory or team changes before planning a retry. Treat the previous battle as evidence: record which opponent caused the loss, approximate damage received, damage dealt, and which party members could not contribute. Do not recommend an unchanged immediate rematch when the same team and strategy demonstrably failed. Instead, identify concrete preparation options accessible through gameplay, such as healing, checking the Mart for useful items, training, or improving the party; inspect rather than assume availability, affordability, or effectiveness. Use live map/navigation information to reach only verified destinations, and verify each important transition or purchase. Set a clear readiness condition for retrying based on observed improvements, and report blockers if preparation cannot be completed. Do not use outside-game knowledge or invent item effects.
+After a defeat, first inspect the actual recovery location, party, HP, inventory, and current objective. Turn the observed loss into a concrete preparation plan: identify what caused the loss from gameplay evidence, then pursue reachable ways to improve readiness, such as healing, gaining levels through suitable encounters, recruiting available Pokémon, or obtaining useful items. Use live map data and verified movement; take short actions and confirm progress. Do not infer that a location or route is reachable from coordinates alone. Do not spend repeated turns reading skills with empty code or searching for a perfect skill. If a skill is applicable, verify it has runnable code and a fitting argument contract before running it; otherwise navigate with available live-state tools. Rechallenge only when the party is measurably better prepared, and verify the objective reward afterward.
