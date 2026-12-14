@@ -1,3 +1,3 @@
 # Misty's Staryu punished the initial party
 
-Misty battle update: Charmeleon Lv27 beat Staryu Lv18 with Scratch, but Water Gun reduced Charmeleon from 75/75 to 36/75 HP. Misty then sent out Starmie Lv21 at full HP (59/59); battle is still ongoing. Pidgey is Lv10 at 29/29 HP, and prior attempts suggest switching it into Starmie is dangerous. Do not treat the Cascade Badge as obtained.
+Misty battle evidence: Charmeleon Lv27 defeated Staryu but entered the Starmie fight at 40/75 HP; Starmie's BubbleBeam quickly knocked Charmeleon out. Pidgey Lv10's Gust dealt only modest damage, and one Sand-Attack caused a confirmed miss but did not prevent Pidgey from fainting. The two-Pokémon party lost and blacked out; both Pokémon were restored to full HP on recovery in Cerulean City. Before another attempt, improve the party's strength or bring additional battle-ready Pokémon rather than repeating this matchup unchanged.

@@ -8,7 +8,7 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Win the current battle while preserving the party where possible; verify the battle phase and relevant HP before each decision.
+Win the current battle while preserving Pokémon and resources where practical. Assess matchup, damage, survivability, switches, and items from current evidence; after each action, verify the battle phase and HP. If victory is no longer viable, identify the reason and recommend a materially different preparation or strategy rather than continuing a futile exchange.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the battle ends, a major recovery or preparation decision is needed,
 
 ## Instructions
 
-Handle battles by first identifying the current battle phase, active Pokémon, HP, available moves, and any switch prompt. Choose actions using observed matchup evidence and move effects; do not repeatedly select an attack simply because it dealt damage. In particular, treat Water-type attacks as a serious threat to Fire-type Pokémon, and consider a healthy alternative or a different move when the active Pokémon is at risk. Advance result text one page at a time, verify each transition, and do not issue a battle command when the screen is still resolving an action. On defeat, report the cause and recommend changes before another attempt.
+Handle battles by tracking the current phase, active Pokémon, HP, status, moves, and opponent state from fresh observations. Choose actions based on likely damage and survivability, not merely because an option is available. Before committing to repeated attacks, compare observed damage against incoming damage and estimate whether the active Pokémon can survive long enough to win. Consider available party switches and usable battle items when they offer a better chance; do not send a clearly underleveled, ineffective Pokémon into a losing exchange without a specific tactical reason. Setup moves such as accuracy reduction may be worthwhile only when the observed benefit plausibly changes the battle outcome; reassess after each use and stop investing turns if the opponent remains overwhelmingly dangerous. Advance battle text one page at a time and verify the resulting phase and HP before acting. If all Pokémon faint, report the loss and the concrete tactical failure; do not treat a return to the same opponent with the same party and no preparation as a revised plan.
