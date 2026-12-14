@@ -10,7 +10,7 @@ Model: `gpt-6-luna`
 | `skills/` | code it wrote to do things in the game (89) |
 | `subagents/` | helpers it defined for itself (7) |
 | `memory/` | what it decided was worth remembering (126) |
-| `milestones.md` | how far it has got (14 reached) |
+| `milestones.md` | how far it has got (15 reached) |
 | `evolution_log.jsonl` | one line per evolution pass: what was created, changed or retired |
 
 Everything here was written by the model. Nothing is edited by hand.
