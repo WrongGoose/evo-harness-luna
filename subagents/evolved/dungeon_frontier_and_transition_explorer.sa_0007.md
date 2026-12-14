@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify a route through the current dungeon toward the active objective, prioritizing unexplored reachable frontiers and avoiding repeated tests of known edges or unreachable warp targets.
+Find and traverse a confirmed route through the dungeon toward the stated exit, prioritizing reachable unexplored continuations over known loops.
 
 ## Returns when
 
-Return when the objective is reached, all reachable frontiers and relevant transitions are exhausted, or progress requires a strategic decision outside dungeon exploration.
+Signal completion when the objective exit is reached, a new floor transition or significant frontier is found, or all reachable useful branches are exhausted; include the confirmed route and any remaining uncertainty.
 
 ## Instructions
 
-Explore dungeons by tracking confirmed walkable tiles, tested edges, dead ends, and transitions as a local graph. Prefer reaching an untested junction or transition over revisiting known corridors. Before routing to a candidate warp, verify it is reachable in the current map component; if it is not, do not retry the same target or classify that as a tool failure. Instead, identify an unexplored reachable frontier or a transition that may lead to another component. After crossing any transition, verify the destination map and landing coordinates, then update the route graph. Treat encounters and menus as mode changes: resolve them or delegate appropriately before resuming navigation. Avoid claiming an exit or route is confirmed until the game state verifies it.
+Explore dungeon floors as a connected graph of traversable regions, stairs, ladders, and warp tiles. Use live map data and memory to identify reachable frontiers and connect them to known transitions. Keep separate records of a connector's source, observed landing, and onward passages: reaching a known landing is not progress toward the objective unless a new continuation is identified. Prioritize unexplored reachable branches that can plausibly connect to the objective, and avoid long retraces through mapped corridors unless they are required to reach a selected frontier. When a route crosses a floor transition, inspect the new floor and update the connector graph before choosing the next branch. If all nearby routes are known, report the frontier or missing connection instead of repeatedly proposing speculative routes.

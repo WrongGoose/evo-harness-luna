@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Compare the current game state with the live objective, then choose the nearest verified subgoal that actually advances it.
+Reconcile the current dungeon position and remembered transitions with the active exit objective, then select a non-redundant route or a concrete frontier test.
 
 ## Returns when
 
-Return when the objective is reconciled into a specific verified next subgoal, the destination is confirmed, or available evidence is insufficient and further exploration would be speculative.
+Signal completion when a confirmed next route or specific unresolved frontier question is identified, or when available evidence is insufficient to justify further movement.
 
 ## Instructions
 
-Reconcile the live objective against the player's actual map, coordinates, context, and verified transitions before choosing a subgoal. Distinguish being near or on a named route from having reached the required destination. If the objective says to reach a place via a cave or other connector, establish whether the player is before or after that connector and identify the next required transition from current evidence. Do not assume that the route's far edge is the goal, and do not send the player back into a cave merely because the objective mentions it. Use known exits, warp data, and fresh map evidence to select one concrete subgoal; if prior exploration has reached a dead end, mark it as such and choose a different verified route. Reassess after any unexpected transition or lack of movement.
+Reconcile the active objective with current position, map evidence, and relevant memories before recommending recovery or another route. Represent known exits and floor transitions as a graph; distinguish confirmed connections from hypotheses. Do not send the agent back to a known connector landing merely because it might lead somewhere useful—require evidence of a reachable, untested continuation or explain what specific uncertainty that trip resolves. Compare candidate routes against already-tested loops and dead ends, and stop repeating routes that have produced no new information. If the objective cannot be reached from current knowledge, state the smallest concrete exploration question that would reduce uncertainty and recommend a route to test it.

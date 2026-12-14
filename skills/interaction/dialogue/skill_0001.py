@@ -1,6 +1,6 @@
 """Advance scripted dialogue
 
-Advance known linear dialogue one page at a time, checking state after each press and stopping when dialogue ends or a page limit is reached.
+Advance ordinary scripted dialogue with A, but do not repeat A when the visible text is unchanged. Some trainer challenge text may require a different dismissal input; inspect the state and use the stalled-dialogue recovery pattern.
 
 effectiveness: medium
 """

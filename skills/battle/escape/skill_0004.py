@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape an optional wild encounter, advance through the battle introduction and command menu to RUN, dismiss the success message, and verify overworld control before resuming the route.
+Escape a wild battle by selecting RUN and verify the success message before resuming overworld navigation. In this trace, RUN succeeded against a wild Zubat.
 
 effectiveness: high
 """
