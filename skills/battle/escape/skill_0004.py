@@ -1,6 +1,6 @@
 """Escape Wild Battle and Resume Route
 
-Escape optional wild battles by selecting RUN, confirming the escape, and dismissing the success message before resuming overworld navigation. Repeated Mt. Moon encounters were escaped successfully.
+Escape a wild battle by advancing the intro, selecting RUN from the command menu, acknowledging the success message, and verifying overworld control before resuming navigation. This sequence succeeded repeatedly in Mt. Moon B2F.
 
 effectiveness: high
 """

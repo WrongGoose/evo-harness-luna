@@ -1,8 +1,8 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-On Mt. Moon, compute a fresh local-grid BFS to an explicit target (args x and y), then execute at most one step. Recheck state and map after moving; do not assume a transition or continue from stale coordinates.
+Use the live map to plan a route to a waypoint, follow confirmed walkable segments, and recheck position after each short movement batch. The approach made steady progress through Mt. Moon B2F, including resuming after random encounters; the far-exit objective was not completed in this trajectory.
 
-effectiveness: medium
+effectiveness: high
 """
 m = tools['get_map_data']()
 grid = m.get('grid', [])
