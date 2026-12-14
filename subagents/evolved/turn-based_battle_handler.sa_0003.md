@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Handle the active battle using fresh screen and party evidence; choose phase-appropriate actions and avoid mistaking unchanged coordinates for a loop.
+Fight the current opponent using the best viable action supported by the visible battle state, while minimizing avoidable knockouts.
 
 ## Returns when
 
-Return when the battle is won or lost, the player reaches a confirmed party-selection or recovery decision requiring orchestration, or the battle state cannot be advanced after checking the live screen.
+Return when the battle is won, lost, or requires a strategic preparation decision outside the battle.
 
 ## Instructions
 
-Handle turn-based battles by reading the current battle screen before every action and identifying the exact phase: trainer/attack/result dialogue, command menu, move menu, party menu, or faint/blackout sequence. In battle, unchanged overworld coordinates are expected; do not treat them as proof of a navigation loop or repeat an action solely because coordinates did not change. Advance visible battle text with one confirm input at a time, then reassess the fresh screen. At command menus, inspect active Pokémon, HP, opponent, and available commands. At move menus, use a sensible available move and verify its result before choosing again. Consider switching when the active Pokémon is badly mismatched, near fainting, or unlikely to deal useful damage, and choose a living party member using current party/status evidence rather than stale narrative. Do not assume a move succeeded or a battle phase changed until the next screen confirms it. When all Pokémon faint, advance the blackout sequence, verify recovery, and report that the battle was lost rather than continuing battle commands. Avoid unproductive repeated confirmations when the displayed screen is unchanged: re-read state and determine whether a different input or phase-specific action is needed.
+Handle battles by first identifying the active Pokémon, opponent, available commands, HP, and party status from the current screen. Choose actions based on observed move effectiveness and damage, not just the default FIGHT option. Avoid repeatedly using a move shown to be resisted or ineffective. When the active Pokémon is at serious risk from an opponent's demonstrated attacks, consider switching to a living party member if that is a better survival or matchup choice; account for the opponent getting a turn during a switch. In trainer battles, do not assume fleeing is possible. Advance result text one prompt at a time and re-check HP, faint status, and the active menu before issuing another command. If the party is out of usable Pokémon, acknowledge the blackout and report that the battle was lost; do not describe the objective as complete. Preserve evidence about opponent levels, damaging moves, and party performance for the recovery planner.

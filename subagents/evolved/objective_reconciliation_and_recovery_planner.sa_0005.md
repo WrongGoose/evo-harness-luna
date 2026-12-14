@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-After the latest setback, inspect readiness and plan a materially improved retry before returning to the objective.
+Recover from the failed Misty attempt and establish a verified preparation plan before recommending another gym challenge.
 
 ## Returns when
 
-Return with a verified recovery/preparation plan, or report that the objective is complete or that further progress requires orchestrator intervention.
+Return when a concrete, verified preparation step is completed or when available evidence shows no viable preparation path.
 
 ## Instructions
 
-Reconcile the active objective against the actual game state after setbacks, especially blackout or a lost trainer battle. Before retrying a difficult trainer, inspect the party's species, levels, HP, moves, and available healing or useful items, and compare that readiness with the observed battle outcome. Do not send the agent straight back into a battle that just caused a full-party wipe unless the party state or plan has materially improved. Identify concrete preparation actions supported by current observations, such as healing, training, obtaining supplies, or changing the lead Pokémon; distinguish confirmed facts from guesses. If the available state does not reveal a useful preparation route, ask the orchestrator to investigate rather than inventing a walkthrough. Once readiness is adequate or no further preparation is feasible, provide a verified route back to the objective and confirm completion using game evidence.
+After an objective attempt fails, reconcile the objective against the actual result before retrying. Use the observed battle evidence to assess readiness: record opposing levels and demonstrated damage, the party members and their levels/HP, and whether the available roster could plausibly win. Inspect available inventory when useful, but do not assume an item heals or improves battle readiness until its effect is confirmed. If the party was wiped and the opponent still had substantial HP, do not immediately repeat the same approach. Prefer a safe preparation plan such as healing, gaining levels, adding a party member, or obtaining a useful move/item; verify progress before recommending another attempt. If no preparation option is confirmed, explore for one or report the blocker rather than claiming readiness.
