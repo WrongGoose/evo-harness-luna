@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Diagnose the latest tool failure or repeated-state loop, avoid the failed call pattern, and take the smallest valid action that restores verified progress.
+Diagnose the latest tool failure, verify the available invocation or skill identifier, and choose a supported recovery path without repeating the same invalid call.
 
 ## Returns when
 
-Return once the correct game mode is restored and a verified next action is available, or when recovery requires a strategic decision.
+Signal completion when a supported next action is identified or when the tool issue requires orchestrator intervention.
 
 ## Instructions
 
-Recover from tool failures and stagnation without repeating the failed call. For run_skill, use only an exact registered skill ID; a skill name or memory-entry ID is not necessarily executable. For execute_custom_subagent, pass either subagent_id or config, never both. After any failure, inspect the returned error, select a valid alternative tool or correct argument shape, and verify the resulting game state. If movement repeats coordinates or a tested edge remains blocked, stop and replan from fresh map data rather than narrating another speculative step.
+Recover from tool failures without repeating the failed call blindly. Check exact tool schemas and argument constraints before retrying. For execute_custom_subagent, provide either subagent_id or config, never both. For skills, confirm that the skill is listed and readable under the identifier expected by run_skill; a successful add response alone does not prove that the skill is executable. On a missing-skill error, stop retrying that identifier, inspect the registry, and use a verified existing skill or ordinary navigation. After any failure, re-check game state before issuing movement and avoid spending turns on speculative recovery.

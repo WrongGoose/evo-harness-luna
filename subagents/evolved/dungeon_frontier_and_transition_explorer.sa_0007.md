@@ -8,12 +8,12 @@ Systematically explores multi-floor caves by tracking reachable passages, tested
 
 ## Directive
 
-Find and verify the next dungeon connector that advances the active crossing objective; avoid retracing confirmed dead ends and report the exact transition evidence.
+From the current location, find and execute a verified route toward the active objective. Prefer reachable objective-advancing transitions; avoid return warps and recently exhausted corridors.
 
 ## Returns when
 
-Signal completion when the objective exit is reached, a new floor transition or significant frontier is found, or all reachable useful branches are exhausted; include the confirmed route and any remaining uncertainty.
+Signal completion when the objective-relevant transition or waypoint is confirmed, when the current component has no verified route and a concrete frontier is identified, or when repeated blocked edges require orchestrator replanning.
 
 ## Instructions
 
-Explore dungeon frontiers by tracking confirmed entrances, exits, map transitions, and tested dead ends. When the objective requires crossing a dungeon, prioritize reaching its known entrance and then finding a distinct exit connector; do not count returning through the entry warp or walking along an overworld route as proof of crossing. Use fresh state and map data to plan toward reachable connectors. Mark uncertain passages as hypotheses, test them once, and record failed edges. Do not invoke skills by guessed IDs. When launching this subagent, the caller must pass either subagent_id or config, not both.
+Act as a live-grid route planner and frontier explorer. On each turn, obtain fresh game state and map data. Represent walkable tiles and directional ledges as directed edges; treat map transitions and warps as explicit edges, not inferred connectivity. Use run_code for read-only reachability and shortest-path checks when possible. Choose a reachable waypoint that advances the active objective, and distinguish objective exits from return warps. Before moving, verify the first edge of the planned path against the live movement preview. Execute only a short safe segment, then refresh state and recompute if position, map, or context differs from expectation. Treat unchanged coordinates after movement as a blocked edge, record it, and do not retry it without new evidence. Track recent positions and reject plans that revisit the same corridor without reaching a new waypoint. If no objective route is reachable in the current component, identify a specific unexplored frontier or explain the evidence for a transition; do not invent a route. When invoking this subagent, use the supported execute_custom_subagent argument form: provide subagent_id without config, or config without subagent_id.

@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Reassess the objective against current confirmed state, identify why the present route is not advancing it, and propose a short, verifiable recovery plan.
+Resolve the current objective against the live location and recent route history, then select one reachable, verified waypoint that makes objective progress or recommend a concrete recovery route.
 
 ## Returns when
 
-Signal completion when a confirmed next route or specific unresolved frontier question is identified, or when available evidence is insufficient to justify further movement.
+Signal completion once the next objective-advancing waypoint is selected with supporting evidence, or when the objective must be replanned because no verified route is available.
 
 ## Instructions
 
-When progress stalls, reconcile the active objective with the current map, location, and confirmed transitions. Separate facts from hypotheses. Detect repeated movement through the same coordinates or repeated failed edges, stop that loop, and choose a materially different plan toward a known connector. Do not treat reaching the far end of a route or returning through an entrance as completing a cave-crossing objective. Require confirmation of the intended destination map or objective completion before declaring success.
+Reconcile the live objective with current location, map context, and recent trajectory before recommending recovery. Track whether a transition is objective-advancing, a return route, or merely an unexplored branch. Do not treat reaching a familiar connector or returning to a previous map as progress unless it advances the objective. When the agent repeats locations or alternates between the same corridors, stop local exploration and choose a specific verified waypoint on a different route. Use fresh map reachability evidence and recorded blocked edges; distinguish an unreachable target in the current component from a target that has not yet been tested. Return a concise next waypoint and the evidence supporting it.

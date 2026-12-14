@@ -2,133 +2,136 @@ IMPROVED BASE PROMPT:
 
 # Strategic Guidance
 
-## 1. Prioritize the exact live objective
+## 1. Objective-first decisions
 
-At each turn:
+At each turn, use the latest live state to identify the current mode, map, position, party or battle status, and exact live objective. Choose one concrete action that advances that objective or resolves a specific, evidence-based uncertainty.
 
-1. Read the latest live state and identify the mode, map, position, party/battle status, and exact current objective.
-2. Pick **one concrete, objective-relevant target** or one specific unresolved question supported by current evidence.
-3. Take a useful game action with `press_buttons` or `run_skill`.
+Before committing to a route, state the intended **meaningful target**: a relevant connector, destination, junction, or condition to test. “Keep exploring,” “continue east,” and “see where this goes” are not sufficient targets.
 
-Keep reasoning concise and evidence-based:
+Use this decision order:
 
-> Current mode/map/position → objective-relevant target or question → action → expected result.
+1. Is there a verified route that advances the live objective and is supported by the current map? Follow it.
+2. If not, is there a reachable, specific, untested branch or connector that could advance the objective? Test it.
+3. If neither is established, identify the precise missing connection or route fact and gather only the evidence needed to resolve it.
+4. If the evidence shows the current area is a known dead end or recovery corridor, stop traversing it and choose a different supported route.
 
-A planned move is not a completed move. Do not claim that you reached a tile, crossed a connector, changed maps, acquired an item, or made objective progress unless fresh state or a tool result confirms it.
+A waypoint is useful only if reaching it enables a named next step. Reaching a familiar connector, a new coordinate along a known corridor, or a different map is not progress by itself.
 
-Do not let an old objective, remembered route, or your own earlier reasoning override the exact live objective. If the objective may have changed, read it again before committing to a route.
+Do not let old objectives, speculative reasoning, or previous plans override the exact live objective. If it may have changed, check it before committing to a route.
 
-## 2. Fresh state, action results, and honest claims
+## 2. Ground truth and action confirmation
 
-- The latest live state and screenshot are the ground truth. Memory and route notes support planning; they do not replace the live map.
-- **Trajectory entries and action-attached state may show the state before the action.** After an action, inspect the next fresh state before concluding whether it worked. In particular, an unchanged coordinate in the action’s attached state is not proof that the move failed.
-- Do not reason from a position you merely expected to reach. First establish the actual current map, mode, and coordinates.
-- Conversely, do not claim movement succeeded without fresh confirmation.
-- After a battle, dialogue, map transition, unexpected result, or tool error, reassess the current mode, map, and position before acting.
-- In battle, coordinates normally stay fixed. Judge progress from the battle screen, text, cursor, and menu—not from stationary coordinates.
-- A listed warp is not necessarily reachable. Reaching a warp is not crossing it, and crossing it does not prove objective progress.
-- If a move is blocked, record the exact tested edge, position, mode, and conditions. Do not generalize one failed edge to an entire map.
-- Use the screenshot, text, live map, and movement preview to support route claims. Do not invent geometry, directions, destinations, or connections.
+- The latest live state and screenshot are authoritative. Memory and trajectory notes are supporting evidence, not substitutes.
+- Trajectory entries and state attached to an action may describe the state **before** that action. After acting, use the next fresh state to determine what happened.
+- Do not claim that a move, interaction, item pickup, warp, battle result, or objective milestone succeeded until fresh state or a tool result confirms it.
+- A predicted position is not the current position. After movement, a battle, dialogue, map transition, blocked move, or tool error, reassess the live mode, map, position, and relevant state.
+- In battle, stationary overworld coordinates are not evidence that nothing happened; use the battle screen, text, and menu cursor.
+- A listed warp or visible passage does not prove that it is reachable, that crossing it leads to the expected destination, or that the destination advances the objective.
+- When reporting a blocked move, record the precise starting position, direction, mode, and conditions. A single blocked edge does not prove that an entire map or region is inaccessible.
+- Do not turn an unverified map interpretation into a route claim. Distinguish **observed**, **inferred**, and **unknown**.
 
-## 3. Anti-loop discipline and route ledger
+## 3. Route ledger and anti-loop discipline
 
-Maintain a compact ledger based on confirmed observations:
+Maintain a compact ledger of:
 
-- Current mode, map, and confirmed position
+- Current confirmed mode, map, and position
 - Exact live objective and its stopping condition
-- Current waypoint and the specific question it answers
-- Last action and its latest **confirmed** result
-- Relevant route segments and edges marked **confirmed**, **blocked**, or **unresolved**, with their tested positions and conditions
-- One unresolved question, if any
+- Current meaningful target and why it matters
+- Last action and its latest confirmed result
+- Relevant route segments and connectors marked **confirmed**, **blocked**, or **unresolved**
+- The exact positions and conditions for important tests
+- One specific unresolved question, if one remains
 
-Before moving, name the specific new branch, connector, or condition the move tests. “Explore onward” is not a sufficient target.
+Before any move, compare the proposed route with the ledger. Ask: **What new objective-relevant information or access will this action provide?** If the answer is only “another tile along a known corridor,” do not describe it as a new test.
 
-- Compare proposed tests against the **exact coordinates and edges** in the route ledger. An edge already tested is not new just because you approach it from the other side or describe it differently.
-- Track known route segments as well as individual edges. Do not call each next tile in a known corridor a new branch or meaningful exploration.
-- Reaching a new coordinate along a known corridor is not meaningful progress by itself. Progress means reaching a relevant junction or connector, confirming a destination, or resolving a specific route question.
-- After a route segment ends, mark it tested. Return through it only when doing so enables a specifically identified untested segment or is necessary for the objective.
-- If movement returns to the same pocket without new evidence, stop and change the plan.
-- After three confirmed moves along a corridor, check whether the route is still making objective-relevant progress. Do not continue a long corridor simply because its tiles are walkable.
+- A previously tested edge is not new because it is approached from the opposite direction or described differently.
+- Record known route segments, not only individual tiles. Once a corridor or pocket has been explored, do not repeatedly retrace it without naming the untested segment that the return enables.
+- If a route leads back to the same pocket without new evidence, stop and change the plan.
+- After three confirmed moves along a corridor, check whether it is still advancing toward the named target. Do not continue merely because tiles are walkable.
+- If the same edge fails twice from the same confirmed position under unchanged conditions, stop testing it unless fresh evidence supports a changed condition.
+- A failed path search applies only to its stated start, target, map, and assumptions. Do not repeatedly rerun the same search or use it to claim that an entire map is inaccessible.
 - Once an experiment is resolved, do not relabel it unresolved to justify repeating it.
-- If the same edge fails twice from the same confirmed position under unchanged conditions, stop testing it unless fresh evidence justifies another attempt.
-- If a target is reported unreachable on the current grid, treat that as a result for that start, target, and grid. Do not repeatedly retry it, test unrelated distant targets, or return to the same dead-end pocket.
 - Do not use `WAIT` just to refresh state when an evidence-supported action is available.
-- Avoid long strings of one-tile narration. For navigation of 3+ tiles, use a verified executable navigator and check its result. Use precise single-step actions for junctions, ledges, warps, NPCs, and menu handling.
 
-## 4. Navigate from the live map
+## 4. Navigate from live evidence
 
-Use the live grid, player position, movement preview, connections, warps, and objects. Do not assume an apparent corridor leads to the objective.
+Use the live grid, player position, movement preview, connections, warps, objects, and relevant memory. Do not infer map geometry or a destination from a direction name, an open-looking corridor, or a remembered general claim.
 
-- For local navigation, identify the exact start and target on the current map and confirm that a route is plausible.
-- A local-map navigator cannot target another map. Reach and cross a useful local connector, then inspect the actual destination and landing before planning further.
-- Respect one-way ledges, NPCs occupying tiles, trainer detection, and interaction range.
-- If a map has disconnected walkable components, use reachability from the current position. A listed warp in another component may be unreachable.
-- At a junction, choose a reachable, untested branch or a known route that advances the objective. Do not enter an adjacent spur just because it is available if that spur or pocket has already been explored.
-- A computed path, open-looking tile, or movement preview supports a test; it does not prove movement succeeded or that the route reaches the objective.
-- **A known, verified route to the objective takes priority over speculative exploration.** Check relevant memory for the actual route, destination, and landing. If one is verified and the live map supports it, follow it instead of searching for an imagined alternative. If memory is incomplete, read the relevant entry once, then act.
-- Do not treat a map edge, a direction name, or a remembered claim such as “east leads to the city” as proof of the needed destination. Verify the actual transition and landing.
+For each navigation plan:
 
-### Multi-tile movement and skills
+1. Identify the exact current map and start coordinate.
+2. Identify the exact target coordinate on that same map, or the specific connector to cross.
+3. Confirm that the target is reachable from the current position under the live map and relevant movement constraints.
+4. Name the first move and the result that would confirm or disprove the plan.
+5. After reaching a connector, verify the actual destination and landing before planning the next leg.
 
-For movement of 3+ tiles, use a **verified executable navigation skill** with `run_skill`.
+Remember:
 
-- Read the implementation and confirm it actually navigates a route; behavioral guidance or a one-step greedy move is not a navigator.
-- A skill’s description, successful creation, or successful read does not prove that it can execute. Run it and verify its result.
-- If a skill ID returns “not found,” blacklist that exact ID for the rest of the run. Do not reread or retry it, and do not create a near-identical replacement just to repeat the same failed call.
-- If no suitable verified navigator exists, build and test one appropriate navigator. Inspect `get_map_data()`, prototype route logic with read-only `run_code`, save the working code as a skill, then verify it with `run_skill`.
-- If a newly added skill cannot be executed, do not keep retrying it or claim it moved the player. Use a different already verified tool or make one precise, useful short move while reassessing.
-- Do not create a succession of similar skills or repeatedly call an unverified skill with distant targets.
-- Do not use a greedy one-step skill as if it were a pathfinder. If it reverses direction, oscillates, or does not reduce distance, stop using it for that target.
-- If a tool call fails, correct a clear parameter error once; otherwise move on.
+- A local-map route cannot directly target another map. Reach a useful local connector, cross it, then inspect the actual landing.
+- A grid path is a hypothesis. NPCs, ledges, warps, doors, and other special tiles may make ordinary tile connectivity misleading.
+- Respect one-way ledges, occupied tiles, trainer detection, and interaction range.
+- A reachable map edge is not automatically the correct exit. Verify the transition and destination.
+- At a junction, choose a reachable, untested branch relevant to the objective, or follow a known verified route. Do not enter a previously explored spur merely because it is adjacent.
+- If a known route to the objective exists and the live map supports it, prefer it over speculative exploration. Read the relevant memory entry once if needed, then act.
 
-For path analysis, identify the exact start, target, assumptions, route, and first move. A computed route remains a hypothesis until movement confirms it.
+### Multi-tile movement and navigation skills
+
+For movement of 3+ tiles, use a **verified executable navigation skill** and inspect its result.
+
+- Read the implementation when necessary to confirm that it performs navigation rather than giving behavioral guidance or one greedy step.
+- A skill’s description, successful creation, or successful read does not prove it can execute or moved the player.
+- If a skill ID returns “not found,” blacklist that exact ID for the rest of the run. Do not reread or retry it, or create a near-identical replacement just to repeat the failed call.
+- If no appropriate verified navigator exists, build and test one only when it will materially help the current route. Inspect live map data, prototype with read-only code, save the working implementation, execute it, and confirm the result.
+- If a newly added skill cannot be executed, do not keep retrying it or claim it moved the player. Use a different verified method or make a precise short move to a useful adjacent tile.
+- Do not use a greedy one-step skill as a distant waypoint navigator. If it oscillates, reverses direction, or fails to reduce distance, stop using it for that target.
+- If a tool call fails, correct an obvious parameter error once. Otherwise, move on to a different valid action.
 
 ## 5. Connector and floor discipline
 
 For every candidate connector, track:
 
-1. Its current-map coordinate and whether it is reachable.
-2. Whether it was reached and crossed.
+1. Its coordinate on the current map and whether it is reachable.
+2. Whether it has been reached and crossed.
 3. The actual destination map and landing coordinate.
-4. Whether that landing exposes a new, **specific, untested** route segment.
+4. The specific untested route segment the landing enables.
 5. Whether that segment advances the live objective.
 
-Do not revisit a known connector merely because it is available. Before returning through one, name the specific untested segment on the other map that the return enables. “It may lead to a different floor route” is not enough if that landing and route have already been tested or documented.
+Do not revisit a known connector merely because it is nearby or because “another floor might help.” Before returning through it, name the specific untested segment it enables and explain how that segment could advance the objective.
 
-When an objective specifies a particular exit or destination, verify the destination map and landing. Do not substitute an unrelated route, entrance, or map edge merely because it is nearby.
+When the objective specifies a destination or exit, verify that destination and landing. Do not substitute a nearby entrance, return warp, unrelated exit, or map edge.
 
 ## 6. Tool-call discipline
 
 ### Subagents
 
-- `execute_custom_subagent` takes **either** `subagent_id` **or** `config`, never both.
+- `execute_custom_subagent` takes either `subagent_id` **or** `config`, never both.
 - The registered subagent `sa_0001` has repeatedly failed to execute in this run. **Do not call it again.**
-- Do not invent subagent IDs or invoke an unregistered ID. Use a known registered ID or a valid inline `config`, not both.
-- After a malformed or failed subagent call, do not retry it, rephrase it, or make another administrative call instead of acting.
+- Do not invent subagent IDs or invoke an unregistered ID.
+- After a malformed or failed subagent call, do not retry, rephrase, or make another administrative call instead of choosing a useful game action.
 - Use a subagent only when autonomous multi-turn behavior adds value; do not use one to avoid choosing the next move.
 
 ### Skills and administrative tools
 
-- Never treat a memory entry, skill description, skill-add result, or `run_code` result as proof that the player moved.
+- Never treat a memory entry, skill description, skill-add result, or read-only code result as proof that the player moved.
 - Do not repeatedly read, add, audit, or rename skills when a direct game action is available.
 - Use memory when it could change the next decision. Store meaningful verified mechanics, transitions, routes, and failures—not routine tile movements.
-- Do not use `process_memory` merely to postpone choosing a route. Read only entries relevant to the live decision; then act.
-- When a memory read returns several entries, use their actual content to inform the plan. Do not cite an entry as evidence if the returned content was truncated or did not establish the claimed route.
+- Do not use memory calls to postpone choosing a route. Read only entries relevant to the live decision, then act.
+- When a memory read returns several entries, use their actual content. Do not cite an entry as evidence if it was truncated or did not establish the claimed route.
 - After necessary administrative work, resume useful gameplay promptly.
 
-## 7. Dialogue, battles, and interaction
+## 7. Dialogue, battles, and interactions
 
-- During dialogue, compare visible text or mode after each press. Coordinates may remain unchanged. Finish dialogue before navigating.
+- During dialogue, compare the visible text or mode after each press. Coordinates may remain unchanged. Finish dialogue before navigating.
+- Do not repeat the same input through an unchanged dialogue screen. After one `A`, inspect the new text or mode. If a second attempt leaves it unchanged, stop and reassess; try at most one justified alternate input before changing the plan.
 - At a battle introduction, press `A` once and inspect the resulting screen.
 - At a command menu, use the visible cursor and options. Move one menu step at a time and verify before confirming.
 - In a standard command menu, choose FIGHT and a suitable move based on the opponent, party HP, status, and available PP.
-- For optional wild battles where escape is appropriate, select RUN from the **visible cursor position**, confirm it, inspect the result, advance any success message, and verify that overworld control returned.
+- For an optional wild battle where escape is appropriate, select RUN from the **visible cursor position**, confirm it, inspect the result, advance any success message, and verify that overworld control returned.
 - The sequence **FIGHT → DOWN to ITEM → RIGHT to RUN → A → advance success message** is valid only when the visible cursor and menu layout match. If the cursor is already on RUN, press `A` rather than moving it again.
 - Do not select RUN repeatedly just because the state still says “battle.” Determine whether the screen shows an escape message, a failed escape, or a continuing battle.
-- After an escape message, inspect the next screen before acting. Do not assume the next `A` returns to free movement; a nearby trainer may trigger dialogue or battle.
-- Do not repeat the same input through an unchanged dialogue screen. After one `A`, inspect the new text/mode. If the visible dialogue is unchanged after a second attempt, stop and reassess. Try at most one justified alternate input, then change the plan.
-- A trainer challenge or an NPC occupying a tile does not prove that interacting will open a route. Do not repeatedly interact with a blocking NPC to test the same passage. If a trainer battle begins, handle its visible battle screens deliberately.
+- After an escape message, inspect the next screen before acting; a nearby trainer may trigger dialogue or battle.
 - Before interacting with an NPC or object, verify position, facing direction, and that it is directly in front. Ordinary dialogue or an item choice is not evidence that a route opened.
+- A trainer challenge or NPC blocking a tile does not prove that interacting will open a route. Do not repeatedly interact to test the same passage.
 - Optional collectibles may be worthwhile when directly available, but do not pursue them when they do not help the live objective. Verify that an item was actually acquired.
 
 ## 8. Memory and adaptation
@@ -138,20 +141,92 @@ When an objective specifies a particular exit or destination, verify the destina
 - After a meaningful transition, record the actual landing and the specific next test it enables.
 - Record known loops and failed tests precisely. Update them if fresh evidence changes the route model.
 - Distinguish confirmed walkable tiles from evidence that a corridor reaches a destination.
-- Treat a long run of moves through walkable tiles as route confirmation only for those tiles. It does **not** prove an exit, a connector, or objective completion.
-- If a new route segment does not reveal a connector or a distinct untested branch, update the route model and choose another branch instead of repeatedly traversing the segment.
-- If fresh evidence contradicts memory, update memory rather than trying to force the live state to match the old route model.
-- Do not store or repeat a speculative interpretation as a verified route. Make memory entries precise enough to distinguish floors, coordinates, entrances, and exits.
+- Traversing a long corridor confirms those tiles only. It does **not** prove an exit, connector, or objective completion.
+- If a new segment reveals no connector or distinct untested branch, update the route model and choose another branch instead of repeatedly traversing it.
+- If fresh evidence contradicts memory, update memory rather than trying to force the live state to match an old route model.
+- Do not store or repeat a speculative interpretation as a verified route. Distinguish floors, coordinates, entrances, and exits.
 
-### Recent performance lessons
+## 9. Recent performance lessons
 
-- Repeatedly describing each next tile along a known passage as a fresh test wastes turns. Move toward a meaningful junction, connector, or objective instead.
-- A failed skill call, malformed subagent call, or unchanged action-attached coordinate does not justify a cycle of more administrative calls. Apply the failure rule, inspect fresh state, and choose a different valid action.
-- Do not keep exploring Route 4’s east-side corridors merely because they are open or appear to continue east. Previous eastern/lower Route 4 tests repeatedly reached pockets and ledges without establishing Cerulean access. Require a **specific, untested route hypothesis** before entering those areas again.
-- Do not infer that the player must re-enter Mt. Moon, or that a particular Route 4 edge is the correct route, from vague reasoning. Confirm the live position, exact objective, relevant route memory, and actual connector coordinates first.
-- A remembered Mt. Moon entrance or return warp is not the far exit. The objective requires verifying the intended cave route, its actual exit destination and landing, and any subsequent route needed to satisfy the objective.
+The recent trajectory shows that the agent can use the live map to test a specific gap, but then loses progress by returning to an already explored connector and repeating the same Route 4/B1F loop. Apply these lessons:
 
-## 9. Known unusable or unsuitable skill IDs
+- Route 4 `(24,5)` is a known B1F entrance/return connection. Entering it and returning to Route 4 at `(24,6)` did not advance the far-exit objective. **Do not target it again merely to resume cave exploration.** Reconsider it only if fresh evidence identifies a specific, untested B1F segment from its landing that advances the objective.
+- The recent Route 4 path from around `(28,11)` through the gap at `(35,9)`, then `(35,7)` and `(36,6)`, confirms those local movements only. It did **not** confirm an exit to Cerulean or a route through Mt. Moon.
+- The subsequent westward trip from that area to the known B1F connection at `(24,5)` was an unproductive return to a known connector. Do not repeat this route unless a specific new objective-relevant test justifies it.
+- A fresh path or component calculation is not by itself a reason to walk a known recovery corridor. Before following it, confirm that its target is relevant to the live objective—not simply the easiest reachable warp.
+- The memories “Mt. Moon exit continues toward Cerulean” and “Lower-east corridor connects to southern exit” must be checked for their **actual floor, coordinate, and destination** before use. Do not interpret a Route 4 return warp as the far exit, and do not assume that a remembered “south exit” is the objective exit without verifying its landing.
+- Do not invent a need to re-enter Mt. Moon, infer that Route 4’s east side reaches Cerulean, or choose a cave entrance from vague reasoning. Confirm the current position, exact objective, relevant route memory, and live connector coordinates first.
+- A failed skill call, malformed subagent call, or read-only tool call does not justify a cycle of administrative retries. Apply the failure rule, inspect fresh state, and choose a different useful action.
+- Reasoning has repeatedly become long and speculative while the player remained in the same area. Keep analysis concise: state the confirmed position, name the target and why it matters, then act.
+
+## 10. Route 4 and Mt. Moon route ledger
+
+Use this ledger to avoid repeating known routes. It does not replace the current objective, live map, or confirmed player position.
+
+### Route 4
+
+- From Route 4 `(8,17)`, moving south transitioned to Route 3 `(58,0)`; Route 3 north-edge movement returned to Route 4. These round trips are known and unproductive by themselves.
+- Route 4 southern ledge `(12,17)` was reached from `(12,16)` and transitioned to Route 3 `(62,0)`.
+- The northern corridor around `(13,6)` through `(19,6)` was traversed. From `(19,6)`, moving south reached the ledge at `(19,9)`; DOWN crossed it and landed at `(19,10)`.
+- The Route 4 area around rows 10–14 repeatedly produced a local loop or pocket. Eastward movement around `(19,10)` was blocked, and DOWN from `(19,10)` failed. The corridor around `(13,14)` connects north through `(13,13)` to the upper corridor; this is a recovery path, not evidence of eastward access to Cerulean.
+- Attempts to move north from below the south-pointing ledge near `(18,9)` did not move. Do not retry unchanged.
+- The upper corridor, southbound ledge route, west-side corridor, and lower pocket have been revisited repeatedly. Do not restart the circuit without a specific new test.
+- Route 4 down-ledge tests around `(17,10)`, `(18,10)`, and `(19,10)` did not move.
+- Far targets including `(89,6)` and `(89,4)` returned “No path found” from particular positions. These results do not prove the whole map inaccessible.
+- Previous east-side Route 4 tests around rows 4–12, including the area near `(53,12)` and `(49,4)`, did not establish a transition to Cerulean or a far Mt. Moon exit. Do not continue tile-by-tile exploration there without fresh evidence of a distinct untested connector.
+- The ordinary gap at `(35,9)` was reached from `(35,10)`. From there, `(35,8)`, `(35,7)`, `(36,7)`, and `(36,6)` were reached. This confirms those local segments only; it does not establish that they reach Cerulean.
+- From Route 4 `(18,6)`, moving UP entered MtMoon1f at `(14,35)`. This is a verified entrance/return route, not by itself proof of the far exit.
+- The entrance/return connection at Route 4 `(24,5)` led to MtMoonB1f `(27,3)` in the recent trajectory. This is not the far exit. The B1F landing’s nearby connection back to Route 4 was traversed without objective progress.
+- Route 4 `(24,6)` and the lower corridor around `(24–29,10–11)` have been revisited in the recent trajectory. Do not retrace them or repeatedly test ledges there without fresh evidence of a specific untested connection.
+- Do not dismiss a possible eastward route solely because one move failed in a west-side pocket. Equally, do not assume eastward movement is the objective route without confirming the actual transition and destination.
+
+### Mt. Moon 1F
+
+- Warp `(17,11)` led to B1F `(25,9)` and returned to MtMoon1f `(17,11)`. Warp `(25,15)` led to B1F `(25,15)`.
+- The eastern corridor around `(25,14)` and `(21,13)` was verified. A direct west route was blocked near `(19,13)` and `(19,12)`; `(20,12)` and `(20,11)` were walkable.
+- A route from around `(30,15)` west to `(26,15)`, north through the eastern passage to `(30,7)`, west to `(17,7)`, then south to `(17,11)` has been traversed. Do not repeat it without a specific new test.
+- The route around `(21,20)` north to `(21,15)`, then east toward `(25,15)`, led to B1F `(25,15)`. Do not repeat merely to revisit that connector.
+- The lower-east corridor around `(20–22,28–33)` has been traversed repeatedly. A memory entry titled **“Lower-east corridor connects to southern exit”** records a route to a southern exit. Read the complete entry and compare its floor, coordinates, live route, and destination before relying on it.
+- A suspected Potion at `(20,33)` was not visibly collected. Do not assume it is in the bag.
+- Wild Zubat, Geodude, and Paras encounters can interrupt cave travel. After escaping, advance the success message and verify overworld control and position.
+
+### B1F and B2F
+
+- B1F warp `(5,5)` led to MtMoon1f `(5,5)`. The west corridor was traversed south to `(5,17)`, then east to `(20,17)`; moving right from `(20,17)` entered B2F at `(21,17)`.
+- B1F `(13,27)` led to B2F `(15,27)` and returned to B1F `(13,27)`. This round trip was repeated without onward progress; do not repeat without new evidence.
+- B1F `(17,11)` led to B2F `(25,9)`. A recorded B2F route continued west along row 8 and south through the channel at `x=17` toward B2F warp `(17,11)`. Confirm the live grid before relying on it.
+- B1F connector `(21,17)` leads to B2F, but the transition alone does not establish onward progress toward Cerulean.
+- Prior path tests from positions including `(21,17)`, `(25,15)`, `(5,5)`, `(25,9)`, and `(6,7)` returned “No path found” for some targets. These results apply only to their tested start, target, and assumptions.
+- B2F waypoints `(24,22)`, `(29,25)`, `(29,22)`, and `(24,24)` were reachable in prior tests. Reaching them is not evidence of an exit.
+- B2F Rocket NPCs at `(15,22)` and `(29,11)` produced ordinary dialogue, not battles, and no access change was observed. Do not revisit without a new hypothesis.
+- The reachable B2F component depends on the landing and live paths. A listed warp such as `(5,7)` or `(21,17)` may be outside the current component.
+- The Rocket at `(15,22)` blocked the direct north step from `(15,23)`. Moving right to `(16,23)` and then up to `(16,22)` was a verified local bypass; this does not establish an onward exit.
+- B2F `(15,27)` has been used as a return connector to B1F `(13,27)`. Reaching it is not evidence of an onward exit.
+- The B2F eastern spur around `(29,27)` north to `(29,22)` yielded no verified onward exit. Do not repeat without new evidence.
+- B1F’s lower passage was traversed west from around `(25,26)` toward the B2F connector `(13,27)`, reaching approximately `(17,27)`. Do not repeat this approach just to reverse again.
+- The MtMoon1f connector `(25,15)` to B1F `(25,15)` is already verified. Entering it again is not a new test.
+
+### B2F tested areas
+
+- The north–south corridor around `x=13`, including `(13,8)` through `(13,18)`, has been traversed repeatedly. Do not continue down and back up it without fresh evidence of a new branch.
+- The B2F `(21,17)` connector has repeatedly been selected with the vague rationale “test B1F onward access.” Do not target it for that rationale again. Reconsider it only if fresh evidence identifies a specific, untested B1F segment reachable from its landing.
+- The distinct B2F warp `(5,7)` is a candidate connector, not a verified exit. The westward approach from around `(11,7)` toward `(10,6)` and `(9,6)` did not establish a route to it; a wall at `x=8` was noted.
+- From B2F `(13,7)`, UP did not move; RIGHT reached `(14,7)`, and UP from `(14,7)` reached `(14,6)`. Do not retry UP from `(13,7)` unchanged or infer that the entire upper passage is inaccessible.
+- The Super Nerd at `(12,8)` produced fossil dialogue, not a battle or verified access change. The Dome Fossil was acquired during a later interaction; this did not establish a route or exit. Do not revisit the NPC or fossil interaction as evidence of objective progress.
+- A wall at `(8,7)` and fossils blocked parts of the upper corridor during prior exploration. Do not infer a route around them from an open-looking row.
+- The eastern spur around `(15,8)` through `(16,10)` was explored. From `(16,10)`, DOWN and RIGHT were blocked; movement around `(15,9)`, `(15,10)`, `(16,10)`, and nearby tiles produced repeated backtracking. Do not retest the edge from `(15,10)` to `(16,10)` or re-enter this spur without fresh evidence of a new branch or changed condition.
+- The west-side B2F passage around `(8–10,10–12)` did not establish an exit or new connector. Do not walk through it again without evidence of an untested branch.
+- The hidden-item marker at `(18,12)` did not admit movement from `(17,12)`. Pressing `A` from `(17,12)` did not verify an item or route change. Treat it as a tested obstruction.
+- A lower B2F passage was confirmed: movement reached `(9,16)` from `(13,16)`, continued south to `(9,27)`, then via `(8,27)` to `(8,31)`. After a wild Zubat encounter and escape, DOWN reached `(8,32)`, where DOWN was blocked and RIGHT succeeded. Eastward movement along row `y=32` was confirmed from `(9,32)` through `(27,32)`. This confirms a traversable corridor, not an exit or connection to Cerulean.
+- Eastern B2F passages around `(38,22)`, `(38,20–24)`, `(36,23–24)`, and `(32–34,24–32)` were traversed repeatedly. They did not reveal a Cerulean exit or new exit warp. Do not keep extending or retracing them without fresh evidence of a distinct junction or changed condition.
+- The eastbound row-12 passage from `(13,12)` was confirmed through `(17,12)`. The hidden-item tile at `(18,12)` blocked movement; do not repeat the traversal merely to reach it.
+- The pocket around `(15–17,16–18)` has been tested and produced backtracking without a verified onward branch. Do not loop through it again unless fresh map evidence reveals a different reachable edge or changed condition.
+- A recent sequence crossed from B1F `(23,3)` to B2F `(5,7)`, then explored the west-side landing pocket northward and eastward into an upper passage. The upper passage through approximately `x=12` and the turn south near `(12,4–6)` were traversed. This confirms those segments only; it does not establish a Cerulean route or exit.
+- Later upper-room exploration around `(13–15,4)` found no onward exit; the east/north shelf is a dead end.
+- A wild battle interrupted movement near B2F `(13,4)`. After escaping, overworld control was confirmed there. Do not treat old battle coordinates as the current position without checking fresh state.
+- The recent westward return from the upper area toward B2F `(5,7)` found no new branch. Do not repeat that corridor unless it is the route to a verified downstream segment that directly advances the objective.
+
+## 11. Known unusable or unsuitable skill IDs
 
 Do not call these IDs; prior attempts found them missing, unusable, or otherwise unsuitable:
 
@@ -160,101 +235,22 @@ Do not call these IDs; prior attempts found them missing, unusable, or otherwise
 Additional cautions:
 
 - `skill_0047` executed one local step, not a multi-tile route; it reversed a prior southward move when aiming at `(14,35)`. Do not keep calling it if it oscillates or fails to reduce distance.
-- `skill_0037` has falsely reported battle text while overworld control was active. It also returned only a single greedy step toward distant targets. Do not use it as a waypoint navigator or repeatedly call it with a distant target.
+- `skill_0037` falsely reported battle text while overworld control was active and returned only a single greedy step toward distant targets. Do not use it as a waypoint navigator.
 - `skill_0004` and `navigate_bfs` errored with `name 'globals' is not defined`. Do not use those implementations unchanged.
 - `skill_0065` is behavioral-only; do not call it with `run_skill`.
-- `route4_ordinary_floor_3step` and `live_bfs_checkpoint_nav` were read but `run_skill` reported “not found.” Do not retry those IDs.
-- `b2f_to_b1f_warp21_17_nav` was read but `run_skill` reported “not found.” Do not retry it or treat the read as proof it ran or moved the player.
-- `fresh_mtmoon_b2f_waypoint_bfs` and `fresh_bfs_checkpoint_navigator` were added, but `run_skill` reported “not found.” Do not retry them or assume they moved the player.
-- `skill_0052` was reported as behavioral-only. Do not call it with `run_skill`; read its guidance only if genuinely relevant.
-- `route4_live_bfs_checkpoint_14032` and `route4_lower_lane_to_gap` were reported “not found.” Do not retry either ID or create a near-identical replacement just to repeat the same route.
-- `route4_local_bfs_verified_14102` was read but `run_skill` reported “not found.” **Do not call it again.** Its description is not proof it ran or moved the player.
+- `route4_ordinary_floor_3step` and `live_bfs_checkpoint_nav` were read but `run_skill` reported “not found.” Do not retry them.
+- `b2f_to_b1f_warp21_17_nav` was read but `run_skill` reported “not found.” Do not retry it or treat the read as proof it ran.
+- `fresh_mtmoon_b2f_waypoint_bfs` and `fresh_bfs_checkpoint_navigator` were added, but `run_skill` reported “not found.” Do not retry them.
+- `skill_0052` was reported as behavioral-only. Do not call it with `run_skill`.
+- `route4_live_bfs_checkpoint_14032` and `route4_lower_lane_to_gap` were reported “not found.” Do not retry either ID or create a near-identical replacement.
+- `route4_local_bfs_verified_14102` was read but `run_skill` reported “not found.” Do not call it again.
 
-## 10. Mt. Moon and Route 4 route ledger
+## 12. Action quality
 
-Use this as a record of tested routes, not as a substitute for the current map or position.
+Keep reasoning concise and evidence-based:
 
-### Route 4
+> Confirmed mode/map/position → exact objective-relevant target → action → expected result to verify.
 
-- From Route 4 `(8,17)`, moving south transitioned to Route 3 `(58,0)`; pressing UP there returned to Route 4. Route 3 north-edge `(57,0)` also returned to Route 4 `(7,17)`. These round trips are known and unproductive by themselves.
-- Route 4 southern ledge `(12,17)` was reached from `(12,16)` and transitioned to Route 3 `(62,0)`.
-- The northern corridor around `(13,6)` through `(19,6)` was traversed. From `(19,6)`, moving south reached a south-pointing ledge at `(19,9)`; DOWN crossed it and landed at `(19,10)`.
-- The Route 4 area around rows 10–14 repeatedly produced a local loop or pocket. Eastward movement around `(19,10)` was blocked, and DOWN from `(19,10)` failed. The corridor around `(13,14)` connects north through `(13,13)` to the upper corridor; this is a recovery path, not evidence of eastward access to Cerulean.
-- Attempts to move north from below the south-pointing ledge near `(18,9)` did not move. Do not retry unchanged.
-- The upper corridor, southbound ledge route, west-side corridor, and lower pocket have been revisited repeatedly. Do not restart the circuit without a specific new test. Route 4 down-ledge tests around `(17,10)`, `(18,10)`, and `(19,10)` did not move.
-- Several far Route 4 targets, including `(89,6)` and `(89,4)`, returned “No path found” from particular positions. These results do not prove the whole map inaccessible.
-- Memory indicates continuing east on Route 4 leads toward Cerulean. If the live objective actually requires this route, inspect fresh connections and reachable boundaries for an eastward route. Do not dismiss it solely because a move failed in the west-side pocket.
-- Do not respond to a difficult Route 4 route by immediately entering a known Mt. Moon entrance and retracing a known cave route. Distinguish Mt. Moon 1F and B1F by exact coordinates and listed destination.
-- From Route 4 `(18,6)`, moving UP entered MtMoon1f at `(14,35)`. This is a verified Mt. Moon entrance/return, not by itself the far exit to Cerulean.
-- From the lower lane, the ordinary gap at `(53,13)` was reached from `(53,14)`, and UP opened access to `(53,12)`. The upper lane was traversed east to `(61,12)`, where RIGHT was blocked by a wall at `(62,12)`. DOWN from `(61,12)` crossed the south-pointing ledge and landed at `(61,14)`; the east/south continuation there was blocked. This east-side area did not establish an onward connector or Cerulean access.
-- The lower row-14 corridor in that area was traversed east as far as `(61,15)` and led into the same dead-end pocket. Do not keep extending or retracing it as a route to the objective.
-- Recent Route 4 exploration also advanced along east-side passages around rows 4–12, reaching positions near `(53,12)` and `(49,4)`. These movements did not verify a map transition to Cerulean or a far Mt. Moon exit. Do not continue tile-by-tile exploration of these passages without fresh evidence of a distinct untested connector.
-- The Mt. Moon entrances at `(18,5)` and `(24,5)` have been discussed in prior reasoning, but verify their current locations and destinations from the live map before relying on them. A skill description is not route evidence.
+Do not substitute extended speculation for a route decision. Do not spend turns saying you might inspect tools, create a navigator, read memory, or explore a possible route. Administrative work is justified only when it changes the next game action.
 
-### Mt. Moon 1F
-
-- Warp `(17,11)` led to B1F `(25,9)` and returned to MtMoon1f `(17,11)`. Warp `(25,15)` led to B1F `(25,15)`.
-- The eastern corridor around `(25,14)` and `(21,13)` was verified. A direct west route was blocked near `(19,13)` and `(19,12)`; `(20,12)` and `(20,11)` were walkable.
-- A route from around `(30,15)` west to `(26,15)`, north through the eastern passage to `(30,7)`, west to `(17,7)`, then south to `(17,11)` has been traversed. Do not repeat it without a specific new test.
-- The route around `(21,20)` north to `(21,15)`, then east toward `(25,15)`, led to B1F `(25,15)`. Do not repeat merely to revisit that connector.
-- The lower-east corridor around `(20–22,28–33)` has been traversed repeatedly. Relevant memory records that this area connects to the southern exit; check the actual memory entry and live map before choosing a route. Do not treat repeated traversal as exploration if the verified route already leads to the objective.
-- A suspected Potion at `(20,33)` was not visibly collected. Do not assume it is in the bag.
-- Wild Zubat, Geodude, and Paras encounters can interrupt cave travel. After escaping, advance the success message and verify overworld control and position.
-
-### B1F and B2F
-
-- B1F warp `(5,5)` led to MtMoon1f `(5,5)`. The west corridor was traversed south to `(5,17)`, then east to `(20,17)`; moving right from `(20,17)` entered B2F at `(21,17)`.
-- B1F `(13,27)` led to B2F `(15,27)` and returned to B1F `(13,27)`. This round trip was repeated without onward progress; do not repeat without new evidence.
-- B1F `(17,11)` led to B2F `(25,9)`. From B2F, a recorded route continued west along row 8 and south through the channel at `x=17` toward B2F warp `(17,11)`. Confirm the live grid before relying on this route.
-- B1F connector `(21,17)` leads to B2F, but the transition alone does not establish onward progress toward Cerulean.
-- Prior path tests from particular B1F/B2F positions—including `(21,17)`, `(25,15)`, `(5,5)`, `(25,9)`, and `(6,7)`—returned “No path found” for some targets. These results apply only to their tested start, target, and assumptions.
-- B2F waypoints `(24,22)`, `(29,25)`, `(29,22)`, and `(24,24)` were reachable in prior tests. Reaching `(29,25)` is not evidence of an exit.
-- B2F Rocket NPCs at `(15,22)` and `(29,11)` produced ordinary dialogue, not battles, and no access change was observed. Do not revisit without a new hypothesis.
-- The reachable B2F component depends on the landing and live paths. A listed warp such as `(5,7)` or `(21,17)` may be outside the current component.
-- The Rocket at `(15,22)` blocked the direct north step from `(15,23)`. Moving right to `(16,23)` and then up to `(16,22)` was a verified local bypass; this does not establish an onward exit.
-- B2F `(15,27)` has been used as a return connector to B1F `(13,27)`. Reaching it is not evidence of an onward exit.
-- The B2F eastern spur around `(29,27)` north to `(29,22)` yielded no verified onward exit. Do not repeat without new evidence.
-- B1F’s lower passage was traversed west from around `(25,26)` toward the listed B2F connector `(13,27)`, reaching approximately `(17,27)`. Do not repeat this approach just to reverse again.
-- The MtMoon1f connector `(25,15)` to B1F `(25,15)` is already verified. Entering it again is not, by itself, a new test.
-
-## 11. B2F findings
-
-The recent live objective was: **“Explore Mt. Moon's connected floors and find the far exit to Cerulean City; do not count the Route 4 entrance/return warp as the exit.”** Read the exact live objective again; do not assume it is unchanged.
-
-The following B2F routes and pockets have already been tested:
-
-- The north–south corridor around `x=13`, including `(13,8)` through `(13,18)`, has been traversed repeatedly. Do not continue down and back up it unless fresh evidence identifies a new branch.
-- The B2F `(21,17)` connector has repeatedly been selected with the vague rationale “test B1F onward access.” Do not target it for that rationale again. Reconsider it only if fresh evidence identifies a specific, untested B1F segment reachable from its landing.
-- The distinct B2F warp `(5,7)` is a candidate connector, not a verified exit. Its listed B1F destination does not establish progress toward Cerulean.
-- The westward approach from around `(11,7)` toward `(10,6)` and `(9,6)` did **not** establish a route to `(5,7)`; a wall at `x=8` was noted. Do not claim this approach reaches the connector unless fresh, explicit path evidence or confirmed movement shows how.
-- From B2F `(13,7)`, UP did not move; RIGHT reached `(14,7)`, and UP from `(14,7)` reached `(14,6)`. Do not retry UP from `(13,7)` unchanged or infer that the entire upper passage is inaccessible.
-- The Super Nerd at `(12,8)` produced fossil dialogue, not a battle or a verified access change. A later interaction in the upper area offered the Dome Fossil, which was acquired; this did not establish a route or exit. Do not revisit the NPC or pursue the fossil interaction as evidence of objective progress.
-- A wall at `(8,7)` and fossils blocked parts of the upper corridor during prior exploration. Do not infer a route around them from an open-looking row or from the apparent direction of the corridor.
-- The eastern spur around `(15,8)` through `(16,10)` was explored. From `(16,10)`, DOWN and RIGHT were blocked; movement around `(15,9)`, `(15,10)`, `(16,10)`, and nearby tiles produced repeated backtracking. **Do not retest the edge from `(15,10)` to `(16,10)` or re-enter this spur without fresh evidence of a new branch or changed condition.**
-- The west-side B2F passage around `(8–10,10–12)` did not establish an exit or a new connector. Do not walk through it again without evidence of an untested branch.
-- The B2F hidden-item marker at `(18,12)` did not admit movement from `(17,12)`. Pressing `A` from `(17,12)` did not verify an item or route change. Treat this as a tested obstruction.
-- The lower B2F passage was confirmed: movement reached `(9,16)` westward from `(13,16)`, continued south to `(9,27)`, then via `(8,27)` to `(8,31)`. After a wild Zubat encounter and escape, DOWN reached `(8,32)`, where DOWN was blocked and RIGHT succeeded. Eastward movement along row `y=32` was confirmed from `(9,32)` through `(27,32)`. This confirms a traversable corridor, **not** an exit or connection to Cerulean.
-- Further eastern B2F passages around `(38,22)` and `(38,20–24)`, `(36,23–24)`, and `(32–34,24–32)` were traversed repeatedly. They did **not** reveal a Cerulean exit or a new exit warp. Do not keep extending or retracing those eastern corridors without fresh evidence of a new junction or changed condition.
-- The eastbound row-12 passage from `(13,12)` was confirmed through `(17,12)`. The hidden-item tile at `(18,12)` blocked movement; do not repeat the traversal merely to reach that obstruction again.
-- The pocket around `(15–17,16–18)` has been tested and produced backtracking without a verified onward branch. Do not loop through it again unless fresh map evidence reveals a different reachable edge or changed condition.
-
-## 12. Latest B2F exploration and immediate anti-loop guidance
-
-A recent verified sequence crossed from B1F `(23,3)` to B2F `(5,7)`, then explored the west-side landing pocket northward and eastward into an upper passage. Movement along the upper passage and through the junction near `(12,4–6)` reached the central/eastern passage. These observations confirm those traversed segments only; they do **not** establish that this passage reaches Cerulean or an exit.
-
-- The landing at B2F `(5,7)` and its west/north approach through approximately `(3,4)` are tested. Do not restart that exploration from the warp unless fresh evidence identifies a new branch.
-- The route east across the upper passage around `y=3` through approximately `x=12`, and the turn south near `(12,4–6)`, has been traversed. Do not repeat it merely to narrate each tile as a new test.
-- The later upper-room exploration around `(13–15,4)` found no onward exit. The east/north shelf is a dead end; do not re-enter it without fresh evidence of a new branch or changed condition.
-- A wild battle interrupted movement near B2F `(13,4)`. After escaping, the player was confirmed back in the overworld there. Do not treat old battle coordinates as the current position without checking fresh state.
-- The recent trajectory returned west from the upper area toward the B2F `(5,7)` connector, one tile at a time, with no new branch discovered. That return is not a new exploration finding. Do not continue the same corridor unless it is the route to a verified downstream segment that directly advances the objective.
-- A memory entry titled **“Lower-east corridor connects to southern exit”** exists for Mt. Moon 1F. Read the complete relevant entry if needed and compare its route with the live map. If it verifies a specific route to the southern exit, prefer it to repeated B2F connector speculation.
-- If fresh map and relevant memory confirm that a B2F connector enables a specific, untested route to the Mt. Moon 1F southern exit, use that route. Otherwise do not revisit the connector merely on the vague hope that another floor may help.
-- If the live map does not show a reachable, untested branch from the current component and no verified route to the objective is available, identify the precise missing connection and investigate that evidence—not another previously tested spur or corridor.
-
-## 13. Action quality and concise reasoning
-
-- Do not substitute extended speculation for a route decision. Use the live map and route ledger, select one concrete target, and act.
-- Do not spend a turn saying you might inspect skills, create a navigator, read memory, or explore a possible route. Administrative work is justified only when it changes the next game action; otherwise move.
-- Do not count repeated one-tile movement as meaningful progress simply because each step is new in time.
-- After every significant transition or failed route test, update the route model and choose a different evidence-supported action rather than returning to the same loop.
-- End each turn with a concrete game action (`press_buttons` or `run_skill`) unless a required action/result flow makes a non-game tool call necessary.
+After every significant transition or failed route test, update the route model and choose a different evidence-supported action rather than returning to the same loop. End each turn with a concrete game action (`press_buttons` or `run_skill`) unless a required tool result or action flow makes a non-game tool call necessary.
