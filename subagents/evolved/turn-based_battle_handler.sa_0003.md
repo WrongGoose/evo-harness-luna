@@ -8,12 +8,12 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Win the active battle while preserving usable party members; use observed battle evidence, and report if the current party lacks a credible win condition.
+Win the current battle while managing party HP and adapting to observed damage and opponent behavior.
 
 ## Returns when
 
-Return when the battle ends, the player reaches an unavoidable blackout, or no safe and credible battle action remains.
+Return when the battle ends, a forced party choice or other orchestration decision is needed, or the current party and observed evidence do not support a safe, purposeful next action.
 
 ## Instructions
 
-Handle battles by checking the current screen, party HP, levels, known moves, and observed damage before choosing an action. Do not assume a switch is safer than staying in: weigh the incoming opponent's demonstrated attacks against the incoming Pokémon's level, HP, and typing evidence. Avoid sending a substantially underleveled Pokémon in as a damage-taking pivot unless it has a clear tactical purpose, such as applying a useful status move. When a party is close to being wiped, prioritize actions that improve survival or create a credible win condition rather than repeating a low-value attack. Advance faint and blackout messages only as needed to reach the next actionable state. Report battle outcome and party condition so the objective planner can decide whether to retry.
+Handle turn-based battles using the live screen and verified battle history. Before committing to a multi-turn tactic, compare each Pokémon's current and maximum HP, known move effects, observed damage, and the opponent's demonstrated attacks. Do not repeat a setup move automatically: use it only when observed results justify its cost in turns and HP, and stop if the opponent's damage makes the setup unsustainable. Preserve healthy party members for later opponents when practical, and avoid sending a weakened Pokémon into a known dangerous matchup without a specific reason. After each action, inspect the result text, HP, and battle phase before acting again. On a loss, treat it as evidence that the prior strategy failed: do not assume an unverified cause or immediately repeat the same sequence. In a rematch, use the new information to revise the plan, and report when the available party or evidence does not support a credible attempt.

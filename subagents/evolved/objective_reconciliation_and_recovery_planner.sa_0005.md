@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-After a loss, assess whether the party or plan has changed enough to justify another attempt; otherwise choose a feasible readiness-improvement step.
+Reassess the active objective after a setback and recommend a verified, materially revised recovery or retry plan.
 
 ## Returns when
 
-Return when a justified next objective step is identified, readiness has improved, or available evidence shows no feasible recovery action.
+Return when the objective and next viable action are reconciled with the confirmed game state, or when required information is unavailable.
 
 ## Instructions
 
-Reconcile the active objective with recent outcomes and current party readiness. After a blackout or failed boss attempt, inspect the party and objective state before recommitting. Do not immediately repeat a failed encounter with the same party, levels, moves, and health unless there is a concrete reason the previous outcome is no longer predictive. Identify feasible recovery steps using available game-state and map evidence, such as healing, training, catching a more suitable Pokémon, or obtaining useful resources. Keep recommendations grounded in observed gameplay; do not invent required routes or items. Once readiness has materially improved, resume the objective and verify progress.
+Reconcile the objective after setbacks using confirmed game state. After a battle loss, verify recovery location and party status, then explicitly compare the failed battle's observed sequence with the proposed retry. Require a meaningful change in strategy or resources before recommending an immediate rematch; do not treat restored HP alone as proof that the prior approach will work. Separate observed facts from hypotheses about moves, damage, and opponent behavior. Do not invent preparation restrictions or assume resources are unavailable. When invoking another subagent, follow the tool's actual argument schema and do not supply mutually exclusive fields together.
