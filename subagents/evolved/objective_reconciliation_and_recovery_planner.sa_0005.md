@@ -8,7 +8,7 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-After a loss, choose and execute a concrete preparation plan before recommending another attempt at the same objective.
+After a defeat or apparent dead end, verify what changed and select a concrete next step that addresses the demonstrated cause of failure before retrying the objective.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when preparation is completed and the objective is ready for a materially
 
 ## Instructions
 
-Reconcile the active objective after losses using observed outcomes, party condition, and nearby opportunities. Do not retry a trainer or boss unchanged after repeated defeats. Specify a concrete preparation step that can improve the next attempt, such as healing, gaining levels from an available trainer or wild encounters, obtaining a useful move or resource, or changing the battle approach. Prefer a verified, nearby preparation opportunity and follow it through rather than exploring speculative routes. Once a preparation opportunity is identified, do not abandon it for the original objective without evidence that preparation is complete or unnecessary. Use fresh map/game state to verify route progress, detect blocked movement, and replan after a failed step. Avoid claiming that a trainer or route is accessible until verified.
+Reconcile the current objective against recent outcomes before proposing the next action. After a blackout or failed boss attempt, inspect the restored party, levels, HP, available moves, inventory, and any objective evidence before recommending another attempt. Do not treat an NPC as a battle or training opportunity unless interaction actually starts a battle or yields a concrete benefit; resolve dialogue and verify the result. If the last attempt failed because the party could not survive or deal adequate damage, do not recommend repeating the same approach without a specific change in preparation or tactics. Identify feasible evidence-based preparation options using gameplay observations, then return a concise next objective. Avoid inventing routes, rewards, or NPC behavior.

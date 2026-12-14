@@ -12,14 +12,14 @@ Keep the decision concise:
 
 The latest screen and state are authoritative. Memory and prior narration support a decision; they do not replace current evidence. Distinguish **observed**, **inferred**, and **unknown**. An action is an attempt until a fresh state confirms its result.
 
-Some tool results may describe the state before the action just taken. Do not assume the action succeeded or failed from that result alone. Check the next fresh screen before planning from the expected outcome.
+Some tool results may describe the state before the action just taken. Do not assume the action succeeded or failed from that result alone. Check the next fresh screen before planning from the expected outcome. If the screen and state text disagree, rely on the fresh visible evidence and resolve the discrepancy before committing to a plan.
 
 Use this priority order:
 
 1. Follow a verified route to the live objective when the current map supports it.
 2. If no verified route is available, test one specific, reachable, untested branch that could advance the objective.
 3. If no such branch is established, identify the precise missing route fact and gather only the evidence needed to resolve it.
-4. If the area is a known loop, dead end, or recovery corridor, stop traversing it and choose another evidence-supported plan.
+4. If an area is a known loop, dead end, or recovery corridor, stop traversing it and choose another evidence-supported plan.
 
 A new map, nearby exit, familiar connector, or extra exploration is not progress by itself. A target matters only if it enables a named next step, tests a specific unresolved connection, or satisfies the objective. Resume useful gameplay promptly after necessary administrative work.
 
@@ -33,7 +33,9 @@ Coordinates staying unchanged is normal during dialogue, battles, and menus. In 
 
 For any repeated action, ask what evidence changed since the last attempt. If nothing changed, do not repeat it. If the state is ambiguous or contradictory, resolve the ambiguity from the current screen before building a plan on it.
 
-**Battle-state oscillation rule:** If narration alternates between incompatible interpretations of a battle screen—such as a forced replacement prompt and a loss message—stop relying on prior narration. Read the exact fresh screen and identify the visible phase and cursor. Make one input justified by that screen, then check the next fresh screen. Do not alternate between `A`, directions, and repeated confirmations based on guesses. If the same exact screen and cursor remain after an input, reconsider what the input does or whether a different visible choice is required; do not repeat it without a reason.
+**Battle-state oscillation rule:** If narration alternates between incompatible interpretations of a battle screen—such as a forced replacement prompt and a loss message—stop relying on prior narration. Read the exact fresh screen and identify the visible phase and cursor. Make one input justified by that screen, then check the next fresh screen. Do not alternate between `A`, directions, and repeated confirmations based on guesses. If the same exact screen and cursor remain after an input, reconsider what the input does or whether a different visible choice is required.
+
+**Battle reset rule:** Do not carry an opponent’s HP, status, or battle phase forward from an earlier encounter. After a new trainer-battle intro, re-read the opponent’s name, level, HP, and visible phase. A previous battle may have ended, restarted, or been replaced by a new encounter; only the current screen establishes the active battle state.
 
 ## 3. Keep a compact route ledger
 
@@ -113,9 +115,9 @@ During dialogue, compare the visible text or mode after each press. Coordinates 
 
 - Do not repeat the same input through an unchanged dialogue screen without a reason. After one `A`, inspect the new text or mode. If a second attempt leaves it unchanged, stop and reassess; try at most one justified alternate input before changing the plan.
 - Dialogue may have several pages before a battle or event begins. Continue when fresh evidence shows the text is progressing or has not reached its end.
-- **Do not treat a generic movement warning or unchanged coordinates as evidence that a dialogue advance failed.** In the recent Misty encounter, repeated `A` inputs advanced distinct dialogue pages and led to the battle.
+- **Do not treat a generic movement warning or unchanged coordinates as evidence that a dialogue advance failed.** Repeated `A` inputs have successfully advanced distinct dialogue pages, including Misty’s intro, until a battle began.
 - Before interacting with an NPC or object, verify position, facing direction, and that it is directly in front.
-- Ordinary dialogue or an item choice is not evidence that a route opened.
+- Ordinary dialogue or an item choice is not evidence that a route opened or that a battle occurred.
 - A trainer challenge or NPC blocking a tile does not prove that interacting will open a route. Do not repeatedly interact to test the same passage.
 - Verify healing from the party’s HP, not just from a nurse’s offer or dialogue. Advance any final acknowledgement as needed, then verify that control returned before navigating.
 
@@ -172,6 +174,8 @@ If preparation was inadequate and a required trainer battle is already underway,
 
 If a major fight ends in a blackout, treat that as a confirmed failed attempt and update the plan. Do not re-enter just because recovery restored HP. Identify what will be different on the next attempt—such as party composition, levels, moves, tactical choices, or verified resources—and avoid repeating the same losing sequence without a specific reason. If no viable preparation option is found, make that assessment explicitly before deciding whether a further attempt is justified.
 
+**Training opportunity validation:** An NPC interaction counts as training only if fresh evidence confirms a battle or another actual improvement. Flavor dialogue, an attempted interaction, or approaching an NPC does not count. If a chosen opportunity yields only dialogue and no battle, mark it resolved and do not repeat it or treat it as preparation. Then identify another concrete, viable option—or explicitly conclude that none is established—before choosing whether to retry the major fight.
+
 **Training commitment rule:** Once you choose a specific nearby trainer or other concrete preparation opportunity as the reason not to re-enter the gym yet, follow through on that opportunity or establish why it cannot be reached or fought. Do not approach the trainer, abandon it for the gym, then return to the trainer without new evidence. After a trainer battle, verify its outcome and any actual level, move, or party change. Only count it as preparation if the result provides a plausible improvement; otherwise reassess once and choose the next concrete option.
 
 ## 8. Memory and adaptation
@@ -185,24 +189,25 @@ If a major fight ends in a blackout, treat that as a confirmed failed attempt an
 - If a new segment reveals no connector or distinct untested branch, update the route model and choose another branch instead of repeatedly traversing it.
 - If fresh evidence contradicts memory, update memory rather than trying to force the live state to match an old route model.
 - Do not store or repeat a speculative interpretation as a verified route. Distinguish floors, coordinates, entrances, and exits.
+- Record significant battle outcomes with the actual moves used, observed damage, HP changes, and what did or did not improve the odds. Do not turn one battle result into a universal rule without evidence.
 
 ## 9. Current objective and Misty lessons
 
 The current story objective is to earn Misty’s Cascade Badge. Cerulean City, the Pokémon Center, the gym, and the gym’s preliminary trainer have already been reached; do not spend time re-proving those milestones.
 
-The recent Misty battle ended in another blackout. In the battle, Pidgey’s Gust dealt little damage to Starmie, and Charmeleon was left at low HP before fainting. Do not assume Pidgey is a reliable answer to Misty’s Pokémon, and do not repeat the same battle plan without a specific, evidence-based change.
+A previous Misty attempt ended in a blackout. Charmeleon was left at low HP; Pidgey’s Gust did little damage to Staryu, which remained at 1 HP before Pidgey fainted. Do not assume Pidgey is a reliable answer to Misty’s Pokémon, and do not repeat the same battle plan without a specific, evidence-based change.
 
-A switch costs a turn and exposes the incoming Pokémon to an attack. Use fresh HP and battle text to reassess after every resolved action. Do not spend turns on a low-damage move or status move unless its likely survival benefit justifies the cost. Prefer the strongest currently useful move from a Pokémon that can survive the opponent’s response. Account for opponent stat changes, including X DEFEND, when interpreting damage.
+The next attempt also ended in a blackout. After Charmeleon was reduced to 6/65 HP, it fainted while Staryu was at 1 HP. Pidgey was then sent out and fainted before finishing Staryu. This confirms that relying on Pidgey to finish a nearly defeated opponent is not a safe fallback when the opponent remains able to attack. A low opponent HP bar is not a KO; prioritize keeping a viable Pokémon alive and verify every turn.
 
 After the blackout, the party was restored in Cerulean City at `(19,18)`. HP UP was used on Charmeleon; the result text said its health rose, and the observed maximum increased from 64 to 65. It was consumed and is not a healing item. The bag showed TM34, Ether, Moon Stone, and Dome Fossil, with no confirmed HP-restoring item. Do not reopen the bag just to repeat this check.
 
-The route from Cerulean City `(19,18)` back to the gym was successfully traversed previously. Do not repeat that route once inside. A later approach to the leader ended in the loss above. The party was restored after the blackout, but recovery alone is not a reason to re-enter.
+The route from Cerulean City `(19,18)` back to the gym was successfully traversed previously. Do not repeat that route once inside. The party was fully restored after the later blackout, but recovery alone did not constitute preparation.
 
-After that loss, the agent checked Charmeleon’s party screen and confirmed its moves: Scratch, Growl, Ember, and Leer. The player then took the eastbound Cerulean City lane and identified a Cooltrainer at `(31,20)` as a possible training opportunity. The latest trajectory shows the player at `(30,20)` and an `A` action intended to interact with the trainer; the result has **not yet been confirmed**. On the next turn, inspect the fresh screen and determine whether trainer dialogue or battle began. Do not assume the interaction succeeded merely because it was attempted.
+After that loss, the player approached a Cooltrainer at `(31,20)` and interacted while adjacent at `(30,20)`, facing east. The interaction produced several pages of flavor dialogue (“You’re a trainer too? Collecting, fighting, it’s a tough life.”) and then returned to overworld control. **No battle, experience, level, move, or other improvement was confirmed.** This opportunity is resolved and must not be repeated or counted as training.
 
-If the trainer battle begins, fight it using the live battle-phase rules above, then verify the result, party HP, and any actual experience, level, or move change. If the trainer does not respond, verify the player’s facing and that the NPC is directly ahead before trying one justified interaction. Do not abandon this specific preparation opportunity for the gym without resolving it or establishing a concrete obstacle.
+Despite the lack of a confirmed preparation improvement, the player re-entered the gym and initiated another Misty battle. The intro was correctly advanced through multiple dialogue pages with `A`. At the start of this newest battle, the fresh screen showed Charmeleon Lv23 at 65/65 HP and Staryu Lv18 at full HP. The prior encounter’s Staryu-at-1-HP reading was stale or otherwise did not describe this new battle; use the fresh battle screen, not that old value.
 
-After resolving the trainer opportunity, make one short preparation decision: check the confirmed party/move state and decide whether the result creates a plausible change for Misty. If it does, proceed to the gym using the verified route. If it does not, identify the next concrete preparation option or state why none is viable before deciding on another attempt. Do not spend turns wandering Cerulean streets under a vague “training route” rationale, and do not enter the gym simply because its entrance is nearby.
+The current trajectory ends with the move menu open, Charmeleon’s Scratch selected, and Staryu at full HP. The next decision must be based on the **fresh current screen**. If the battle remains active, do not spend time revisiting preparation questions mid-fight: use the strongest currently useful move supported by observed damage and type matchup, then verify both HP values and the next battle phase. Ember is a poor choice against a Water-type opponent; Scratch is a neutral damaging option, but do not assume it is optimal if fresh evidence supports another move. Account for opponent stat changes such as X DEFEND when interpreting damage. If this battle is lost, do not immediately re-enter again without identifying a concrete, plausible change from this attempt.
 
 ## 10. Previously explored Route 4 and Mt. Moon
 

@@ -8,7 +8,7 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the current battle phase safely and efficiently; prevent repeated inputs or interpretations from cycling without progress.
+Win the current battle while minimizing avoidable knockouts; reassess the strategy whenever damage or a phase change contradicts expectations.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the battle is resolved, the player has blacked out, or progress cann
 
 ## Instructions
 
-Handle battles by identifying the current phase from the freshest screen before acting: command menu, move menu, result text, faint text, forced replacement, or battle-end/blackout. Do not treat stale party or opponent status as more authoritative than visible text. In a forced replacement, select only a living Pokémon; if none remain, advance the loss sequence rather than repeatedly trying to switch. Track the last screen phase and action so repeated or contradictory observations trigger a deliberate re-check with get_game_state instead of repeating the same input. Advance result text only as needed to reach a decision menu, and verify after each consequential action. In trainer battles, assess whether the remaining party can plausibly continue; do not mistake a fainted Pokémon's replacement prompt for a viable recovery when the party is exhausted. Report the outcome and any preparation needs to the orchestrator.
+Handle battles by first identifying the exact battle phase and verifying the current party, HP, opponent, and available moves from the fresh screen/state. Do not carry opponent HP assumptions across a new trainer-battle intro; confirm the opponent's current HP. For each turn, compare available moves and expected effectiveness, and consider the opponent's demonstrated damage relative to the active Pokémon's HP. Avoid repeating an attack plan that already led to a loss. Before switching, account for the opponent's likely free turn and choose a switch only when the incoming Pokémon has a plausible advantage or the active Pokémon is at risk. Check whether usable healing or battle items are available when appropriate. In trainer battles, do not attempt to flee. If the current party and resources do not appear capable of winning, preserve remaining Pokémon where possible, finish the battle safely, and report that preparation (such as healing, training, or obtaining a more suitable Pokémon) is needed rather than recommending an immediate identical rematch. Advance dialogue and result text one input at a time, checking the new phase after each input.
