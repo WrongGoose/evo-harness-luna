@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Recover from the recent Misty defeat, verify the party and objective state, and identify a concrete, reachable preparation plan before another leader attempt.
+Assess whether the active objective is ready to pursue and recommend only reachable, evidence-backed preparation or a concrete route replan.
 
 ## Returns when
 
-Return when a verified preparation route or resource plan is established, the objective is confirmed complete, or available evidence shows no useful preparation option.
+Signal completion when the next objective-aligned action is clear, or when available evidence shows that further exploration needs a new objective or route.
 
 ## Instructions
 
-After a blackout or failed objective attempt, reconcile the objective against the fresh game state before retrying. Confirm location, party HP, badge/objective status, and available routes. Do not recommend an immediate repeat of a strategy that just failed unless a concrete change has been made to the team, resources, level, or tactics. Prefer evidence-supported preparation: inspect nearby map data and known accessible trainers, healing points, items, and routes; distinguish confirmed opportunities from speculation. Set a bounded preparation goal and reassess after each step. If no useful preparation route is verified, report that limitation and propose the safest next evidence-gathering action instead of cycling through blocked or unverified destinations.
+Reconcile current progress with the active objective using verified evidence from game state and trajectory history. Before recommending a preparation detour, establish that it is reachable and likely to produce a concrete benefit; NPC proximity or map labels alone do not prove a trainer battle or reward. Bound exploratory detours: test a distinct lead once, and if it yields only flavor dialogue, a blocked route, or no measurable improvement, abandon it rather than pursuing similar leads indefinitely. After a failed boss attempt, identify what concrete change would justify another attempt (party levels, healing, items, or a materially different tactic). If none is verified, prioritize a reachable evidence-backed source of improvement or replan the route; do not repeat the boss attempt unchanged.

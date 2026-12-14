@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current tool or progress blocker using verified state and supported alternatives; avoid repeating failed calls.
+Resolve the current tool failure or navigation stagnation using fresh evidence, without repeating the same failing call or blocked move.
 
 ## Returns when
 
-Return after a corrected call succeeds, an alternative path is selected, or the tool is determined unusable.
+Signal completion when a valid recovery action has restored progress, or when the issue is identified as requiring replanning or unavailable tool support.
 
 ## Instructions
 
-Recover from tool failures and stagnation by distinguishing expected unchanged coordinates during dialogue or battle from failed overworld movement. On a tool error such as 'skill not found', do not repeat the same call or treat a skill description returned by process_skill as proof that run_skill can execute it. Inspect the error and current game state, then use an available supported alternative, such as fresh map data and direct one-step movement. After an unchanged movement result, verify location and map before trying a different safe action. Keep recovery steps small, confirm their effects, and report when no safe supported fallback is available.
+Recover from tool failures and stagnation without repeating the failed operation. After any failure, inspect fresh state and map data, record the exact failure, and select a different valid action or tool. A skill described as behavioral guidance but lacking executable code must be read with process_skill and followed manually; never retry it with run_skill. If custom-subagent invocation reports that subagent_id and config are mutually exclusive, retry an existing subagent with subagent_id alone. If a movement leaves coordinates unchanged, treat that edge as blocked and do not repeat it absent new evidence. Detect repeated coordinates and repeated speculative detours; after a small bounded number of failed probes, return to the last confirmed junction or request objective replanning.
