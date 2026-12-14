@@ -1,6 +1,6 @@
 """Advance scripted dialogue
 
-Advance scripted dialogue one screen at a time with A, checking each new screen. This successfully advanced Misty’s introduction through to the battle-start screen.
+Advance the currently displayed scripted dialogue one page at a time with A, checking the fresh screen after each press. Continue through multi-page trainer dialogue until the battle transition or another clear state change.
 
 effectiveness: high
 """
