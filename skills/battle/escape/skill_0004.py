@@ -1,21 +1,25 @@
 """Escape Wild Battle and Resume Route
 
-Escape a wild battle and verify return to overworld control before resuming the route. The recent Zubat encounters ended with “Got away safely!” and the agent returned to cave exploration.
+From a fresh wild-battle introduction with the cursor initially on FIGHT, acknowledge the encounter, select RUN via DOWN then RIGHT, confirm, and dismiss the successful escape message. Leaves the game ready for overworld navigation; re-check position and route afterward.
 
 effectiveness: high
 """
-state = tools['get_game_state']()
-text = str(state.get('state_text', '')).lower()
-if 'got away safely' in text:
-    tools['press_buttons'](buttons=['A'], reasoning='Dismiss the confirmed wild-battle escape message and return to the overworld.')
-else:
-    if 'appeared' in text and not any(word in text for word in ['fight', 'pokemon', 'item', 'run']):
-        tools['press_buttons'](buttons=['A'], reasoning='Advance the wild-battle introduction to the command menu.')
-    tools['press_buttons'](buttons=['DOWN'], reasoning='From the default FIGHT cursor, move to the lower-left command.')
-    tools['press_buttons'](buttons=['RIGHT'], reasoning='Select RUN in the lower-right battle command slot.')
-    tools['press_buttons'](buttons=['A'], reasoning='Confirm RUN to escape the wild battle.')
-    after = tools['get_game_state']()
-    after_text = str(after.get('state_text', '')).lower()
-    if 'got away safely' in after_text:
-        tools['press_buttons'](buttons=['A'], reasoning='Dismiss the successful-escape message and resume overworld control.')
-result = {'success': True, 'state': tools['get_game_state']()}
+sequence = [
+    (['A'], 'Acknowledge the wild encounter and open the battle command menu.'),
+    (['DOWN'], 'Move the command cursor from FIGHT to ITEM.'),
+    (['RIGHT'], 'Move the command cursor from ITEM to RUN.'),
+    (['A'], 'Select RUN and attempt to escape the wild battle.'),
+    (['A'], 'Dismiss the escape result message and return to the overworld.'),
+]
+observations = []
+for buttons, reasoning in sequence:
+    action_result = tools['press_buttons'](buttons=buttons, reasoning=reasoning)
+    state = tools['get_game_state']()
+    observations.append({
+        'buttons': buttons,
+        'action_result': action_result,
+        'location': state.get('location'),
+        'player_position': state.get('player_position'),
+        'state_text': state.get('state_text'),
+    })
+result = {'sequence': observations}

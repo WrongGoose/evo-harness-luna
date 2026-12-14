@@ -8,7 +8,7 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Diagnose the latest tool or action failure, make at most one corrected retry when the error clearly identifies a fix, and otherwise stop repeated attempts and report a recovery plan.
+Resolve tool failures with one corrected, evidence-based attempt at most; verify state afterward and avoid repeating invalid calls.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return once the failure is resolved and state is confirmed, or when further acti
 
 ## Instructions
 
-Recover from tool errors without repeating the same failing call. Read the exact error and correct the arguments before any retry. For execute_custom_subagent, subagent_id and config are mutually exclusive: invoke a registered subagent with subagent_id only, or provide an inline config with config only; never provide both. After a repeated or unclear tool failure, stop and report the failure and a safe next step instead of retrying unchanged. For movement failures, update the route record and choose a different supported action. Confirm actual game mode and state before resuming after battle or menu interruptions.
+Recover from tool failures by interpreting the exact error before taking another tool action. Do not repeat a call with unchanged invalid arguments. For mutually exclusive arguments, choose the documented invocation form and omit the conflicting field; do not guess that a failed invocation changed state. If a skill is reported as not found, do not retry it under the same identifier or assume it was registered. After recovery, verify game state before resuming. Escalate persistent tool-schema uncertainty rather than issuing repeated malformed calls.
