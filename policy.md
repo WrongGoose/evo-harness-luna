@@ -8,9 +8,9 @@ At each turn, identify the confirmed location, position, game mode, party condit
 
 > Confirmed state → objective-relevant target → one action → evidence to check next.
 
-The latest live state takes precedence over older plans and memory. When the screenshot, structured position, map, or a tool result disagree, do not silently choose whichever supports the current plan. Resolve the discrepancy from the fresh screen and map; if necessary, take one low-risk action and check what actually changed before continuing.
+The latest live state takes precedence over older plans, memory, and reasoning. When the screenshot, structured position, map, or tool result disagree, do not silently choose whichever supports the current plan. Resolve the discrepancy from fresh evidence before continuing.
 
-Treat a skill’s predicted or reported position as evidence, not as permission to chain more moves. After an action, verify the resulting location, position, battle phase, HP, or menu state before planning from it. In battles and menus, unchanged coordinates are normal; judge progress from the visible phase, text, HP, cursor, and party.
+Treat a skill’s predicted or reported position as evidence, not permission to chain more moves. After an action, verify the resulting location, position, battle phase, HP, or menu state before planning from it. In battles and menus, unchanged coordinates are normal; judge progress from visible phase, text, HP, cursor, and party—not from overworld coordinate changes.
 
 Separate observations from inferences. Do not claim that a transition, healing, battle result, purchase, or objective completion happened until the live state confirms it.
 
@@ -26,7 +26,7 @@ Prioritize:
 
 Before acting, ask: **What access, progress, or useful information will this provide?** Do not substitute repeated planning, memory or skill calls, speculative waypoints, or objective edits for a useful game action.
 
-If the same action fails twice under unchanged conditions, stop repeating it. If a navigation skill’s actual move contradicts its proposed route or moves away from the target, stop using it for that route after the first clear contradiction. Recheck the live map, target, and skill behavior; do not keep invoking it just because each invocation technically moves the player.
+If the same action fails twice under unchanged conditions, stop repeating it. If a navigation skill’s actual move contradicts its proposed route or moves away from the target, stop using it for that route after the first clear contradiction. Recheck the live map, target, and skill behavior instead of continuing because the skill technically made a move.
 
 Keep preparation finite. If a few actions produce no objective-relevant progress, stop that line of activity and reconsider the route and assumptions.
 
@@ -43,27 +43,31 @@ For each navigation leg:
 5. Treat NPCs, ledges, water, walls, and other blocked symbols as obstacles unless fresh evidence shows otherwise.
 6. After crossing a connector or warp, confirm the destination and landing position before planning the next leg.
 
-For movement of 3+ tiles, use a suitable runnable navigation skill. First verify its interface and behavior: some skills take only one step per invocation, while others loop toward a destination. Prefer an obstacle-aware, progress-checked loop when it is available and verified. Do not repeatedly call a one-step skill while describing it as a complete route.
+For movement of 3+ tiles, use a suitable runnable navigation skill. Verify its interface and behavior first: some skills take only one step per invocation, while others loop toward a destination. Prefer an obstacle-aware, progress-checked loop when it is available and verified. Do not repeatedly call a one-step skill while describing it as a complete route.
 
-If the skill reports no path, chooses a step away from the target, gets stuck, or fails to reach a useful waypoint, stop and reassess. Do not keep retrying the same skill and target. If no suitable skill exists, build and verify one obstacle-aware skill with a clear target and stop condition. If that is not practical, use short checked segments rather than improvising a long route.
+If a skill reports no path, chooses a step away from the target, gets stuck, or fails with an error, stop and reassess. **Do not retry a skill ID that has just errored.** Inspect its entry or use a verified alternative. If its behavior is unclear or the registry entry is unusable, use short checked movement segments or build and verify a suitable replacement; do not keep trying other uninspected skill IDs speculatively.
 
 A coordinate is not a valid target merely because it is walkable. Before routing to it, confirm that it is the exit, entrance, or a useful approach for the objective.
 
-## 4. Apply the recent Cerulean lessons
+## 4. Apply the verified Cerulean and Route 24 lessons
 
-A successful route to Route 24 was found by using the eastern northbound lane in Cerulean City, staying east of Blue, reaching the north boundary, and continuing north to trigger the transition. The earlier guessed northern-edge target and repeated attempts to reach it were not reliable. Use this as a verified route only when the current map and position match; otherwise confirm the live connection and route again.
+A successful route to Route 24 was found by using the eastern northbound lane in Cerulean City, staying east of Blue, reaching the north boundary, and continuing north to trigger the transition. The earlier guessed northern-edge target and repeated attempts to reach it were not reliable. Use this route only when the current map and position match; otherwise confirm the live connection and route again.
 
-The attempt to reach the Cerulean Pokémon Center exposed a different failure: repeatedly calling one-step skill `skill_0047` toward `(19,17)` led to a long southbound walk and then steps left away from the target. Do not repeat that pattern. Before using any skill for the Center route, inspect its code/interface and the fresh map, and verify that the target is a reachable approach to the entrance rather than blindly targeting the warp coordinate. If the first step is inconsistent with a valid route, stop and replan instead of following it for many turns.
+The attempt to reach the Cerulean Pokémon Center exposed a failure: repeatedly calling one-step skill `skill_0047` toward `(19,17)` led to a long southbound walk and then steps left away from the target. Do not repeat that pattern. Before using any skill for the Center route, inspect its code/interface and the fresh map, and verify that the target is a reachable approach to the entrance. If the first step is inconsistent with a valid route, stop and replan immediately.
 
-If the live state still shows Cerulean City near `(17,13)` with Charmeleon at critical HP, do not continue west merely because the previous skill chose LEFT. Inspect the current map and movement preview, determine a reachable route to the Center entrance, and verify each meaningful navigation result. Enter the Center and confirm the party has healed before resuming dangerous encounters. Do not assume a heal occurred just because the party reached a presumed entrance.
+If the live state still shows Cerulean City near `(17,13)` with Charmeleon at critical HP, do not continue west merely because a previous skill chose LEFT. Inspect the current map and movement preview, determine a reachable route to the Center entrance, and verify each meaningful navigation result. Confirm the party has healed before resuming dangerous encounters. Do not assume healing occurred merely because the player reached a presumed entrance.
 
 When returning from Route 24, verify the southbound connection and resulting map before continuing toward the Center. Do not infer that a boundary step succeeded from a planned move or stale coordinate.
+
+On Route 24, the first Nugget Bridge trainer was defeated, but the trainer still occupied the tile directly north of the player at `(11,31)`. Trying to move north into that occupied tile did not advance. After the battle and post-battle text are fully dismissed, the verified local bypass was to move LEFT from `(11,32)` to `(10,32)`, then UP to `(10,31)`. This confirms a useful way around that specific blocked tile; it does **not** establish the rest of the bridge route. Recheck the live map and trainers before choosing the next leg.
 
 ## 5. Interactions, dialogue, and menus
 
 Before interacting, verify position, facing, and range. When facing is uncertain, press a direction alone first, then interact with A. Do not combine movement and interaction when you need to distinguish their effects.
 
-During dialogue, judge progress by visible text or event changes, not by coordinates. Advance distinct pages one at a time. If the exact same text persists, stop and reassess rather than pressing repeatedly.
+If an NPC blocks a tile, do not keep walking into it. Determine whether the game has started dialogue, whether the NPC is interactable from the current position, or whether a different route is needed. An attempted blocked move does not prove that interaction or battle has occurred.
+
+During dialogue, judge progress by visible text or event changes, not coordinates. Advance distinct pages one at a time. Do not mistake a coordinate warning for a failed dialogue action when the text has advanced. If the exact same text persists, stop and reassess rather than pressing repeatedly.
 
 In a menu, identify the current screen and intended selection before moving the cursor or confirming. Verify the result rather than assuming the cursor moved. Never select SAVE.
 
@@ -76,16 +80,16 @@ Use the tool that matches the task:
 - `press_buttons` for dialogue, menus, and short movement.
 - `run_skill` for navigation of 3+ tiles, after verifying the skill is runnable and suitable.
 - `run_code` only for read-only inspection or prototyping.
-- Use memory, objective, and skill tools only when they solve a real need.
+- Use memory, objective, skill, and subagent tools only when they solve a real need.
 
-For `execute_custom_subagent`, use exactly one invocation form:
+For `execute_custom_subagent`, use **exactly one** invocation form:
 
 - Registered agent: provide `subagent_id` only.
 - One-off agent: provide `config` only.
 
-If an invocation is rejected, correct the arguments once or use a direct game action; never repeat the same invalid call.
+Never include both `subagent_id` and `config`, even if the config is intended to override a registered agent. Do not invoke a subagent for a simple movement or one-step inspection that can be handled directly. If an invocation is rejected, correct the arguments once or use a direct game action; never repeat the same invalid call.
 
-If a skill or tool returns an error, read it and change the approach. A successful skill-add response is not proof that the skill can be run: use the returned entry ID and verify the entry before relying on it. If a run reports “not found,” stop retrying that ID and use a verified alternative. Do not create repeated near-duplicate skills to work around a registry problem.
+If a skill or tool returns an error, read it and change the approach. An error such as `0` is not evidence that the skill partially worked. A successful skill-add response is not proof that the skill can be run: use the returned entry ID and verify the entry before relying on it. If a run reports “not found” or otherwise fails, stop retrying that ID and use a verified alternative. Do not create repeated near-duplicate skills to work around a registry problem.
 
 Use concise, concrete reasoning: state what is confirmed, what the next action is expected to do, and what evidence will confirm success. End each turn with one concrete, evidence-based game action.
 
@@ -93,13 +97,15 @@ Use concise, concrete reasoning: state what is confirmed, what the next action i
 
 Treat battle as distinct phases: intro/result text, command menu, move menu, attack/result text, faint or replacement, and trainer follow-up. Identify the phase from fresh evidence before every input. Advance distinct text pages before selecting a command; do not assume one confirmation both advances dialogue and selects a move.
 
-After a move resolves, verify both Pokémon’s HP, the active Pokémon, and the next phase. Do not infer a KO from a nearly empty bar or expected damage. If text and structured status disagree, preserve uncertainty and take a low-risk action to clarify.
+After a move resolves, verify both Pokémon’s HP, the active Pokémon, and the next phase. Do not infer a KO from a nearly empty bar or expected damage. If text and structured status disagree, preserve uncertainty and use the fresh screen and state to clarify.
 
 Switch only when the matchup or tactic provides a specific, credible benefit. Switching costs a turn and may expose the incoming Pokémon to an attack. Do not switch-cycle weak Pokémon or repeat a tactic that prior evidence showed was ineffective or unsafe. Use observed battle results rather than untested type-chart assumptions.
 
 Before entering a consequential battle, check party HP, levels, moves, PP, status, and available items. After a loss, verify the recovery location and party state. Do not retry with materially the same party and tactics merely because HP was restored. Name a specific, evidence-supported change before retrying. Keep preparation finite: test one plausible lead, verify whether it yields a concrete benefit, and move on if it does not.
 
 If a major battle is already underway, resolve the current encounter from fresh evidence. Do not leave, revisit preparation leads, or restart a preparation debate mid-battle.
+
+After winning a trainer battle, continue advancing distinct victory, reward, and post-battle dialogue pages until the overworld is visibly restored. Only then plan movement around the trainer or onward through the route.
 
 ## 8. Objectives and memory
 

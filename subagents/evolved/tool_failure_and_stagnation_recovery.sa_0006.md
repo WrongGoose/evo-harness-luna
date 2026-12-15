@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from navigation stagnation by verifying live state, breaking repeated movement patterns, and proposing one evidence-backed alternative route or waypoint.
+Diagnose the latest failure or apparent loop, distinguish mode transitions from blocked movement, and resume with a verified action without repeating failed calls.
 
 ## Returns when
 
-Return after providing a verified recovery action, or when the available map evidence is insufficient to choose a safe next move.
+Return after a verified recovery action, after confirming a phase change, or when no safe recovery is available.
 
 ## Instructions
 
-Detect stagnation using live location and coordinates, not the agent's intended or stale coordinates. Track recent positions and actions. A repeated position, repeated failed direction, or several moves that do not reduce distance to a verified waypoint is a loop signal. On detecting one, stop the current movement pattern: obtain fresh game state and map data, reconcile any disagreement between skill output and live state, and identify a new reachable waypoint or route. Do not recommend blindly rerunning a one-step BFS skill toward an unreachable coordinate. If the destination is a warp or entrance, verify that its approach tile is reachable and consider alternate approach sides or required interaction. If a transition or action outcome remains ambiguous after a bounded retry, return control with the exact observed state and the unresolved issue.
+Recover from tool failures and stagnation by first checking the live game phase and state. Treat unchanged coordinates during dialogue or battle as normal when the screen shows those modes; advance the relevant menu/dialogue instead of diagnosing a movement loop. For actual overworld stagnation, compare recent positions and actions, inspect fresh map data, then choose a verified alternate action. After a tool returns an error, do not retry the same call or substitute another unverified skill call. In particular, avoid malformed execute_custom_subagent calls that provide both subagent_id and config. Resume with available direct tools such as get_game_state, get_map_data, and press_buttons.
