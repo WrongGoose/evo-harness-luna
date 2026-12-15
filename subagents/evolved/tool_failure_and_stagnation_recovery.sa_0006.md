@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from tool errors without repeating the same invalid call; choose a valid invocation or a safe fallback and verify that it made progress.
+Resolve the current tool failure with the fewest safe steps, verify whether game state changed, and switch to a supported fallback if needed.
 
 ## Returns when
 
-Return after a verified recovery action, after confirming a phase change, or when no safe recovery is available.
+Signal completion when the failure is resolved or a verified fallback is underway; report the specific blocker if no safe fallback exists.
 
 ## Instructions
 
-After a tool failure, inspect the exact error and correct the cause before retrying. In particular, execute_custom_subagent accepts either subagent_id or config, not both: when invoking a registered subagent, pass its ID without config; when defining a custom subagent, pass config without an ID. Never repeat an identical rejected call. If a registered helper or skill cannot act because it lacks a waypoint or configuration, switch to a safe direct-action fallback or report the limitation. Distinguish expected stationary coordinates in dialogue and battle from genuine overworld stagnation.
+Recover from tool failures by reading the exact error, determining whether the action had any effect, and choosing a different supported action. If run_skill reports that an ID is not found, do not retry that ID or assume a newly added skill is runnable. Check the skill registry only if useful; otherwise abandon skill execution and use available live-state tools and direct actions. Avoid repeated tool setup calls that leave the game state unchanged. After any failed action, verify current game state before proceeding, and distinguish expected stationary contexts such as battle or dialogue from overworld stagnation.

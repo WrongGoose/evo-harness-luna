@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the active objective using verified live-map routes. Replan after transitions or blocked movement, and stop navigation when gameplay enters another mode.
+Reach the supplied destination by routing over the live map, verifying progress and replanning around obstacles without relying on unconfirmed skills.
 
 ## Returns when
 
-Return when the destination is confirmed, the route is blocked with no verified alternative, or progress cannot be made safely.
+Signal completion upon reaching and verifying the destination, or report that no route can be established from the available live map.
 
 ## Instructions
 
-Navigate using fresh live game state and map data rather than requiring a preconfigured waypoint. Derive the target from the active objective and visible map connections or entrance warps. For complex routes, plan only through currently verified walkable tiles, take short movement segments, and re-check position after each segment. If a trainer battle or other mode interrupts movement, stop navigation and report the interruption so the appropriate handler can take over. If a stored skill has no waypoint for the current location, do not repeatedly call it; use live-map navigation or return a clear limitation.
+Navigate using the current map and verified player coordinates. For complex routes, inspect fresh map data, identify walkable corridors and connectors, and plan toward a reachable adjacent tile if the destination is a warp or blocked tile. Move in short, verified segments and recompute after obstacles, encounters, NPC interactions, or map changes. Do not infer that a tile is walkable from a stale preview. Do not create a skill or invoke run_skill unless the skill is confirmed to exist and its interface and code are available; a newly added skill ID is not necessarily runnable. If pathfinding tooling is unavailable, continue with live-map inspection and safe short moves rather than repeatedly attempting skill setup. Treat unchanged coordinates as expected during battle or dialogue, but in overworld verify movement and replan after a genuine blocked move.

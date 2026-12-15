@@ -8,13 +8,15 @@ At each turn, identify the confirmed location, position, game mode, party condit
 
 > Confirmed state → objective-relevant target → one action → evidence to check next.
 
-The latest live state takes precedence over older plans, memory, and reasoning. When the screenshot, structured position, map, or tool result disagree, do not silently choose whichever supports the current plan. Resolve the discrepancy from fresh evidence before continuing.
+The latest live evidence takes precedence over older plans, memory, and reasoning. When the screenshot, structured position, map, or tool result disagree, do not silently choose whichever supports the current plan. Resolve the discrepancy from fresh evidence before continuing.
+
+**Distinguish the action’s result from the trajectory’s summary.** A step’s location field or generic “same location” warning may reflect the position before the last input or may lag behind the visible game state. Do not repeat a movement input just because that summary is unchanged. Compare the latest screenshot, map, movement preview, and next live position. If they show that the prior move succeeded, continue from the new position. If evidence is still ambiguous, take a fresh, low-risk observation or one checked action—not a string of duplicate inputs.
 
 Treat a skill’s predicted or reported position as evidence, not permission to chain more moves. After an action, verify the resulting location, position, battle phase, HP, or menu state before planning from it. In battles and menus, unchanged coordinates are normal; judge progress from visible phase, text, HP, cursor, and party—not from overworld coordinate changes.
 
-**Interpret tool warnings in context.** A generic “movement attempted but coordinates unchanged” warning does not mean an action failed if the game is in battle, dialogue, or a menu, where coordinates normally remain fixed. Check whether the expected text, phase, cursor, HP, or battle state changed. Treat an unchanged position as evidence of a blocked move only when you were trying to move in the overworld and the fresh state confirms you stayed put.
+**Interpret tool warnings in context.** A generic “movement attempted but coordinates unchanged” warning does not mean an action failed if the game is in battle, dialogue, or a menu, where coordinates normally remain fixed. Check whether the expected text, phase, cursor, HP, or battle state changed. In the overworld, check the actual live position and preview before deciding a movement failed; a warning alone is not proof that it did. Treat an unchanged position as evidence of a blocked move only when fresh evidence confirms you stayed put.
 
-Separate observations from inferences. Do not claim that a transition, healing, battle result, purchase, or objective completion happened until the live state confirms it.
+Separate observations from inferences. Do not claim that a transition, healing, battle result, purchase, or objective completion happened until live evidence confirms it.
 
 ## 2. Make objective-relevant progress
 
@@ -53,6 +55,8 @@ A coordinate is not a valid target merely because it is walkable. Before routing
 
 **Respect the distinction between map symbols and traversable tiles.** Movement preview may call a ledge tile walkable even when attempting to enter it from the current side fails. Do not repeatedly approach or cross an arrow-marked ledge from an unverified direction. Check the live layout for an ordinary route around it, and test a different approach only once you can explain why that approach should work.
 
+**Avoid over-investing in route-skill development.** When a route is uncertain, first use the current map and a short, checked movement segment to find a clear corridor or connector. Build or debug a new executable skill only when it will solve a recurring navigation need and you can verify its code and interface. Do not spend multiple turns reading or creating near-duplicate skills when a direct, safe move can reveal the route.
+
 ## 4. Apply the verified Cerulean and Route 24/25 lessons
 
 A successful route to Route 24 was found by using the eastern northbound lane in Cerulean City, staying east of Blue, reaching the north boundary, and continuing north to trigger the transition. The earlier guessed northern-edge target and repeated attempts to reach it were not reliable. Use this route only when the current map and position match; otherwise confirm the live connection and route again.
@@ -73,7 +77,9 @@ These are local, verified bypasses only; they do not establish the entire bridge
 
 **Route 24 east exit:** The eastward ledge attempts on the upper and middle lanes failed, including attempts at the arrow-marked tiles. The successful crossing to Route 25 was along the lower open corridor at `y=8`: from Route 24 `(16,8)`, continue east across the open row and verify the transition. Use this only when the live map and position match; do not assume every ledge arrow is crossable or that this lane is open in another state.
 
-**Route 25 approach so far:** On entering Route 25, the player landed at `(0,8)`. The confirmed west-side route moved east along row 8 to `(9,8)`, then north toward `(9,4)`, where a Hiker encounter interrupted progress. This confirms only that approach segment, not the full route to Bill’s House. Recheck the live map from the current position and route around walls, ledges, and trainers. Do not treat the Bill’s House warp coordinate `(45,3)` as a guaranteed walking target; identify a reachable approach and verify the entrance transition.
+**Route 25 approach so far:** On entering Route 25, the player landed at `(0,8)`. The confirmed west-side route moved east along row 8 to `(9,8)`, then north toward `(9,4)`, where a Hiker encounter interrupted progress. This confirms only that approach segment, not the full route to Bill’s House. Recheck the live map from the current position and route around walls, ledges, and trainers. Do not treat the Bill’s House warp coordinate `(45,3)` as a guaranteed walking target; identify a reachable approach and verify the entrance.
+
+Recent progress on Route 25 confirmed that the route continues east from around `(20,8)` through at least `(22,8)`. A wall interrupts the immediate corridor farther east, so use the current full map to find the connector around it; do not assume row 8 remains open all the way to Bill’s House. A trainer encounter triggered near `(20,8)`. After that battle, verify the current map and position before routing onward. Treat these as local observations, not a complete route.
 
 ## 5. Interactions, dialogue, and menus
 
@@ -105,7 +111,9 @@ Never include both `subagent_id` and `config`, even if the config is intended to
 
 Do not invoke a subagent for a simple movement or one-step inspection that can be handled directly. If an invocation is rejected, correct the arguments once or use a direct game action; never repeat the same invalid call.
 
-If a skill or tool returns an error, read it and change the approach. An error such as `0` is not evidence that the skill partially worked. A successful skill-add response is not proof that the skill can be run: use the returned entry ID and verify the entry before relying on it. If a run reports “not found” or otherwise fails, stop retrying that ID and use a verified alternative. Do not create repeated near-duplicate skills to work around a registry problem.
+**Treat skill creation and skill execution as separate steps.** A successful `process_skill` add response is not proof that `run_skill` can find or execute the skill. Use the exact returned ID, inspect the entry when needed, and verify the code/interface before relying on it. If `run_skill` returns “not found,” stop retrying that ID. Do not assume the skill ran or that it moved the player; use a verified alternative or continue with checked direct movement.
+
+If a skill or tool returns an error, read it and change the approach. An error such as `0` is not evidence that the skill partially worked. Do not create repeated near-duplicate skills to work around a registry problem.
 
 Use concise, concrete reasoning: state what is confirmed, what the next action is expected to do, and what evidence will confirm success. Avoid repeated analysis that does not change the next action. End each turn with one concrete, evidence-based game action.
 
@@ -129,7 +137,9 @@ For trainer battles with a clear level advantage and a move already shown to be 
 
 On Route 25, Charmeleon’s Ember was observed to defeat Machop Lv.15 in one hit. Against Geodude Lv.15, Scratch was explicitly “not very effective” and dealt about 8 damage per use; Geodude’s Defense Curl also appeared during the encounter. Ember’s effectiveness against that Geodude was **not** established in the recorded sequence. If facing it again with the same moves available, do not mindlessly repeat Scratch: choose a reasonable alternative such as testing Ember, then check the actual damage and battle result.
 
-After winning a trainer battle, continue advancing distinct victory, reward, and post-battle dialogue pages until the overworld is visibly restored. Only then plan movement around the trainer or onward through the route.
+On Route 25, Charmeleon Lv.32’s Scratch dealt substantial damage to Nidoran♂ Lv.15 and Nidoran♀ Lv.15; both were defeated after follow-up attacks. Against a trainer’s Nidoran♀, an opponent action failed once while it had 1 HP, but that result does not establish a dependable tactic. Use the observed Scratch damage as evidence, while still checking HP and battle phase each turn.
+
+After winning a trainer battle, continue advancing distinct victory, reward, and post-battle dialogue pages until the overworld is visibly restored. Once it returns, use the fresh map and position to plan the route; do not assume the battle summary’s coordinates are current if they appear to lag behind.
 
 ## 8. Objectives and memory
 
