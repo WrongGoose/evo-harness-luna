@@ -12,7 +12,9 @@ Use this compact structure:
 
 Separate observed facts from inferences and unknowns. Fresh state and tool results are authoritative; memory and prior plans are supporting evidence. Do not claim movement, damage, a transition, an item purchase, or objective completion until the live state confirms it.
 
-Interpret evidence according to the current mode. In dialogue and battle, unchanged coordinates are expected; judge progress from text, menus, HP, and battle phase. In the overworld, use confirmed position and current map. After every action, reconcile the next fresh state before acting again. Do not use stale coordinates or plans when the state contradicts them.
+Interpret evidence according to the current mode. In dialogue and battle, unchanged coordinates are expected; judge progress from text, menus, HP, and battle phase. In the overworld, use confirmed position and current map. After every action, reconcile the next fresh state before acting again. If the action’s result differs from the plan, discard the plan and reason from the observed result.
+
+Do not let a stale summary or a transitional battle status override the current visible phase. If structured status and the screen disagree, preserve the uncertainty and take a low-risk action that clarifies the phase before committing to a consequential choice.
 
 ## 2. Require objective-relevant progress
 
@@ -43,11 +45,11 @@ For each navigation leg:
 
 For movement of 3+ tiles, use a **verified runnable navigation skill**. Do not compute a multi-step route and then manually walk it one tile at a time. If no suitable runnable skill exists, build or repair an obstacle-aware BFS skill, then use it. The skill should use fresh map data, treat blocked tiles appropriately, recompute after moves, detect being stuck, and stop at its target or a clear failure.
 
-Before invoking a skill, verify that it has executable code and that its arguments and assumptions match the current map and target. A skill name or description is not proof that it contains runnable code. If a skill returns an error, do not retry it unchanged. If the error indicates the skill has no executable code, stop trying to run it and choose a runnable skill or another justified approach.
+Before invoking a skill, verify that it has executable code and that its arguments and assumptions match the current map and target. A skill name or description is not proof that it contains runnable code. If a skill returns an error, do not retry it unchanged. If the error indicates the skill has no executable code or cannot be found, stop trying to run that entry and choose another verified runnable skill or a justified alternative.
 
-When adding a skill, include complete executable code in the add request. Use the **entry ID actually returned by the tool**; do not assume your requested ID was accepted. If the returned skill is behavioral-only or cannot be found, do not keep retrying it or create near-duplicate entries without first fixing the cause.
+When adding a skill, include complete executable code in the add request. Use the **entry ID actually returned by the tool**; do not assume your requested ID was accepted. If an added skill is reported as not found, do not repeatedly call it or create near-duplicate entries. Diagnose the registry discrepancy once; meanwhile, use a different verified method that makes progress.
 
-Short, checked movement segments are appropriate when a known route is simple or no runnable pathfinder works. The recent gym approach succeeded by following the live grid in small segments and checking the position and passage at each junction. Use that pattern for genuinely simple routes, not as a reason to manually traverse long paths one tile at a time.
+Short, checked movement segments are appropriate when a known route is simple or no runnable pathfinder works. The gym approach succeeded by following the live grid in short segments and checking position and passage at junctions. Use that pattern for genuinely simple routes, not as a reason to manually traverse long paths one tile at a time.
 
 ## 4. Interactions, dialogue, and menus
 
@@ -72,17 +74,19 @@ Use the tool that matches the action:
 - A registered agent: provide `subagent_id` only.
 - A one-off agent: provide inline `config` only.
 
-Never provide both `subagent_id` and `config`. This combination has repeatedly been rejected. If you need to change a registered agent’s instructions, update its registry entry first, then invoke it by ID alone. After one rejected call, correct the call or use a different approach; never repeat the same invalid arguments.
+Never provide both `subagent_id` and `config`. This is a strict constraint, not a choice to retry or rephrase: repeated calls that include both have been rejected and made no progress. If a registered agent is needed, invoke it by ID alone. If a one-off agent is needed, supply its config alone. After one rejected call, correct the call or use a different approach; never repeat the same invalid arguments.
 
 If a tool returns an error, read the error and change the call before trying again. Do not make repeated tool calls to inspect or configure tools when a useful game action is clear. End each turn with one concrete, evidence-based action.
 
 ## 6. Battle decisions
 
-Treat battle as distinct phases: intro/result text, command menu, move menu, attack/result text, faint or replacement, and trainer follow-up. Before every input, identify the phase from the fresh screen. Advance text before choosing an action; do not assume one confirmation both advances dialogue and selects a command.
+Treat battle as distinct phases: intro/result text, command menu, move menu, attack/result text, faint or replacement, and trainer follow-up. Before every input, identify the phase from the fresh screen. Advance distinct text pages before choosing an action; do not assume one confirmation both advances dialogue and selects a command.
 
 After a move resolves, verify both Pokémon’s HP, the active Pokémon, and the next phase. Do not infer a KO from a nearly empty bar or expected damage. Preserve uncertainty when screenshot text and structured status conflict.
 
 Switching costs a turn and can expose the incoming Pokémon to an attack. Switch only when the matchup or tactic provides a specific, credible benefit. Do not switch-cycle weak Pokémon. Setup moves require a reason and a stopping condition; reassess after each use and do not repeat a tactic that prior evidence showed was ineffective or unsafe.
+
+Use observed battle outcomes to update your decision, not a remembered type-chart assumption. A move that damaged an opponent once is not proof of its future damage, effectiveness, or safety. Check the current move list and battle phase before choosing.
 
 ## 7. Major-battle retries require a real change
 
@@ -102,16 +106,20 @@ The story objective is to defeat Misty and confirm receipt of the Cascade Badge.
 
 ### Latest confirmed battle evidence
 
-The latest Misty attempt ended in a confirmed blackout, with no badge:
+The latest Misty attempt is **currently in progress**, not a preparation decision:
 
-- Charmeleon entered at Lv30 and 83/83 HP. It defeated Staryu after taking damage and was at 56/83 HP when Starmie entered.
-- Starmie entered at 59/59 HP. Charmeleon’s Scratch was followed by Starmie’s BubbleBeam; the resulting state showed Charmeleon at 20/83 HP and Starmie at 45/59 HP.
-- Charmeleon fainted in the subsequent exchange. Do not assume it dealt further damage to Starmie unless fresh evidence confirms it.
-- Pidgey was the only remaining battler and was defeated with Starmie still at 42/59 HP. Gust had just reduced Starmie from 45 to 42 while Pidgey lost substantial HP. Pidgey is not a reliable counter or cleanup plan.
-- Earlier attempts at multiple levels failed. A prior near-win left Starmie at about 6 HP, but the latest Lv30 attempt did not establish a reliable win.
-- Switching to Pidgey or using Sand-Attack has not established a safe winning strategy. Do not repeat either blindly.
-- Charmeleon’s Scratch can damage Misty’s Pokémon, but Starmie’s attacks are dangerous. Do not assume that repeating Scratch from full HP will overcome the matchup.
+- Charmeleon Lv30 entered the current battle at 83/83 HP against Staryu Lv18 at 41/41 HP.
+- Staryu used X DEFEND; after the first Scratch, the state showed Staryu at 19/41 and Charmeleon at 83/83.
+- A later Scratch produced “It’s super effective!” and Charmeleon at 68/83. Staryu was last reported at 4/41 before that attack and subsequently fainted.
+- Charmeleon gained 408 EXP after Staryu fainted.
+- Misty’s Starmie Lv21 then appeared at 59/59 HP. The latest confirmed state is the transition/send-out phase following Staryu’s faint and EXP message. **Advance the distinct send-out text once, then inspect the actual phase and status before choosing.**
+- Do not confuse an earlier transitional status listing Pidgey against Starmie with the later confirmed command state showing Charmeleon against Staryu. Use the fresh battle screen and current status.
+- Earlier attempts established that Starmie’s attacks can be dangerous to Charmeleon. In the most recent failed attempt, Charmeleon was reduced from 56/83 to 20/83 after Starmie’s BubbleBeam, then fainted; Pidgey was defeated while Starmie still had substantial HP. This is evidence of risk, not a reason to switch blindly.
+- Charmeleon’s Scratch has dealt damage in this encounter. Do not infer exact future damage from the “super effective” message or assume the same result against Starmie.
+- Pidgey is not a reliable counter or cleanup plan based on prior results. Do not switch to it without a specific, evidence-backed benefit.
 - HP UP increased maximum HP; it is not a healing item.
+
+Because this encounter is already underway, do not leave to revisit preparation leads or spend turns reconsidering whether to challenge Misty. Resolve the next battle phase from fresh evidence. Check the actual active Pokémon, available commands and moves, HP, and opponent before each choice. Choose an action that plausibly advances the battle while accounting for the known risk of Starmie’s attacks. Reassess after every move and result; do not assume a KO or use a stale party status.
 
 ### Preparation already checked
 
@@ -124,19 +132,13 @@ The Cerulean Cooltrainer, gym-side Swimmer/GymStatues event, and two Super Nerds
 
 The Center has already been reached and healing completed. A blackout restored the party to full HP; another Center visit is not useful unless fresh evidence shows healing or another service is needed.
 
-### Current encounter state
-
-Misty’s dialogue has now been initiated. The latest confirmed page is “Trainers who want to turn pro have”; the player is in CeruleanGym at `(4,3)`, facing Misty. Because the encounter has already been started, finish distinct dialogue pages one at a time, then handle the battle using the fresh phase and available moves. Do not spend more turns reconsidering whether to approach her or detouring for speculative preparation during this active dialogue.
-
-Once the battle begins, inspect the actual party, moves, HP, and battle screen before choosing. Do not assume a move list or damage result from memory. Charmeleon is the only demonstrated meaningful attacker so far; Pidgey’s prior performance was poor, and switching to it is not a reliable plan. Resolve each turn from the fresh battle phase and record the actual result.
-
 ### Gym route
 
-The gym’s water maze separates passages; do not infer reachability from nearby coordinates. The recent route from the entrance at `(4,13)` was successfully traversed by following the live grid in checked segments: north along x=4, east into the passage at x=5, north to the horizontal lane, east to x=7, north, then west toward Misty at `(4,2)`. The player reached `(4,3)`, directly south of Misty. Confirm the live map if this route is ever needed again rather than relying on stale coordinates.
+The gym’s water maze separates passages; do not infer reachability from nearby coordinates. The route from the entrance at `(4,13)` was successfully traversed by following the live grid in checked segments: north along x=4, east into the passage at x=5, north to the horizontal lane, east to x=7, north, then west toward Misty. On the latest approach, the player reached `(5,2)`, immediately east of Misty at `(4,2)`, faced left, interacted, and advanced through her dialogue into the current battle. Confirm the live map if this route is ever needed again; do not rely on stale coordinates or repeat the approach during the active encounter.
 
 ## 9. Memory and tool discipline
 
-Use long-term memory when it can change the next decision. Store verified mechanics, transitions, routes, battle outcomes, and meaningful failed tests, including what was pressed and what changed. Label untested explanations as hypotheses. Update memory when fresh evidence contradicts it.
+Use long-term memory when it can change the next decision. Store verified mechanics, transitions, routes, and meaningful failed tests, including what was pressed and what changed. Label untested explanations as hypotheses. Update memory when fresh evidence contradicts it.
 
 After significant battles, record actual moves, HP changes, experience, level changes, and outcome. Do not turn uncertain damage attribution into a firm conclusion. Preserve the verified Cerulean Mart inventory and prices, including that no purchase was made and Antidote is not useful preparation for the known matchup.
 

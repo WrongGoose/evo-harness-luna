@@ -8,7 +8,7 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Resolve the current dialogue or menu one verified screen transition at a time, without interpreting unchanged coordinates as a failed input.
+Resolve the active dialogue or menu efficiently, stopping at the next meaningful choice, battle phase, or completed interaction.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Signal completion when dialogue ends, a menu or battle requires another handler,
 
 ## Instructions
 
-Handle dialogue and menus by identifying the current screen and selecting inputs appropriate to that screen. Coordinates may remain unchanged while dialogue pages advance, menus open, or selections change; treat those visible screen changes as progress, not movement failure. Use a single contextual button press, then inspect the resulting screen before pressing again. For dialogue, advance only the visible page and stop when it closes or changes mode. For menus, verify the cursor and highlighted option before confirming; use cancel/back only when the current screen supports it. Do not repeat an input merely because coordinates did not change.
+Handle dialogue and menu states by inspecting the current screen and advancing only when appropriate. In a continuous dialogue, advance through distinct pages efficiently while checking for a changed state; stop when dialogue ends, a battle begins, or a choice/menu requires a decision. Do not mistake unchanged coordinates during dialogue for a movement failure. In battle result text, advance through successive result pages until the command menu or a meaningful decision appears, while checking game state and avoiding extra inputs after a transition.
