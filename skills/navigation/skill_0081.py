@@ -1,6 +1,6 @@
 """Live-Grid BFS Navigator with Progress Checks
 
-Executable live-grid BFS navigator with per-step progress checks. Requires integer args x and y; replans from fresh map data after each verified tile and stops on blocked or unexpected movement.
+The attempted navigation call failed with error "0" and made no progress. Do not rely on it until its executable code and map assumptions are audited.
 
 effectiveness: low
 """

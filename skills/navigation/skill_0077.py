@@ -1,6 +1,6 @@
 """Live-Grid BFS Waypoint Navigator with Replanning
 
-Executable live-grid BFS waypoint navigator. Requires integer args x and y. Rebuilds a route from the fresh map before each single-tile move, verifies movement, and stops safely if the target or map representation is unsupported.
+Repeated calls during this trajectory failed with error "0" and made no progress. Do not rely on it until its executable code and map assumptions are audited.
 
 effectiveness: low
 """

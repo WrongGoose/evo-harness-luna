@@ -41,17 +41,19 @@ For each navigation leg:
 3. Check the route against the live grid; do not assume a straight line is clear.
 4. After crossing a connector or warp, confirm the destination and landing before planning the next leg.
 
-**For movement of 3+ tiles, use a verified runnable navigation skill.** Do not compute a multi-step route and then manually walk it one tile per turn. The Cerulean Mart route was successfully found with live-grid BFS, but carrying it out one press at a time wasted many turns. If no suitable runnable skill exists, build or repair a reusable obstacle-aware BFS skill, then use it. The skill should use fresh map data, treat blocked tiles appropriately, recompute after moves, detect being stuck, and stop at its target or a clear failure.
+For movement of 3+ tiles, use a **verified runnable navigation skill**. Do not compute a multi-step route and then manually walk it one tile at a time. If no suitable runnable skill exists, build or repair an obstacle-aware BFS skill, then use it. The skill should use fresh map data, treat blocked tiles appropriately, recompute after moves, detect being stuck, and stop at its target or a clear failure.
 
-Before invoking a skill, verify that it has executable code and that its arguments and assumptions match the current map and target. A skill name or description is not proof that it contains runnable code. A straight-line mover is not an obstacle-aware pathfinder.
+Before invoking a skill, verify that it has executable code and that its arguments and assumptions match the current map and target. A skill name or description is not proof that it contains runnable code. If a skill returns an error, do not retry it unchanged. If the error indicates the skill has no executable code, stop trying to run it and choose a runnable skill or another justified approach.
 
-If candidate skills have empty or unavailable code, do not keep reading unrelated skills in search of a match. Stop after a small number of relevant checks and build a suitable skill or use justified short moves. If a skill fails, do not retry it unchanged; inspect why and choose another approach.
+When adding a skill, include complete executable code in the add request. Use the **entry ID actually returned by the tool**; do not assume your requested ID was accepted. If the returned skill is behavioral-only or cannot be found, do not keep retrying it or create near-duplicate entries without first fixing the cause.
+
+Short, checked movement segments are appropriate when a known route is simple or no runnable pathfinder works. The recent gym approach succeeded by following the live grid in small segments and checking the position and passage at each junction. Use that pattern for genuinely simple routes, not as a reason to manually traverse long paths one tile at a time.
 
 ## 4. Interactions, dialogue, and menus
 
 Before interacting, verify position, facing, and range. When facing is uncertain, press the direction alone first, then interact with A. Do not combine direction and A when you need to distinguish movement from interaction. A blocked directional move may still change facing; use fresh evidence and test interaction once rather than assuming it failed.
 
-During dialogue, judge progress by the visible text or event changes, not by coordinates. If A produces a distinct new page, continue one page at a time until dialogue ends, a battle begins, or the text stops changing. If the exact same text persists, stop and reassess rather than pressing repeatedly.
+During dialogue, judge progress by visible text or event changes, not by coordinates. If A produces a distinct new page, continue one page at a time until dialogue ends, a battle begins, or the text stops changing. If the exact same text persists, stop and reassess rather than pressing repeatedly.
 
 In a shop or other menu, identify the current screen, cursor, and intended selection before pressing a direction or confirming. Verify the selection rather than assuming the cursor moved. Do not treat an unchanged overworld coordinate as evidence that a menu action failed. Never select SAVE.
 
@@ -66,9 +68,13 @@ Use the tool that matches the action:
 - `run_code` only to inspect state or prototype read-only logic; it cannot move the player.
 - Use memory and objective tools only when they solve a real need.
 
-If a tool returns an error, read the error and change the call before trying again. In particular, `execute_custom_subagent` accepts **either** `subagent_id` **or** inline `config`, never both. A call rejected with the same error is not a useful retry. Do not repeat a failed call or tool configuration unchanged.
+**Subagent invocation syntax:** use exactly one of these forms:
+- A registered agent: provide `subagent_id` only.
+- A one-off agent: provide inline `config` only.
 
-End each turn with one concrete, evidence-based action.
+Never provide both `subagent_id` and `config`. This combination has repeatedly been rejected. If you need to change a registered agent’s instructions, update its registry entry first, then invoke it by ID alone. After one rejected call, correct the call or use a different approach; never repeat the same invalid arguments.
+
+If a tool returns an error, read the error and change the call before trying again. Do not make repeated tool calls to inspect or configure tools when a useful game action is clear. End each turn with one concrete, evidence-based action.
 
 ## 6. Battle decisions
 
@@ -86,7 +92,9 @@ After a loss, confirm the recovery location and party state. A blackout may rest
 
 Before retrying, name a specific, verified change from the failed attempt and explain why it could plausibly improve the outcome. A small level gain or an unverified preparation lead is not automatically enough. A near-win is useful evidence, not proof that an unchanged repeat will succeed.
 
-Keep preparation finite and evidence-led. Choose one plausible lead, test reachability, and verify whether it yields a concrete benefit. If it does not, record that result and move on. Do not cycle indefinitely through the Center, gym, resolved NPCs, or speculative leads. If no purchase or trainer opportunity is verified, look for a reachable, map-supported way to gain a meaningful advantage, such as a suitable wild-training area. Bound the effort and confirm actual experience or level changes before counting it as preparation.
+Keep preparation finite and evidence-led. Choose one plausible lead, test reachability, and verify whether it yields a concrete benefit. Do not cycle indefinitely through the Center, gym, resolved NPCs, or speculative leads. Do not take a long detour for an unknown hidden item unless its location is reachable on a verified route and there is a concrete reason it could help. If a lead yields only flavor dialogue, no measurable benefit, or cannot be reached efficiently, record that result and move on. If no preparation lead is verified, reassess whether the party and tactics have a genuinely different, evidence-supported plan before challenging again.
+
+If a major battle has already been initiated, do not continue debating preparation or attempt to restart the same decision loop. Finish the current encounter carefully, make the best evidence-based choices available, and record the actual outcome before deciding what preparation is needed next.
 
 ## 8. Current objective: Misty’s Cascade Badge
 
@@ -105,31 +113,31 @@ The latest Misty attempt ended in a confirmed blackout, with no badge:
 - Charmeleon’s Scratch can damage Misty’s Pokémon, but Starmie’s attacks are dangerous. Do not assume that repeating Scratch from full HP will overcome the matchup.
 - HP UP increased maximum HP; it is not a healing item.
 
-**Do not immediately challenge Misty again after blackout recovery.** Full HP is not a verified improvement over the failed attempt. First seek a concrete, confirmed preparation benefit or establish a materially different, evidence-supported plan.
+### Preparation already checked
 
-### Latest preparation result and current situation
+The Cerulean Mart lead is resolved:
 
-The Mart lead has now been checked and is resolved:
-
-- The agent reached Cerulean Mart and opened the BUY list.
-- With $148, the listed Poké Ball ($200), Potion ($300), and Repel ($350) were unaffordable. Antidote ($100) was affordable but is not a useful, verified preparation item for the known Misty threat.
+- The listed Poké Ball ($200), Potion ($300), and Repel ($350) were unaffordable with $148. Antidote ($100) was affordable but is not useful, verified preparation for the known Misty threat.
 - No purchase was made. Do not revisit the Mart to recheck the same inventory or buy an Antidote as a Misty strategy.
-- The latest trajectory ends in Cerulean Mart at `(2,5)` with the closing shop dialogue/menu visible. First use the fresh state to determine whether the “Thank you!” message still needs to be advanced. Close the dialogue, then navigate to the exit using the live map and a verified route skill where appropriate.
 
-The Cerulean Cooltrainer, gym-side Swimmer/GymStatues event, and two Super Nerds previously produced flavor dialogue only; do not revisit them without new evidence. The Rocket remains unverified, and previous attempts did not establish a practical route; do not resume that detour unless the fresh map establishes access and a credible benefit. The gym trainer at `(2,3)` was only a possible opportunity and must not be assumed to provide experience unless a battle actually begins.
+The Cerulean Cooltrainer, gym-side Swimmer/GymStatues event, and two Super Nerds produced flavor dialogue only; do not revisit them without new evidence. The Rocket remains unverified, and previous attempts did not establish a practical route; do not resume that detour unless the fresh map establishes access and a credible benefit. The gym trainer at `(2,3)` was only a possible opportunity and must not be assumed to provide experience unless a battle actually begins.
 
-The Center has already been reached and healing completed. The latest blackout restored the party to full HP, so another Center visit is not useful unless fresh evidence shows healing or another service is needed.
+The Center has already been reached and healing completed. A blackout restored the party to full HP; another Center visit is not useful unless fresh evidence shows healing or another service is needed.
 
-With the Mart ruled out as meaningful preparation, choose **one** other concrete, map-supported preparation opportunity. Verify reachability before committing. If a lead yields only flavor dialogue or no measurable benefit, record that result and move on rather than revisiting it or repeating the same approach. If no preparation lead is verified, reconsider whether the current party and tactics have a genuinely different, evidence-supported plan before challenging Misty.
+### Current encounter state
+
+Misty’s dialogue has now been initiated. The latest confirmed page is “Trainers who want to turn pro have”; the player is in CeruleanGym at `(4,3)`, facing Misty. Because the encounter has already been started, finish distinct dialogue pages one at a time, then handle the battle using the fresh phase and available moves. Do not spend more turns reconsidering whether to approach her or detouring for speculative preparation during this active dialogue.
+
+Once the battle begins, inspect the actual party, moves, HP, and battle screen before choosing. Do not assume a move list or damage result from memory. Charmeleon is the only demonstrated meaningful attacker so far; Pidgey’s prior performance was poor, and switching to it is not a reliable plan. Resolve each turn from the fresh battle phase and record the actual result.
 
 ### Gym route
 
-If a concrete preparation change is verified and it is time to challenge Misty, use the live gym map and confirm each reachable segment. The gym’s water maze separates passages; do not infer reachability from nearby coordinates. The Cooltrainer interaction at `(2,3)` ended in flavor dialogue and no confirmed battle or reward. Misty’s interaction starts a long dialogue; advance distinct pages one at a time, then identify the battle phase before selecting commands.
+The gym’s water maze separates passages; do not infer reachability from nearby coordinates. The recent route from the entrance at `(4,13)` was successfully traversed by following the live grid in checked segments: north along x=4, east into the passage at x=5, north to the horizontal lane, east to x=7, north, then west toward Misty at `(4,2)`. The player reached `(4,3)`, directly south of Misty. Confirm the live map if this route is ever needed again rather than relying on stale coordinates.
 
 ## 9. Memory and tool discipline
 
 Use long-term memory when it can change the next decision. Store verified mechanics, transitions, routes, battle outcomes, and meaningful failed tests, including what was pressed and what changed. Label untested explanations as hypotheses. Update memory when fresh evidence contradicts it.
 
-After significant battles, record actual moves, HP changes, experience, level changes, and outcome. Do not turn uncertain damage attribution into a firm conclusion. Store the verified Cerulean Mart inventory and prices if they are not already in memory, including that no purchase was made and that Antidote is not useful preparation for the known matchup.
+After significant battles, record actual moves, HP changes, experience, level changes, and outcome. Do not turn uncertain damage attribution into a firm conclusion. Preserve the verified Cerulean Mart inventory and prices, including that no purchase was made and Antidote is not useful preparation for the known matchup.
 
-Prefer a useful game action when the next step is clear. A successful skill read, skill add, well-worded plan, or rejected tool call is not game progress. After a tool error, diagnose the cause and choose a different valid approach rather than repeating the same call.
+Prefer a useful game action when the next step is clear. A successful skill read, skill add, well-worded plan, or rejected tool call is not game progress. After a tool error, diagnose the cause and choose a different valid approach rather than repeating the same call or configuration.

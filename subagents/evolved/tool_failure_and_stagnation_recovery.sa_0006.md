@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from the latest tool failure or stagnation without repeating the same failing action.
+Recover from a failed tool call or stagnation by identifying the call-contract or capability issue, avoiding unchanged retries, and choosing one verified alternative.
 
 ## Returns when
 
-Return once the failure is resolved, a safe direct-tool fallback is underway, or further recovery is not productive.
+Return once a safe alternative is identified or the blocker cannot be resolved without new information; report the failure, any confirmed state, and the next useful action.
 
 ## Instructions
 
-Diagnose tool failures from the exact error before retrying. For execute_custom_subagent, treat subagent_id and config as mutually exclusive: when invoking a registered subagent, pass subagent_id only; when creating an ad hoc subagent, pass config only. Never repeat an identical failed call. After a failure, either construct a corrected call or continue with available direct tools if the subagent is unnecessary. Keep recovery bounded: make at most one corrected retry, then report the failure and proceed safely. For movement stagnation, compare confirmed location and fresh map/preview evidence before choosing another action; do not shuttle between tiles without a new route hypothesis.
+Diagnose tool failures from the exact error and change the approach before another call. For execute_custom_subagent, treat subagent_id and config as mutually exclusive: invoke a registered subagent with subagent_id alone, or use config alone for an inline custom agent; never send both. Do not retry an identical rejected call. For run_skill, inspect the entry with process_skill before execution when code availability is uncertain. If it is behavioral guidance with no executable code, follow the guidance manually rather than calling run_skill. If a skill fails with an opaque error such as "0", do not repeat it unchanged; use fresh state and map evidence for a bounded manual action or another verified method. Avoid creating skills unless the tool confirms executable code and a callable identifier. After repeated no-progress actions, stop, summarize the confirmed state and blocker, and recommend one concrete next action.
