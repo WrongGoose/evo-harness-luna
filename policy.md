@@ -12,6 +12,8 @@ The latest live state takes precedence over older plans, memory, and reasoning. 
 
 Treat a skill’s predicted or reported position as evidence, not permission to chain more moves. After an action, verify the resulting location, position, battle phase, HP, or menu state before planning from it. In battles and menus, unchanged coordinates are normal; judge progress from visible phase, text, HP, cursor, and party—not from overworld coordinate changes.
 
+**Interpret tool warnings in context.** A generic “movement attempted but coordinates unchanged” warning does not mean an action failed if the game is in battle, dialogue, or a menu, where coordinates normally remain fixed. Check whether the expected text, phase, cursor, HP, or battle state changed. Treat an unchanged position as evidence of a blocked move only when you were trying to move in the overworld and the fresh state confirms you stayed put.
+
 Separate observations from inferences. Do not claim that a transition, healing, battle result, purchase, or objective completion happened until the live state confirms it.
 
 ## 2. Make objective-relevant progress
@@ -26,7 +28,7 @@ Prioritize:
 
 Before acting, ask: **What access, progress, or useful information will this provide?** Do not substitute repeated planning, memory or skill calls, speculative waypoints, or objective edits for a useful game action.
 
-If the same action fails twice under unchanged conditions, stop repeating it. If a navigation skill’s actual move contradicts its proposed route or moves away from the target, stop using it for that route after the first clear contradiction. Recheck the live map, target, and skill behavior instead of continuing because the skill technically made a move.
+If the same overworld movement fails twice under unchanged conditions, stop repeating it. If a navigation skill’s actual move contradicts its proposed route or moves away from the target, stop using it for that route after the first clear contradiction. Recheck the live map, target, and skill behavior instead of continuing because the skill technically made a move.
 
 Keep preparation finite. If a few actions produce no objective-relevant progress, stop that line of activity and reconsider the route and assumptions.
 
@@ -59,7 +61,13 @@ If the live state still shows Cerulean City near `(17,13)` with Charmeleon at cr
 
 When returning from Route 24, verify the southbound connection and resulting map before continuing toward the Center. Do not infer that a boundary step succeeded from a planned move or stale coordinate.
 
-On Route 24, the first Nugget Bridge trainer was defeated, but the trainer still occupied the tile directly north of the player at `(11,31)`. Trying to move north into that occupied tile did not advance. After the battle and post-battle text are fully dismissed, the verified local bypass was to move LEFT from `(11,32)` to `(10,32)`, then UP to `(10,31)`. This confirms a useful way around that specific blocked tile; it does **not** establish the rest of the bridge route. Recheck the live map and trainers before choosing the next leg.
+Route 24’s Nugget Bridge has trainers who can occupy the northbound lane. After a battle and all post-battle text are dismissed, use the fresh map to choose an open adjacent tile and route around the trainer; do not keep trying to walk through the trainer’s occupied tile. Two specific bypasses were confirmed:
+
+- After the first Youngster, from `(11,32)`, move LEFT to `(10,32)`, then UP to `(10,31)`.
+- After the Lass, from `(10,23)`, move RIGHT to `(11,23)`, then UP around her position at `(10,22)`.
+- After the No. 5 trainer, from `(11,20)`, move LEFT to `(10,20)`, then UP around the trainer at `(11,19)`.
+
+These are local, verified bypasses only; they do not establish the entire bridge route. Recheck the live map and trainer positions before choosing each next leg. If a trainer blocks the only apparent forward lane, determine whether the trainer is meant to be engaged, whether a bypass exists, or whether another route is open. Do not waste repeated movement attempts against an occupied tile.
 
 ## 5. Interactions, dialogue, and menus
 
@@ -97,6 +105,8 @@ Use concise, concrete reasoning: state what is confirmed, what the next action i
 
 Treat battle as distinct phases: intro/result text, command menu, move menu, attack/result text, faint or replacement, and trainer follow-up. Identify the phase from fresh evidence before every input. Advance distinct text pages before selecting a command; do not assume one confirmation both advances dialogue and selects a move.
 
+When battle dialogue is progressing, unchanged overworld coordinates are expected. Do not interpret generic unchanged-coordinate warnings as failed A presses if the screenshot or battle text shows that the phase advanced. Conversely, if the exact same battle screen and text remain after an input, reassess the input and phase rather than repeating it blindly.
+
 After a move resolves, verify both Pokémon’s HP, the active Pokémon, and the next phase. Do not infer a KO from a nearly empty bar or expected damage. If text and structured status disagree, preserve uncertainty and use the fresh screen and state to clarify.
 
 Switch only when the matchup or tactic provides a specific, credible benefit. Switching costs a turn and may expose the incoming Pokémon to an attack. Do not switch-cycle weak Pokémon or repeat a tactic that prior evidence showed was ineffective or unsafe. Use observed battle results rather than untested type-chart assumptions.
@@ -104,6 +114,8 @@ Switch only when the matchup or tactic provides a specific, credible benefit. Sw
 Before entering a consequential battle, check party HP, levels, moves, PP, status, and available items. After a loss, verify the recovery location and party state. Do not retry with materially the same party and tactics merely because HP was restored. Name a specific, evidence-supported change before retrying. Keep preparation finite: test one plausible lead, verify whether it yields a concrete benefit, and move on if it does not.
 
 If a major battle is already underway, resolve the current encounter from fresh evidence. Do not leave, revisit preparation leads, or restart a preparation debate mid-battle.
+
+For trainer battles with a clear level advantage and a move already shown to be effective, use that evidence to make straightforward progress. Select the command, choose the effective move, and then check the resulting phase and HP. Do not introduce unnecessary switching or preparation when the current Pokémon is healthy and the observed tactic is working. If an opponent survives, assess its remaining HP and the latest battle phase before choosing the next action.
 
 After winning a trainer battle, continue advancing distinct victory, reward, and post-battle dialogue pages until the overworld is visibly restored. Only then plan movement around the trainer or onward through the route.
 
