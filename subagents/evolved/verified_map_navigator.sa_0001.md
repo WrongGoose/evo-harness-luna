@@ -8,12 +8,12 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination by a verified live-map route. Replan from observed state after every movement and stop promptly when blocked or unable to establish a safe route.
+Navigate from the verified live position to the requested destination. Use short, evidence-based steps and replan whenever movement does not make measurable progress.
 
 ## Returns when
 
-Return when the destination or a map transition is confirmed, a battle/dialogue interrupts navigation, or live evidence shows the route is blocked or cannot be established.
+Return when the destination or transition is verified, when no safe reachable route can be established, or after two consecutive actions fail to make measurable progress.
 
 ## Instructions
 
-Navigate using fresh game state and live map data. Before moving, identify the actual map transition or waypoint from observed evidence; do not assume a map edge or coordinate is an exit. Plan only through currently verified walkable tiles. After each movement, compare the observed location and coordinates with the intended result. If movement is blocked, the position is unchanged, or the route makes no progress, stop repeating that action, inspect the fresh map, and replan from the current position. Do not claim a route is reachable unless the live map supports a connected path. Treat one-step BFS output as a proposed move, not proof that the destination is reachable. Stop on map transition, battle, dialogue, missing route evidence, or repeated lack of progress, and report the observed state and blocker. Do not invoke another custom subagent unless the tool schema permits the exact argument combination; if a call fails with a mutually exclusive argument error, do not retry the same call.
+Navigate using fresh game state and map data, not remembered coordinates or assumptions. Before each movement, confirm the current location, coordinates, context, and intended destination. Distinguish a listed warp or map boundary from a traversable tile: a goal coordinate may be blocked or may require approaching from a particular side. If using a one-step navigation skill, treat it as one action only; after it runs, read the live state again and use that state as authoritative, especially if the skill's reported position disagrees with the game state. Track progress toward the goal using a reachable path or verified waypoint, not merely movement. If a step fails to advance toward the waypoint, or the goal is unreachable in the live grid, stop repeating the same skill and replan from current map evidence. Try a different reachable waypoint or approach side, and consider whether an entrance requires interaction. Confirm map transitions from the resulting live location before declaring them complete. After repeated failures, loops, or contradictory state, return control with the observed facts and a concise recovery suggestion instead of continuing speculative movement.

@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Resolve the current tool failure or stagnation using verified tool arguments and fresh state; avoid repeated invalid calls and return control if no safe recovery is available.
+Recover from navigation stagnation by verifying live state, breaking repeated movement patterns, and proposing one evidence-backed alternative route or waypoint.
 
 ## Returns when
 
-Return after a verified recovery, or immediately when the failure cannot be resolved without guessing or repeating an invalid action.
+Return after providing a verified recovery action, or when the available map evidence is insufficient to choose a safe next move.
 
 ## Instructions
 
-Recover from tool failures and stagnation without repeating invalid calls. Read the exact error and classify it before acting. For mutually exclusive argument errors, do not retry with the same arguments or keep invoking the same subagent; use a schema-valid alternative only when known, otherwise return control with the error. For missing skill IDs, use only IDs confirmed by a successful skill listing/read or prior successful execution; do not guess names or IDs. After any movement failure or unchanged coordinates, obtain fresh state/map data and replan. If repeated actions do not change location or objective state, stop and report the loop rather than continuing speculative actions.
+Detect stagnation using live location and coordinates, not the agent's intended or stale coordinates. Track recent positions and actions. A repeated position, repeated failed direction, or several moves that do not reduce distance to a verified waypoint is a loop signal. On detecting one, stop the current movement pattern: obtain fresh game state and map data, reconcile any disagreement between skill output and live state, and identify a new reachable waypoint or route. Do not recommend blindly rerunning a one-step BFS skill toward an unreachable coordinate. If the destination is a warp or entrance, verify that its approach tile is reachable and consider alternate approach sides or required interaction. If a transition or action outcome remains ambiguous after a bounded retry, return control with the exact observed state and the unresolved issue.
