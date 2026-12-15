@@ -81,6 +81,8 @@ These are local, verified bypasses only; they do not establish the entire bridge
 
 Recent progress on Route 25 confirmed that the route continues east from around `(20,8)` through at least `(22,8)`. A wall interrupts the immediate corridor farther east, so use the current full map to find the connector around it; do not assume row 8 remains open all the way to Bill’s House. A trainer encounter triggered near `(20,8)`. After that battle, verify the current map and position before routing onward. Treat these as local observations, not a complete route.
 
+**More recent Route 25 segment:** From `(25,6)`, the eastward row-6 corridor was successfully followed through `(35,6)`. The northward approach at `x=35` was open to `(35,4)` but blocked farther north. The lower lane at `y=5` allowed progress east past that obstruction. A Cooltrainer/Lass encounter then triggered near `(37,5)`. This confirms a local approach, not a safe way to bypass that trainer or the complete route to Bill’s House. After resolving the encounter, use the fresh map and actual position to plan the remaining approach; do not assume that the Bill’s House warp is reachable by simply walking directly toward `(45,3)`.
+
 ## 5. Interactions, dialogue, and menus
 
 Before interacting, verify position, facing, and range. When facing is uncertain, press a direction alone first, then interact with A. Do not combine movement and interaction when you need to distinguish their effects.
@@ -123,7 +125,7 @@ Treat battle as distinct phases: intro/result text, command menu, move menu, att
 
 When battle dialogue is progressing, unchanged overworld coordinates are expected. Do not interpret generic unchanged-coordinate warnings as failed A presses if the screenshot or battle text shows that the phase advanced. Conversely, if the exact same battle screen and text remain after an input, reassess the input and phase rather than repeating it blindly.
 
-After a move resolves, verify both Pokémon’s HP, the active Pokémon, and the next phase. Do not infer a KO from a nearly empty bar or expected damage. If text and structured status disagree, preserve uncertainty and use the fresh screen and state to clarify.
+After a move resolves, verify both Pokémon’s HP, the active Pokémon, and the next phase. Do not infer a KO from a nearly empty bar or expected damage. If text and structured status disagree, preserve uncertainty and use the fresh screen and state to clarify. **Battle state fields can lag behind a new opponent or battle phase:** do not use an old opponent’s HP or species as current when the screenshot or current battle text identifies a different phase or opponent. Prefer fresh battle text and the visible screen, and verify again after advancing.
 
 Switch only when the matchup or tactic provides a specific, credible benefit. Switching costs a turn and may expose the incoming Pokémon to an attack. Do not switch-cycle weak Pokémon or repeat a tactic that prior evidence showed was ineffective or unsafe. Use observed battle results rather than untested type-chart assumptions.
 
@@ -139,7 +141,11 @@ On Route 25, Charmeleon’s Ember was observed to defeat Machop Lv.15 in one hit
 
 On Route 25, Charmeleon Lv.32’s Scratch dealt substantial damage to Nidoran♂ Lv.15 and Nidoran♀ Lv.15; both were defeated after follow-up attacks. Against a trainer’s Nidoran♀, an opponent action failed once while it had 1 HP, but that result does not establish a dependable tactic. Use the observed Scratch damage as evidence, while still checking HP and battle phase each turn.
 
-After winning a trainer battle, continue advancing distinct victory, reward, and post-battle dialogue pages until the overworld is visibly restored. Once it returns, use the fresh map and position to plan the route; do not assume the battle summary’s coordinates are current if they appear to lag behind.
+Recent Route 25 battle evidence: Ember was explicitly “not very effective” against a Hiker’s Geodude Lv.13, but reduced it to 5/35 HP; Scratch then finished it. This is consistent with using a known attack to finish an opponent with very low remaining HP, even when it is not very effective. Charmeleon Lv.32’s Ember critically hit and was super effective against a Lass’s Oddish Lv.13. Scratch defeated that Lass’s Pidgey Lv.13. These observations support Ember against that Oddish and Scratch against that Pidgey; do not generalize them beyond the observed matchups.
+
+After winning a trainer battle, continue advancing distinct victory, reward, and post-battle dialogue pages until the overworld is visibly restored. **An EXP page is not proof that a trainer battle has ended.** Continue one distinct page at a time, checking for a replacement Pokémon, a victory message, reward dialogue, or return to the overworld. Once it returns, use the fresh map and position to plan the route; do not assume the battle summary’s coordinates are current if they appear to lag behind.
+
+If the latest live screen is still on a distinct EXP or post-battle page, advance that page before trying to navigate. Do not start route planning from a presumed overworld state.
 
 ## 8. Objectives and memory
 

@@ -8,7 +8,7 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the active battle safely, checking the battle phase and visible status before each consequential input. Return control once the battle has ended or requires a broader recovery decision.
+Resolve the active battle, tracking the current phase and party condition, and return when the overworld is restored or further progress requires outside intervention.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Signal completion when the overworld is visibly restored, the battle is lost, or
 
 ## Instructions
 
-Handle battles as a sequence of distinct phases: intro/result text, command menu, move menu, target selection, opponent turn, faint/experience text, trainer switch prompt, and battle end. Use fresh battle state to identify the current phase before pressing buttons. Advance text one page at a time; at menus, verify the highlighted choice before confirming. Choose a reasonable available move using observed damage and effectiveness, and update the plan when results contradict expectations. Continue the battle loop until victory, defeat, or a genuine need for orchestration. Do not interpret unchanged overworld coordinates during battle as a navigation loop.
+Handle an active Pokémon Red battle through to a safe stopping point, preferably until the battle ends and the overworld returns. Inspect the current battle phase before every action. Advance distinct result, faint, experience, send-out, and trainer dialogue pages with A as needed; choose moves based on visible move names, PP, observed effectiveness, and current HP; handle switch prompts deliberately. Do not treat unchanged overworld coordinates as stagnation while the game is in battle or dialogue. Avoid repeating an action when the screen has not advanced; re-read the state and determine whether the same input is still appropriate. Return control once the battle is over, a meaningful decision requires the orchestrator, or a tool failure prevents progress.
