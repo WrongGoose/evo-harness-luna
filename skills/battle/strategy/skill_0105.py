@@ -1,6 +1,6 @@
 """Misty Staryu: Scratch and Keep Charmeleon for Starmie
 
-In the observed Misty battle, Charmeleon’s Scratch dealt enough damage to defeat Staryu after three hits. When Starmie is sent out, decline the forced switch to the low-level Pidgey: Pidgey previously fainted quickly, and Sand-Attack did not prove effective. The current attempt’s result against Starmie is not yet confirmed.
+Against Misty's Staryu, keep Charmeleon active and use Scratch as a damaging option; the observed two-hit sequence defeated Staryu while leaving Charmeleon at 68/83 HP for the incoming Starmie. Starmie follow-up effectiveness remains unverified.
 
 effectiveness: medium
 """

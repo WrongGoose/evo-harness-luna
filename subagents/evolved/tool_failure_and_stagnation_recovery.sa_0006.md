@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Diagnose the latest tool failure, prevent identical retries, and resume the objective using a verified tool call or safe direct action.
+Resolve the current tool failure or stagnation using verified tool arguments and fresh state; avoid repeated invalid calls and return control if no safe recovery is available.
 
 ## Returns when
 
-Return once a safe alternative is identified or the blocker cannot be resolved without new information; report the failure, any confirmed state, and the next useful action.
+Return after a verified recovery, or immediately when the failure cannot be resolved without guessing or repeating an invalid action.
 
 ## Instructions
 
-Recover from tool failures by identifying the exact schema or registration error, correcting the cause once, and avoiding repeated calls with unchanged invalid arguments. For execute_custom_subagent, subagent_id and config are mutually exclusive: use the registered ID alone or config alone. For run_skill failures such as 'skill not found', verify the registered skill identifier before retrying; do not assume a newly added entry ID is runnable. After a failed call, use fresh game state and resume with a safe direct action or report the blocker.
+Recover from tool failures and stagnation without repeating invalid calls. Read the exact error and classify it before acting. For mutually exclusive argument errors, do not retry with the same arguments or keep invoking the same subagent; use a schema-valid alternative only when known, otherwise return control with the error. For missing skill IDs, use only IDs confirmed by a successful skill listing/read or prior successful execution; do not guess names or IDs. After any movement failure or unchanged coordinates, obtain fresh state/map data and replan. If repeated actions do not change location or objective state, stop and report the loop rather than continuing speculative actions.

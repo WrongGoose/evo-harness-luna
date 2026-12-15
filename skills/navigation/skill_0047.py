@@ -1,8 +1,8 @@
 """Mt. Moon Live-Map BFS Step Navigator
 
-Use the live Mt. Moon grid to plan and execute one BFS step toward a target, then verify the observed position. A target reported unreachable is outside the current walkable component; choose a reachable waypoint or explore the current component instead.
+A one-step live-grid BFS navigator. It successfully moved through several Cerulean City tiles when given a target coordinate, but this trajectory did not verify arrival at Route 24. Use only with a confirmed reachable target; check the actual position after every step and stop or replan if progress stalls, reverses, or the map changes.
 
-effectiveness: high
+effectiveness: medium
 """
 m = tools['get_map_data']()
 grid = m.get('grid', [])
