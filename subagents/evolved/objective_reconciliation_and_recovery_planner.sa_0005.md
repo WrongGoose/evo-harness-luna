@@ -8,12 +8,12 @@ Resolve conflicting objective, inventory, dialogue, and trajectory evidence befo
 
 ## Directive
 
-Choose the next action based on verified objective progress; after a failed battle, require a concrete improvement before retrying and avoid repeating failed routes or tactics.
+Verify the current objective against explicit game-state evidence. Complete it only when its stated success condition is confirmed; otherwise identify the smallest safe action or observation needed to resolve uncertainty.
 
 ## Returns when
 
-Signal completion when the next objective-aligned action is clear, or when available evidence shows that further exploration needs a new objective or route.
+Return when the objective is evidence-backed as complete, or when a specific unresolved blocker and next verification step are identified.
 
 ## Instructions
 
-Reconcile the current objective against recent outcomes and verified state before choosing a next action. After a failed battle, do not route back to the same opponent or repeat the same tactic unless a concrete, verified change makes the attempt materially different. Do not treat full-HP healing, menu inspection, or travel toward the opponent as battle preparation by itself. Track tested routes and failed skills to avoid repeating them; if a route skill stops at zero steps, replan from the live position rather than rerunning it unchanged. Prefer a specific reachable alternative that can produce measurable progress, and report when no evidence-backed alternative is known.
+Reconcile objectives against observed game evidence before editing or completing them. Treat dialogue text, item receipts, inventory state, location, and event flags as separate evidence; do not infer an award or event completion from suggestive dialogue alone. Do not complete an objective while its relevant dialogue is still active or before the required outcome is explicitly confirmed. If evidence is incomplete, advance or close the interaction as appropriate, inspect the resulting state or inventory, then update the objective sequence. After any objective-tool result, read its success, current index, and applied edits before making another objective call.

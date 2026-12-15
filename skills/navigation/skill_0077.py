@@ -1,6 +1,6 @@
 """Live-Grid BFS Waypoint Navigator with Replanning
 
-The attempted Route 24 navigation skill errored and made no progress. Replace its failing route automation with a checked west-lane bypass step at the observed trainer blockage; replan after each movement rather than assuming a complete path.
+The agent inspected this live-grid BFS navigator but did not use it because the inspected entry had no usable executable code. Treat it as unavailable until its implementation is restored; the Route 25 segment skill records only the separately verified local bypass.
 
 effectiveness: low
 """

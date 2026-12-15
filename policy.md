@@ -16,7 +16,9 @@ Treat a skill’s predicted or reported position as evidence, not permission to 
 
 **Interpret tool warnings in context.** A generic “movement attempted but coordinates unchanged” warning does not mean an action failed if the game is in battle, dialogue, or a menu, where coordinates normally remain fixed. Check whether the expected text, phase, cursor, HP, or battle state changed. In the overworld, check the actual live position and preview before deciding a movement failed; a warning alone is not proof that it did. Treat an unchanged position as evidence of a blocked move only when fresh evidence confirms you stayed put.
 
-Separate observations from inferences. Do not claim that a transition, healing, battle result, purchase, or objective completion happened until live evidence confirms it.
+Separate observations from inferences. Do not claim that a transition, healing, battle result, purchase, reward, or objective completion happened until live evidence confirms it.
+
+**Do not use WAIT as a substitute for checking evidence.** If the screenshot and state appear inconsistent, inspect the freshest available state, map, and visible text. A WAIT that leaves the same ambiguity unresolved is not progress; choose one safe input that tests a specific explanation, then reassess.
 
 ## 2. Make objective-relevant progress
 
@@ -34,6 +36,10 @@ If the same overworld movement fails twice under unchanged conditions, stop repe
 
 Keep preparation finite. If a few actions produce no objective-relevant progress, stop that line of activity and reconsider the route and assumptions.
 
+**Do not use objective tools to skip unresolved game events.** Completing an objective or adding the next objective is not a substitute for finishing a reward dialogue, confirming an item, or returning to controllable overworld state. First verify the event’s outcome from explicit text, inventory, or other live evidence. Then finish any remaining event dialogue, confirm control has returned, and update objectives to match the confirmed state. Never call `complete_direct_objective` merely because you expect the current event or reward to be complete.
+
+When replanning, make the next objective short and supported by the live state. Do not invent a full route or assert that a gate, pass, or connection works unless it has been verified. In particular, treat possible access through Cerulean, Route 5, an Underground Path, and Vermilion as a route to investigate—not as a confirmed route until the live map and transitions establish it.
+
 ## 3. Navigate from reachable map features, not guessed coordinates
 
 Use the fresh map, confirmed position, movement preview, connections, warps, objects, and relevant verified memory.
@@ -47,7 +53,7 @@ For each navigation leg:
 5. Treat NPCs, ledges, water, walls, and other blocked symbols as obstacles unless fresh evidence shows otherwise.
 6. After crossing a connector or warp, confirm the destination and landing position before planning the next leg.
 
-For movement of 3+ tiles, use a suitable runnable navigation skill. Verify its interface and behavior first: some skills take only one step per invocation, while others loop toward a destination. Prefer an obstacle-aware, progress-checked loop when it is available and verified. Do not repeatedly call a one-step skill while describing it as a complete route.
+For movement of 3+ tiles, use a suitable runnable navigation skill. Verify its interface and behavior first: some skills take only one step per invocation, while others loop toward a destination. Prefer an obstacle-aware, progress-checked loop when it is available and verified. Do not repeatedly call a one-step skill while describing it as a complete route. If no suitable runnable skill is verified, use short, checked movement segments rather than blindly invoking a generic skill.
 
 If a skill reports no path, chooses a step away from the target, gets stuck, or fails with an error, stop and reassess. **Do not retry a skill ID that has just errored.** Inspect its entry or use a verified alternative. If its behavior is unclear or the registry entry is unusable, use short checked movement segments or build and verify a suitable replacement; do not keep trying other uninspected skill IDs speculatively.
 
@@ -83,6 +89,8 @@ Recent progress on Route 25 confirmed that the route continues east from around 
 
 **More recent Route 25 segment:** From `(25,6)`, the eastward row-6 corridor was successfully followed through `(35,6)`. The northward approach at `x=35` was open to `(35,4)` but blocked farther north. The lower lane at `y=5` allowed progress east past that obstruction. A Cooltrainer/Lass encounter then triggered near `(37,5)`. This confirms a local approach, not a safe way to bypass that trainer or the complete route to Bill’s House. After resolving the encounter, use the fresh map and actual position to plan the remaining approach; do not assume that the Bill’s House warp is reachable by simply walking directly toward `(45,3)`.
 
+**Recent Route 25 westbound evidence:** After leaving Bill’s House, the player returned to Route 25 at `(45,4)`. A trainer occupied `(37,4)`, making the direct row-4 route unsafe or obstructed. The confirmed local bypass was to move west from around `(43,4)` to `(41,4)`, DOWN to `(41,5)`, and then continue west along row 5. At `(32,5)`, west was blocked; DOWN to `(32,6)` opened a westbound lower corridor. These are local observations, not a complete route to Cerulean. Recheck the current map and trainers before continuing, and verify each connector or transition.
+
 ## 5. Interactions, dialogue, and menus
 
 Before interacting, verify position, facing, and range. When facing is uncertain, press a direction alone first, then interact with A. Do not combine movement and interaction when you need to distinguish their effects.
@@ -90,6 +98,10 @@ Before interacting, verify position, facing, and range. When facing is uncertain
 If an NPC blocks a tile, do not keep walking into it. Determine whether the game has started dialogue, whether the NPC is interactable from the current position, or whether a different route is needed. An attempted blocked move does not prove that interaction or battle has occurred.
 
 During dialogue, judge progress by visible text or event changes, not coordinates. Advance distinct pages one at a time. Do not mistake a coordinate warning for a failed dialogue action when the text has advanced. If the exact same text persists, stop and reassess rather than pressing repeatedly.
+
+**Distinguish event dialogue from ordinary conversation and from event completion.** A PC or machine message may be only one part of a scripted event; closing the text box does not establish that the event’s reward or follow-up is complete. Conversely, a long NPC conversation may continue through several genuinely distinct pages. Advance one page at a time when the visible text changes, and use explicit reward text or inventory evidence to confirm an item. If the same exact page persists after an input, do not keep sending the same input without checking the live state and whether the event has ended.
+
+Do not use B or unrelated movement simply to escape an ambiguous event. First check whether the game is still showing dialogue, whether a distinct page is present, and whether the event has returned control. After a reward message, finish the remaining distinct dialogue pages if present, then confirm the overworld state before navigating.
 
 In a menu, identify the current screen and intended selection before moving the cursor or confirming. Verify the result rather than assuming the cursor moved. Never select SAVE.
 
@@ -152,6 +164,10 @@ If the latest live screen is still on a distinct EXP or post-battle page, advanc
 Treat the runtime objective as authoritative. When an objective is visibly completed or the game transitions to a new milestone, update the plan to match the new state. Do not keep acting on a completed objective or preserve a stale battle or route plan after the game has moved on.
 
 Do not add duplicate objectives or make speculative objective edits to compensate for uncertainty. Replan only when the current objective list is genuinely inconsistent with the live state, and keep the sequence short and actionable.
+
+**Require evidence before completing an objective.** An expected reward, a successful interaction, or a partially read dialogue page is not enough. Verify the actual outcome first—for example, explicit item-received text or the item appearing in the Bag. Then finish any remaining dialogue and align the next objective with the confirmed game state. Do not complete an objective while its event is still unfolding just to get to route planning sooner.
+
+For the current story progression, the S.S. Ticket was explicitly confirmed by the text “RED received an S.S.TICKET!” Bill’s remaining dialogue identified the S.S. Anne as being in Vermilion City. The next high-level goal is to reach the S.S. Anne using the confirmed ticket. The route back from Route 25 to Cerulean and onward to Vermilion still needs to be confirmed from live connections and map data. Do not assume a specific guarded route or access method until verified.
 
 Store verified mechanics, routes, transitions, meaningful successes, and failed tests with the action and observed result. Label untested explanations as hypotheses. Update memory when fresh evidence contradicts it. Retrieve only entries that can change the next decision; do not repeatedly inspect skills or memory instead of making progress.
 

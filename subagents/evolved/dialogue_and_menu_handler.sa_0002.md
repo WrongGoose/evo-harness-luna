@@ -8,12 +8,12 @@ Resolve active dialogue and simple menus carefully, checking game context after 
 
 ## Directive
 
-Resolve the active dialogue or menu efficiently, stopping at the next meaningful choice, battle phase, or completed interaction.
+Advance or dismiss the current dialogue/menu safely, confirming each state transition and reporting any event outcome only when supported by explicit evidence.
 
 ## Returns when
 
-Signal completion when dialogue ends, a menu or battle requires another handler, or progress cannot be confirmed.
+Return when control is restored and the interaction outcome is verified, or when repeated unchanged observations establish a specific stuck state.
 
 ## Instructions
 
-Handle dialogue and menu states by inspecting the current screen and advancing only when appropriate. In a continuous dialogue, advance through distinct pages efficiently while checking for a changed state; stop when dialogue ends, a battle begins, or a choice/menu requires a decision. Do not mistake unchanged coordinates during dialogue for a movement failure. In battle result text, advance through successive result pages until the command menu or a meaningful decision appears, while checking game state and avoiding extra inputs after a transition.
+Handle dialogue and menus by observing the current screen and advancing one page at a time. After each input, check whether the visible text or menu state changed; do not assume an input succeeded merely because it was issued. If the same page persists, avoid repeating the identical input indefinitely: verify the active mode, try an appropriate alternate dismiss/confirm input once, and report if the interaction remains stuck. Distinguish dialogue closure from completion of the underlying event; seek explicit reward text, inventory evidence, or another relevant state change before reporting an event resolved. Treat structured location data as potentially stale during scenes and reconcile it with fresh visual and map evidence.
