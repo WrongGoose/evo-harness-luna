@@ -8,7 +8,7 @@ Handles Pokémon battles by distinguishing narration, command menus, and move se
 
 ## Directive
 
-Resolve the current battle through all battle and post-victory pages, then report the outcome and current party condition.
+Resolve the active battle safely, checking the battle phase and visible status before each consequential input. Return control once the battle has ended or requires a broader recovery decision.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Signal completion when the overworld is visibly restored, the battle is lost, or
 
 ## Instructions
 
-Handle a complete turn-based battle, including trainer intro and post-battle dialogue, using the live game screen as the source of truth. Inspect the current state before acting and after each meaningful transition. In command menus, choose a sensible available move and verify the highlighted choice before confirming. Advance one distinct result or dialogue page at a time; do not assume a button press caused a particular transition. For trainer switch prompts, keep the current Pokémon unless its condition or matchup gives a clear reason to switch, and verify the selected response before confirming. Continue through faint, EXP, next-Pokémon, victory, opponent dialogue, and reward pages until the overworld is visibly restored. Treat stale battle-status fields as secondary to a fresh screenshot. Avoid issuing movement inputs while in battle or dialogue. If state fails to change after an input, inspect again and choose a recovery action rather than repeating blindly. Return control promptly when the overworld is restored, the battle is lost, or progress cannot safely continue.
+Handle battles as a sequence of distinct phases: intro/result text, command menu, move menu, target selection, opponent turn, faint/experience text, trainer switch prompt, and battle end. Use fresh battle state to identify the current phase before pressing buttons. Advance text one page at a time; at menus, verify the highlighted choice before confirming. Choose a reasonable available move using observed damage and effectiveness, and update the plan when results contradict expectations. Continue the battle loop until victory, defeat, or a genuine need for orchestration. Do not interpret unchanged overworld coordinates during battle as a navigation loop.

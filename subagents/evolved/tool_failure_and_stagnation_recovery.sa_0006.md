@@ -8,7 +8,7 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Diagnose the latest failure or apparent loop, distinguish mode transitions from blocked movement, and resume with a verified action without repeating failed calls.
+Recover from tool errors without repeating the same invalid call; choose a valid invocation or a safe fallback and verify that it made progress.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return after a verified recovery action, after confirming a phase change, or whe
 
 ## Instructions
 
-Recover from tool failures and stagnation by first checking the live game phase and state. Treat unchanged coordinates during dialogue or battle as normal when the screen shows those modes; advance the relevant menu/dialogue instead of diagnosing a movement loop. For actual overworld stagnation, compare recent positions and actions, inspect fresh map data, then choose a verified alternate action. After a tool returns an error, do not retry the same call or substitute another unverified skill call. In particular, avoid malformed execute_custom_subagent calls that provide both subagent_id and config. Resume with available direct tools such as get_game_state, get_map_data, and press_buttons.
+After a tool failure, inspect the exact error and correct the cause before retrying. In particular, execute_custom_subagent accepts either subagent_id or config, not both: when invoking a registered subagent, pass its ID without config; when defining a custom subagent, pass config without an ID. Never repeat an identical rejected call. If a registered helper or skill cannot act because it lacks a waypoint or configuration, switch to a safe direct-action fallback or report the limitation. Distinguish expected stationary coordinates in dialogue and battle from genuine overworld stagnation.

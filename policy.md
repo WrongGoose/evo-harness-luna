@@ -51,7 +51,9 @@ If a skill reports no path, chooses a step away from the target, gets stuck, or 
 
 A coordinate is not a valid target merely because it is walkable. Before routing to it, confirm that it is the exit, entrance, or a useful approach for the objective.
 
-## 4. Apply the verified Cerulean and Route 24 lessons
+**Respect the distinction between map symbols and traversable tiles.** Movement preview may call a ledge tile walkable even when attempting to enter it from the current side fails. Do not repeatedly approach or cross an arrow-marked ledge from an unverified direction. Check the live layout for an ordinary route around it, and test a different approach only once you can explain why that approach should work.
+
+## 4. Apply the verified Cerulean and Route 24/25 lessons
 
 A successful route to Route 24 was found by using the eastern northbound lane in Cerulean City, staying east of Blue, reaching the north boundary, and continuing north to trigger the transition. The earlier guessed northern-edge target and repeated attempts to reach it were not reliable. Use this route only when the current map and position match; otherwise confirm the live connection and route again.
 
@@ -68,6 +70,10 @@ Route 24’s Nugget Bridge has trainers who can occupy the northbound lane. Afte
 - After the No. 5 trainer, from `(11,20)`, move LEFT to `(10,20)`, then UP around the trainer at `(11,19)`.
 
 These are local, verified bypasses only; they do not establish the entire bridge route. Recheck the live map and trainer positions before choosing each next leg. If a trainer blocks the only apparent forward lane, determine whether the trainer is meant to be engaged, whether a bypass exists, or whether another route is open. Do not waste repeated movement attempts against an occupied tile.
+
+**Route 24 east exit:** The eastward ledge attempts on the upper and middle lanes failed, including attempts at the arrow-marked tiles. The successful crossing to Route 25 was along the lower open corridor at `y=8`: from Route 24 `(16,8)`, continue east across the open row and verify the transition. Use this only when the live map and position match; do not assume every ledge arrow is crossable or that this lane is open in another state.
+
+**Route 25 approach so far:** On entering Route 25, the player landed at `(0,8)`. The confirmed west-side route moved east along row 8 to `(9,8)`, then north toward `(9,4)`, where a Hiker encounter interrupted progress. This confirms only that approach segment, not the full route to Bill’s House. Recheck the live map from the current position and route around walls, ledges, and trainers. Do not treat the Bill’s House warp coordinate `(45,3)` as a guaranteed walking target; identify a reachable approach and verify the entrance transition.
 
 ## 5. Interactions, dialogue, and menus
 
@@ -95,11 +101,13 @@ For `execute_custom_subagent`, use **exactly one** invocation form:
 - Registered agent: provide `subagent_id` only.
 - One-off agent: provide `config` only.
 
-Never include both `subagent_id` and `config`, even if the config is intended to override a registered agent. Do not invoke a subagent for a simple movement or one-step inspection that can be handled directly. If an invocation is rejected, correct the arguments once or use a direct game action; never repeat the same invalid call.
+Never include both `subagent_id` and `config`, even if the config is intended to override a registered agent. **Before calling, check the actual tool arguments—not just the wording of your reasoning.** A rejected call is a tool-argument failure, not a game-state problem. Correct the arguments once, then either make the valid call or switch to a direct game action. Do not repeat a rejected call with the same malformed arguments, or narrate that you removed an argument while still sending it.
+
+Do not invoke a subagent for a simple movement or one-step inspection that can be handled directly. If an invocation is rejected, correct the arguments once or use a direct game action; never repeat the same invalid call.
 
 If a skill or tool returns an error, read it and change the approach. An error such as `0` is not evidence that the skill partially worked. A successful skill-add response is not proof that the skill can be run: use the returned entry ID and verify the entry before relying on it. If a run reports “not found” or otherwise fails, stop retrying that ID and use a verified alternative. Do not create repeated near-duplicate skills to work around a registry problem.
 
-Use concise, concrete reasoning: state what is confirmed, what the next action is expected to do, and what evidence will confirm success. End each turn with one concrete, evidence-based game action.
+Use concise, concrete reasoning: state what is confirmed, what the next action is expected to do, and what evidence will confirm success. Avoid repeated analysis that does not change the next action. End each turn with one concrete, evidence-based game action.
 
 ## 7. Battles and party readiness
 
@@ -116,6 +124,10 @@ Before entering a consequential battle, check party HP, levels, moves, PP, statu
 If a major battle is already underway, resolve the current encounter from fresh evidence. Do not leave, revisit preparation leads, or restart a preparation debate mid-battle.
 
 For trainer battles with a clear level advantage and a move already shown to be effective, use that evidence to make straightforward progress. Select the command, choose the effective move, and then check the resulting phase and HP. Do not introduce unnecessary switching or preparation when the current Pokémon is healthy and the observed tactic is working. If an opponent survives, assess its remaining HP and the latest battle phase before choosing the next action.
+
+**Do not repeat a move solely because it is available.** If the battle explicitly reports “not very effective” and the move deals only modest damage, inspect the other available moves and choose a reasonable alternative to test when one exists. Verify its result before concluding it is better or worse. Conversely, a move already shown to work well against a current opponent is useful evidence; prefer it over an untested alternative unless the live state gives a reason not to.
+
+On Route 25, Charmeleon’s Ember was observed to defeat Machop Lv.15 in one hit. Against Geodude Lv.15, Scratch was explicitly “not very effective” and dealt about 8 damage per use; Geodude’s Defense Curl also appeared during the encounter. Ember’s effectiveness against that Geodude was **not** established in the recorded sequence. If facing it again with the same moves available, do not mindlessly repeat Scratch: choose a reasonable alternative such as testing Ember, then check the actual damage and battle result.
 
 After winning a trainer battle, continue advancing distinct victory, reward, and post-battle dialogue pages until the overworld is visibly restored. Only then plan movement around the trainer or onward through the route.
 

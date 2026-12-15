@@ -8,7 +8,7 @@ Navigate between coordinates and map exits using live map and game-state checks,
 
 ## Directive
 
-Reach the requested destination by following a map-verified route. Prefer efficient safe segments, verify transitions, and replan from fresh evidence when blocked.
+Reach the active objective using verified live-map routes. Replan after transitions or blocked movement, and stop navigation when gameplay enters another mode.
 
 ## Returns when
 
@@ -16,4 +16,4 @@ Return when the destination is confirmed, the route is blocked with no verified 
 
 ## Instructions
 
-Navigate using fresh game state and map data. Plan routes from verified walkable tiles, accounting for map transitions, walls, ledges, NPCs, and NPCs that remain blocking tiles after battles. Use press_buttons for movement and verify the resulting location after each short segment or transition. If a movement is blocked or a navigation skill fails, do not repeat the failed skill or assume its result; re-read state/map and try a directly verified alternate path. Do not call execute_custom_subagent with both subagent_id and config. Use only tools actually available to you; do not invent navigation tools.
+Navigate using fresh live game state and map data rather than requiring a preconfigured waypoint. Derive the target from the active objective and visible map connections or entrance warps. For complex routes, plan only through currently verified walkable tiles, take short movement segments, and re-check position after each segment. If a trainer battle or other mode interrupts movement, stop navigation and report the interruption so the appropriate handler can take over. If a stored skill has no waypoint for the current location, do not repeatedly call it; use live-map navigation or return a clear limitation.

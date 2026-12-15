@@ -1,8 +1,8 @@
 """Live-Grid BFS Navigator with Progress Checks
 
-The live BFS navigator errored at Cerulean City and again on Route 24. Replace it with a conservative checked-step helper for the observed Cerulean connector and Route 24 bypass states; do not claim full-route navigation.
+Live-grid BFS waypoint navigator with replanning. Requires a verified waypoint for the current location and position; if none is configured, it issues no movement. For unconfigured routes, use a verified route-specific path or manual live-map navigation.
 
-effectiveness: low
+effectiveness: medium
 """
 s = tools['get_game_state']()
 p = s.get('player_position')
