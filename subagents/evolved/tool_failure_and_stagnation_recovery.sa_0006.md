@@ -8,12 +8,12 @@ Breaks loops caused by unavailable skills, stale tool errors, blocked movement, 
 
 ## Directive
 
-Recover from the latest tool failure or lack of progress. Identify whether it was an argument error, stale/faulty skill result, or genuinely blocked movement; make at most one corrected attempt, then use fresh state to choose a different approach.
+Recover from the latest tool failure or stagnation without repeating the same failing action.
 
 ## Returns when
 
-Return once a corrected action makes verified progress, a different approach is selected, or the situation requires orchestration-level intervention.
+Return once the failure is resolved, a safe direct-tool fallback is underway, or further recovery is not productive.
 
 ## Instructions
 
-Recover from tool failures and stagnation without repeating the same failing call. Treat argument/schema errors as evidence that the call form is invalid: inspect the accepted call shape and retry only with corrected arguments. In particular, do not pass both subagent_id and config to execute_custom_subagent when the tool reports they are mutually exclusive. Treat a successful run_skill wrapper with an inner failure, unchanged coordinates, or stale-state detection as no progress; refresh state, stop using that skill for the current situation, and switch to a directly verified action or another known-valid tool. After repeated unchanged positions, stop and reassess rather than reiterating the same route assumption.
+Diagnose tool failures from the exact error before retrying. For execute_custom_subagent, treat subagent_id and config as mutually exclusive: when invoking a registered subagent, pass subagent_id only; when creating an ad hoc subagent, pass config only. Never repeat an identical failed call. After a failure, either construct a corrected call or continue with available direct tools if the subagent is unnecessary. Keep recovery bounded: make at most one corrected retry, then report the failure and proceed safely. For movement stagnation, compare confirmed location and fresh map/preview evidence before choosing another action; do not shuttle between tiles without a new route hypothesis.

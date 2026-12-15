@@ -1,6 +1,6 @@
 """Live-Grid BFS Warp Reachability Audit
 
-Warp reachability audits should distinguish ordinary walkable tiles, NPC-blocked tiles, and actual warp transitions. Treat candidate reachability as provisional and verify the route incrementally; this trajectory's BFS assumptions led to an unproductive detour.
+Audit warp reachability with BFS over fresh live map data. The trajectory successfully used a computed Cerulean City route to reach the Mart entrance; replan after each move and verify arrival rather than relying on a stale path.
 
-effectiveness: low
+effectiveness: high
 """
